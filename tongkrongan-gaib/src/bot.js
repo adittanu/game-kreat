@@ -41,6 +41,7 @@ export function pikirkan(v, sifat, acak = Math.random) {
     const lawan = (j) => j !== siapa, tersedikit = Math.min(...v.pemain.filter((_, j) => lawan(j)).map((p) => p.jumlah));
     if (v.jurus === 'lompat' && !cocok.some((k) => (v.utang ? true : k.warna === 'merah')) && (v.utang >= 4 || (!v.utang && v.kunti.tingkat <= 2))) return { jenis: 'jurus' };
     if (v.jurus === 'gebrak' && tersedikit <= 2) return { jenis: 'jurus' };
+    if (v.jurus === 'nyolong' && !cocok.some((k) => k.jenis in TAMBAH)) { const j = terdepan(v, lawan, acak); if (j !== null) return { jenis: 'jurus', sasaran: j }; }
     if (v.jurus === 'nempel' && (tersedikit <= 3 || v.kunti?.di === siapa)) { const j = terdepan(v, (q) => lawan(q) && v.pemain[q].id !== 'kunti' && v.kunti?.di !== q, acak); if (j !== null) return { jenis: 'jurus', sasaran: j }; }
   }
   if (!cocok.length || (!v.utang && acak() < (sifat.malas ?? 0))) return { jenis: 'ambil' };

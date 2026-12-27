@@ -67,13 +67,15 @@ export function buatTumpukan() {
   const g = new THREE.Group(), r = acak(5), [ax, aa] = LETAK.ambil, [bx, ba] = LETAK.buang, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = V(0, 1, 0);
   const ambil = new THREE.InstancedMesh(geoRebah, balik3D(), 16), a92 = LETAK.lebar * 0.92; for (let i = 0; i < 16; i++) ambil.setMatrixAt(i, M.compose(V(ax + (r() - 0.5) * 0.012, MEJA.y + 0.012 + i * 0.008, 0.02 + (r() - 0.5) * 0.012), Q.setFromAxisAngle(Y, aa + (r() - 0.5) * 0.05), V(a92, a92, a92))); ambil.castShadow = ambil.receiveShadow = true; ambil.frustumCulled = false; g.add(ambil);
   // Lima lembar buangan terakhir tetap kelihatan; yang paling lama dipakai ulang untuk kartu baru.
-  const buang = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(geoRebah, balik3D()); m.visible = false; m.scale.setScalar(LETAK.lebar); m.receiveShadow = true; g.add(m); return m; });
+  const buang = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(geoRebah, balik3D()); m.visible = false; m.scale.setScalar(LETAK.lebar); m.receiveShadow = true; m.userData = { x: bx, z: 0.02, r: ba }; g.add(m); return m; });
   const putih = kanvas(512, 512, (c) => { c.translate(256, 256); c.shadowColor = c.fillStyle = c.strokeStyle = '#fff'; const q = c.createRadialGradient(0, 0, 90, 0, 0, 250); q.addColorStop(0, '#fff'); q.addColorStop(1, 'rgba(255,255,255,0)'); c.globalAlpha = 0.34; c.fillStyle = q; c.fillRect(-256, -256, 512, 512); c.globalAlpha = 1; c.fillStyle = '#fff'; c.shadowBlur = 24; c.lineWidth = 22; c.lineCap = 'round'; for (const a of [0.35, 0.35 + Math.PI]) { c.beginPath(); c.arc(0, 0, 205, a, a + 2.3); c.stroke(); c.save(); c.rotate(a + 2.42); c.translate(205, 0); c.beginPath(); c.moveTo(-28, -8); c.lineTo(0, 28); c.lineTo(28, -8); c.closePath(); c.fill(); c.restore(); } });
   const cincin = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tekstur(putih), transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); cincin.position.set(bx, MEJA.y + 0.006, 0.02); g.add(cincin);
   g.userData = {
     cincin, ambil, sisa(n) { ambil.count = Math.max(n > 0 ? 1 : 0, Math.min(16, Math.ceil(n / 5))); }, tinggiAmbil: () => MEJA.y + 0.016 + ambil.count * 0.008,
     // sudut: kemiringan kartu di meja, supaya tumpukannya tampak dilempar.
-    taruh(k, sudut = ba + (Math.random() - 0.5) * 0.5) { const m = buang.shift(); buang.push(m); m.material = muka3D(k); m.visible = true; m.rotation.y = sudut; m.position.set(bx + (Math.random() - 0.5) * 0.05, 0, 0.02 + (Math.random() - 0.5) * 0.05); buang.forEach((q, i) => { q.position.y = MEJA.y + 0.01 + i * 0.006; q.castShadow = i === 4; }); return m; },
+    taruh(k, sudut = ba + (Math.random() - 0.5) * 0.5) { const m = buang.shift(); buang.push(m); m.material = muka3D(k); m.visible = true; Object.assign(m.userData, { x: bx + (Math.random() - 0.5) * 0.05, z: 0.02 + (Math.random() - 0.5) * 0.05, r: sudut }); buang.forEach((q, i) => { q.castShadow = i === 4; }); this.letakkan(); return m; },
+    // naik: kartunya terlonjak waktu mejanya digebrak. x, z, r: geseran kartu paling atas yang baru mendarat.
+    letakkan({ naik = 0, x = 0, z = 0, r = 0 } = {}) { ambil.position.y = naik * 0.5; buang.forEach((q, i) => { const u = q.userData, atas = i === 4 ? 1 : 0; if (q.visible) q.position.set(u.x + x * atas, MEJA.y + 0.01 + i * 0.006 + naik * (0.5 + i * 0.16), u.z + z * atas); q.rotation.y = u.r + r * atas; }); },
     kosong() { for (const m of buang) m.visible = false; }, warna(w) { cincin.material.color.set(WARNA[w].muda); }, atas: () => buang[4],
   };
   return g;
@@ -82,14 +84,14 @@ export function sajian(isi = 'goreng') {
   const g = new THREE.Group(), r = acak(9);
   // Cangkir blirik berisi kopi hitam.
   const cangkir = [cat(putar([[0, 0], [0.085, 0], [0.095, 0.012], [0.097, 0.09], [0.1, 0.185], [0.106, 0.19], [0.1, 0.194], [0.09, 0.185], [0.088, 0.16], [0, 0.16]], { ruas: 110, langkah: 110 }), '#f3f1e2', (c, x, y, z) => { const a = Math.atan2(x, z), b = Math.sin(a * 13 + y * 60 + Math.sin(a * 5 + y * 90) * 1.7) + Math.sin(y * 150 + a * 9 + Math.sin(a * 11) * 1.4); if (Math.hypot(x, z) > 0.093) campur(c, '#2f8f6a', haluskan(0.25, 0.6, b) * 0.95); campur(c, '#22304a', haluskan(0.183, 0.189, y)); if (y > 0.14 && Math.hypot(x, z) < 0.089) c.set('#2a130b'); }), cat(tabung([[0.09, 0.15, 0], [0.155, 0.145, 0], [0.16, 0.085, 0], [0.093, 0.045, 0]], 0.0135, { ruas: 8, langkah: 20 }), '#22304a')];
-  const m = mesh(cangkir, { roughness: 0.28 }); m.position.set(0.7, MEJA.y, 0.46); m.rotation.y = -0.6; g.add(m);
+  const m = mesh(cangkir, { roughness: 0.28 }); m.position.set(0.7, MEJA.y, 0.46); m.rotation.y = -0.6; m.name = 'cangkir'; g.add(m);
   // Pisang goreng di piring kaleng.
   const piring = [cat(putar([[0, 0.012], [0.13, 0.012], [0.185, 0.03], [0.2, 0.036], [0.19, 0.026], [0.13, 0], [0, 0]], { ruas: 44, langkah: 26 }), '#f3f1e2', (c, x, y, z) => campur(c, '#c5453f', haluskan(0.186, 0.192, Math.hypot(x, z))))], goreng = [];
   if (isi === 'goreng') for (const [x, y, z, a] of [[-0.05, 0.045, 0.03, 0.4], [0.06, 0.045, 0.02, -0.5], [0, 0.05, -0.06, 1.3], [0.01, 0.098, 0.0, 0.1]]) goreng.push(taruh(cat(tabung([[-0.1, 0, 0.02], [-0.03, 0.01, -0.012], [0.05, 0.006, -0.012], [0.105, 0, 0.022]], ujung(0.042, 0.036, 0.3, 0.3), { ruas: 12, langkah: 16 }), '#e39a35', (c, q, w, e) => campur(c, '#9c4f14', haluskan(0.1, 0.9, Math.sin(q * 90) * Math.sin(e * 140 + w * 90)) * 0.6)), x, y, z, 0, a, 0));
   // Sesisir pisang kuning, atau kue apem.
   if (isi === 'pisang') for (let i = 0; i < 3; i++) goreng.push(taruh(cat(tabung([[0, 0.05, -0.13], [0.012, 0.012, -0.06], [0.012, 0.008, 0.04], [0, 0.06, 0.125]], ujung(0.02, 0.026, 0.16, 0.22), { ruas: 10, langkah: 18 }), '#ffd23a', (c, q, y, z) => { campur(c, '#8fae35', haluskan(-0.06, -0.12, z)); campur(c, '#4a2f16', haluskan(0.112, 0.122, z) + haluskan(-0.122, -0.13, z)); }), (i - 1) * 0.062, 0.028, 0.012 * Math.abs(i - 1), 0, (1 - i) * -0.34, 0));
   if (isi === 'apem') for (const [x, z, w] of [[-0.06, 0.05, '#fff1d6'], [0.07, 0.04, '#f7b7c8'], [0, -0.07, '#cfe8a8']]) goreng.push(taruh(cat(putar([[0, 0], [0.05, 0], [0.066, 0.02], [0.05, 0.05], [0, 0.058]], { ruas: 22, langkah: 12 }), w, (c, q, y) => campur(c, '#ffffff', haluskan(0.03, 0.055, y) * 0.5)), x, 0.03, z));
-  const p = mesh([...piring, ...goreng], { roughness: 0.5 }); p.position.set(-0.66, MEJA.y, 0.36); g.add(p); return g;
+  const p = mesh([...piring, ...goreng], { roughness: 0.5 }); p.position.set(-0.66, MEJA.y, 0.36); p.name = 'piring'; g.add(p); return g;
 }
 export function lampu() {
   const g = new THREE.Group(), logam = [cat(putar([[0, 0.34], [0.05, 0.34], [0.06, 0.29], [0.1, 0.265], [0.33, 0.17], [0.335, 0.155], [0.1, 0.235], [0, 0.24]], { ruas: 48, langkah: 36 }), '#2f7a5c', (c, x, y) => campur(c, '#f7efcf', haluskan(0.2, 0.17, y) * (Math.hypot(x, 0) > 2 ? 1 : 0))), cat(putar([[0, -0.2], [0.09, -0.2], [0.125, -0.165], [0.12, -0.11], [0.07, -0.075], [0.055, -0.05], [0, -0.05]], { ruas: 36, langkah: 26 }), '#c9973f'), cat(tabung([[0, 0.33, 0], [0, 0.6, 0], [0, 1.3, 0]], 0.009, { ruas: 6, langkah: 6 }), '#1c1420')];
@@ -98,8 +100,8 @@ export function lampu() {
   const api = new THREE.Mesh(putar([[0, -0.05], [0.055, -0.04], [0.085, 0.05], [0.07, 0.16], [0.045, 0.24], [0, 0.24]], { ruas: 24, langkah: 18 }), new THREE.MeshBasicMaterial({ color: '#ffe7a3', fog: false, toneMapped: false })); g.add(api);
   const lidah = layar(kanvas(64, 128, (c) => { const q = c.createRadialGradient(32, 84, 4, 32, 74, 60); q.addColorStop(0, '#ffffff'); q.addColorStop(0.45, '#fff2b0'); q.addColorStop(0.8, '#ff9d2e'); q.addColorStop(1, '#ff7a1c'); c.fillStyle = q; c.beginPath(); c.moveTo(32, 6); c.bezierCurveTo(40, 40, 58, 62, 54, 92); c.bezierCurveTo(50, 122, 14, 122, 10, 92); c.bezierCurveTo(6, 62, 24, 40, 32, 6); c.fill(); }), 0.085, 0.17, { toneMapped: false }); lidah.position.set(0, 0.06, 0.1); g.add(lidah);
   const sinar = new THREE.Sprite(new THREE.SpriteMaterial({ map: tekstur(cahayaT('255,190,100')), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.72, fog: false, toneMapped: false })); sinar.scale.setScalar(2); sinar.position.y = 0.06; g.add(sinar);
-  // nyala(0 sampai 1) mengecilkan apinya; ayun dipakai saat mejanya digebrak.
-  g.userData = { ayun: 0, nyala(v) { sinar.material.opacity = 0.72 * v; api.material.color.setRGB(1, 0.8 * v + 0.05, 0.38 * v + 0.05).multiplyScalar(0.12 + 0.88 * v); lidah.visible = v > 0.05; } }; return g;
+  // nyala(0 sampai 1) mengecilkan apinya. Ayunannya dihitung di adegan.js.
+  g.userData = { nyala(v) { sinar.material.opacity = 0.72 * v; api.material.color.setRGB(1, 0.8 * v + 0.05, 0.38 * v + 0.05).multiplyScalar(0.12 + 0.88 * v); lidah.visible = v > 0.05; } }; return g;
 }
 
 // Cahaya untuk semua tempat: lampu hangat di atas meja, isi dari depan, langit, bulan dari belakang, dan senter kecil di dekat muka pemain.

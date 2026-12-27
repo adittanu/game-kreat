@@ -2,23 +2,24 @@
 <script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script>
 <style>@font-face{font-family:"Freckle Face";src:url(../../situs/huruf/freckle.woff2)}body{margin:0;background:#222;color:#fff;font:14px sans-serif;display:flex;flex-wrap:wrap;gap:6px}figure{margin:0}figure canvas{display:block}#a{position:absolute;visibility:hidden}</style></head><body><canvas id="a"></canvas>
 <script type="module">
-// Lembar contoh berbagai adegan. ?daftar=biasa,nempel4,... &l=lebar &t=tinggi &k=ketajaman &tempat=ronda &b=tinggi bagian bawah yang tertutup kartu
+// Lembar contoh berbagai adegan. ?daftar=biasa,nempel4,... &l=lebar &t=tinggi &k=ketajaman &tempat=ronda &b=tinggi bagian bawah yang tertutup kartu &duduk=wowo,poci,tuyul untuk mengganti yang duduk di kiri, belakang, dan kanan (atau per adegan: daftar=biasa@wowo.poci.tuyul)
 import { muatPotret } from '../src/kartu.js'; import { buatAdegan } from '../src/adegan.js'; import { buatJam } from '../src/gerak.js';
 await Promise.all([document.fonts.load('40px "Freckle Face"'), muatPotret()]);
-const q = new URLSearchParams(location.search), W = +(q.get('l') || 390), H = +(q.get('t') || 844), K = +(q.get('k') || 1), jam = buatJam(), a = buatAdegan(document.getElementById('a'), jam); a.tempat(q.get('tempat') || 'ronda');
+const q = new URLSearchParams(location.search), W = +(q.get('l') || 390), H = +(q.get('t') || 844), K = +(q.get('k') || 1), jam = buatJam(), a = buatAdegan(document.getElementById('a'), jam); a.tempat(q.get('tempat') || 'ronda'); if (q.get('duduk')) a.susun(q.get('duduk').split(','));
 const bawah = +(q.get('b') || 204); a.atur(W, H, K, { x0: 0, y0: 44, x1: W, y1: H - bawah });
 const maju = async (ms) => { for (let x = 0; x < ms; x += 50) { jam.maju(50); await new Promise((r) => queueMicrotask(r)); await null; } };
 const ADEGAN = {
   biasa: async () => { a.giliran(1); }, giliran2: async () => { a.giliran(2); }, giliran3: async () => { a.giliran(3); },
   ...Object.fromEntries([0, 1, 2, 3, 4].map((n) => ['nempel' + n, async () => { a.pindahKunti(0, n); await maju(900); }])),
   jelangkung: async () => { a.munculJelangkung('Mati', 'lampu'); await maju(1100); }, rasuk1: async () => { a.rasuki(1, true); await maju(900); }, rasuk2: async () => { a.rasuki(2, true); await maju(900); }, rasuk3: async () => { a.rasuki(3, true); await maju(900); },
-  besar: async () => { a.besarkan(8); a.muka(2, 'sebal'); await maju(700); }, kursi2: async () => { a.pindahKunti(2, 0); await maju(900); }, kursi3: async () => { a.pindahKunti(3, 0); await maju(900); },
+  besar: async () => { a.besarkan(8); a.muka(2, 'sebal'); await maju(700); }, kursi1: async () => { a.pindahKunti(1, 0); await maju(900); }, kursi2: async () => { a.pindahKunti(2, 0); await maju(900); }, kursi3: async () => { a.pindahKunti(3, 0); await maju(900); },
   gelap: async () => { a.gelapkan(true); await maju(700); }, padam: async () => { a.padamkan(true); await maju(300); }, ngambek: async () => { a.ngambek(3, true); await maju(700); }, menang: async () => { a.hujanKembang(); for (const i of [1, 2, 3]) a.muka(i, 'senang'); await maju(1900); },
 };
-for (const n of (q.get('daftar') || 'biasa').split(',')) {
+for (const pilihan of (q.get('daftar') || 'biasa').split(',')) {
+  const [n, siapa] = pilihan.split('@'); if (siapa) a.susun(siapa.split('.'));
   a.pulihkan(); a.jumlah(1, 2); a.jumlah(2, 5); a.jumlah(3, 6); a.sisa(70); a.taruh({ jenis: 'angka', warna: 'hijau', angka: 3 }, 0.5); a.taruh({ jenis: 'poci', warna: 'merah' }, -0.4); a.taruh({ jenis: 'angka', warna: 'biru', angka: 7 }, -0.1); a.warna('biru');
   await ADEGAN[n](); await maju(500); a.gambar(700); a.gambar(16); const f = document.createElement('figure'), c = document.createElement('canvas'); c.width = W * K; c.height = H * K; const d = c.getContext('2d'); d.drawImage(document.getElementById('a'), 0, 0, c.width, c.height);
-  d.fillStyle = '#0f0'; for (const i of [1, 2, 3]) { const [x, y] = a.titikNama(i); d.fillRect(x * K - 3, y * K - 3, 6, 6); } d.fillStyle = '#f0f'; for (const s of ['ambil', 'buang']) for (const [x, y] of a.sudutKartu(s)) d.fillRect(x * K - 2, y * K - 2, 4, 4); d.fillStyle = 'rgba(255,0,0,.8)'; d.fillRect(0, (H - bawah) * K, c.width, 1); f.append(n, c); document.body.append(f); jam.kosongkan(); await null;
+  d.fillStyle = '#0f0'; for (const i of [1, 2, 3]) { const [x, y] = a.titikNama(i); d.fillRect(x * K - 3, y * K - 3, 6, 6); } d.fillStyle = '#f0f'; for (const s of ['ambil', 'buang']) for (const [x, y] of a.sudutKartu(s)) d.fillRect(x * K - 2, y * K - 2, 4, 4); d.fillStyle = 'rgba(255,0,0,.8)'; d.fillRect(0, (H - bawah) * K, c.width, 1); f.append(pilihan, c); document.body.append(f); jam.kosongkan(); await null;
 }
 window.siap = true;
 </script></body></html>

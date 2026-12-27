@@ -95,6 +95,33 @@ export function mataWowo(c, { mata = 'biasa' } = {}) {
   if (mata === 'sebal') { c.save(); el(c, 256, 256, 252); c.clip(); c.fillStyle = '#a5686a'; c.fillRect(0, 0, 512, 236); c.beginPath(); c.moveTo(0, 236); c.lineTo(512, 236); garis(c, '#2b1022', 26); c.restore(); }
 }
 
+// Dek Tuyul: bocah usil, matanya kebesaran dan gigi depannya ompong satu.
+// mata: biasa, senang, sebal, kaget, merem, pusing. mulut: nyengir, ngakak, manyun, bulat, lidah.
+export function mukaTuyul(c, { lirik = 0, mata = 'biasa', mulut = 'nyengir' } = {}) {
+  const T = '#1c2b27';
+  for (const s of [-1, 1]) {
+    const x = 256 + s * 92; pudar(c, x, 238, 100, '44,92,84', 0.42, 1, 1.02); pudar(c, 256 + s * 158, 336, 62, '255,112,104', 0.72, 1.15, 0.8);
+    const alis = (dalam, luar) => { c.beginPath(); c.moveTo(x - s * 40, dalam); c.quadraticCurveTo(x + s * 4, Math.min(dalam, luar) - 14, x + s * 48, luar); garis(c, '#26382f', 15); };
+    if (mata === 'senang') { c.beginPath(); c.moveTo(x - 50, 262); c.quadraticCurveTo(x, 184, x + 50, 262); garis(c, T, 19); alis(150, 144); continue; }
+    if (mata === 'merem') { rapat(c, x, 240, s, 46, T, 19); alis(170, 150); continue; }
+    const b = mata === 'kaget' ? 1.1 : 1; el(c, x, 236, 66 * b, 72 * b); isi(c, '#fffef2'); c.save(); c.clip(); pudar(c, x, 156, 96, '70,120,116', 0.45, 1.2, 0.6);
+    if (mata === 'pusing') pusaran(c, x, 238, 52, '#8b2fd0', 13, s > 0 ? 0 : 2);
+    else { const r = mata === 'kaget' ? 15 : 41, px = x + lirik * 24 - s * 5, py = 244; el(c, px, py, r, r * 1.08); isi(c, '#2a1710'); if (r > 20) { c.beginPath(); c.arc(px, py, r * 0.7, 0.35, 2.8); garis(c, '#a8602c', 9); } kilau(c, px, py, r); }
+    if (mata === 'sebal') { c.beginPath(); c.moveTo(x - 90, 140); c.lineTo(x + 90, 140); c.lineTo(x + 90, 214 - s * 18); c.lineTo(x - 90, 214 + s * 18); c.closePath(); isi(c, '#9ccba8'); }
+    c.restore(); el(c, x, 236, 66 * b, 72 * b); garis(c, T, 10); if (mata === 'sebal') { c.beginPath(); c.moveTo(x - 62, 214 + s * 12); c.lineTo(x + 62, 214 - s * 12); garis(c, T, 12); }
+    if (mata === 'kaget') alis(112, 128); else if (mata === 'sebal') alis(176, 134); else alis(152, 126);
+  }
+  c.beginPath(); c.arc(256, 304, 13, 0.4, 2.7); garis(c, 'rgba(40,84,74,.75)', 9);
+  if (mulut === 'manyun') { c.beginPath(); c.moveTo(216, 398); c.quadraticCurveTo(256, 356, 296, 398); garis(c, '#4d1a24', 14); c.beginPath(); c.moveTo(236, 416); c.quadraticCurveTo(256, 426, 276, 416); garis(c, 'rgba(77,26,36,.45)', 8); return; }
+  if (mulut === 'bulat') { el(c, 256, 392, 34, 42); isi(c, '#43091f'); c.save(); c.clip(); el(c, 256, 434, 30, 22); isi(c, '#e2506f'); c.restore(); el(c, 256, 392, 34, 42); garis(c, '#2b0817', 10); return; }
+  // Senyum lebar dengan satu gigi depan yang hilang. Ngakak: mulutnya terbuka lebih dalam.
+  const d = mulut === 'nyengir' ? 0 : 26, bentuk = () => { c.beginPath(); c.moveTo(158, 348); c.quadraticCurveTo(256, 384, 354, 340); c.quadraticCurveTo(346, 430 + d, 256, 436 + d); c.quadraticCurveTo(174, 430 + d, 158, 348); c.closePath(); };
+  c.save(); bentuk(); isi(c, '#43091f'); c.clip(); el(c, 262, 442 + d, 62, 36); isi(c, '#e2506f'); c.beginPath(); c.moveTo(150, 330); c.lineTo(362, 326); c.lineTo(356, 372); c.quadraticCurveTo(256, 418, 156, 376); c.closePath(); isi(c, '#fffaf0');
+  for (const x of [196, 226, 288, 320]) { c.beginPath(); c.moveTo(x, 334); c.lineTo(x + 2, 410); garis(c, 'rgba(110,80,90,.45)', 4); } c.fillStyle = '#43091f'; c.fillRect(228, 330, 28, 90); c.restore(); bentuk(); garis(c, '#2b0817', 10);
+  for (const [s, y] of [[-1, 348], [1, 340]]) { c.beginPath(); c.moveTo(256 + s * 106, y - 14); c.quadraticCurveTo(256 + s * 116, y, 256 + s * 104, y + 12); garis(c, '#4b7f6e', 8); }
+  if (mulut === 'lidah') { c.beginPath(); c.moveTo(258, 430); c.bezierCurveTo(250, 506, 324, 506, 316, 424); c.closePath(); isi(c, '#ff6f8d'); garis(c, '#2b0817', 8); c.beginPath(); c.moveTo(286, 438); c.lineTo(287, 466); garis(c, 'rgba(120,20,60,.6)', 6); }
+}
+
 // Muka Jelangkung: digores kapur di batok kelapa, matanya besar sebelah.
 export function mukaJelangkung(c, { mata = 'biasa' } = {}) {
   const K = '#e9fff6', t = (w) => garis(c, K, w); c.shadowColor = 'rgba(90,255,200,.85)'; c.shadowBlur = 20;
@@ -106,6 +133,7 @@ export function mukaJelangkung(c, { mata = 'biasa' } = {}) {
   c.beginPath(); c.moveTo(250, 282); c.lineTo(238, 306); c.lineTo(262, 308); t(11); c.shadowBlur = 0;
 }
 
+// Gambarnya dibuat sekali lalu dipakai terus, jadi prosesor saja yang menggambar. Lewat kartu grafis, ribuan goresannya menahan halaman waktu game dimuat.
 export function kanvas(w, h, gambar) {
-  const k = document.createElement('canvas'); k.width = Math.round(w); k.height = Math.round(h); gambar(k.getContext('2d')); return k;
+  const k = document.createElement('canvas'); k.width = Math.round(w); k.height = Math.round(h); gambar(k.getContext('2d', { willReadFrequently: true })); return k;
 }

@@ -4,10 +4,11 @@ import { kanvas } from './muka.js';
 
 export const LEBAR = 250, TINGGI = 350, HURUF = '"Freckle Face"';
 export const WARNA = {
-  merah: { isi: '#e0344a', muda: '#ff6f62', tua: '#8e1238', simbol: 'kembang' },
-  kuning: { isi: '#f0a318', muda: '#ffcf4d', tua: '#a5520a', simbol: 'api' },
-  hijau: { isi: '#22a06b', muda: '#66d17e', tua: '#0b5546', simbol: 'daun' },
-  biru: { isi: '#3a76ea', muda: '#79b4ff', tua: '#1c3596', simbol: 'bulan' },
+  // label dan tulis: latar dan huruf untuk tombol dan label warna. Kontrasnya paling sedikit 4,5 banding 1, supaya terbaca di HP yang redup.
+  merah: { isi: '#e0344a', muda: '#ff6f62', tua: '#8e1238', label: '#cc2a40', tulis: '#ffffff', simbol: 'kembang' },
+  kuning: { isi: '#f0a318', muda: '#ffcf4d', tua: '#a5520a', label: '#f0a318', tulis: '#2a1440', simbol: 'api' },
+  hijau: { isi: '#22a06b', muda: '#66d17e', tua: '#0b5546', label: '#187a50', tulis: '#ffffff', simbol: 'daun' },
+  biru: { isi: '#3a76ea', muda: '#79b4ff', tua: '#1c3596', label: '#3068d8', tulis: '#ffffff', simbol: 'bulan' },
 };
 const kotak = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 const el = (c, x, y, rx, ry = rx, rot = 0) => { c.beginPath(); c.ellipse(x, y, rx, ry, rot, 0, 7); };

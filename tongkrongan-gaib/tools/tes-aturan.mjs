@@ -15,6 +15,13 @@ tes('isi dek sesuai susunan tiap meja', () => {
   for (const m of MEJA) { const d = buatDek(m.isi), hitung = (f) => d.filter(f).length; assert.equal(new Set(d.map((q) => q.id)).size, d.length); assert.equal(hitung((q) => q.jenis === 'angka'), 4 * (1 + 9 * m.isi.angka)); assert.equal(hitung((q) => q.jenis === 'kunti'), m.isi.kunti || 0); assert.ok(d.filter((q) => q.jenis === 'kunti').every((q) => q.warna === 'merah')); assert.equal(hitung((q) => !q.warna), ['kembang', 'wowo', 'nengok', 'kesurupan'].reduce((a, j) => a + (m.isi[j] || 0), 0)); }
   return MEJA.map((m) => buatDek(m.isi).length + ' kartu').join(', ');
 });
+tes('kartu bawaan dan ombak hanya mengatur urutan, isi deknya tetap', () => {
+  const rupa = (q) => `${q.jenis} ${q.warna} ${q.angka ?? ''}`, semua = (s) => [...s.tumpukan, ...s.buang, ...s.pemain.flatMap((p) => p.kartu)];
+  for (const m of MEJA) for (let benih = 1; benih <= 60; benih++) {
+    const s = mulai({ pemain: ['kamu', ...HANTU].map((id) => ({ id })), isi: m.isi, kartuAwal: m.kartuAwal, batas: m.batas, bawaan: m.bawaan, ombak: m.ombak, benih }), d = semua(s); assert.equal(new Set(d.map((q) => q.id)).size, d.length); assert.deepEqual(d.map(rupa).sort(), buatDek(m.isi).map(rupa).sort());
+    for (const [i, jenis] of m.bawaan) assert.ok(s.pemain[i].kartu.some((q) => q.jenis === jenis), `${m.id} ${jenis}`); assert.ok(s.pemain.every((p) => p.kartu.length === m.kartuAwal)); assert.equal(s.buang[0].jenis, 'angka'); assert.ok(m.bawaan.every(([i]) => i !== 0), 'pemain tidak boleh diberi kartu diam-diam');
+  }
+});
 tes('kartu cocok kalau warnanya, angkanya, atau jenisnya sama; kartu hitam selalu cocok', () => {
   const s = meja([isi(3), isi(3), isi(3), isi(3)]); for (const [q, benar] of [[k('biru', 1), 1], [k('merah', 7), 1], [k('merah', 1), 0], [k('hijau', 'poci'), 0], [k('biru', 'tambah2'), 1], [k('hitam', 'kembang'), 1], [k('hitam', 'nengok'), 1]]) assert.equal(bolehBuang(s, 0, q), !!benar, JSON.stringify(q));
   s.buang = [k('biru', 'poci')]; assert.ok(bolehBuang(s, 0, k('merah', 'poci'))); assert.ok(!bolehBuang(s, 0, k('merah', 'kesasar')));
@@ -84,6 +91,12 @@ tes('jurus: sekali per ronde, dan hanya di giliran sendiri', () => {
   s = buat('nempel'); assert.throws(() => lakukan(s, 0, { jenis: 'jurus', sasaran: 1 }), /sasarannya/); lakukan(s, 0, { jenis: 'jurus', sasaran: 3 }); assert.equal(s.kunti.di, 3); assert.equal(s.giliran, 0);
   s = buat('lompat'); assert.ok(!bolehJurus(s, 0)); s.utang = 6; lakukan(s, 0, { jenis: 'jurus' }); assert.deepEqual([s.utang, s.giliran, s.pemain[0].kartu.length], [6, 1, 4]); s = buat('lompat', { kunti: { di: 0, sumbu: 2 } }); lakukan(s, 0, { jenis: 'jurus' }); assert.deepEqual([s.kunti.di, s.giliran], [2, 0]);
   s = buat('senter', { giliran: 1 }); assert.throws(() => lakukan(s, 0, { jenis: 'jurus', sasaran: 2 }), /belum bisa/);
+});
+tes('jurus nyolong: kartu terbaik lawan ditukar dengan kartu terjelek sendiri', () => {
+  const buruk = k('kuning', 3), lumayan = k('hijau', 'poci'), hebat = k('hitam', 'wowo'), s = meja([[lumayan, buruk], isi(3), [k('kuning', 5), hebat, k('merah', 'kunti')], isi(3)]); s.pemain[0].jurus = 'nyolong';
+  for (const sasaran of [0, 7, undefined]) assert.throws(() => lakukan(s, 0, { jenis: 'jurus', sasaran }), /sasarannya/); assert.ok(bolehJurus(s, 0), 'jurusnya hangus padahal sasarannya salah');
+  const ev = lakukan(s, 0, { jenis: 'jurus', sasaran: 2 }), e = cari(ev, 'nyolong'); assert.deepEqual([e.siapa, e.sasaran, e.dapat.id, e.beri.id], [0, 2, hebat.id, buruk.id]); assert.deepEqual(s.pemain[0].kartu.map((q) => q.id), [lumayan.id, hebat.id]); assert.equal(s.pemain[2].kartu.length, 3); assert.ok(s.pemain[2].kartu.some((q) => q.id === buruk.id) && !s.pemain[2].kartu.some((q) => q.id === hebat.id));
+  assert.deepEqual([s.giliran, s.tahap], [0, 'main']); assert.throws(() => lakukan(s, 0, { jenis: 'jurus', sasaran: 2 }), /belum bisa/); buang(s, 0, hebat, { warna: 'hijau' }); assert.equal(s.utang, 4);
 });
 tes('waktu habis: kartu paling sedikit menang, kalau seri lanjut sampai ada yang unggul', () => {
   let s = meja([isi(4), isi(3), isi(5), isi(6)], undefined, { batas: 10, giliranKe: 9 }), ev = lakukan(s, 0, { jenis: 'ambil' }); if (s.tahap === 'simpan') ev = lakukan(s, 0, { jenis: 'lewat' }); assert.ok(cari(ev, 'habis')); assert.equal(s.pemenang, 1);

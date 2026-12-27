@@ -8,7 +8,9 @@ export const WARNA = ['merah', 'kuning', 'hijau', 'biru'];
 export const HITAM = ['kembang', 'wowo', 'nengok', 'kesurupan'];
 export const TAMBAH = { tambah2: 2, wowo: 4 };
 export const KEJUTAN = ['gelap', 'oleh', 'sedekah', 'warna', 'putar'];
-export const JURUS = ['senter', 'lompat', 'nempel', 'gebrak'];
+export const JURUS = ['senter', 'lompat', 'nempel', 'gebrak', 'nyolong'];
+// Dari kartu yang paling pantas dicuri sampai yang paling rela ditukar.
+const HARGA = ['wowo', 'kesurupan', 'kembang', 'tambah2', 'nengok', 'kunti', 'poci', 'kesasar', 'angka'];
 const KENA_KUNTI = 5, KENA_NENGOK = 2, KENA_PERGOKI = 2;
 
 const acak = (s) => { s.benih = (s.benih + 0x6d2b79f5) | 0; let t = Math.imul(s.benih ^ (s.benih >>> 15), 1 | s.benih); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -29,12 +31,23 @@ export function buatDek(isi) {
 // pemain: [{ id, jurus }]. Yang id-nya "kunti" tidak bisa ditempeli Mbak Kunti, karena itu dia sendiri.
 // jelangkung: [paling cepat, paling lama] jarak antarkemunculan dalam giliran, atau kosong kalau dia tidak ikut.
 // batas: banyaknya giliran sampai waktunya habis. Sesudah itu yang kartunya paling sedikit menang; kalau seri, lanjut sampai ada yang unggul.
-export function mulai({ pemain, isi, kartuAwal = 7, benih = 1, jelangkung = null, awal = 0, batas = 0 }) {
+// bawaan: [[pemain, jenis]] yang pasti ada di kartu awalnya. ombak: berapa kartu bukan angka di antara kartu yang dibagikan, lalu di tiap sepuluh kartu berikutnya. Keduanya boleh kosong, dan meja online memang belum memakainya.
+export function mulai({ pemain, isi, kartuAwal = 7, benih = 1, jelangkung = null, awal = 0, batas = 0, bawaan = null, ombak = null }) {
   const s = { benih: benih | 0, pemain: pemain.map((p) => ({ id: p.id, jurus: p.jurus || null, terpakai: false, kartu: [], kliwon: false })), tumpukan: [], buang: [], warna: null, arah: 1, giliran: awal, dalang: null, tahap: 'main', barusan: null, utang: 0, kunti: null, kuntiBaru: false, gelap: 0, rawan: null, jelangkung: null, jarakJelangkung: jelangkung, kejutanLama: null, giliranKe: 0, batas, pemenang: null };
-  s.tumpukan = kocok(s, buatDek(isi)); for (let n = 0; n < kartuAwal; n++) for (const p of s.pemain) p.kartu.push(s.tumpukan.pop());
+  s.tumpukan = kocok(s, buatDek(isi)); if (ombak) s.tumpukan = susunOmbak(s, ombak, pemain.length * kartuAwal);
+  for (let n = 0; n < kartuAwal; n++) for (const p of s.pemain) p.kartu.push(s.tumpukan.pop());
   const i = s.tumpukan.findLastIndex((k) => k.jenis === 'angka'); s.buang.push(...s.tumpukan.splice(i, 1)); s.warna = s.buang[0].warna;
   if (jelangkung) s.jelangkung = antara(s, ...jelangkung);
+  for (const [i, jenis] of bawaan || []) titipkan(s, i, jenis);
   return s;
+}
+// Menukar satu kartu angka di tangan pemain i dengan kartu jenis itu dari tumpukan, kalau dia belum punya.
+function titipkan(s, i, jenis) { const d = s.pemain[i].kartu, a = d.findIndex((k) => k.jenis === 'angka'), b = s.tumpukan.findIndex((k) => k.jenis === jenis); if (a >= 0 && b >= 0 && !d.some((k) => k.jenis === jenis)) [d[a], s.tumpukan[b]] = [s.tumpukan[b], d[a]]; }
+// Isi deknya tetap sama, hanya urutannya yang diatur. ombak[0]: berapa kartu bergambar di antara semua kartu yang dibagikan di awal. Sesudah itu tiap sepuluh kartu dibuka dengan kartu angka dan ditutup dengan kartu bergambar sebanyak angka berikutnya, jadi ramainya datang bergelombang dan makin malam makin sering.
+function susunOmbak(s, [dibagi, ...lanjut], bagian) {
+  const angka = s.tumpukan.filter((k) => k.jenis === 'angka'), lain = s.tumpukan.filter((k) => k.jenis !== 'angka'), urut = kocok(s, [...angka.splice(0, bagian - dibagi), ...lain.splice(0, dibagi)]);
+  for (const n of lanjut) { if (angka.length < 10 - n || lain.length < n) break; const tenang = angka.splice(0, 10 - n), ramai = lain.splice(0, n); urut.push(...tenang.splice(0, Math.ceil(tenang.length / 2)), ...kocok(s, [...tenang, ...ramai])); }
+  return [...urut, ...kocok(s, [...angka, ...lain])].reverse();   // kartu diambil dari ujung belakang
 }
 
 const atasnya = (s) => s.buang[s.buang.length - 1];
@@ -121,10 +134,12 @@ export function lakukan(s, siapa, aksi) {
     ev.push({ e: 'nengokHasil', kalah, ngintip: ngintip.length > 0 }); for (const j of kalah) ambil(s, ev, j, KENA_NENGOK, 'nengok'); const diam = s.kuntiBaru; s.kuntiBaru = false; majukan(s, ev, { diam }); return ev;
   }
   if (aksi.jenis === 'jurus') {
-    syarat(bolehJurus(s, siapa), 'jurusnya belum bisa dipakai'); const p = s.pemain[siapa], j = aksi.sasaran; if (['senter', 'nempel'].includes(p.jurus)) syarat(bolehJadiSasaran(s, siapa, j, p.jurus), 'sasarannya tidak bisa dipilih');
+    syarat(bolehJurus(s, siapa), 'jurusnya belum bisa dipakai'); const p = s.pemain[siapa], j = aksi.sasaran; if (['senter', 'nempel', 'nyolong'].includes(p.jurus)) syarat(bolehJadiSasaran(s, siapa, j, p.jurus), 'sasarannya tidak bisa dipilih');
     p.terpakai = true; s.rawan = null; ev.push({ e: 'jurus', siapa, jurus: p.jurus, sasaran: j ?? null });
     if (p.jurus === 'senter') ev.push({ e: 'senter', siapa, sasaran: j, kartu: s.pemain[j].kartu.map((k) => ({ ...k })) });
     if (p.jurus === 'nempel') tempelKunti(s, ev, j, antara(s, 4, 6));
+    // Nyolong: kartu terbaik lawan ditukar dengan kartu terjelek sendiri, jadi jumlah kartunya tidak berubah.
+    if (p.jurus === 'nyolong') { const q = s.pemain[j], petik = (d, arah) => { const h = (k) => arah * HARGA.indexOf(k.jenis), paling = Math.min(...d.map(h)), calon = d.flatMap((k, n) => (h(k) === paling ? [n] : [])); return calon[antara(s, 0, calon.length - 1)]; }, a = petik(q.kartu, 1), b = petik(p.kartu, -1), dapat = q.kartu[a], beri = p.kartu[b]; q.kartu[a] = beri; p.kartu[b] = dapat; ev.push({ e: 'nyolong', siapa, sasaran: j, dapat, beri }); }
     if (p.jurus === 'gebrak') s.pemain.forEach((_, q) => { if (q !== siapa) ambil(s, ev, q, 1, 'gebrak'); });
     if (p.jurus === 'lompat') { if (s.utang) { ev.push({ e: 'utang', jumlah: s.utang, untuk: langkah(s, i), pindah: true }); majukan(s, ev); } else pindahKunti(s, ev, siapa); }
     return ev;

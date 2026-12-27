@@ -6,7 +6,7 @@ const N = +(process.argv[2] || 4000), hanya = process.argv[3];
 const ORANG = { pintar: 0.8, malas: 0, ingat: 0.9, jeli: 0.5, jurus: 0.8, reaksi: [620, 260], ngintip: 0.08 };
 
 export function mainkan(meja, benih, jurus = null, catat = null) {
-  const s = mulai({ batas: meja.batas || 0, pemain: [{ id: 'kamu', jurus }, ...HANTU.map((id) => ({ id, jurus: { poci: 'lompat', kunti: 'nempel', wowo: 'gebrak' }[id] }))], isi: meja.isi, kartuAwal: meja.kartuAwal, benih, jelangkung: meja.jelangkung || null });
+  const s = mulai({ batas: meja.batas || 0, pemain: [{ id: 'kamu', jurus }, ...HANTU.map((id) => ({ id, jurus: { poci: 'lompat', kunti: 'nempel', wowo: 'gebrak' }[id] }))], isi: meja.isi, kartuAwal: meja.kartuAwal, benih, jelangkung: meja.jelangkung || null, bawaan: meja.bawaan, ombak: meja.ombak });
   let b = benih * 7919 + 13; const acak = () => { b = (b * 48271) % 2147483647; return b / 2147483647; }, sifat = (i) => (i ? { ...meja.sifat, ...REAKSI[s.pemain[i].id] } : ORANG), jalan = (i, a) => { const ev = lakukan(s, i, a); catat?.(ev, s); };
   while (s.tahap !== 'selesai' && s.giliranKe < 900) {
     if (s.tahap === 'nengok') { jalan(-1, { jenis: 'nengok', hasil: s.pemain.map((_, i) => reaksiNengok(sifat(i), acak)) }); continue; }

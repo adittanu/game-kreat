@@ -26,7 +26,14 @@ export function pasangUji() {
     isi(i, ...d) { S().s.pemain[i].kartu = d.map(K); S().s.pemain[i].kliwon = false; S().tampil.jumlah[i] = d.length; },
     meja(t) { const k = K(t); S().s.buang.push(k); S().tampil.atas = k; gaib.adegan.taruh(k, 0.1); if (k.warna) this.warna(k.warna); }, warna(w) { S().s.warna = S().tampil.warna = w; gaib.adegan.warna(w); },
     utang(n) { S().s.utang = S().tampil.utang = n; gaib.hud.utang(n); gaib.adegan.besarkan(n); },
-    kunti(di, tingkat) { S().s.kunti = di < 0 ? null : { di, sumbu: [0, 1, 2, 4, 6][tingkat] }; S().tampil.kunti = di < 0 ? null : { di, tingkat }; document.body.classList.toggle('nempel', di === 0); gaib.adegan.pindahKunti(di < 0 ? 1 : di, di === 0 ? tingkat : 0); },
+    kunti(di, tingkat) { S().s.kunti = di < 0 ? null : { di, sumbu: [0, 1, 2, 4, 6][tingkat] }; S().tampil.kunti = di < 0 ? null : { di, tingkat }; document.body.classList.toggle('nempel', di === 0); gaib.adegan.pindahKunti(di < 0 ? gaib.adegan.RUMAH : di, di === 0 ? tingkat : 0); },
     segar() { gaib.selaraskan(); },
   };
 }
+// Semua kerja kartu grafis dibuang, geseran CSS dimatikan, dan halaman cukup hidup 30 kali per detik (jarak: milidetik antargambar), supaya tesnya ringan walaupun mesinnya sedang sibuk.
+export const tanpaGambar = (jarak = 33) => {
+  window.requestAnimationFrame = (f) => setTimeout(() => f(performance.now()), jarak); window.cancelAnimationFrame = clearTimeout;
+  const G = WebGL2RenderingContext.prototype, asli = G.getProgramParameter; for (const n of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements', 'compileShader', 'linkProgram', 'useProgram', 'texImage2D', 'texSubImage2D', 'texStorage2D', 'generateMipmap', 'bufferData', 'bufferSubData', 'clear', 'clearBufferfv', 'blitFramebuffer']) G[n] = () => {};
+  G.getProgramParameter = function (p, n) { return n === this.ACTIVE_UNIFORMS || n === this.ACTIVE_ATTRIBUTES ? 0 : n === this.LINK_STATUS || n === 0x91b1 ? true : asli.call(this, p, n); }; G.getProgramInfoLog = G.getShaderInfoLog = () => ''; G.checkFramebufferStatus = function () { return this.FRAMEBUFFER_COMPLETE; };
+  addEventListener('DOMContentLoaded', () => { const e = document.createElement('style'); e.textContent = '*,*::before,*::after{transition:none!important}'; document.head.append(e); });
+};

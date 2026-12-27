@@ -53,7 +53,7 @@ export function buatSuara({ konteks, uji = false } = {}) {
     kocok(t) { for (let i = 0; i < 9; i++) desir(t + i * 0.045 + acak() * 0.012, 2600, 1500, 0.03, 0.55, { q: 1, naik: 0.002, sisi: sela(-0.3, 0.3) }); }, salah(t) { for (const [d, f] of [[0, 330], [0.12, 247]]) { nada(t + d, f, f * 0.7, 0.16, 0.22, { jenis: 'triangle' }); nada(t + d, f * 2, f * 1.5, 0.09, 0.13, { jenis: 'triangle' }); } },
     giliran(t) { kayu(t, 520, 0.42, 0.13, { basah: 0.25 }); kayu(t + 0.15, 660, 0.36, 0.14, { basah: 0.25 }); },
     warna(t) { [1, 3, 5].forEach((n, i) => logam(t + i * 0.06, pelog(n, 1), 0.12, 0.5, efek)); },
-    kliwon(t, siapa = 0) { redam(1.4); gong(t, 0.36, efek); const f = [640, 700, 210, 470][siapa]; kayu(t, f, 0.4, 0.12, { basah: 0.3 }); kayu(t + 0.13, f * 1.34, 0.44, 0.16, { basah: 0.3 }); vokal(t, f * 0.62, f * 0.6, 0.12, 0.42, HI, { basah: 0.2 }); vokal(t + 0.14, f * 0.84, f * 0.7, 0.3, 0.5, AH, { basah: 0.25 }); },
+    kliwon(t, siapa = 'pemain') { redam(1.4); gong(t, 0.36, efek); const f = { pemain: 640, kunti: 700, wowo: 210, poci: 470, tuyul: 860 }[siapa]; kayu(t, f, 0.4, 0.12, { basah: 0.3 }); kayu(t + 0.13, f * 1.34, 0.44, 0.16, { basah: 0.3 }); vokal(t, f * 0.62, f * 0.6, 0.12, 0.42, HI, { basah: 0.2 }); vokal(t + 0.14, f * 0.84, f * 0.7, 0.3, 0.5, AH, { basah: 0.25 }); },
     pergoki(t) { redam(0.9); for (const [d, n] of [[0, 6], [0.09, 5], [0.18, 6]]) logam(t + d, pelog(n, 1), 0.17, 0.35, efek); dug(t + 0.28, 0.5, 170); },
     lompat(t, sisi = 0) { nada(t, 170, 520, 0.2, 0.32, { sisi }); nada(t + 0.2, 480, 150, 0.17, 0.24, { sisi }); dug(t + 0.4, 0.45, 120, { sisi }); }, balik(t) { nada(t, 320, 860, 0.24, 0.17, { jenis: 'triangle', basah: 0.2 }); nada(t + 0.22, 860, 300, 0.3, 0.17, { jenis: 'triangle', basah: 0.2 }); },
     // Geraman Om Wowo makin rendah dan panjang kalau utangnya makin banyak.
@@ -70,11 +70,12 @@ export function buatSuara({ konteks, uji = false } = {}) {
     ngintip(t) { redam(0.8, 0.1); nada(t, 700, 1500, 0.1, 0.2, { jenis: 'square', basah: 0.2 }); BUNYI.hihi(t + 0.1, 3); },
     rasuk(t) { redam(1.4, 0.2); for (const s of [-1, 1]) nada(t, 240 * (1 + s * 0.02), 940, 0.9, 0.12, { jenis: 'triangle', sisi: s * 0.7, naik: 0.2, basah: 0.4 }); for (let i = 0; i < 5; i++) vokal(t + i * 0.12, 170 + i * 45, 210 + i * 45, 0.11, 0.09, UH, { sisi: i % 2 ? 0.6 : -0.6, basah: 0.4 }); }, sadar(t) { nada(t, 900, 210, 0.32, 0.16, { jenis: 'triangle', basah: 0.2 }); kayu(t + 0.3, 540, 0.24, 0.06); },
     jelangkung(t) { redam(1.8, 0.25); let q = t; for (let i = 0; i < 15; i++) { kayu(q, sela(300, 720), 0.26, 0.05, { sisi: sela(-0.5, 0.5), basah: 0.15 }); q += 0.035 + i * 0.006; } [6, 4, 3].forEach((n, i) => logam(t + 0.15 + i * 0.14, pelog(n), 0.12, 0.9, efek)); },
+    nyolong(t) { redam(1); for (let i = 0; i < 4; i++) kayu(t + i * 0.09, 300 + i * 40, 0.24, 0.04, { sisi: -0.5 + i * 0.33 }); nada(t + 0.36, 420, 1250, 0.16, 0.2, { jenis: 'triangle' }); [6, 5, 6].forEach((n, i) => logam(t + 0.52 + i * 0.07, pelog(n, 2), 0.13, 0.35, efek, 0.3)); },
     sedekah(t) { [1, 3, 5, 6].forEach((n, i) => logam(t + i * 0.07, pelog(n, 1), 0.12, 0.6, efek)); }, senter(t) { kayu(t, 1200, 0.3, 0.03); nada(t + 0.02, 500, 1100, 0.18, 0.08, { basah: 0.2 }); },
     menang(t) { redam(3.4, 0); gong(t, 0.42, efek); [1, 2, 3, 5, 6, 5, 6, 1].forEach((n, i) => { const q = t + i * 0.13; logam(q, pelog(n, i === 7 ? 2 : 1), 0.2, i === 7 ? 1.8 : 0.5, efek); logam(q, pelog(n, i === 7 ? 1 : 0), 0.15, 0.6, efek); }); gong(t + 0.91, 0.5, efek); },
     kalah(t) { redam(3, 0); [6, 5, 3, 2, 1].forEach((n, i) => logam(t + i * 0.22, pelog(n), 0.2, 0.9, efek)); gong(t + 1.15, 0.42, efek); nada(t + 1.2, 200, 88, 0.7, 0.12, { jenis: 'triangle' }); },
     // Gumaman pendek saat balon kata muncul, sesuai watak masing-masing.
-    bicara(t, siapa) { const [f, ruang, l, keras] = { 1: [560, HI, 0.075, 0.34], 2: [96, UH, 0.12, 0.62], 3: [300, UH, 0.07, 0.34] }[siapa], n = 3 + Math.floor(acak() * 3); let q = t; for (let i = 0; i < n; i++) { const g = f * sela(0.86, 1.2); vokal(q, g, g * sela(0.9, 1.1), l * sela(0.8, 1.3), keras, acak() < 0.6 ? ruang : AH, { sisi: { 1: -0.4, 2: 0, 3: 0.4 }[siapa], basah: 0.06, desah: 0.25 }); q += l + sela(0.02, 0.05); } },
+    bicara(t, siapa, sisi = 0) { const [f, ruang, l, keras] = { kunti: [560, HI, 0.075, 0.34], wowo: [96, UH, 0.12, 0.62], poci: [300, UH, 0.07, 0.34], tuyul: [720, AH, 0.055, 0.32] }[siapa], n = 3 + Math.floor(acak() * 3); let q = t; for (let i = 0; i < n; i++) { const g = f * sela(0.86, 1.2); vokal(q, g, g * sela(0.9, 1.1), l * sela(0.8, 1.3), keras, acak() < 0.6 ? ruang : AH, { sisi, basah: 0.06, desah: 0.25 }); q += l + sela(0.02, 0.05); } },
   };
 
   // ---------- Musik dan suara malam ----------
@@ -85,11 +86,11 @@ export function buatSuara({ konteks, uji = false } = {}) {
   }
   function jangkrik(t) { const f = sela(4100, 4700), sisi = sela(-0.8, 0.8), kali = 2 + Math.floor(acak() * 3); for (let j = 0; j < kali; j++) for (let i = 0; i < 3; i++) nada(t + j * 0.2 + i * 0.034, f, f * 0.985, 0.018, 0.014 * serangga, { naik: 0.006, sisi }); }
   function jadwal() {
-    if (!siap() || !lagu) return; const L = LAGU[lagu], t = c.currentTime; if (berikut < t) berikut = t + 0.06; while (berikut < t + 0.4) { mainkan(L, langkah, berikut); berikut += L.tempo * (langkah % 2 ? 0.95 : 1.05); langkah = (langkah + 1) % L.saron.length; }
+    if (!siap() || !lagu) return; const L = LAGU[lagu], t = c.currentTime; if (berikut < t) berikut = t + 0.06; while (berikut < t + 0.4) { mainkan(L, langkah, berikut); berikut += L.tempo * (suasana.tegang ? 0.88 : 1) * (langkah % 2 ? 0.95 : 1.05); langkah = (langkah + 1) % L.saron.length; }
     if (berikutSerangga < t) { jangkrik(t + 0.05); berikutSerangga = t + sela(0.7, 2.2); }
   }
   function dengungkan(f) { if (dengung) { const d = dengung; d.g.gain.setTargetAtTime(0.0001, c.currentTime, 0.4); d.o.forEach((o) => o.stop(c.currentTime + 2)); dengung = null; } if (!f) return; const g = c.createGain(); g.gain.value = 0.0001; g.gain.setTargetAtTime(0.05, c.currentTime, 1.2); g.connect(saring); dengung = { g, o: [f, f * 1.007, f * 1.5].map((x) => { const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = x; o.connect(g); o.start(); return o; }) }; }
-  let suasana = { gelap: 0, dekat: 0 };
+  let suasana = { gelap: 0, dekat: 0, tegang: 0 };
   const aturSaring = () => { if (c && lagu) saring.frequency.setTargetAtTime(suasana.gelap ? 520 : suasana.dekat ? 1500 : LAGU[lagu].saring, c.currentTime, 0.25); };
 
   return {
@@ -99,7 +100,7 @@ export function buatSuara({ konteks, uji = false } = {}) {
     jeda(ya) { dijeda = ya; if (!c || uji) return; if (ya) c.suspend().catch(() => {}); else if (nyala) c.resume().catch(() => {}); },
     bunyi(nama, ...isi) { if (!siap()) return; try { BUNYI[nama](c.currentTime + 0.004, ...isi); } catch { /* suara yang gagal tidak boleh menghentikan permainan */ } },
     musik(nama) { if (lagu === nama) return; lagu = nama; langkah = 0; if (!c) return; berikut = 0; if (nama) { kerasMusik.gain.setTargetAtTime(LAGU[nama].kuat, c.currentTime, 0.4); aturSaring(); } dengungkan(nama && LAGU[nama].dengung); },
-    suasana(ubah) { suasana = { ...suasana, ...ubah }; aturSaring(); }, daftar: Object.keys(BUNYI), lagu: LAGU,
+    suasana(ubah) { if (Object.keys(ubah).every((n) => suasana[n] === ubah[n])) return; suasana = { ...suasana, ...ubah }; aturSaring(); }, daftar: Object.keys(BUNYI), lagu: LAGU,
     uji: { BUNYI, mainkan: (nama, lama) => { const L = LAGU[nama]; for (let i = 0, t = 0.05; t < lama; i = (i + 1) % L.saron.length, t += L.tempo) mainkan(L, i, t); }, jangkrik, bangun },
   };
 }

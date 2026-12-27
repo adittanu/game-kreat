@@ -1,5 +1,5 @@
 // Semua kata di dalam permainan: nama dan guna kartu, jurus, cerita tiap meja, dan celetukan para hantu.
-export const NAMA = { kunti: 'Mbak Kunti', wowo: 'Om Wowo', poci: 'Mas Poci', jelangkung: 'Jelangkung' };
+export const NAMA = { kunti: 'Mbak Kunti', wowo: 'Om Wowo', poci: 'Mas Poci', tuyul: 'Dek Tuyul', jelangkung: 'Jelangkung' };
 
 export const KARTU = {
   angka: { nama: 'Angka', guna: 'Buang kalau warna atau angkanya sama.' },
@@ -17,10 +17,11 @@ export const KARTU = {
 export function sebut(k) { if (k.samar) return `Kartu ${k.warna}, angkanya nggak kelihatan`; if (k.jenis === 'angka') return `${k.angka} ${k.warna}`; const n = KARTU[k.jenis].nama; return k.warna && k.jenis !== 'kunti' ? `${n} ${k.warna}` : n; }
 
 export const JURUS = {
-  senter: { nama: 'Senter', guna: 'Intip kartu satu hantu.', milik: 'kamu', tanya: 'Mau intip kartu siapa?' },
+  senter: { nama: 'Senter', guna: 'Intip kartu satu hantu.', milik: 'kamu', tanya: 'Intip kartu siapa?' },
   lompat: { nama: 'Lompat', guna: 'Oper utang kartu atau Mbak Kunti ke pemain berikutnya.', milik: 'poci' },
-  nempel: { nama: 'Titip nempel', guna: 'Suruh Mbak Kunti nempel ke satu lawan.', milik: 'kunti', tanya: 'Mbak Kunti disuruh nempel ke siapa?' },
+  nempel: { nama: 'Titip nempel', guna: 'Suruh Mbak Kunti nempel ke satu lawan.', milik: 'kunti', tanya: 'Nempel ke siapa?' },
   gebrak: { nama: 'Gebrak meja', guna: 'Semua lawan ambil 1 kartu.', milik: 'wowo' },
+  nyolong: { nama: 'Nyolong', guna: 'Tukar kartu terjelekmu dengan kartu terbaik satu lawan.', milik: 'tuyul', tanya: 'Nyolong dari siapa?' },
 };
 // Teman main: kamu sendiri, lalu hantu yang sudah dikalahkan.
 export const TEMAN = [
@@ -87,5 +88,18 @@ export const CELETUK = {
     menang: ['Sudah kubilang aku jago.', 'Traktir aku pisang goreng.'], kalah: ['Mejanya miring.', 'Aku sengaja ngalah.'],
     nunggu: ['Buluku keburu rontok.', 'Main atau tidur?'],
     dilompat: ['Hei. Giliranku mana?'], telat: ['Tanganku gede. Butuh waktu.', 'Lampunya yang kecepetan.'], sadar: ['Siapa yang masuk ke badanku?'],
+  },
+  tuyul: {
+    mulai: ['Main, main! Aku ikut!', 'Dompetmu aman, kok. Kayaknya.', 'Yang menang dapat permen, ya?'],
+    pikir: ['Bentar, kartunya kuhitung dulu.', 'Yang mana, ya? Yang mana, ya?', 'Eh, ini kartuku apa kartumu?'],
+    serang: ['Nih, kembaliannya.', 'Wleee!', 'Buat jajan, tuh.'],
+    kena: ['Huaaa, curang!', 'Aku bilangin ibuku, lho.', 'Kok banyak banget?'],
+    ambil: ['Nggak nyolong, lho. Ini ambil.', 'Tambah satu, deh.'],
+    kliwon: ['Kliwooon!'],
+    dikit: ['Kartumu dikit. Kucolong satu, ya?', 'Jangan menang dulu, dong.'],
+    pergoki: ['Lupa, ya? Hayo!', 'Ketahuan! Ketahuan!'], kepergok: ['Aku kan masih kecil.', 'Yah, padahal sudah pelan-pelan.'],
+    menang: ['Menang! Mana permennya?', 'Aku menang! Aku menang!'], kalah: ['Nggak seru. Ulang!', 'Kartuku ketuker, sih.'],
+    nunggu: ['Lama amat. Aku keburu gede.', 'Ayo, dong. Aku ngantuk.'],
+    dilompat: ['Ih, giliranku!'], telat: ['Tanganku nggak nyampe.'], sadar: ['Tadi aku ngapain?'],
   },
 };

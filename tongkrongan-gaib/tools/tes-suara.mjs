@@ -12,11 +12,11 @@ const hasil = await page.evaluate(async (alamat) => {
     const kecil = x.map((d) => { const o = new Float32Array(n), a = Math.exp((-2 * Math.PI * 450) / SR); for (let k = 0; k < 2; k++) { let y = 0, l = 0; const dari = k ? o.slice() : d; for (let i = 0; i < n; i++) { y = a * (y + dari[i] - l); l = dari[i]; o[i] = y; } } return o; });
     let ekor = 0; for (let i = n - SR * 0.2; i < n; i++) ekor = Math.max(ekor, Math.abs(x[0][i | 0]), Math.abs(x[1][i | 0])); return { puncak: +puncak.toFixed(3), keras: +ramai(x).toFixed(1), hp: +ramai(kecil).toFixed(1), lama: +akhir.toFixed(2), ekor: +ekor.toFixed(4), rusak };
   }
-  const o = {}, BENTUK = { utang: [[2], [8], [20]], hihi: [[4], [3], [2], [1]], bicara: [[1], [2], [3]], kliwon: [[0], [1], [2], [3]] }, contoh = buatSuara({ konteks: () => new OfflineAudioContext(2, SR, SR), uji: true });
+  const o = {}, BENTUK = { utang: [[2], [8], [20]], hihi: [[4], [3], [2], [1]], bicara: [['kunti'], ['wowo'], ['poci'], ['tuyul']], kliwon: [['pemain'], ['kunti'], ['wowo'], ['poci'], ['tuyul']] }, contoh = buatSuara({ konteks: () => new OfflineAudioContext(2, SR, SR), uji: true });
   for (const n of contoh.daftar) for (const a of BENTUK[n] || [[]]) o[n + (a.length ? ' ' + a : '')] = await ukur(8, (s) => s.uji.BUNYI[n](0.05, ...a));
   for (const l of Object.keys(contoh.lagu)) o['musik ' + l] = await ukur(14, (s) => { s.uji.mainkan(l, 13); });
   // Yang paling ramai: musik, kejutan Mbak Kunti, gebrak meja, dan Kliwon berbarengan.
-  o['semua sekaligus'] = await ukur(9, (s) => { s.uji.mainkan('ronda', 5); for (const n of ['kaget', 'gebrak', 'kliwon', 'menang', 'pergoki', 'kartu', 'taruh']) s.uji.BUNYI[n](1); }); return o;
+  o['semua sekaligus'] = await ukur(9, (s) => { s.uji.mainkan('ronda', 5); for (const n of ['kaget', 'gebrak', 'kliwon', 'menang', 'pergoki', 'kartu', 'taruh', 'nyolong']) s.uji.BUNYI[n](1); }); return o;
 }, server.url + '/tongkrongan-gaib/src/suara.js').catch((e) => { console.log('GAGAL', e.message); process.exitCode = 1; return {}; });
 console.log('bunyi                puncak   keras   di HP    lama    ekor');
 for (const [n, h] of Object.entries(hasil)) {

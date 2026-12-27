@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8"><title>Lihat hantu</title><style>body{margin:0;background:#1b1433}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script>
 <script type="module">
-import * as THREE from 'three'; import { buatKunti, buatPoci, buatWowo } from '../src/hantu.js';
+import * as THREE from 'three'; import { buatKunti, buatPoci, buatTuyul, buatWowo } from '../src/hantu.js';
 const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight, r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25; document.body.append(r.domElement);
 const s = new THREE.Scene(); s.background = new THREE.Color('#2a2150'); s.add(new THREE.HemisphereLight('#8f8bff', '#3a1f3a', 1.1)); const l = new THREE.SpotLight('#ffd9a0', 60, 12, 0.7, 0.6, 1.6); l.position.set(0.5, 4.2, 3); l.target.position.set(0, 1, 0); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0008; l.shadow.normalBias = 0.02; s.add(l, l.target);
-const buat = { kunti: buatKunti, poci: buatPoci, wowo: buatWowo }[q.get('siapa') || 'kunti']; let n = 0; const sudut = (q.get('sudut') || '0,0.75').split(',').map(Number), jarak = +(q.get('jarak') || 4), tinggi = +(q.get('tinggi') || 1.9), arah = +(q.get('arah') || 1.2);
+const buat = { kunti: buatKunti, poci: buatPoci, wowo: buatWowo, tuyul: buatTuyul }[q.get('siapa') || 'kunti']; let n = 0; const sudut = (q.get('sudut') || '0,0.75').split(',').map(Number), jarak = +(q.get('jarak') || 4), tinggi = +(q.get('tinggi') || 1.9), arah = +(q.get('arah') || 1.2);
 sudut.forEach((a, i) => { const h = buat(); if (q.get('ekspresi')) h.userData.ekspresi(q.get('ekspresi')); s.add(h); const k = new THREE.PerspectiveCamera(34, W / sudut.length / H, 0.1, 50); k.position.set(Math.sin(a) * jarak, tinggi, Math.cos(a) * jarak); k.lookAt(0, arah, 0); r.setScissorTest(true); r.setViewport((W / sudut.length) * i, 0, W / sudut.length, H); r.setScissor((W / sudut.length) * i, 0, W / sudut.length, H); r.render(s, k); if (!i) document.title = JSON.stringify(r.info.render); s.remove(h); });
 </script>

@@ -46,16 +46,24 @@ button:disabled{cursor:default}
 
 .nama{z-index:5;display:flex;align-items:center;gap:7px;transform:translate(-50%,-50%);height:30px;padding:0 5px 0 11px;border-radius:15px;background:var(--panel);font-weight:800;font-size:14px;white-space:nowrap;transition:background .2s,box-shadow .2s,opacity .2s,left .35s,top .35s}
 .nama b{display:grid;place-items:center;min-width:22px;height:26px;margin:-4px 0;padding:0 2px;border-radius:6px;background:#6a2f86;border:2px solid var(--emas);font:400 19px/1 "Freckle Face";transform:rotate(7deg)}
-.nama.gawat b{background:var(--merah)}
+.nama.gawat b{background:#cc2a40}
 .nama.jalan{background:#fff4d4;color:#2a1440}
 .nama.jalan b{color:var(--krim)}
+/* Tanda panah: dia yang main sesudah kamu, jadi dia yang kena kartu + atau Mas Poci. */
+.nama.berikut{box-shadow:0 0 0 2px var(--bulan)}
+.nama.berikut::before{content:"";position:absolute;left:-6px;top:-11px;width:20px;height:20px;border-radius:50%;background:conic-gradient(from 240deg at 100% 50%,#2a1440 60deg,transparent 0) 7px 5px/9px 10px no-repeat,var(--bulan)}
+.nama.sasaran::before{display:none}
+.nama b.naik{animation:naikAngka .38s cubic-bezier(.3,1.6,.5,1)}
+.nama b.turun{animation:turunAngka .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes naikAngka{from{scale:1.55}}
+@keyframes turunAngka{from{scale:.6}}
 .nama.sasaran{height:44px;padding:0 9px 0 16px;border-radius:22px;background:#8b2fd0;color:#fff;font-size:16px;box-shadow:0 0 0 3px var(--krim),0 0 26px 6px rgba(190,120,255,.8);animation:panggil 1s ease-in-out infinite alternate;z-index:15}
 .nama.sasaran::after{content:"";position:absolute;inset:-64px -18px}
 /* Waktu Mbak Kunti menempel, mukanya memenuhi sisi kanan. Papan nama yang lain menyingkir. */
-@media (max-aspect-ratio:1/1){.nempel .nama[data-i="2"]{left:20%!important}.nempel .nama[data-i="3"]{top:calc(var(--atas) + 62px)!important}}
+@media (max-aspect-ratio:1/1){.nempel .nama[data-i="2"]{left:max(20%,var(--l,0px))!important}.nempel .nama[data-i="3"]{top:calc(var(--atas) + 62px)!important}}
 /* Papan Jelangkung dan layar gelap butuh tempat, jadi tulisan lain menghilang sebentar. */
 #tuntun,#pesan,#warna{transition:opacity .2s}
-.tamu .nama[data-i="2"],.tamu #jurus,.tamu #pesan,.merem .nama,.merem #tuntun,.merem #warna{opacity:0!important}
+.tamu .nama[data-i="2"],.tamu #jurus,.tamu #pesan,.tamu #warna,.merem .nama,.merem #tuntun,.merem #warna{opacity:0!important}
 @keyframes panggil{to{transform:translate(-50%,-50%) scale(1.07)}}
 
 #balon{z-index:6;width:max-content;max-width:min(178px,44vw);padding:9px 12px 8px;border-radius:16px;background:var(--krim);color:#2a1440;font-weight:800;font-size:14px;line-height:1.2;pointer-events:none;animation:timbul .22s cubic-bezier(.3,1.5,.5,1) both}
@@ -70,12 +78,13 @@ button:disabled{cursor:default}
 @keyframes timbul{from{opacity:0;scale:.7}}
 
 #utang{z-index:6;min-width:46px;height:40px;padding:3px 9px 0;border-radius:20px;background:var(--merah);box-shadow:0 0 0 3px var(--krim),0 5px 0 3px rgba(23,13,40,.7);font-size:29px;display:grid;place-items:center;transform:translate(-50%,-50%) rotate(6deg);pointer-events:none;animation:timbul .25s cubic-bezier(.3,1.6,.5,1) both}
-#warna{z-index:5;display:flex;align-items:center;gap:6px;height:28px;padding:1px 12px 0 8px;border-radius:14px;color:#fff;font-weight:800;font-size:14px;box-shadow:0 0 0 2px var(--krim);transform:translate(-50%,0);pointer-events:none;animation:timbul .25s both}
+#warna{z-index:5;display:flex;align-items:center;gap:6px;height:28px;padding:1px 12px 0 8px;border-radius:14px;font-weight:800;font-size:14px;box-shadow:0 0 0 2px var(--krim);transform:translate(-50%,0);pointer-events:none;animation:timbul .25s both}
 .simbol{width:18px;height:18px;flex:none;display:block}
 #ambil{z-index:5;display:flex;justify-content:center;align-items:flex-end;border-radius:14px}
 #ambil span{height:28px;margin-bottom:-22px;padding:4px 13px 0;border-radius:14px;background:var(--panel);font-weight:800;font-size:14px;opacity:0;transition:opacity .2s}
 #ambil:enabled span{opacity:1}
-#papan.ada-tombol #ambil span{opacity:0}   /* tombolnya sudah ada di petunjuk */
+#ambil:enabled:active span{scale:.93}
+#papan.ada-tombol #ambil span,#ambil.tutup span{opacity:0}   /* tombolnya sudah ada di petunjuk, atau tempatnya dipakai tulisan */
 @media (max-aspect-ratio:1/1){.nempel #ambil span{opacity:0!important}}
 #ambil.ajak span{background:var(--bulan);color:#2a1440;animation:kedip .8s ease-in-out infinite alternate}
 @keyframes kedip{to{box-shadow:0 0 18px 5px rgba(255,217,140,.75)}}
@@ -87,10 +96,16 @@ button:disabled{cursor:default}
 #pesan p{margin-top:5px;color:#cfe0ff;font-size:clamp(14px,3.85vw,15px);line-height:1.25;text-wrap:pretty;max-width:22em}
 .nempel #pesan p{color:#ffd6dc}
 .rasuk #pesan p{color:#ecd4ff}
+@media (min-aspect-ratio:1/1){#pesan{max-width:33vw}#pesan h2{font-size:clamp(19px,3.5vw,27px)}}
+@media (min-aspect-ratio:1/1) and (max-height:340px){#pesan .pilihan{margin-top:6px}#pesan .lain{height:40px;font-size:20px}}
 #pesan .pilihan{display:flex;gap:9px;margin-top:9px;text-shadow:none}
 .lain{height:46px;padding:3px 18px 0;border-radius:23px;background:var(--ungu);color:var(--krim);font-size:22px;box-shadow:inset 0 -4px 0 rgba(20,8,40,.35);pointer-events:auto;white-space:nowrap}
 .lain.pokok{background:var(--bulan);color:#2a1440;box-shadow:inset 0 -4px 0 rgba(150,84,10,.4)}
 .lain:active,.utama:active{translate:0 2px}
+#pesan .lain{position:relative}
+#pesan .lain::after{content:"";position:absolute;inset:-3px 0}   /* tombolnya mengecil di layar pendek, bidang sentuhnya tidak */
+#kliwon:enabled:active{translate:0 3px;box-shadow:inset 0 -1px 0 rgba(20,8,40,.35)}
+#jurus:enabled:active,#menu:active,.bundar:active{scale:.94}
 #aksi{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:none}
 #aksi button{pointer-events:auto}
 #kliwon{height:48px;padding:3px 18px 0;border-radius:24px;background:var(--ungu);color:#d9c3ee;font-size:27px;box-shadow:inset 0 -4px 0 rgba(20,8,40,.35);transition:background .2s,color .2s}
@@ -104,10 +119,18 @@ button:disabled{cursor:default}
 #jurus i svg{width:22px;height:22px}
 #jurus:disabled{opacity:.55}
 #jurus.siap{background:#fff4d4;color:#2a1440}
+/* Layar pendek: jurusnya di baris atas, dan petunjuknya lebih kecil. Kelasnya diatur src/hud.js. */
+.sempit #jurus{position:fixed;top:calc(var(--atas) - 3px);right:calc(var(--kanan) + 52px)}
+.sempit #pesan h2{font-size:clamp(20px,6.2vw,24px)}
+.sempit #pesan p{font-size:14px;line-height:1.2}
+.sempit #pesan .pilihan{margin-top:7px}
+.sempit #pesan .lain{height:42px;font-size:21px}
+.sempit #utang{scale:.86}
+@media (max-width:350px){.sempit #pesan .lain{padding:3px 11px 0;font-size:19px}}
 
 /* ---------- Kartu di tangan ---------- */
 #tangan{left:0;right:0;bottom:0;height:var(--tt,190px);z-index:8;touch-action:none}
-.kartu{position:absolute;left:50%;bottom:0;width:var(--kk);height:calc(var(--kk)*1.4);margin-left:calc(var(--kk)/-2);border-radius:calc(var(--kk)*.136);transform-origin:50% 100%;transition:transform .2s cubic-bezier(.2,.9,.3,1);touch-action:none;box-shadow:0 0 0 0 transparent;will-change:transform}
+.kartu{position:absolute;left:50%;bottom:0;width:var(--kk);height:calc(var(--kk)*1.4);margin-left:calc(var(--kk)/-2);border-radius:calc(var(--kk)*.136);transform-origin:50% 100%;transition:transform .26s cubic-bezier(.25,1.45,.5,1),box-shadow .12s;touch-action:none;box-shadow:0 0 0 0 transparent;will-change:transform}
 .kartu canvas{width:100%;height:100%;display:block;pointer-events:none}
 /* Peredup dan cahaya memakai lapisan biasa, bukan filter, supaya ringan di HP. */
 .kartu::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(18,8,40,.52);opacity:0;pointer-events:none}
@@ -117,7 +140,10 @@ button:disabled{cursor:default}
 .kartu.dipilih{box-shadow:0 0 14px 4px rgba(255,244,212,.95)}
 .kartu.dipilih::after{opacity:.3}
 .kartu.dipilih.cocok::after{opacity:0}
-.kartu.diseret{transition:none}
+.kartu.diseret{transition:box-shadow .12s}
+/* Awal giliran: kartu yang bisa dibuang naik satu per satu dari kiri. */
+.bangun .kartu{transition-delay:min(var(--i,0)*18ms,200ms)}
+.kartu.lepas{box-shadow:0 0 0 3px var(--bulan),0 0 26px 9px rgba(255,217,140,.9)!important}
 .kartu.goyang canvas{animation:goyang .34s}
 .kartu:focus-visible{outline:0}
 .kartu:focus-visible canvas{outline:3px solid var(--bulan);outline-offset:2px;border-radius:calc(var(--kk)*.136)}
@@ -127,7 +153,8 @@ button:disabled{cursor:default}
 #info b{display:block;font:400 21px/1.05 "Freckle Face"}
 
 #seru{z-index:11;left:0;right:0;top:44%;text-align:center;font-size:clamp(44px,14vw,76px);text-shadow:var(--garis);pointer-events:none}
-#seru.rendah{top:57%}
+#seru.rendah{top:57%;font-size:clamp(34px,10vw,64px)}
+@media (max-height:430px){#seru{font-size:52px}#seru.rendah{font-size:42px}}
 #seru small{display:block;margin:10px auto 0;font:800 17px/1.25 Grandstander;max-width:18em;text-wrap:balance}
 #seru>div{animation:seru .3s cubic-bezier(.3,1.7,.5,1) both}
 #seru>.pergi{animation:pudar .22s both}
@@ -141,7 +168,8 @@ button:disabled{cursor:default}
 .tirai{inset:0;z-index:14;display:grid;place-items:center;align-content:center;gap:14px;padding:20px;background:rgba(16,9,38,.62)}
 .tirai h2{font-size:32px;text-align:center;text-shadow:var(--garis)}
 .empat{display:grid;grid-template-columns:repeat(2,min(150px,38vw));gap:12px}
-.empat button{display:grid;place-items:center;align-content:center;gap:6px;height:104px;border-radius:24px;box-shadow:inset 0 0 0 3px rgba(255,244,212,.6),inset 0 -9px 0 rgba(0,0,0,.2);font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.empat button{display:grid;place-items:center;align-content:center;gap:6px;height:104px;border-radius:24px;box-shadow:inset 0 0 0 3px rgba(255,244,212,.6),inset 0 -9px 0 rgba(0,0,0,.2);font-weight:800;font-size:18px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.empat .terang{text-shadow:none}
 .empat .simbol{width:40px;height:40px}
 .empat button:active{scale:.96}
 @media (max-height:430px){.empat{grid-template-columns:repeat(4,112px)}.empat button{height:92px}}
@@ -164,13 +192,15 @@ button:disabled{cursor:default}
 #merem table{border-collapse:separate;border-spacing:0 5px;font-weight:800;text-align:left}
 #merem td{padding:7px 14px 6px;background:var(--panel)}
 #merem td:first-child{border-radius:14px 0 0 14px}#merem td:last-child{border-radius:0 14px 14px 0;text-align:right}
-#merem tr.kena td{background:var(--merah);color:#fff}
+#merem tr.kena td{background:#c4263d;color:#fff}
+/* Layar miring di HP: tulisannya di tengah, dan catatan waktunya dua kolom. */
+@media (max-height:430px){#merem .kata{top:50%;translate:0 -50%;gap:7px}#merem h2{font-size:clamp(26px,5vw,42px)}#merem p{font-size:15px;max-width:none}#merem tbody{display:grid;grid-template-columns:repeat(2,auto);gap:6px 12px}#merem tr{display:flex}#merem td{padding:6px 12px 4px}#merem td:first-child{flex:1}}
 
 /* ---------- Layar judul, sebelum main, hasil, dan jeda ---------- */
 .layar{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;padding:var(--atas) var(--kanan) max(18px,var(--bawah)) var(--kiri)}
 .layar>*{flex:none}
 .utama{height:62px;padding:4px clamp(22px,8vw,34px) 0;border-radius:31px;background:var(--bulan);color:#2a1440;font-size:clamp(28px,8.7vw,34px);white-space:nowrap;box-shadow:inset 0 -6px 0 rgba(150,84,10,.4),0 6px 22px rgba(255,190,90,.28)}
-.teks{height:46px;padding:2px 14px 0;font-weight:800;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(255,244,212,.45)}
+.teks{height:46px;padding:2px 14px 0;white-space:nowrap;font-weight:800;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgba(255,244,212,.45)}
 #judul{background:linear-gradient(rgba(16,9,38,.72),rgba(16,9,38,.1) 27%,transparent 44%,rgba(16,9,38,.78) 66%,rgba(16,9,38,.97) 80%);align-items:center;text-align:center}
 #judul .pinggir{align-self:stretch;display:flex;justify-content:space-between}
 .bundar{display:flex;align-items:center;gap:5px;height:44px;padding:2px 15px 0 9px;border-radius:22px;background:var(--panel);font-weight:800;font-size:15px}
@@ -195,7 +225,7 @@ button:disabled{cursor:default}
 @keyframes naik{from{transform:translateY(60%);opacity:0}}
 @media (min-width:700px),(min-aspect-ratio:1/1){.lembar{justify-content:center}.lembar .kertas{border-radius:30px;max-height:94%}}
 .kertas .isi{overflow:auto;overscroll-behavior:contain;padding:22px 22px 8px;touch-action:pan-y}
-.kertas .kaki{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px max(16px,var(--bawah))}
+.kertas .kaki{flex:none;display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:center;gap:8px;padding:12px 20px max(16px,var(--bawah))}
 .kertas h2{font-size:36px}
 .kertas h3{margin:20px 0 8px;font:800 16px/1.2 Grandstander;color:var(--bulan)}
 .kertas p{font-size:16px;color:#e9dcff;text-wrap:pretty}
@@ -211,6 +241,57 @@ button:disabled{cursor:default}
 .teman button i svg{width:32px;height:32px}
 .teman button[aria-pressed=true]{background:var(--krim);color:#2a1440}
 #gunaTeman{margin-top:8px;min-height:2.7em;font-size:15px}
+
+/* ---------- Main bareng teman ---------- */
+.jarak{margin-top:8px}
+#bareng label{display:block;margin:18px 0 7px;font-weight:800;font-size:16px;line-height:1.2;color:var(--bulan)}
+#bareng input{width:100%;height:52px;padding:2px 18px 0;border:0;border-radius:18px;background:var(--krim);color:#2a1440;font:800 20px/1 Grandstander;user-select:text;-webkit-user-select:text}
+.salah{color:#ffb3bd!important;font-weight:800}
+.salah:not(:empty){margin-top:8px}
+#gunaHantu{margin-top:8px;min-height:2.7em;font-size:15px}
+.teman.hantu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:4px 0 6px;overflow:visible}
+.teman.hantu button{max-width:none;padding:9px 3px 8px;align-content:start}
+.teman.hantu button:disabled{opacity:.55}
+.teman.hantu i{width:min(58px,100%);height:auto;aspect-ratio:1}
+.teman.hantu small{max-width:100%;overflow-wrap:anywhere;font-size:12px;font-weight:600;color:#cdbfe6}
+.ajakan{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.ajakan>*{flex:1 0 auto;display:grid;place-items:center}
+.ajakan .pokok{flex-grow:3}
+.kursi{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:16px}
+.kursi .orang{display:flex;align-items:center;gap:9px;width:100%;height:100%;min-height:62px;padding:6px 10px 6px 6px;border-radius:20px;background:#33235c;text-align:left;font-weight:800;font-size:16px;line-height:1.15}
+.kursi span{min-width:0;overflow-wrap:anywhere}
+.kursi i{flex:none;width:50px;height:50px;border-radius:50%;background:#4b2f7c center/118% no-repeat}
+.kursi small{display:block;margin-top:2px;font-weight:600;font-size:13px;color:#cdbfe6}
+.kursi .menang{color:var(--bulan)}
+.kursi .aku .orang{background:var(--krim);color:#2a1440}
+.kursi .aku small{color:#5f4a7a}
+.kursi .kosong .orang{background:none;box-shadow:inset 0 0 0 2px rgba(255,244,212,.26)}
+.kursi .kosong i,.kursi .pergi i{opacity:.55}
+.kertas .kecil{margin-top:10px;font-size:14px;color:#cdbfe6}
+.tempat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tempat button{display:grid;justify-items:center;gap:3px;min-height:58px;padding:9px 4px 7px;border-radius:16px;background:#33235c;font-weight:800;font-size:13px;line-height:1.1}
+.tempat i{font:400 21px/1 "Freckle Face"}
+.tempat button[aria-pressed=true]{background:var(--krim);color:#2a1440}
+.tempat button:disabled:not([aria-pressed=true]){opacity:.5}
+#tungguTuan{flex:1;text-align:center;font-weight:800;font-size:17px;color:var(--bulan);line-height:1.2;text-wrap:balance}
+#hasil .skor{list-style:none;padding:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#hasil .skor li{display:grid;justify-items:center;align-content:start;gap:3px;font-size:14px;line-height:1.15;text-shadow:0 2px 0 var(--tinta)}
+#hasil .skor i{width:58px;height:58px;margin-bottom:3px;border-radius:50%;background:#4b2f7c center/118% no-repeat}
+#hasil .skor .juara i{box-shadow:0 0 0 3px var(--bulan),0 0 24px 6px rgba(255,217,140,.45)}
+#hasil .skor small{font-size:12px;font-weight:600;color:#e9dcff}
+#hasil .skor :is(b,small){max-width:100%;overflow-wrap:anywhere}
+.nama span{overflow:hidden;text-overflow:ellipsis;max-width:7.4em}
+.nama i{margin:-6px 0 0 -3px;font:400 15px/1 "Freckle Face"}
+.nama.pergi{opacity:.72}
+#waktu{z-index:7;left:var(--kiri);right:var(--kanan);height:5px;border-radius:3px;background:rgba(16,9,38,.6);overflow:hidden;pointer-events:none}
+#waktu i{display:block;height:100%;border-radius:3px;background:var(--bulan);transform-origin:0 50%}
+#waktu.mepet i{background:#ff6a7c}
+#ganti{z-index:13;left:0;right:0;bottom:0;display:grid;justify-items:center;align-content:center;gap:12px;height:calc(var(--tt,190px) + 24px);padding:0 20px var(--bawah);background:linear-gradient(transparent,rgba(16,9,38,.92) 22%);font-weight:800;font-size:18px;text-align:center}
+#sinyal{position:fixed;z-index:40;left:50%;top:calc(var(--atas) + 46px);translate:-50% 0;width:max-content;max-width:calc(100vw - 28px);padding:9px 16px 7px;border-radius:18px;background:var(--krim);color:#2a1440;font-weight:800;font-size:14px;line-height:1.2;text-align:center;pointer-events:none}
+#jeda.bareng [data-jeda=ulang],#jeda:not(.bareng) [data-jeda=ajak]{display:none}
+@media (max-width:389px){.kursi .orang{gap:7px;padding:5px 6px 5px 5px;font-size:15px}.kursi i{width:42px;height:42px}#hasil .skor li{font-size:13px}}
+@media (max-width:359px),(max-height:340px){.nama.sasaran{padding:0 6px 0 11px;font-size:14px}.nama.sasaran span{max-width:6.2em}}
+@media (min-aspect-ratio:1/1){#waktu{right:auto;width:27vw}#ruang .kertas{width:min(100%,720px)}.kursi{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
 
 #hasil{background:linear-gradient(rgba(16,9,38,.55),transparent 34%,rgba(16,9,38,.55) 60%,rgba(16,9,38,.96) 78%);align-items:center;text-align:center;justify-content:space-between}
 #hasil h2{margin-top:34px;font-size:clamp(46px,14.5vw,88px);line-height:.92;text-shadow:var(--garis)}
@@ -228,16 +309,22 @@ button:disabled{cursor:default}
 #judul h1{margin-top:auto;font-size:min(16vh,6.1vw,96px)}
 #judul .isi,#hasil .isi{width:min(47%,600px);margin:14px 0 auto;grid-template-columns:auto 1fr;justify-items:start;align-items:center}
 #judul .isi>:not(button),#hasil .isi>:not(button){grid-column:1/-1}
+#judul .isi>.bawahan{grid-column:auto}
 #judul .pembuka{text-wrap:pretty}
 #hasil h2{margin-top:auto;font-size:min(18vh,7vw,96px)}
+#hasil .isi{width:auto;grid-template-columns:auto auto}
+#hasil .isi>:not(button){max-width:47vw}
 }
 @media (min-aspect-ratio:1/1) and (max-height:560px){#judul .pembuka{font-size:15px}#judul .isi,#hasil .isi{gap:9px;margin-top:9px}#malam i{width:44px;height:44px;font-size:17px}#malam::before{top:20px}.utama{height:52px;font-size:28px}}
+/* HP yang dimiringkan, dan sebagian layarnya dipakai bilah alamat browser. */
+@media (min-aspect-ratio:1/1) and (max-height:340px){#judul,#hasil{padding-bottom:12px}#judul .pembuka{display:none}#malam i{width:40px;height:40px;font-size:16px}#malam::before{top:18px}.utama{height:46px;font-size:25px}}
 dialog{width:min(92vw,540px);max-height:92dvh;margin:auto;padding:0;border:0;border-radius:30px;background:var(--gelap);color:var(--krim);box-shadow:0 0 0 3px rgba(239,199,106,.5);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgba(12,6,28,.72)}
 #jeda .isi{display:grid;gap:10px;justify-items:stretch;padding:24px}
 #jeda h2{text-align:center;margin-bottom:6px;font-size:34px}
 #jeda .lain,#jeda .utama{width:100%;height:56px;border-radius:28px;font-size:26px}
+@media (max-height:480px){#jeda .isi{grid-template-columns:1fr 1fr;gap:9px;padding:14px 18px 18px}#jeda [data-jeda=keluar]{grid-column:1/-1}#jeda h2{margin:0;font-size:28px;align-self:center}#jeda .lain,#jeda .utama{height:46px;font-size:21px}}
 #muat{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:16px;background:#140f2e;text-align:center;padding:24px;transition:opacity .35s}
 #muat.pergi{opacity:0;pointer-events:none}
 #muat .besar{font-size:34px}
@@ -261,27 +348,32 @@ dialog::backdrop{background:rgba(12,6,28,.72)}
   <div id="utang" class="besar" hidden></div>
   <div id="balon" hidden></div>
   <section id="tuntun"><div id="pesan"><h2></h2><p></p><div class="pilihan" hidden></div></div><div id="aksi"><button id="jurus" type="button" disabled><i></i><span></span></button><button id="kliwon" type="button" class="besar" disabled>Kliwon!</button></div></section>
+  <div id="waktu" role="presentation" hidden><i></i></div>
   <div id="tangan" role="group" aria-label="Kartu di tanganmu"></div>
   <div id="info" hidden></div>
   <div id="seru" class="besar" aria-hidden="true"></div>
   <div id="pilihWarna" class="tirai" hidden><h2>Mau warna apa?</h2><div class="empat"></div><button class="lain" type="button">Batal</button></div>
   <div id="senter" class="tirai" hidden><h2></h2><div class="intip"></div><button class="lain" type="button">Sudah lihat</button></div>
+  <div id="ganti" hidden><p>Bot lagi main buat kamu.</p><button class="lain pokok" type="button">Lanjut main</button></div>
   <div id="merem" hidden><div class="pekat"></div><div class="kelopak a"></div><div class="kelopak b"></div><div class="kata"></div></div>
 </main>
 
 <section id="judul" class="layar" hidden>
   <div class="pinggir"><a class="bundar" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>Game lain</a><button id="bunyi" class="bundar" type="button" aria-pressed="true"></button></div>
   <h1>Tongkrongan Gaib</h1>
-  <div class="isi"><p class="pembuka">Malam Jumat Kliwon, kamu kebagian ronda. Eh, ada yang ngajak main kartu.</p><ol id="malam"></ol><button id="mulai" class="utama" type="button">Main</button><button class="teks" type="button" data-buka="cara">Cara main</button></div>
+  <div class="isi"><p class="pembuka">Malam Jumat Kliwon, kamu kebagian ronda. Eh, ada yang ngajak main kartu.</p><ol id="malam"></ol><button id="mulai" class="utama" type="button">Main</button><div class="bawahan"><button id="bukaBareng" class="lain" type="button" hidden>Bareng teman</button><button class="teks" type="button" data-buka="cara">Cara main</button></div></div>
 </section>
 
 <section id="sebelum" class="layar lembar" hidden><div class="kertas"><div class="isi"></div><div class="kaki"><button class="teks" type="button" data-kembali>Kembali</button><button id="duduk" class="utama" type="button">Duduk</button></div></div></section>
+<section id="bareng" class="layar lembar" hidden><div class="kertas"><div class="isi"></div><div class="kaki"><button class="teks" type="button" data-kembali>Kembali</button><button id="masuk" class="utama" type="button">Buat meja</button></div></div></section>
+<section id="ruang" class="layar lembar" hidden><div class="kertas"><div class="isi"></div><div class="kaki"><button class="teks" type="button" data-keluar>Keluar</button><button id="gas" class="utama" type="button">Mulai main</button><p id="tungguTuan" role="status" hidden></p></div></div></section>
 <section id="hasil" class="layar" hidden><h2></h2><div class="isi"></div></section>
 
-<dialog id="jeda" aria-labelledby="judulJeda"><div class="isi"><h2 id="judulJeda">Rehat dulu</h2><button class="utama" type="button" data-jeda="lanjut">Lanjut main</button><button class="lain" type="button" data-buka="cara">Cara main</button><button class="lain" type="button" data-jeda="suara"></button><button class="lain" type="button" data-jeda="ulang">Ulangi meja ini</button><button class="lain" type="button" data-jeda="keluar">Pulang ke depan</button></div></dialog>
+<dialog id="jeda" aria-labelledby="judulJeda"><div class="isi"><h2 id="judulJeda">Rehat dulu</h2><button class="utama" type="button" data-jeda="lanjut">Lanjut main</button><button class="lain" type="button" data-buka="cara">Cara main</button><button class="lain" type="button" data-jeda="suara"></button><button class="lain" type="button" data-jeda="getar"></button><button class="lain" type="button" data-jeda="ajak">Salin tautan meja</button><button class="lain" type="button" data-jeda="ulang">Ulangi meja ini</button><button class="lain" type="button" data-jeda="keluar">Pulang ke depan</button></div></dialog>
 <dialog id="cara" class="kertas" aria-labelledby="judulCara"><div class="isi"></div><div class="kaki"><button class="lain pokok" type="button" data-tutup>Sudah paham</button></div></dialog>
 
 <div id="muat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.6 8.6 0 0 1 9.8 4 8.6 8.6 0 1 0 20 14.2Z"/></svg><p class="besar">Manggil penghuninya dulu…</p><noscript>Game ini butuh JavaScript. Nyalakan dulu di pengaturan browser, lalu muat ulang halaman ini.</noscript></div>
+<p id="sinyal" role="status" hidden>Sinyalnya putus. Lagi disambung ulang…</p>
 <div id="siar" class="baca" role="status" aria-live="polite"></div>
 <script>
 // Kalau ada berkas yang gagal diunduh, layar tunggunya menawarkan muat ulang. Dipakai juga oleh src/main.js.

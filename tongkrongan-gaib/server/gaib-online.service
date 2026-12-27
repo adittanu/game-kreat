@@ -1,0 +1,43 @@
+# /etc/systemd/system/gaib-online.service
+[Unit]
+Description=Meja online Tongkrongan Gaib
+After=network.target
+# Selalu dicoba lagi, tanpa batas jumlah.
+StartLimitIntervalSec=0
+
+[Service]
+User=gaib-online
+Group=gaib-online
+Environment=NODE_ENV=production PORT=4331
+ExecStart=/usr/bin/node --max-old-space-size=128 /opt/gaib-online/sekarang/server/server.mjs
+Restart=always
+RestartSec=2
+TimeoutStopSec=10
+MemoryMax=256M
+TasksMax=64
+# Satu-satunya tempat yang boleh ditulis: salinan meja yang sedang berjalan.
+StateDirectory=gaib-online
+StateDirectoryMode=0700
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

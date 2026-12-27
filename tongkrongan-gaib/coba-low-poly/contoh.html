@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tongkrongan Gaib: percobaan low poly</title>
+<script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script>
+<style>
+@font-face{font-family:"Freckle Face";src:url(../../situs/huruf/freckle.woff2) format("woff2")}@font-face{font-family:Grandstander;src:url(../../situs/huruf/grandstander.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#140f2e;color:#fff4d4;font:600 14px/1.25 Grandstander,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none}
+#adegan{position:fixed;inset:0;width:100%;height:100%;display:block}
+#gelap{position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(16,9,38,.6),transparent 13%),linear-gradient(transparent 66%,rgba(16,9,38,.5) 78%,rgba(16,9,38,.94) 96%)}
+#atas{position:fixed;inset:12px 14px auto;display:flex;justify-content:space-between;align-items:center}
+.jam{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 9px;border-radius:19px;background:rgba(24,13,48,.78);font:26px/1 "Freckle Face";letter-spacing:.5px}
+.jam svg{width:22px;height:22px}
+#menu{width:44px;height:44px;margin:-3px;display:grid;place-items:center;border-radius:50%;background:rgba(24,13,48,.78)}
+.nama{position:fixed;display:flex;align-items:center;gap:7px;transform:translate(-50%,-50%);height:30px;padding:0 5px 0 11px;border-radius:15px;background:rgba(24,13,48,.84);font-weight:800;white-space:nowrap}
+.nama b{display:grid;place-items:center;min-width:22px;height:26px;margin:-4px 0;border-radius:6px;background:#6a2f86;border:2px solid #efc76a;font:19px/1 "Freckle Face";color:#fff4d4;transform:rotate(7deg)}
+.nama.gawat b{background:#e0344a}
+#kata{position:fixed;max-width:150px;padding:9px 12px 8px;border-radius:16px;background:#fff4d4;color:#2a1440;font-weight:800;font-size:14px;line-height:1.2}
+#kata::after{content:"";position:absolute;left:26px;bottom:-11px;border:7px solid transparent;border-top:9px solid #fff4d4;border-left:9px solid #fff4d4;border-bottom-width:4px}
+#giliran{position:fixed;left:16px;bottom:200px;font:27px/1 "Freckle Face";text-shadow:0 2px 0 #170d28}
+#giliran small{display:block;margin-top:5px;font:600 14px/1.2 Grandstander;color:#cfe0ff}
+#hihi{position:fixed;inset:0;font-family:"Freckle Face";color:#fff4d4;text-shadow:0 2px 0 #170d28}#hihi i{position:absolute;font-style:normal;line-height:1}#hihi i:nth-child(1){left:22px;top:92px;font-size:40px;transform:rotate(-9deg)}#hihi i:nth-child(2){left:52px;top:170px;font-size:29px;transform:rotate(8deg);opacity:.85}#hihi i:nth-child(3){left:96px;top:226px;font-size:20px;transform:rotate(-6deg);opacity:.7}
+body:not(.nempel) :is(#hihi,.darurat),.nempel :is(#kata,.biasa,#kliwon,.nama){display:none}.nempel #giliran{text-shadow:0 2px 0 #170d28,0 0 14px #170d28}.nempel #giliran small{color:#ffd6dc;font-size:15px}.nempel #gelap{background:linear-gradient(rgba(16,9,38,.5),transparent 13%),radial-gradient(110% 60% at 50% 34%,transparent 45%,rgba(70,6,40,.5) 100%),linear-gradient(transparent 58%,rgba(16,9,38,.7) 72%,rgba(16,9,38,.95) 96%)}.nempel #tangan canvas.bisa{filter:drop-shadow(0 0 10px rgba(255,130,140,.95))}
+#kliwon{position:fixed;right:14px;bottom:194px;height:48px;padding:3px 18px 0;border-radius:24px;background:#5a3a78;color:#d9c3ee;font:27px/1 "Freckle Face";box-shadow:inset 0 -4px 0 rgba(20,8,40,.35)}
+#tangan{position:fixed;left:50%;bottom:0;width:0;height:0}
+#tangan canvas{position:absolute;width:102px;height:142.8px;left:-51px;bottom:0;transform-origin:50% 100%;filter:brightness(.55) saturate(.75)}
+#tangan canvas.bisa{filter:drop-shadow(0 0 9px rgba(150,205,255,.9))}
+</style></head><body><canvas id="adegan"></canvas><div id="gelap"></div>
+<header id="atas"><div class="jam"><svg viewBox="0 0 24 24" fill="#ffd98c"><path d="M20 14.2A8.6 8.6 0 0 1 9.8 4 8.6 8.6 0 1 0 20 14.2Z"/></svg>21.00</div><button id="menu" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#fff4d4" stroke-width="2.6" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button></header>
+<div id="kata">Hihihi… kartuku tinggal dua, lho.</div>
+<div id="hihi"><i>hihihi</i><i>hihi</i><i>hi…</i></div>
+<div id="giliran" class="biasa">Giliranmu<small>Buang kartu biru atau angka 7.</small></div><div id="giliran" class="darurat">Mbak Kunti nempel di kamu!<small>Makin pelan ketawanya, makin dekat dia.<br>Lempar kartu merah supaya dia pindah.</small></div><button id="kliwon">Kliwon!</button><div id="tangan"></div>
+<script type="module">
+// Adegan yang sama dengan ../contoh.html, tetapi model dan tempatnya low poly. ?dekat=kunti, poci, atau wowo untuk melihat satu hantu dari dekat.
+import * as THREE from 'three';
+import { buatKunti, buatPoci, buatWowo } from './hantu.js'; import { buatRonda } from './panggung.js'; import { buatPotret } from './potret.js';
+import { buatTumpukan } from '../src/panggung.js'; import { gambarKartu, muatPotret, potretnya } from '../src/kartu.js';
+await Promise.all([document.fonts.load('40px "Freckle Face"'), document.fonts.load('600 14px Grandstander'), document.fonts.load('800 14px Grandstander'), muatPotret()]);
+const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight, r = new THREE.WebGLRenderer({ canvas: document.getElementById('adegan'), antialias: true, preserveDrawingBuffer: true }); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping;
+// Gambar hantu di kartu diambil dari model low poly juga.
+for (const [n, isi] of Object.entries(buatPotret(r))) { const g = potretnya(n); g.src = isi; await g.decode(); }
+r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(W, H, false); r.toneMappingExposure = +(q.get('terang') || 1.2);
+const s = new THREE.Scene(); s.background = new THREE.Color('#140f2e'); s.fog = new THREE.Fog('#2b2160', 6, 13);
+const sorot = new THREE.SpotLight('#ffc27a', 21, 9, 1.15, 0.75, 1.35); sorot.position.set(0, 3.0, 0.3); sorot.target.position.set(0, 0.5, -0.35); sorot.castShadow = true; sorot.shadow.mapSize.set(1024, 1024); sorot.shadow.bias = -0.0012; sorot.shadow.normalBias = 0.04; sorot.shadow.camera.near = 0.3; sorot.shadow.camera.far = 7;
+const isi = new THREE.DirectionalLight('#ffd3b0', 1.02), bulan = new THREE.DirectionalLight('#8b9dff', 2.4), langit = new THREE.HemisphereLight('#8f8bff', '#5a2c50', 1.05); isi.position.set(0.4, 2.2, 5); bulan.position.set(2.4, 4.5, -5); s.add(sorot, sorot.target, isi, bulan, langit);
+const tumpukan = buatTumpukan(), T = tumpukan.userData; T.sisa(80); [['merah', 3, 0.5], ['hijau', 5, -0.5], ['kuning', 1, 0.9], ['merah', 7, -0.2], ['biru', 7, -0.1]].forEach(([warna, angka, a]) => T.taruh({ jenis: 'angka', warna, angka }, a)); T.warna('biru'); s.add(buatRonda(), tumpukan);
+const k = buatKunti({ kartu: 2 }), p = buatPoci({ kartu: 6 }), w = buatWowo({ kartu: 5 });
+k.scale.setScalar(0.8); k.position.set(-0.98, 0.16, -0.78); k.rotation.y = 0.4; p.scale.setScalar(0.82); p.position.set(0.98, 0, -0.78); p.rotation.y = -0.4; w.scale.setScalar(1.1); w.position.set(0, 0, -2.05); s.add(k, p, w);
+const [kx, ky, kz, ly, lz, f] = (q.get('kamera') || '0,2.95,4.55,0.72,-0.6,54').split(',').map(Number), cam = new THREE.PerspectiveCamera(f, W / H, 0.1, 40); cam.position.set(kx, ky, kz); cam.lookAt(0, ly, lz);
+const dekat = q.has('dekat');
+cam.updateMatrixWorld(); s.updateMatrixWorld();
+const titik = (induk, x, y, z) => { const v = induk.localToWorld(new THREE.Vector3(x, y, z)).project(cam); return [(v.x * 0.5 + 0.5) * W, (0.5 - v.y * 0.5) * H]; };
+if (!dekat) for (const [h, n, bagian, y] of [[k, 2, 'kepala', 0.76], [w, 5, 'kartu', -0.2], [p, 6, 'kepala', 1.42]]) { const d = document.createElement('div'); d.className = 'nama' + (n < 3 ? ' gawat' : ''); d.innerHTML = `${h.userData.nama}<b>${n}</b>`; document.body.append(d); const [a, b] = titik(h.userData[bagian], 0, y, 0), l = d.offsetWidth / 2 + 8; d.style.left = Math.min(W - l, Math.max(l, a)) + 'px'; d.style.top = b + 'px'; }
+{ const [a, b] = titik(k.userData.kepala, 0, 0.76, 0), e = document.getElementById('kata'); e.style.left = '10px'; e.style.top = b - e.offsetHeight - 24 + 'px'; }
+const kartu = [{ warna: 'hijau', angka: 9 }, { warna: 'biru', angka: 2 }, { warna: 'biru', jenis: 'poci' }, { warna: 'merah', angka: 7 }, { warna: 'hijau', jenis: 'tambah2' }, { warna: 'merah', jenis: 'kunti' }, { warna: 'kuning', jenis: 'wowo' }], bisa = [0, 1, 1, 1, 0, 0, 0], D = document.getElementById('tangan'), m = (kartu.length - 1) / 2;
+kartu.forEach((c, i) => { const e = gambarKartu({ jenis: 'angka', ...c }), a = i - m; e.className = bisa[i] ? 'bisa' : ''; e.style.transform = `translate(${a * 41 + 8}px, ${Math.abs(a) ** 1.8 * 3.4 + (bisa[i] ? -34 : 6)}px) rotate(${a * 4.6}deg)`; D.append(e); });
+if (dekat) for (const e of document.querySelectorAll('body > :not(canvas)')) e.style.display = 'none';
+r.info.autoReset = false; r.info.reset();
+// ?dekat menampilkan ketiga hantu dari dekat, berdampingan.
+if (dekat) { r.setScissorTest(true); s.updateMatrixWorld(); [[k, 0, 3.0], [w, 0.38, 4.7], [p, 0.34, 3.1]].forEach(([h, dy, jarak], i) => { const v = h.userData.kepala.getWorldPosition(new THREE.Vector3()), c = new THREE.PerspectiveCamera(31, W / 3 / H, 0.1, 40), putar = h.rotation.y * 0.75; v.y += dy - 0.12; c.position.set(v.x + Math.sin(putar) * jarak, v.y + 0.55, v.z + Math.cos(putar) * jarak); c.lookAt(v); r.setViewport((i * W) / 3, 0, W / 3, H); r.setScissor((i * W) / 3, 0, W / 3, H); r.render(s, c); }); } else r.render(s, cam); window.siap = { segitiga: r.info.render.triangles, gambar: r.info.render.calls };
+</script></body></html>

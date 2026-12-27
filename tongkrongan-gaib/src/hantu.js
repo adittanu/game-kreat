@@ -3,7 +3,7 @@
 // Nama ekspresi yang dimengerti semuanya: biasa, lirik, senang, sebal, kaget, merem, pusing. Mbak Kunti punya satu lagi: melotot.
 import * as THREE from 'three';
 import { acak, bahan, bola, campur, cat, gabung, haluskan, helai, profil, putar, tabung, taruh, tempelan, ujung } from './bentuk.js';
-import { kanvas, mataWowo, mukaJelangkung, mukaKunti, mukaPoci } from './muka.js';
+import { kanvas, mataWowo, mukaJelangkung, mukaKunti, mukaPoci, mukaTuyul } from './muka.js';
 import { HURUF, gambarPunggung } from './kartu.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), derajat = Math.PI / 180;
@@ -127,6 +127,36 @@ export function buatWowo({ kartu = 5 } = {}) {
   g.add(badan); // Alisnya ikut turun saat sebal dan naik saat kaget.
   const ekspresi = (n) => { mata.map = mata.emissiveMap = mataT(n); mata.emissiveIntensity = n === 'senang' || n === 'merem' ? 0.12 : 0.75; const [y, m] = { sebal: [-0.075, 0.05], kaget: [0.09, 0], senang: [0.055, 0], pusing: [0.05, 0], lirik: [0.02, 0] }[n] || [0, 0]; alisM.position.set(0, y, m); };
   g.userData = { nama: 'Om Wowo', kepala, badan, kartu: kip, ekspresi }; return g;
+}
+
+// ---------- Dek Tuyul: bocah plontos berkuncung, kausnya belang, duduk di peti sambil menjaga hasil curiannya ----------
+export function buatTuyul({ kartu = 5 } = {}) {
+  const g = new THREE.Group(), badan = new THREE.Group(), kepala = new THREE.Group(), r = acak(59), KULIT = '#a9d8b4', GELAP = '#5f9a86', KAYU = '#a8743c';
+  // Kepala; y = 0 di leher.
+  const pk = [[0, -0.05], [0.22, -0.03], [0.41, 0.09], [0.5, 0.28], [0.51, 0.46], [0.46, 0.66], [0.33, 0.83], [0.15, 0.92], [0, 0.94]], garisK = profil(pk, 400), jari = (y) => garisK.reduce((b, p) => (Math.abs(p[1] - y) < Math.abs(b[1] - y) ? p : b))[0], z = (x, y) => 0.95 * Math.sqrt(Math.max(0.01, jari(y) ** 2 - x * x));
+  const kulit = [cat(putar(pk, { ruas: 56, langkah: 40 }).scale(1, 1, 0.95), KULIT, (c, x, y) => campur(c, GELAP, haluskan(0.2, -0.05, y) * 0.55))];
+  // Kuping caplang yang ujungnya lancip: bola pipih yang bagian atasnya ditarik.
+  const kuping = (x, y, z) => { const b = bola(x, y, z, 26, 22), p = b.attributes.position; for (let i = 0; i < p.count; i++) { const k = haluskan(-0.1, 1, p.getY(i) / y); p.setXYZ(i, p.getX(i) * (1 - k * 0.5), p.getY(i) + k * k * y * 0.8, p.getZ(i)); } b.computeVertexNormals(); return b; };
+  for (const s of [-1, 1]) kulit.push(cat(taruh(kuping(0.15, 0.19, 0.06), s * 0.58, 0.42, -0.02, 0, s * -0.5, s * -0.62), KULIT, (c, x) => campur(c, GELAP, haluskan(0.68, 0.9, Math.abs(x)) * 0.35)), cat(taruh(kuping(0.095, 0.13, 0.045), s * 0.592, 0.425, 0.012, 0, s * -0.5, s * -0.62), '#e58f86'));
+  // Kuncung di atas dahi, diikat karet merah.
+  const rambut = []; for (let i = 0; i < 13; i++) { const a = (i / 13) * Math.PI * 2, q = 0.05 + r() * 0.05, t = 0.2 + r() * 0.09; rambut.push(cat(tabung([[0.0, 0.88, 0.15], [Math.sin(a) * 0.03, 0.97, 0.18], [Math.sin(a) * q, 1.05 + r() * 0.03, 0.22 + Math.cos(a) * q * 0.7], [Math.sin(a) * q * 2.2, 0.98 + t * 0.4 * (0.4 + 0.6 * Math.cos(a) ** 2), 0.3 + Math.cos(a) * q * 1.6 + 0.05]], helai(0.042, 0.7), { ruas: 7, langkah: 12, pipih: 0.8 }), '#2a1a20', (c, x, y) => campur(c, '#7a4a3c', haluskan(1.0, 1.12, y) * 0.5))); }
+  const lingkar = []; for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2; lingkar.push(V(Math.sin(a) * 0.05, 0.945, 0.172 + Math.cos(a) * 0.05)); } rambut.push(cat(tabung(lingkar, 0.02, { ruas: 8, langkah: 40, lingkar: true }), '#e8483f'));
+  const wajah = muka(tempelan(z, 0.405, 0.42, 30), { biasa: (c) => mukaTuyul(c), lirik: (c) => mukaTuyul(c, { lirik: 1 }), senang: (c) => mukaTuyul(c, { mata: 'senang', mulut: 'ngakak' }), sebal: (c) => mukaTuyul(c, { mata: 'sebal', mulut: 'manyun' }), kaget: (c) => mukaTuyul(c, { mata: 'kaget', mulut: 'bulat' }), merem: (c) => mukaTuyul(c, { mata: 'merem', mulut: 'manyun' }), pusing: (c) => mukaTuyul(c, { mata: 'pusing', mulut: 'lidah' }) }, 384);
+  kepala.add(mesh(kulit, { roughness: 0.42 }), mesh(rambut, { roughness: 0.5 }), wajah.mesh); kepala.position.set(0, 1.0, 0.02); badan.add(kepala);
+  // Kaus belang dan celana pendek.
+  const belang = (c, x, y) => campur(c, '#fff3dc', haluskan(-0.25, 0.25, Math.sin(y * 52))), kain = [cat(putar([[0, 0.44], [0.28, 0.44], [0.345, 0.54], [0.34, 0.7], [0.28, 0.85], [0.18, 0.97], [0.12, 1.02], [0, 1.03]], { ruas: 44, langkah: 60 }), '#e8483f', belang), cat(putar([[0, 0.34], [0.3, 0.35], [0.36, 0.43], [0.33, 0.52], [0, 0.53]], { ruas: 36, langkah: 20 }), '#3a5ba6')], tangan = [];
+  for (const s of [-1, 1]) {
+    kain.push(cat(tabung([[s * 0.2, 0.89, 0.02], [s * 0.29, 0.83, 0.06], [s * 0.345, 0.76, 0.11]], ujung(0.115, 0.115, 0.15, 0.05), { ruas: 16, langkah: 12 }), '#e8483f', (c, x, y) => campur(c, '#fff3dc', haluskan(0.32, 0.335, Math.abs(x)))));
+    tangan.push(cat(tabung([[s * 0.3, 0.82, 0.07], [s * 0.42, 0.66, 0.2], [s * 0.36, 0.6, 0.38], [s * 0.22, 0.62, 0.5]], ujung(0.072, 0.062, 0.1, 0.1), { ruas: 12, langkah: 18 }), KULIT), cat(taruh(bola(0.08, 0.07, 0.078, 16, 12), s * 0.2, 0.62, 0.52), KULIT));
+    for (let i = 0; i < 4; i++) { const x = s * (0.2 - i * 0.034), y = 0.615 + i * 0.01; tangan.push(cat(tabung([[x, y, 0.545], [x - s * 0.02, y + 0.03, 0.61], [x - s * 0.05, y + 0.075, 0.61]], ujung(0.024, 0.018, 0.2, 0.3), { ruas: 7, langkah: 9 }), KULIT)); }
+    tangan.push(cat(tabung([[s * 0.15, 0.42, 0.12], [s * 0.18, 0.41, 0.4], [s * 0.19, 0.2, 0.46], [s * 0.19, 0.1, 0.46]], ujung(0.085, 0.066, 0.1, 0.1), { ruas: 12, langkah: 16 }), KULIT), cat(taruh(bola(0.085, 0.055, 0.13, 16, 12), s * 0.19, 0.06, 0.52), KULIT)); kain.push(cat(tabung([[s * 0.14, 0.42, 0.1], [s * 0.18, 0.415, 0.36]], ujung(0.115, 0.112, 0.1, 0.02), { ruas: 14, langkah: 8 }), '#3a5ba6'));
+  }
+  // Peti tempat dia duduk, dan kantong receh di sebelahnya.
+  const peti = [cat(new THREE.BoxGeometry(0.86, 0.36, 0.5).translate(0, 0.18, -0.06), '#6d4522')]; for (const y of [0.065, 0.18, 0.295]) peti.push(cat(new THREE.BoxGeometry(0.9, 0.1, 0.54).translate(0, y, -0.06), KAYU, (c, x) => campur(c, '#7d5228', haluskan(0.2, 1, Math.sin(x * 40 + y * 90)) * 0.4))); for (const s of [-1, 1]) peti.push(cat(new THREE.BoxGeometry(0.07, 0.38, 0.58).translate(s * 0.4, 0.19, -0.06), '#8a5a2c'));
+  peti.push(cat(putar([[0, 0], [0.13, 0.0], [0.185, 0.08], [0.16, 0.2], [0.06, 0.28], [0.05, 0.31], [0.1, 0.38], [0.06, 0.39], [0, 0.36]], { ruas: 26, langkah: 26, geser: (a, y, q) => q * (1 + 0.08 * Math.sin(a * 8)) }).translate(0.5, 0.36, 0.02), '#b7904f', (c, x, y) => campur(c, '#d8483f', Math.exp(-(((y - 0.655) / 0.022) ** 2)))));
+  const koin = [[0.34, 0.375, 0.16, 0.2], [0.56, 0.376, 0.23, -0.1], [0.42, 0.39, 0.2, 0.5]].map(([x, y, zz, a]) => cat(taruh(new THREE.CylinderGeometry(0.05, 0.05, 0.016, 16), x, y, zz, a, 0, a * 0.4), '#ffcf4d'));
+  badan.add(mesh(kain, { roughness: 0.75 }), mesh(tangan, { roughness: 0.42 })); g.add(mesh(peti, { roughness: 0.8 }), mesh(koin, { roughness: 0.3, metalness: 0.35 })); const kip = kipas(kartu, { lebar: 0.26, bentang: 14 }); kip.position.set(0, 0.66, 0.6); kip.rotation.x = -0.2; badan.add(kip);
+  g.add(badan); g.userData = { nama: 'Dek Tuyul', kepala, badan, kartu: kip, ekspresi: wajah.ganti }; return g;
 }
 
 // ---------- Jelangkung: boneka batok kelapa berbaju lurik, datang sendiri membawa kejutan di papan tulisnya ----------
