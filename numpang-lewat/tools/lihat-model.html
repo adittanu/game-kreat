@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Lihat model</title><style>body{margin:0;background:#334}canvas{display:block}</style><script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script>
+<script type="module">
+// Melihat semua tokoh berjejer. ?lihat=orang|hantu|muka
+import * as THREE from 'three'; import { HANTU3D, mukaDekat, orang } from '../src/tokoh.js'; import { GELAP } from '../src/bentuk.js';
+const lihat = new URLSearchParams(location.search).get('lihat') || 'orang', r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1200, 620); document.body.append(r.domElement); GELAP.uJauh.value = 99; GELAP.uDekat.value = 98;
+const s = new THREE.Scene(); s.background = new THREE.Color('#3a4650'); s.add(new THREE.HemisphereLight('#dfe9f5', '#5a5046', 2.2)); const d = new THREE.DirectionalLight('#fff', 2); d.position.set(2, 4, 5); s.add(d); const c = new THREE.PerspectiveCamera(26, 1200 / 620, 0.1, 50);
+const P = { vx: 0, vz: 0 }, H = { laju: 0, tinggi: 0, mode: 'ronda', hop: 0, tm: 1 }, taruh = (o, x, y = 0) => { o.akar.position.x = x; o.akar.rotation.y = y; s.add(o.akar); return o; }, maju = (o, k, n = 60) => { for (let i = 0; i < n; i++) o.maju(1 / 60, k, i / 60 + 1); };
+if (lihat === 'orang') { c.position.set(0, 1.9, 7.4); c.lookAt(0, 0.85, 0); ['ferdi', 'yanti', 'rara', 'karso'].forEach((n, i) => { maju(taruh(orang(n), -3.05 + i * 1.75, 0.15), P); maju(taruh(orang(n), -2.25 + i * 1.75, 0.9), { vx: 4.2, vz: 0, lari: true }, 44 + i * 3); }); }
+else if (lihat === 'hantu') { c.position.set(0, 2.2, 9.6); c.lookAt(0, 1.05, 0); maju(taruh(HANTU3D.kunti(), -3.9, 0.1), H); maju(taruh(HANTU3D.pocong(), -2.8, 0.2), H); maju(taruh(HANTU3D.pocong(), -1.9, 0.7), { ...H, laju: 4, hop: 0.28 }); maju(taruh(HANTU3D.pocong(), -0.9, 0.9), { ...H, mode: 'terkam', laju: 9 }); maju(taruh(HANTU3D.wowo(), 0.6, 0.2), H); maju(taruh(HANTU3D.wowo(), 2.1, 0.7), { ...H, mode: 'terjang', laju: 7 }, 53); maju(taruh(HANTU3D.wowo(), 3.7, -0.2), { ...H, mode: 'ngamuk' }); }
+else { c.position.set(0, 0, 2.2); c.lookAt(0, 0, 0); ['kunti', 'pocong', 'wowo'].forEach((n, i) => { const m = mukaDekat(n); m.akar.position.set(-0.68 + i * 0.68, 0.02, 0); m.mulut.scale.set(1, 1.7, 1); s.add(m.akar); }); }
+r.render(s, c); document.title = JSON.stringify(r.info.render); window.siap = true;
+</script>

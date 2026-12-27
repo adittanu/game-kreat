@@ -1,0 +1,3 @@
+// Memotret satu halaman alat: node tools/potret.mjs <halaman, dari folder numpang-lewat> <berkas hasil> [lebar] [tinggi]
+import { open, sajikan } from '../../situs/tools/alat.mjs'; const [hal, hasil, w = 1200, h = 620] = process.argv.slice(2), srv = await sajikan(), { browser, page, errors } = await open({ width: +w, height: +h }, `${srv.url}/numpang-lewat/${hal}`);
+setTimeout(() => { console.log('Lewat batas waktu'); browser.process()?.kill('SIGKILL'); process.exit(2); }, 50000).unref(); try { await page.waitForFunction(() => window.siap, { timeout: 40000 }); await page.screenshot({ path: hasil }); console.log((await page.title()).slice(0, 160)); } finally { if (errors.length) console.log(errors.slice(0, 6).join('\n')); await browser.close(); srv.tutup(); }
