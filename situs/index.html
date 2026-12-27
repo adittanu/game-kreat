@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mau main apa? | game.kreat.id</title>
-<meta name="description" content="Pilih game, lalu langsung main di browser HP. Ada Kancil Lari dan Sultan Kaki Lima, sedangkan Tongkrongan Gaib sedang dibuat.">
+<meta name="description" content="Pilih game, lalu langsung main di browser HP. Ada Kancil Lari, Sultan Kaki Lima, dan Tongkrongan Gaib.">
 <meta name="theme-color" content="#3d9ce1">
 <link rel="preload" href="huruf/lilita.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="huruf/jakarta.woff2" as="font" type="font/woff2" crossorigin>
@@ -86,24 +86,14 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
 .malam .tokoh{z-index:2}
 .redup{position:absolute;inset:0;z-index:2;clip-path:var(--batas);background:linear-gradient(transparent 62%,var(--malam) 90%);pointer-events:none}
 .malam .bawah{padding-bottom:max(20px,env(safe-area-inset-bottom))}
-.nanti span{background:rgba(255,244,212,.16);font-weight:700;padding:0 20px}
-.nanti:active span{background:rgba(255,244,212,.28)}
+.malam .main span{background:#ffd98c;color:#2a1440;font-family:Freckle,"Arial Black",sans-serif;font-size:30px;box-shadow:0 6px 0 #a5662a}
+.malam .main:active span{box-shadow:0 2px 0 #a5662a}
 .kunti{animation:melayang 2.6s ease-in-out infinite alternate}
 .wowo{transform-origin:50% 90%;animation:napas 2.2s ease-in-out infinite alternate}
 .poci{animation:gemetar 4.6s linear infinite}
 @keyframes melayang{from{transform:translateY(.8%)}to{transform:translateY(-1.8%)}}
 @keyframes napas{to{transform:scale(1.008,1.016)}}
 @keyframes gemetar{0%,78%,100%{transform:none}80%,84%,88%,92%,96%{transform:translateX(.5%)}82%,86%,90%,94%,98%{transform:translateX(-.5%)}}
-
-/* Mbak Kunti nongol kalau gamenya disentuh padahal belum jadi. */
-.nongol{position:absolute;inset:0;z-index:3;overflow:hidden;clip-path:var(--batas);pointer-events:none}
-.nongol img{position:absolute;right:-7%;bottom:-3%;width:min(var(--pw)*.92,var(--ph)*.92);transform:translate(8%,104%) rotate(16deg);transition:transform .22s ease-in,visibility 0s .22s;visibility:hidden}
-.kaget .nongol img{transform:rotate(-7deg);transition:transform .42s cubic-bezier(.2,1.5,.4,1);visibility:visible}
-.kaget .kunti{opacity:0}
-.kata{position:absolute;z-index:4;left:var(--kiri);top:calc(var(--m) + var(--ph)*.2);max-width:9.2em;padding:11px 14px;border-radius:18px;background:#fff4d4;color:#2a1440;font-weight:700;line-height:1.25;opacity:0;transform:scale(.6);transform-origin:80% 110%;pointer-events:none}
-.kaget .kata{opacity:1;transform:none;transition:transform .3s .16s cubic-bezier(.2,1.5,.4,1),opacity .1s .16s}
-.kata::after{content:"";position:absolute;right:30px;top:calc(100% - 1px);border:8px solid transparent;border-top:12px solid #fff4d4;border-right-width:0;border-bottom:0}
-.kaget .bawah p,.kaget .nanti span{visibility:hidden}
 
 @media (min-width:600px){:root{--ph:max(50svh,422px)}.siang .adegan{bottom:calc(var(--m) + 16px)}}
 
@@ -129,8 +119,7 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
   .redup{background:linear-gradient(transparent 50%,var(--malam) 78%)}
   .main span{min-height:clamp(48px,4.2vw,80px);padding:0 clamp(26px,3vw,56px);border-radius:clamp(16px,1.5vw,26px);font-size:clamp(24px,2.3vw,42px)}
   .senja .main span{font-size:clamp(23px,2.2vw,40px)}
-  .nanti span{min-height:clamp(48px,4.4vw,68px);font-size:clamp(15px,1.4vw,21px)}
-  .kata{left:calc(var(--m) + var(--tepi));top:30%;font-size:clamp(16px,1.6vw,22px)}
+  .malam .main span{font-size:clamp(27px,3vw,47px)}
 }
 @media (min-aspect-ratio:1/1) and (max-height:480px){header{top:10px;flex-direction:row-reverse;justify-content:space-between;right:calc(66.7% + var(--m)*.4)}h1{font-size:16px}header p{font-size:12px}.siang h2,.senja h2,.malam h2{top:42px}.siang h2{font-size:min(var(--pw)*.15,56px)}.malam h2{font-size:min(var(--pw)*.108,46px)}.siang,.senja{--s:max(min(var(--pw)*.94,var(--ph)*.7),var(--pw)/2.05)}.siang .adegan,.senja .adegan{bottom:15%}.bawah p{display:none}}
 @media (hover:hover){.siang:hover .tokoh,.senja:hover .tokoh,.malam:hover .tokoh{transform:scale(1.025)}}
@@ -163,16 +152,14 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
   <div class="bawah"><p>Rebutan lapak, awas ada razia.</p><a class="tombol main" href="sultan-kaki-lima/" aria-label="Main Sultan Kaki Lima"><span>Main</span></a></div>
 </section>
 
-<section class="panel malam" id="malam" aria-labelledby="gaib">
+<section class="panel malam" aria-labelledby="gaib">
   <div class="latar" aria-hidden="true"><img src="gambar/malam.webp" alt="" width="1120" height="1300"></div>
   <h2 id="gaib">Tongkrongan Gaib</h2>
   <div class="adegan tokoh" aria-hidden="true">
     <img class="wowo" src="gambar/wowo.webp" alt=""><img class="kunti" src="gambar/kunti.webp" alt=""><img class="poci" src="gambar/poci.webp" alt=""><img src="gambar/meja.webp" alt="">
   </div>
   <div class="redup"></div>
-  <div class="nongol" aria-hidden="true"><img src="gambar/kaget.webp" alt="" loading="lazy" width="900" height="900"></div>
-  <p class="kata" id="kata" role="status"></p>
-  <div class="bawah"><p>Main kartu bareng hantu sampai subuh.</p><button class="tombol nanti" id="nanti" type="button"><span>Sedang dibuat</span></button></div>
+  <div class="bawah"><p>Main kartu bareng hantu sampai subuh.</p><a class="tombol main" href="tongkrongan-gaib/" aria-label="Main Tongkrongan Gaib"><span>Main</span></a></div>
 </section>
 </main>
 <script>
@@ -180,12 +167,6 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
 { const x0 = 63.4, y0 = 58.6, pola = [[-1.5, 1, .1], [-.55, 1.35, .13], [.25, 1.1, .07], [-2.4, 1.5, .14], [.9, 1.45, .09], [-1, 1.8, .11], [-3.1, 1.2, .1], [-1.9, 1.75, .06], [.45, 1.7, .06]]; let d = '';
   for (let n = 0; n < 6; n++) for (const [a, b, r] of pola) { const k = 2 ** n * .9, x = x0 + a * k, y = y0 + b * k, l = r * k; d += `M${x - l} ${y}l${l * .7} ${-l * .34}h${l * .8}l${l * .5} ${l * .3}l${-l * .6} ${l * .3}h${-l * .9}Z`; }
   document.getElementById('kerikil').innerHTML = `<path d="${d}"/>`; }
-const malam = document.getElementById('malam'), kata = document.getElementById('kata'); let tunda;
-const pulang = () => { malam.classList.remove('kaget'); kata.textContent = ''; };
-document.getElementById('nanti').addEventListener('click', () => {
-  clearTimeout(tunda); if (malam.classList.contains('kaget')) return pulang();
-  kata.textContent = 'Hihihi… sabar ya, kartunya masih dikocok.'; malam.classList.add('kaget'); tunda = setTimeout(pulang, 4500);
-});
 </script>
 </body>
 </html>

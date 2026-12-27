@@ -1,10 +1,8 @@
 <!doctype html><meta charset="utf-8"><title>Lembar kartu</title>
-<link href="https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#241a38;padding:16px;display:flex;flex-wrap:wrap;gap:14px}canvas{width:180px}canvas.m{width:300px;background:#cdbfe0;border-radius:20px}</style>
+<style>@font-face{font-family:"Freckle Face";src:url(../../situs/huruf/freckle.woff2) format("woff2")}body{margin:0;background:#241a38;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}canvas{width:170px}body.kecil canvas{width:102px;margin-right:-58px}</style>
 <script type="module">
-import { gambarKartu, gambarPunggung, muatPotret } from '../src/kartu.js'; import { kanvas, mukaKunti, mukaPoci, mataWowo } from '../src/muka.js';
-await document.fonts.load('40px "Freckle Face"'); await muatPotret();
-const s = [{ warna: 'merah', angka: 7 }, { warna: 'kuning', angka: 3 }, { warna: 'hijau', angka: 6 }, { warna: 'biru', angka: 0 }, { warna: 'biru', hantu: 'poci' }, { warna: 'merah', hantu: 'kunti' }, { warna: 'hijau', tambah: 2 }, { warna: 'kuning', hantu: 'wowo' }];
-for (const k of s) document.body.append(gambarKartu(k)); document.body.append(gambarPunggung());
-for (const g of [mukaKunti, (c) => mukaKunti(c, { ketawa: true }), mukaPoci, mataWowo]) { const k = kanvas(512, 512, g); k.className = 'm'; document.body.append(k); }
+import { gambarKartu, gambarPunggung, muatPotret } from '../src/kartu.js';
+await document.fonts.load('40px "Freckle Face"'); await muatPotret(); document.body.classList.toggle('kecil', location.search === '?kecil');
+const s = [['angka', 'merah', 7], ['angka', 'kuning', 3], ['angka', 'hijau', 6], ['angka', 'biru', 0], ['poci', 'biru'], ['poci', 'kuning'], ['kesasar', 'hijau'], ['kesasar', 'merah'], ['tambah2', 'hijau'], ['kunti', 'merah'], ['kembang'], ['wowo'], ['nengok'], ['kesurupan']];
+for (const [jenis, warna = null, angka] of s) document.body.append(gambarKartu({ jenis, warna, angka }, 1.4)); document.body.append(gambarKartu({ warna: 'biru', samar: true }, 1.4), gambarPunggung(1.4)); window.siap = true;
 </script>

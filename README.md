@@ -2,11 +2,13 @@
 
 Tiga game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id, dilayani dari server ini.
 
+Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkrongan Gaib bentuknya halus dan gayanya sudah disetujui lebih dulu, jadi jangan diubah kecuali pemilik memintanya.
+
 | Folder | Isi | Keadaan per 27 Desember 2026 |
 |---|---|---|
 | `situs/` | halaman depan, penyusun situs, dan pemasang ke server | tayang |
 | `kancil-lari/` | game lari, kabur dari Pak Tani sampai garis finis | tayang |
-| `tongkrongan-gaib/` | game kartu bareng hantu | tampilannya ada, gamenya belum dibuat |
+| `tongkrongan-gaib/` | game kartu bareng hantu | versi lawan bot tayang, tiga meja dari lima |
 | `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang |
 
 ## Perintah
@@ -40,7 +42,9 @@ Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suar
 
 ## Tongkrongan Gaib
 
-Langkah berikutnya adalah versi lawan bot dengan tiga meja pertama, lalu mode online. Gaya gambarnya sudah disetujui, contohnya `tongkrongan-gaib/gambar/contoh-meja.png` dan `contoh-nempel.png`.
+Versi lawan bot tayang di https://game.kreat.id/tongkrongan-gaib/ sejak 27 Desember 2026 dengan tiga meja pertama. Yang tersisa adalah dua meja terakhir dan mode online. Gaya gambarnya sudah disetujui, contohnya `tongkrongan-gaib/gambar/contoh-meja.png` dan `contoh-nempel.png`.
+
+Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suara. Ketawa Mbak Kunti masih suara buatan komputer.
 
 Ceritanya, pemain kebagian ronda di malam Jumat Kliwon, lalu para hantu mengajak main kartu. Aturan dasarnya seperti UNO. Tiap menang satu meja, jam maju. Kalau pemain bertahan sampai fajar, para hantu bubar. Hantu yang kalah bisa dipakai pemain, lengkap dengan jurusnya.
 
@@ -56,6 +60,15 @@ Ceritanya, pemain kebagian ronda di malam Jumat Kliwon, lalu para hantu mengajak
 - Jelangkung: muncul sesukanya membawa kejutan, misalnya mati lampu sehingga angka di kartumu tidak kelihatan.
 - Jangan nengok: lampu mendadak padam, dan semua harus menahan layar untuk tutup mata. Yang telat ambil 2.
 - Teriak "Kliwon!" saat kartu sisa satu. Kalau lupa, hantu lain bisa memergoki.
+
+Dek Tuyul, Tante Kuyang, dan jaga lilin belum ada di game.
+
+### Yang dipilih Claude dan belum dikonfirmasi
+
+- Jurus dipakai sekali per meja. Senter ada dari awal. Lompat, titip nempel, dan gebrak meja dipinjamkan Mas Poci, Mbak Kunti, dan Om Wowo setelah pemain menang di meja mereka.
+- Tiap meja habis setelah 80 giliran. Saat itu yang kartunya paling sedikit menang. Satu ronde sekitar satu setengah sampai enam menit.
+- Setiap kalah, para hantu sedikit mengalah di meja itu. Setelah kalah tiga kali, pemain boleh lewat ke meja berikutnya.
+- Kesulitannya baru ditimbang dengan simulasi. Pemain tiruan menang sekitar 4 dari 10 ronde di dua meja pertama, dan 1 dari 3 di rumah kosong.
 
 ### Urutan meja
 
@@ -82,13 +95,18 @@ Ceritanya, pemain kebagian ronda di malam Jumat Kliwon, lalu para hantu mengajak
 
 ### Kode yang sudah ada
 
-- `src/hantu.js`: model 3D Mbak Kunti, Mas Poci, dan Om Wowo, dengan ekspresi yang bisa diganti.
-- `src/kartu.js`: gambar kartu. Tunggu `muatPotret()` selesai sebelum menggambar kartu hantu.
-- `src/panggung.js`: meja, tumpukan kartu, dan pos ronda.
-- `src/muka.js` dan `src/bentuk.js`: wajah, bentuk dasar, dan bahan permukaan.
-- `contoh.html`: adegan contoh. Tambahkan `?adegan=nempel` untuk melihat Mbak Kunti menempel. Hurufnya masih diambil dari Google Fonts, jadi perlu disimpan sendiri sebelum tayang.
+- `src/aturan.js`, `src/bot.js`, dan `src/malam.js`: aturan, bot, dan susunan meja, terpisah dari tampilan. Keadaan permainannya bisa disimpan sebagai JSON, dan bot hanya melihat kartunya sendiri lewat `pandangan()`.
+- `index.html` dan `src/main.js`: alur gamenya, dari layar judul sampai layar hasil. Tampilan memainkan kejadian dari aturan satu per satu, lalu mencocokkan diri lagi dengan aturan.
+- `src/adegan.js`: adegan 3D dan animasinya. Tempatnya ada di `panggung.js` dan `tempat.js`, sedangkan hantunya di `hantu.js`, `muka.js`, dan `bentuk.js`.
+- `src/hud.js`, `src/tangan.js`, dan `src/kartu.js`: tulisan dan tombol, kartu di tangan, dan gambar kartu. `src/kata.js`: celetukan dan penjelasan kartu.
+- `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode. `src/gerak.js`: jam permainan yang bisa dijeda dan dipercepat.
 
-Setelah gamenya jadi, tambahkan ke `situs/tools/bangun.mjs` dengan alamat `/tongkrongan-gaib/`, lalu ganti tombol "Sedang dibuat" di `situs/index.html`.
+### Tes dan alat
+
+- Aturan: `node tongkrongan-gaib/tools/tes-aturan.mjs`. Setelah mengubah angka di `malam.js`, jalankan juga `node tongkrongan-gaib/tools/timbang.mjs`.
+- Permainan di browser: `node tongkrongan-gaib/tools/tes-browser.mjs [ronda|kebun|rumah|sentuh|kejadian|gimik|layar|ukuran]`. Tiap kelompok sekitar setengah sampai satu menit. Awali dengan `ALAMAT=https://game.kreat.id/tongkrongan-gaib/` untuk memeriksa yang tayang.
+- Suara: `node tongkrongan-gaib/tools/tes-suara.mjs` mengukur apakah ada yang pecah atau terlalu pelan di speaker HP.
+- Gambar hantu di kartu: `node tongkrongan-gaib/tools/potret.mjs`. Gambar panel halaman depan: `node situs/tools/potret-gaib.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs gaib`.
 
 ## Sultan Kaki Lima
 

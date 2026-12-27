@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Lihat hantu</title><style>body{margin:0;background:#1b1433}canvas{display:block}</style>
-<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three'; import { buatKunti, buatPoci, buatWowo } from '../src/hantu.js';
 const q = new URLSearchParams(location.search), W = innerWidth, H = innerHeight, r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25; document.body.append(r.domElement);

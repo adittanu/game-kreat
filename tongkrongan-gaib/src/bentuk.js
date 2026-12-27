@@ -1,6 +1,9 @@
 // Perkakas bentuk: benda putar, tabung meruncing, dan bola, semuanya halus dan diwarnai per titik supaya hemat tekstur.
 import * as THREE from 'three';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), C = new THREE.Color();
+// Kerincian model: 1 untuk memotret, lebih kecil untuk dimainkan di HP. Diatur sebelum modelnya dibuat.
+export const RINCI = { v: 1 };
+const irit = (n, paling) => Math.max(Math.min(n, paling), Math.round(n * RINCI.v));
 export const acak = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 export const haluskan = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
@@ -15,12 +18,12 @@ export function cat(g, warna, fn) {
 }
 export const campur = (c, lain, t) => c.lerp(C.set(lain), t);
 export const taruh = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = sx, sz = sx) => g.applyMatrix4(new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), V(sx, sy, sz)));
-export const bola = (rx, ry = rx, rz = rx, r = 28, t = 20) => new THREE.SphereGeometry(1, r, t).scale(rx, ry, rz);
+export const bola = (rx, ry = rx, rz = rx, r = 28, t = 20) => new THREE.SphereGeometry(1, irit(r, 10), irit(t, 8)).scale(rx, ry, rz);
 
 // Profil halus [r, y] diputar mengelilingi sumbu y. geser(sudut, y, r) mengembalikan r baru, untuk lipatan kain. Tanpa sambungan.
 export function profil(titik, n = 60) { return new THREE.CatmullRomCurve3(titik.map(([r, y]) => V(r, y, 0)), false, 'centripetal').getPoints(n).map((p) => [Math.max(0, p.x), p.y]); }
 export function putar(titik, { ruas = 48, langkah = 48, geser, naik } = {}) {
-  const p = profil(titik, langkah), pos = [], idx = [];
+  ruas = irit(ruas, 14); langkah = irit(langkah, 12); const p = profil(titik, langkah), pos = [], idx = [];
   p.forEach(([r, y]) => { for (let j = 0; j < ruas; j++) { const a = (j / ruas) * Math.PI * 2, q = geser ? geser(a, y, r) : r; pos.push(Math.sin(a) * q, y + (naik ? naik(a, y) : 0), Math.cos(a) * q); } });
   for (let i = 0; i < p.length - 1; i++) for (let j = 0; j < ruas; j++) { const a = i * ruas + j, b = i * ruas + ((j + 1) % ruas), c = a + ruas, d = b + ruas; idx.push(a, b, d, a, d, c); }
   const g = jadikan(pos, idx), n = g.attributes.normal;
@@ -31,6 +34,7 @@ export function putar(titik, { ruas = 48, langkah = 48, geser, naik } = {}) {
 
 // Tabung sepanjang kurva. jari(t) menentukan tebal, pipih menggepengkan ke arah luar(titik), lingkar menyambung ujungnya.
 export function tabung(titik, jari, { ruas = 10, langkah = 18, pipih = 1, luar, lingkar = false, uv = false } = {}) {
+  if (!lingkar) { ruas = irit(ruas, 4); langkah = irit(langkah, 3); }
   const k = new THREE.CatmullRomCurve3(titik.map((p) => (p.isVector3 ? p : V(...p))), lingkar, 'centripetal'), pos = [], idx = [], tuv = [], m = uv ? ruas + 1 : ruas, n = lingkar ? langkah : langkah + 1; let N = null;
   for (let i = 0; i < n + (lingkar && uv ? 1 : 0); i++) {
     const t = lingkar ? (i % langkah) / langkah : 0.5 - 0.5 * Math.cos((Math.PI * i) / langkah), P = k.getPointAt(t), T = k.getTangentAt(t), r = typeof jari === 'function' ? jari(t) : jari;
