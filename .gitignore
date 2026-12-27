@@ -1,0 +1,11 @@
+# Pustaka dari npm. Pasang lagi dengan npm install di folder yang punya package.json.
+node_modules/
+
+# Catatan keluaran perintah
+*.log
+npm.err
+kancil-lari/blender/log.txt
+
+# Kunci dan kata sandi
+.env
+.env.*

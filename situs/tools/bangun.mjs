@@ -1,0 +1,32 @@
+// Menyusun seluruh situs ke satu folder: node tools/bangun.mjs <folder tujuan, harus kosong atau belum ada>
+// Isinya halaman depan, Kancil Lari dari ../kancil-lari, serta pustaka dan huruf yang dipakai bersama.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createHash } from 'node:crypto';
+const AKAR = path.resolve(import.meta.dirname, '..'), KANCIL = path.resolve(AKAR, '../kancil-lari'), SITUS = 'https://game.kreat.id/', tuju = path.resolve(process.argv[2] || '');
+if (!process.argv[2] || (fs.existsSync(tuju) && fs.readdirSync(tuju).length)) { console.error('Sebutkan folder tujuan yang masih kosong.'); process.exit(1); }
+const baca = (...p) => fs.readFileSync(path.join(...p), 'utf8'), tulis = (nama, isi) => { const f = path.join(tuju, nama); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, isi); }, salin = (dari, nama) => tulis(nama, fs.readFileSync(dari));
+// Penggantian yang tidak menemukan sasarannya berarti gamenya sudah berubah; lebih baik berhenti daripada memasang halaman rusak.
+const ganti = (teks, cari, jadi) => { const n = teks.split(cari).length - 1; if (n !== 1) throw new Error(`"${String(cari).slice(0, 60)}" ditemukan ${n} kali, seharusnya sekali`); return teks.replace(cari, () => jadi); };
+const kartuNama = (judul, isi, jalur, gambar) => `<meta property="og:type" content="website">\n<meta property="og:site_name" content="game.kreat.id">\n<meta property="og:title" content="${judul}">\n<meta property="og:description" content="${isi}">\n<meta property="og:url" content="${SITUS}${jalur}">\n<meta property="og:image" content="${SITUS}gambar/${gambar}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">`;
+const ikon = (naik) => `<link rel="icon" href="${naik}ikon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="${naik}ikon-180.png">`;
+
+for (const [folder, saring] of [['gambar', /\.(webp|jpg|png)$/], ['huruf', /\.(woff2|txt)$/]]) for (const n of fs.readdirSync(path.join(AKAR, folder))) if (saring.test(n)) salin(path.join(AKAR, folder, n), `${folder}/${n}`);
+fs.cpSync(path.join(AKAR, 'pustaka'), path.join(tuju, 'pustaka'), { recursive: true }); for (const n of ['404.html', 'ikon.svg', 'ikon-180.png']) salin(path.join(AKAR, n), n);
+// Alamat gambar dan huruf diberi sidik isi, jadi boleh disimpan lama di HP dan tetap berganti kalau isinya berubah.
+const bersidik = (teks, naik = '') => teks.replace(/(["(])((?:\.\.\/)?(?:gambar|huruf)\/[\w-]+\.\w+)(?=[")])/g, (_, a, f) => `${a}${f}?v=${createHash('sha256').update(fs.readFileSync(path.join(tuju, f.replace('../', '')))).digest('hex').slice(0, 8)}`);
+
+let depan = baca(AKAR, 'index.html'); depan = ganti(depan, '<meta name="theme-color" content="#3d9ce1">', `<meta name="theme-color" content="#3d9ce1">\n${ikon('')}\n${kartuNama('Mau main apa?', 'Pilih game, lalu langsung main di browser HP.', '', 'bagikan-depan.jpg')}`); tulis('index.html', bersidik(depan));
+
+let k = baca(KANCIL, 'index.html');
+k = k.replace(/<meta name="claude:search"[^>]*>/, `<meta name="description" content="Kabur dari Pak Tani sampai garis finis sambil mengumpulkan koin. Langsung main di browser HP.">\n${ikon('../')}\n${kartuNama('Kancil Lari', 'Kabur dari Pak Tani sampai garis finis. Langsung main di browser HP.', 'kancil-lari/', 'bagikan-kancil.jpg')}`);
+k = ganti(k, '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n', '');
+k = ganti(k, '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">', '<style>@font-face{font-family:"Lilita One";src:url(../huruf/lilita.woff2) format("woff2");font-display:swap}@font-face{font-family:Nunito;src:url(../huruf/nunito.woff2) format("woff2");font-weight:700 900;font-display:swap}</style>');
+k = ganti(k, 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js', '../pustaka/three-0.187.0/three.module.js'); k = ganti(k, 'https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/', '../pustaka/three-0.187.0/addons/');
+// Tombol balik ke halaman depan, hanya di layar judul. Di HP letaknya di atas panel, di layar lebar di pojok kiri atas.
+k = ganti(k, '</style>\n</head>', `#beranda { pointer-events: auto; align-self: flex-start; margin: auto 0 12px 14px; height: 48px; padding: 0 16px 0 10px; border-radius: 16px; background: var(--hutan); font-weight: 900; font-size: 15px; display: flex; align-items: center; gap: 4px; }\n#beranda svg { width: 22px; height: 22px; }\n#beranda + .panel { margin-top: 0; }\n@media (min-aspect-ratio: 1/1) { #beranda { position: absolute; left: 16px; top: 14px; margin: 0; background: var(--hutan2); } }\n@media (min-aspect-ratio: 1/1) and (max-height: 460px) { #beranda { left: 10px; top: 8px; width: 44px; height: 44px; padding: 0; justify-content: center; } #beranda span { display: none; } }\n</style>\n</head>`);
+k = ganti(k, '<h1>Kancil Lari</h1>\n', '<h1>Kancil Lari</h1>\n  <button id="beranda" type="button" aria-label="Pilih game lain" onclick="location.href=\'../\'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Game lain</span></button>\n');
+if (/https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(k)) throw new Error('Kancil Lari masih memakai alamat luar.');
+tulis('kancil-lari/index.html', bersidik(k)); for (const n of fs.readdirSync(path.join(KANCIL, 'src'))) salin(path.join(KANCIL, 'src', n), `kancil-lari/src/${n}`);
+
+// Versi terkompres dibuat sekali di sini, jadi nginx tidak perlu mengompres ulang untuk tiap pengunjung.
+let total = 0, padat = 0; const jelajah = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) jelajah(f); else { const isi = fs.readFileSync(f); total += isi.length; if (/\.(html|js|svg|txt)$/.test(f)) { const z = zlib.gzipSync(isi, { level: 9 }); fs.writeFileSync(f + '.gz', z); padat += z.length; } else padat += isi.length; } } }; jelajah(tuju);
+console.log(`Selesai di ${tuju}: ${Math.round(total / 1024)} KB, dikirim ${Math.round(padat / 1024)} KB`);

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Lembar kartu</title>
+<link href="https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#241a38;padding:16px;display:flex;flex-wrap:wrap;gap:14px}canvas{width:180px}canvas.m{width:300px;background:#cdbfe0;border-radius:20px}</style>
+<script type="module">
+import { gambarKartu, gambarPunggung, muatPotret } from '../src/kartu.js'; import { kanvas, mukaKunti, mukaPoci, mataWowo } from '../src/muka.js';
+await document.fonts.load('40px "Freckle Face"'); await muatPotret();
+const s = [{ warna: 'merah', angka: 7 }, { warna: 'kuning', angka: 3 }, { warna: 'hijau', angka: 6 }, { warna: 'biru', angka: 0 }, { warna: 'biru', hantu: 'poci' }, { warna: 'merah', hantu: 'kunti' }, { warna: 'hijau', tambah: 2 }, { warna: 'kuning', hantu: 'wowo' }];
+for (const k of s) document.body.append(gambarKartu(k)); document.body.append(gambarPunggung());
+for (const g of [mukaKunti, (c) => mukaKunti(c, { ketawa: true }), mukaPoci, mataWowo]) { const k = kanvas(512, 512, g); k.className = 'm'; document.body.append(k); }
+</script>

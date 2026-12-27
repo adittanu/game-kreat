@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Penampil model</title>
+<style>body{margin:0;background:#cfe6dc;font:700 13px sans-serif;color:#123}#k{position:fixed;inset:0}span{position:absolute;transform:translateX(-50%)}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<canvas id="k"></canvas>
+<script type="module">
+// Menampilkan tiap model dalam kotak sendiri. Gabungan "a~b" digambar bertumpuk; "x_*" berarti semua bagian berawalan x_.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MODELS } from '/src/models.js';
+const q = new URLSearchParams(location.search), kolom = +(q.get('kolom') || 5), W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ canvas: k, antialias: true }); r.setSize(W, H); r.setScissorTest(true); r.setClearColor(q.get('latar') || '#cfe6dc');
+const g = await new GLTFLoader().parseAsync(Uint8Array.from(atob(MODELS), (c) => c.charCodeAt(0)).buffer, '');
+const M = {}; g.scene.traverse((o) => { if (o.isMesh) { o.geometry.computeVertexNormals(); M[o.name] = o; } });
+const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), api = new THREE.MeshBasicMaterial({ vertexColors: true });
+const daftar = (q.get('m') || Object.keys(M).join(',')).split(',').flatMap((s) => s);
+const baris = Math.ceil(daftar.length / kolom), w = W / kolom, h = H / baris;
+const sudut = { depan: [-0.6, 0.42, -1], belakang: [0.45, 0.5, 1], samping: [1, 0.3, 0.05] }[q.get('dari') || 'belakang'];
+daftar.forEach((nama, i) => {
+  const s = new THREE.Scene(), isi = new THREE.Group(); s.add(isi);
+  s.add(new THREE.HemisphereLight('#e6fbf0', '#9a6a42', 2.1)); const d = new THREE.DirectionalLight('#fff0cc', 2.3); d.position.set(-5, 9, 6); s.add(d); const f = new THREE.DirectionalLight('#ffe2b8', 1.1); f.position.set(4, 4, -8); s.add(f);
+  for (const n of nama.split('~').flatMap((n) => (n.endsWith('*') ? Object.keys(M).filter((x) => x.startsWith(n.slice(0, -1))) : [n]))) { if (!M[n]) { console.error('tidak ada model ' + n); continue; } const o = new THREE.Mesh(M[n].geometry, /_api$|^lava$/.test(n) ? api : mat); o.position.copy(M[n].position); isi.add(o); }
+  const b = new THREE.Box3().setFromObject(isi), c = b.getCenter(new THREE.Vector3()), R = b.getBoundingSphere(new THREE.Sphere()).radius;
+  const cam = new THREE.PerspectiveCamera(30, w / h, 0.01, 900); cam.position.copy(new THREE.Vector3(...sudut).normalize().multiplyScalar(R / Math.sin(0.26) / Math.min(1, w / h))).add(c); cam.lookAt(c);
+  const x = (i % kolom) * w, y = Math.floor(i / kolom) * h; r.setViewport(x, H - y - h, w, h); r.setScissor(x, H - y - h, w, h); r.render(s, cam);
+  const t = document.createElement('span'); t.textContent = nama; t.style.left = x + w / 2 + 'px'; t.style.top = y + 6 + 'px'; document.body.append(t);
+});
+document.body.classList.add('siap');
+</script>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kancil Lari</title>
+<meta name="claude:search" content="Kancil Lari adalah game lari tiga jalur 3D low-poly untuk HP dan komputer. Pemain kabur dari Pak Tani sampai garis finis sambil mengumpulkan koin. Ada empat stage (Kebun, Hutan, Pantai, Kawah) dan empat karakter (Kancil, Oyen, Jago, Komo). Geser jari atau tekan tombol panah untuk pindah jalur, melompat, dan merunduk. Mirip Subway Surfers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<style>
+:root { color-scheme: only light; --hutan: #0f3d2e; --hutan2: #1b5a43; --hutan3: #0a2b20; --krim: #fffbe8; --syal: #d92a24; --lime: #b9e85a; --emas: #ffd23e; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; position: fixed; inset: 0; overflow: hidden; background: linear-gradient(#3a9be0, #a4dcf0 30%, #ecf4cf 52%); color: var(--krim);
+  font: 700 16px/1.45 Nunito, system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+[hidden] { display: none !important; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; opacity: 0; transition: opacity .5s; }
+body.siap canvas { opacity: 1; }
+h1, h2, .angka { font-family: "Lilita One", "Arial Black", sans-serif; font-weight: 400; margin: 0; line-height: 1.05; }
+h2 { font-size: 31px; text-wrap: balance; }
+p { margin: 0; text-wrap: balance; }
+#saran { margin-top: 7px; }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Layar: di HP berupa panel bawah, di layar lebar berupa kolom kiri. */
+.layar { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.panel { pointer-events: auto; margin-top: auto; background: var(--hutan); border-radius: 28px 28px 0 0; padding: 18px 18px 24px; display: grid; gap: 14px; text-align: center; animation: naik .34s cubic-bezier(.2, .9, .3, 1.15); }
+@keyframes naik { from { transform: translateY(60%); } }
+h1 { font-size: clamp(56px, 18vw, 92px); text-align: center; padding: 26px 16px 0; color: var(--krim); -webkit-text-stroke: 14px var(--hutan); paint-order: stroke fill; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 4px solid var(--emas); outline-offset: 2px; }
+.utama { font: 400 26px/1.05 "Lilita One", "Arial Black", sans-serif; color: #fff; background: var(--syal); min-height: 62px; padding: 6px 20px; border-radius: 20px; box-shadow: 0 6px 0 #8e1613; }
+.utama:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 #8e1613; }
+.utama:disabled { background: var(--hutan2); box-shadow: 0 6px 0 var(--hutan3); cursor: default; }
+.kedua { background: var(--hutan2); min-height: 48px; border-radius: 16px; font-weight: 900; }
+.dua { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.koin { width: 1.15em; height: 1.15em; flex: none; }
+
+/* Layar judul: pilih karakter dan stage. */
+.tokoh { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 4px 8px; }
+.tokoh button { height: 52px; border-radius: 16px; background: var(--hutan2); display: grid; place-items: center; }
+.tokoh svg:not(.koin) { width: 26px; height: 26px; stroke-width: 4; }
+.nama { font-size: 32px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.nama svg { width: 22px !important; height: 22px !important; stroke-width: 2.6 !important; }
+.info { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 15px; line-height: 1.3; }
+.stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.stage button { background: var(--hutan2); border-radius: 16px; padding: 8px 2px 9px; display: grid; justify-items: center; gap: 3px; font-weight: 900; font-size: 15px; line-height: 1.15; }
+.stage .angka { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--w); color: #fff; font-size: 20px; line-height: 1; }
+.stage [aria-pressed=true] { background: var(--krim); color: var(--hutan); }
+.bintang { display: flex; justify-content: center; gap: 2px; }
+.bintang svg { width: 15px; height: 15px; fill: var(--hutan3); stroke: none; }
+.bintang svg.ada { fill: var(--emas); }
+.stage [aria-pressed=true] .bintang svg { fill: #d9d3b6; }
+.stage [aria-pressed=true] .bintang svg.ada { fill: #f0a000; }
+
+#hud { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: flex-start; gap: 16px; padding: 14px 16px; pointer-events: none; }
+.maju { flex: 1; max-width: 460px; }
+#rel { --p: 0; --q: 0; position: relative; height: 16px; margin: 16px 12px 0 4px; border-radius: 8px; background: var(--hutan); border: 3px solid var(--hutan); }
+#rel i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 1%); border-radius: 5px; background: var(--lime); }
+#rel svg, #rel b { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+#tandaTani { left: max(-4px, calc(var(--q) * 1%)); width: 34px; height: 34px; margin-top: -4px; transition: opacity .3s; opacity: .55; }
+.awas #tandaTani { opacity: 1; }
+#rel b { left: calc(var(--p) * 1%); width: 24px; height: 24px; border-radius: 50%; background: var(--krim); border: 5px solid var(--syal); }
+#rel .bendera { left: 100%; margin: -9px 0 0 7px; width: 28px; height: 34px; }
+#hud .angka { color: var(--krim); -webkit-text-stroke: 8px var(--hutan); paint-order: stroke fill; }
+.isi { display: flex; width: fit-content; align-items: center; gap: 7px; font-size: 34px; margin-top: 11px; }
+.isi .koin { width: 32px; height: 32px; }
+.tombol { margin-left: auto; display: flex; gap: 10px; }
+.tombol button { pointer-events: auto; width: 48px; height: 48px; border-radius: 16px; background: var(--hutan); display: grid; place-items: center; }
+.tombol svg { width: 24px; height: 24px; }
+body.bisu #suara .bunyi, body:not(.bisu) #suara .senyap { display: none; }
+
+#bahaya { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: radial-gradient(ellipse 95% 80% at 50% 38%, transparent 60%, #d92a24c0); }
+.awas #bahaya { opacity: 1; animation: denyut .7s ease-in-out infinite alternate; }
+@keyframes denyut { to { opacity: .55; } }
+#seru { position: absolute; left: 0; top: 0; background: #fff; color: #1c2320; font-weight: 900; font-size: 17px; line-height: 1.2; padding: 8px 14px; border-radius: 16px; white-space: pre; text-align: center; pointer-events: none; }
+#seru::after { content: ""; position: absolute; left: calc(50% + var(--ekor, 0px)); top: 100%; margin-left: -8px; border: 8px solid transparent; border-top: 10px solid #fff; border-bottom: 0; }
+#petunjuk { position: absolute; left: 16px; right: 16px; top: 17%; display: grid; justify-items: center; pointer-events: none; }
+#petunjuk div { background: var(--hutan); border-radius: 20px; padding: 12px 20px; font-size: 20px; font-weight: 900; line-height: 1.25; text-align: center; display: grid; gap: 6px; justify-items: center; text-wrap: balance; }
+#petunjuk svg { width: 40px; height: 40px; color: var(--lime); }
+#petunjuk.gawat div { background: var(--syal); }
+#petunjuk.gawat svg { display: none; }
+
+.capai { height: 14px; border-radius: 7px; background: var(--hutan3); overflow: hidden; margin-bottom: 6px; }
+.capai i { display: block; height: 100%; width: 0; border-radius: 7px; background: var(--lime); }
+.dapat { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 17px; }
+.besar { gap: 8px; margin-top: -4px; }
+.besar svg { width: 62px; height: 62px; }
+.besar svg:nth-child(2) { width: 76px; height: 76px; margin-top: -8px; }
+.besar .ada { animation: muncul .4s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+.besar .ada:nth-child(2) { animation-delay: .22s; }
+.besar .ada:nth-child(3) { animation-delay: .44s; }
+@keyframes muncul { from { transform: scale(0) rotate(-60deg); } }
+.syarat { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; text-align: left; }
+.syarat li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 9px; align-items: center; line-height: 1.25; }
+.syarat svg { width: 20px; height: 20px; fill: var(--hutan3); stroke: none; }
+.syarat .ada svg { fill: var(--emas); }
+.syarat b { font-weight: 900; }
+
+@media (min-aspect-ratio: 1/1) {
+  .layar { right: auto; width: min(46%, 440px); background: var(--hutan); border-radius: 0 28px 28px 0; justify-content: safe center; pointer-events: auto; overflow-y: auto; animation: masuk .34s cubic-bezier(.2, .9, .3, 1); }
+  @keyframes masuk { from { transform: translateX(-60%); } }
+  .panel { margin: 0; background: none; animation: none; padding: 16px 28px 24px; }
+  #hud.diam .maju { visibility: hidden; }
+  h1 { font-size: clamp(38px, 7vw, 76px); padding: 0 16px; -webkit-text-stroke: 0; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 460px) {
+  .layar { width: min(52%, 440px); }
+  .panel { gap: 9px; padding: 8px 16px 14px; }
+  h1 { font-size: clamp(30px, 5.4vw, 46px); }
+  h2 { font-size: 23px; }
+  p, .syarat, .info, .dapat { font-size: 14px; line-height: 1.3; }
+  .utama { min-height: 48px; font-size: 22px; }
+  .nama { font-size: 25px; }
+  .tokoh button { height: 46px; }
+  .stage button { font-size: 14px; padding: 5px 2px 6px; }
+  .stage .angka { width: 27px; height: 27px; font-size: 16px; }
+  .syarat { gap: 3px; }
+  .besar svg { width: 42px; height: 42px; }
+  .besar svg:nth-child(2) { width: 52px; height: 52px; margin-top: -5px; }
+  #petunjuk { top: 66px; }
+  #petunjuk div { grid-auto-flow: column; align-items: center; gap: 12px; max-width: calc(100% - 224px); padding: 8px 16px; font-size: 17px; }
+  #petunjuk svg { width: 28px; height: 28px; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) { h1 { font-size: 52px; padding-top: 12px; } .panel { gap: 10px; padding: 14px 16px 18px; } .besar svg { width: 48px; height: 48px; } .besar svg:nth-child(2) { width: 60px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .layar, .panel, .besar .ada, .awas #bahaya { animation: none; } canvas { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-koin" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="#ffd23e" stroke="#0f3d2e" stroke-width="2.500"/><circle cx="14" cy="14" r="7.500" fill="#ffe88a" stroke="#c97a0e" stroke-width="2"/><path d="m14 10.500 3.500 3.500-3.500 3.500-3.500-3.500Z" fill="#c97a0e" stroke="none"/></symbol>
+  <symbol id="g-bintang" viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.600 7.100.9-5.200 5 1.300 7.200L12 18l-6.300 3.500L7 14.300l-5.200-5 7.100-.9Z"/></symbol>
+</svg>
+<canvas id="kanvas" aria-label="Tokoh berlari dikejar Pak Tani"></canvas>
+<div id="bahaya"></div>
+<div id="seru" aria-hidden="true" hidden></div>
+
+<div id="hud" hidden>
+  <div class="maju">
+    <div id="rel" role="progressbar" aria-label="Jarak ke garis finis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <i></i>
+      <svg class="bendera" viewBox="0 0 28 34" aria-hidden="true"><path d="M5 32V3" stroke="#0f3d2e" stroke-width="7"/><path d="M5 32V3" stroke="#fffbe8" stroke-width="3"/><path d="M5 4h19v14H5Z" fill="#fff" stroke="#0f3d2e" stroke-width="2.500"/><path d="M5 4h6.300v7H5ZM17.700 4H24v7h-6.300ZM11.300 11h6.400v7h-6.400Z" fill="#0f3d2e" stroke="none"/></svg>
+      <svg id="tandaTani" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="21" r="8.500" fill="#b8744a" stroke="#0f3d2e" stroke-width="2.500"/><path d="M11.500 24.500c2-1.800 3.800-1.800 5.500 0 1.700-1.800 3.500-1.800 5.500 0" stroke="#2b211c" stroke-width="2.500"/><path d="M17 3 32 17H2Z" fill="#f0cd78" stroke="#0f3d2e" stroke-width="2.500"/></svg>
+      <b></b>
+    </div>
+    <div class="isi angka"><svg class="koin" aria-hidden="true"><use href="#g-koin"/></svg><span id="koin" aria-label="Koin">0</span></div>
+  </div>
+  <div class="tombol">
+    <button id="suara" type="button" aria-label="Matikan suara">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500Z" fill="currentColor"/><path class="bunyi" d="M16 9c1.500 1.800 1.500 4.200 0 6M19 6c3.200 3.500 3.200 8.500 0 12"/><path class="senyap" d="m16.500 9.500 5 5m0-5-5 5"/></svg>
+    </button>
+    <button id="jedakan" type="button" aria-label="Jeda">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="petunjuk" role="status" hidden><div><svg viewBox="0 0 40 40" aria-hidden="true"><path id="panah" d=""/></svg><span id="arahan"></span></div></div>
+
+<section id="judul" class="layar">
+  <h1>Kancil Lari</h1>
+  <div class="panel">
+    <p id="kabar">Lari sampai garis finis sebelum Pak Tani menangkapmu.</p>
+    <div class="tokoh" role="group" aria-label="Pilih karakter">
+      <button id="tokohMundur" type="button" aria-label="Karakter sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <div class="nama angka" aria-live="polite"><svg id="gembok" viewBox="0 0 24 24" aria-label="Terkunci" role="img" hidden><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4.500" y="11" width="15" height="10" rx="2.500" fill="currentColor"/></svg><span id="namaTokoh"></span></div>
+      <button id="tokohMaju" type="button" aria-label="Karakter berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="info" aria-live="polite"><svg class="koin" aria-hidden="true"><use href="#g-koin"/></svg><span id="infoTokoh"></span></div>
+    </div>
+    <div id="daftarStage" class="stage" role="group" aria-label="Pilih stage"></div>
+    <button id="mulai" class="utama" type="button" disabled>Memuat game…</button>
+  </div>
+</section>
+
+<section id="jeda" class="layar" aria-labelledby="jedaJudul" hidden>
+  <div class="panel">
+    <h2 id="jedaJudul">Istirahat dulu</h2>
+    <p>Posisi dan koinmu aman. Lanjutkan kapan saja.</p>
+    <button id="lanjut" class="utama" type="button">Lanjut lari</button>
+    <div class="dua"><button id="ulang" class="kedua" type="button">Ulangi stage</button><button class="kedua menu" type="button">Ke menu</button></div>
+  </div>
+</section>
+
+<section id="kalah" class="layar" aria-labelledby="kalahJudul" hidden>
+  <div class="panel">
+    <div><h2 id="kalahJudul">Tertangkap Pak Tani</h2><p id="saran"></p></div>
+    <div><div class="capai"><i id="isiCapai"></i></div><p id="capaian"></p></div>
+    <p class="dapat"><svg class="koin" aria-hidden="true"><use href="#g-koin"/></svg><span id="dapatKalah"></span></p>
+    <button id="lagi" class="utama" type="button">Coba lagi</button>
+    <button class="kedua menu" type="button">Ke menu</button>
+  </div>
+</section>
+
+<section id="menang" class="layar" aria-labelledby="menangJudul" hidden>
+  <div class="panel">
+    <div id="bintangBesar" class="bintang besar" role="img"></div>
+    <h2 id="menangJudul"></h2>
+    <ul id="syarat" class="syarat"></ul>
+    <button id="berikut" class="utama" type="button"></button>
+    <div class="dua"><button id="ulangMenang" class="kedua" type="button">Ulangi stage</button><button class="kedua menu" type="button">Ke menu</button></div>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "kancil-lari",
+  "version": "1.0.0",
+  "description": "Kancil Lari: game lari tiga jalur untuk browser HP",
+  "scripts": {
+    "models": "blender -b --factory-startup -P blender/models.py -- .",
+    "test": "node tools/test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "puppeteer-core": "^25.19.0"
+  },
+  "type": "module",
+  "private": true
+}
