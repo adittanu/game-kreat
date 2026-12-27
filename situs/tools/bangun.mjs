@@ -1,7 +1,7 @@
 // Menyusun seluruh situs ke satu folder: node tools/bangun.mjs <folder tujuan, harus kosong atau belum ada>
-// Isinya halaman depan, Kancil Lari dari ../kancil-lari, Sultan Kaki Lima dari ../sultan-kaki-lima, Tongkrongan Gaib dari ../tongkrongan-gaib, serta pustaka dan huruf yang dipakai bersama.
-import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createHash } from 'node:crypto';
-const AKAR = path.resolve(import.meta.dirname, '..'), KANCIL = path.resolve(AKAR, '../kancil-lari'), SULTAN = path.resolve(AKAR, '../sultan-kaki-lima'), GAIB = path.resolve(AKAR, '../tongkrongan-gaib'), SITUS = 'https://game.kreat.id/', tuju = path.resolve(process.argv[2] || '');
+// Isinya halaman depan, Kancil Lari dari ../kancil-lari, Sultan Kaki Lima dari ../sultan-kaki-lima, Tongkrongan Gaib dari ../tongkrongan-gaib, Tertimpa Tangga dari ../tertimpa-tangga, Numpang Lewat dari ../numpang-lewat, Monster Kolong dari ../monster-kolong, serta pustaka dan huruf yang dipakai bersama.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createHash } from 'node:crypto'; import { GAME } from '../daftar-game.mjs'; import { susunDepan } from '../depan.mjs';
+const AKAR = path.resolve(import.meta.dirname, '..'), KANCIL = path.resolve(AKAR, '../kancil-lari'), SULTAN = path.resolve(AKAR, '../sultan-kaki-lima'), GAIB = path.resolve(AKAR, '../tongkrongan-gaib'), TANGGA = path.resolve(AKAR, '../tertimpa-tangga'), NUMPANG = path.resolve(AKAR, '../numpang-lewat'), KOLONG = path.resolve(AKAR, '../monster-kolong'), SITUS = 'https://game.kreat.id/', tuju = path.resolve(process.argv[2] || '');
 if (!process.argv[2] || (fs.existsSync(tuju) && fs.readdirSync(tuju).length)) { console.error('Sebutkan folder tujuan yang masih kosong.'); process.exit(1); }
 const baca = (...p) => fs.readFileSync(path.join(...p), 'utf8'), tulis = (nama, isi) => { const f = path.join(tuju, nama); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, isi); }, salin = (dari, nama) => tulis(nama, fs.readFileSync(dari));
 // Penggantian yang tidak menemukan sasarannya berarti gamenya sudah berubah; lebih baik berhenti daripada memasang halaman rusak.
@@ -9,12 +9,15 @@ const ganti = (teks, cari, jadi) => { const n = teks.split(cari).length - 1; if 
 const kartuNama = (judul, isi, jalur, gambar) => `<meta property="og:type" content="website">\n<meta property="og:site_name" content="game.kreat.id">\n<meta property="og:title" content="${judul}">\n<meta property="og:description" content="${isi}">\n<meta property="og:url" content="${SITUS}${jalur}">\n<meta property="og:image" content="${SITUS}gambar/${gambar}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">`;
 const ikon = (naik) => `<link rel="icon" href="${naik}ikon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="${naik}ikon-180.png">`;
 
-for (const [folder, saring] of [['gambar', /\.(webp|jpg|png)$/], ['huruf', /\.(woff2|txt)$/]]) for (const n of fs.readdirSync(path.join(AKAR, folder))) if (saring.test(n)) salin(path.join(AKAR, folder, n), `${folder}/${n}`);
+// Game yang belum diizinkan muncul di halaman depan (tampil: false di daftar-game.mjs) tetap dipasang, tapi tidak dicatat mesin pencari dan gambar panelnya tidak ikut.
+const game = (id) => GAME.find((g) => g.id === id), sembunyi = (id) => (game(id).tampil ? '' : '\n<meta name="robots" content="noindex">'), panelSembunyi = (n) => GAME.some((g) => !g.tampil && n.startsWith(`${g.id}-`));
+
+for (const [folder, saring] of [['gambar', /\.(webp|jpg|png)$/], ['huruf', /\.(woff2|txt)$/]]) for (const n of fs.readdirSync(path.join(AKAR, folder))) if (saring.test(n) && !panelSembunyi(n)) salin(path.join(AKAR, folder, n), `${folder}/${n}`);
 fs.cpSync(path.join(AKAR, 'pustaka'), path.join(tuju, 'pustaka'), { recursive: true }); for (const n of ['404.html', 'ikon.svg', 'ikon-180.png']) salin(path.join(AKAR, n), n);
 // Alamat gambar dan huruf diberi sidik isi, jadi boleh disimpan lama di HP dan tetap berganti kalau isinya berubah.
 const bersidik = (teks, naik = '') => teks.replace(/(["(])((?:\.\.\/)?(?:gambar|huruf)\/[\w-]+\.\w+)(?=[")])/g, (_, a, f) => `${a}${f}?v=${createHash('sha256').update(fs.readFileSync(path.join(tuju, f.replace('../', '')))).digest('hex').slice(0, 8)}`);
 
-let depan = baca(AKAR, 'index.html'); depan = ganti(depan, '<meta name="theme-color" content="#3d9ce1">', `<meta name="theme-color" content="#3d9ce1">\n${ikon('')}\n${kartuNama('Mau main apa?', 'Pilih game, lalu langsung main di browser HP.', '', 'bagikan-depan.jpg')}`); tulis('index.html', bersidik(depan));
+let depan = susunDepan(); const warnaDepan = depan.match(/<meta name="theme-color"[^>]*>/)[0]; depan = ganti(depan, warnaDepan, `${warnaDepan}\n${ikon('')}\n${kartuNama('Mau main apa?', 'Pilih game, lalu langsung main di browser HP.', '', 'bagikan-depan.jpg')}`); tulis('index.html', bersidik(depan));
 
 let k = baca(KANCIL, 'index.html');
 k = k.replace(/<meta name="claude:search"[^>]*>/, `<meta name="description" content="Kabur dari Pak Tani sampai garis finis sambil mengumpulkan koin. Langsung main di browser HP.">\n${ikon('../')}\n${kartuNama('Kancil Lari', 'Kabur dari Pak Tani sampai garis finis. Langsung main di browser HP.', 'kancil-lari/', 'bagikan-kancil.jpg')}`);
@@ -42,6 +45,30 @@ sl = ganti(sl, '\n<style>', `\n${['../pustaka/three-0.187.0/three.core.js', '../
 if (/situs\/|https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(sl)) throw new Error('Sultan Kaki Lima masih memakai alamat luar.');
 tulis('sultan-kaki-lima/index.html', bersidik(sl)); for (const n of modulSultan) salin(path.join(SULTAN, 'src', n), `sultan-kaki-lima/src/${n}`);
 
+// Tertimpa Tangga.
+// Sidik aturannya ikut ditulis, supaya halaman yang dibuka sebelum pembaruan tahu kapan harus dimuat ulang.
+const { versi: versiTangga } = await import(path.join(TANGGA, 'server/versi.mjs'));
+let tt = baca(TANGGA, 'index.html').replaceAll('../situs/pustaka/', '../pustaka/').replaceAll('../situs/huruf/', '../huruf/'); const modulTangga = fs.readdirSync(path.join(TANGGA, 'src')).filter((n) => n.endsWith('.js'));
+tt = ganti(tt, '<meta name="theme-color" content="#2e9ce8">', `<meta name="theme-color" content="#2e9ce8">${sembunyi('tangga')}\n<meta name="versi" content="${versiTangga}">\n${ikon('../')}\n${kartuNama('Tertimpa Tangga', 'Ular tangga di kampung lereng, lengkap dengan lomba 17-an. Langsung main di browser HP.', 'tertimpa-tangga/', 'bagikan-tangga.jpg')}`);
+tt = ganti(tt, '\n<style>', `\n${['../pustaka/three-0.187.0/three.core.js', '../pustaka/three-0.187.0/three.module.js', ...modulTangga.map((n) => `src/${n}`)].map((n) => `<link rel="modulepreload" href="${n}">`).join('\n')}\n<style>`);
+if (/situs\/|https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(tt)) throw new Error('Tertimpa Tangga masih memakai alamat luar.');
+tulis('tertimpa-tangga/index.html', bersidik(tt)); for (const n of modulTangga) salin(path.join(TANGGA, 'src', n), `tertimpa-tangga/src/${n}`);
+
+// Numpang Lewat. Pratinjau tautannya baru ikut kalau gamenya sudah muncul di halaman depan.
+let nl = baca(NUMPANG, 'index.html').replaceAll('../situs/pustaka/', '../pustaka/').replaceAll('../situs/huruf/', '../huruf/'); const modulNumpang = fs.readdirSync(path.join(NUMPANG, 'src')).filter((n) => n.endsWith('.js'));
+nl = ganti(nl, '<meta name="theme-color" content="#05080b">', `<meta name="theme-color" content="#05080b">${sembunyi('numpang')}\n${ikon('../')}${game('numpang').tampil ? `\n${kartuNama('Numpang Lewat', 'Kabur dari hantu kampung sebelum ayam berkokok tiga kali. Langsung main di browser HP.', 'numpang-lewat/', 'bagikan-numpang.jpg')}` : ''}`);
+nl = ganti(nl, '\n<style>', `\n${['../pustaka/three-0.187.0/three.core.js', '../pustaka/three-0.187.0/three.module.js', ...modulNumpang.map((n) => `src/${n}`)].map((n) => `<link rel="modulepreload" href="${n}">`).join('\n')}\n<style>`);
+if (/situs\/|https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(nl)) throw new Error('Numpang Lewat masih memakai alamat luar.');
+tulis('numpang-lewat/index.html', bersidik(nl)); for (const n of modulNumpang) salin(path.join(NUMPANG, 'src', n), `numpang-lewat/src/${n}`);
+
+// Monster Kolong masih prototipe: alamatnya tidak dicatat mesin pencari dan gamenya belum punya isian di daftar-game.mjs.
+// Pengenal bendanya baru diunduh setelah pemain memilih memakai kamera, jadi tidak ikut diminta di awal. Jalur pustakanya ada juga di dalam modul.
+const jalurKolong = (t) => t.replaceAll('../situs/pustaka/', '../pustaka/').replaceAll('../situs/huruf/', '../huruf/'), modulKolong = fs.readdirSync(path.join(KOLONG, 'src')).filter((n) => n.endsWith('.js'));
+let mk = jalurKolong(baca(KOLONG, 'index.html')); mk = ganti(mk, '<meta name="theme-color" content="#1b1626">', `<meta name="theme-color" content="#1b1626">\n<meta name="robots" content="noindex">\n${ikon('../')}`);
+mk = ganti(mk, '\n<style>', `\n${['../pustaka/three-0.187.0/three.core.js', '../pustaka/three-0.187.0/three.module.js', ...modulKolong.filter((n) => n !== 'pengenal.js').map((n) => `src/${n}`)].map((n) => `<link rel="modulepreload" href="${n}">`).join('\n')}\n<style>`);
+const isiKolong = modulKolong.map((n) => [n, jalurKolong(baca(KOLONG, 'src', n))]); if ([mk, ...isiKolong.map(([, t]) => t)].some((t) => /situs\/|https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(t))) throw new Error('Monster Kolong masih memakai alamat luar.');
+tulis('monster-kolong/index.html', bersidik(mk)); for (const [n, t] of isiKolong) tulis(`monster-kolong/src/${n}`, t);
+
 // Versi terkompres dibuat sekali di sini, jadi nginx tidak perlu mengompres ulang untuk tiap pengunjung.
-let total = 0, padat = 0; const jelajah = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) jelajah(f); else { const isi = fs.readFileSync(f); total += isi.length; if (/\.(html|js|svg|txt)$/.test(f)) { const z = zlib.gzipSync(isi, { level: 9 }); fs.writeFileSync(f + '.gz', z); padat += z.length; } else padat += isi.length; } } }; jelajah(tuju);
+let total = 0, padat = 0; const jelajah = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) jelajah(f); else { const isi = fs.readFileSync(f); total += isi.length; if (/\.(html|js|svg|txt|wasm|tflite)$/.test(f)) { const z = zlib.gzipSync(isi, { level: 9 }); fs.writeFileSync(f + '.gz', z); padat += z.length; } else padat += isi.length; } } }; jelajah(tuju);
 console.log(`Selesai di ${tuju}: ${Math.round(total / 1024)} KB, dikirim ${Math.round(padat / 1024)} KB`);

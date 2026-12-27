@@ -5,3 +5,5 @@ freckle.woff2: Freckle Face, https://fonts.google.com/specimen/Freckle+Face
 shrikhand.woff2: Shrikhand, https://fonts.google.com/specimen/Shrikhand
 nunito.woff2: Nunito, https://github.com/googlefonts/nunito
 grandstander.woff2: Grandstander, https://github.com/Etcetera-Type-Co/Grandstander
+bahiana.woff2: Bahiana, https://fonts.google.com/specimen/Bahiana
+dela.woff2: Dela Gothic One, https://fonts.google.com/specimen/Dela+Gothic+One

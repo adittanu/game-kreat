@@ -1,0 +1,60 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Potret panel halaman depan</title>
+<style>@font-face{font-family:Shrikhand;src:url(/situs/huruf/shrikhand.woff2)}@font-face{font-family:Jakarta;src:url(/situs/huruf/jakarta.woff2);font-weight:500 800}@font-face{font-family:"Freckle Face";src:url(/situs/huruf/freckle.woff2)}@font-face{font-family:Lilita;src:url(/situs/huruf/lilita.woff2)}@font-face{font-family:Bahiana;src:url(/situs/huruf/bahiana.woff2)}body{margin:0;background:#456}</style>
+<script type="importmap">{"imports":{"three":"/situs/pustaka/three-0.187.0/three.module.js"}}</script>
+<script type="module">
+// Tiap game dipotret berlapis dan lapisannya saling pas: latar (dunianya, melebar ke kiri untuk tempat judul), lalu tokohnya (tembus pandang, tepat satu kotak adegan) dari yang paling belakang.
+// Ukuran bakunya ada di bingkai.mjs, dan dipakai juga waktu menyusun halamannya. Game baru cukup menambah satu fungsi di ADEGAN.
+import * as THREE from 'three'; import { BINGKAI } from '/situs/bingkai.mjs';
+const { sin, cos, PI, tan } = Math, KOTAK = 600, TOKOH = 860;
+await Promise.all(['40px Shrikhand', '800 40px Jakarta', '40px "Freckle Face"', '40px Lilita', '40px Bahiana'].map((h) => document.fonts.load(h)));
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.shadowMap.enabled = true; r.setPixelRatio(1); document.body.append(r.domElement);
+const langit = (henti) => { const k = document.createElement('canvas'); k.width = 4; k.height = 512; const c = k.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 512); for (const [a, w] of henti) g.addColorStop(a, w); c.fillStyle = g; c.fillRect(0, 0, 4, 512); const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const kamera = (fov, dari, ke) => { const c = new THREE.PerspectiveCamera(fov, 1, 0.1, 90); c.position.set(...dari); c.lookAt(...ke); return c; };
+
+const ADEGAN = {
+  async sultan(S) {
+    const { buatAlas, buatLapak, buatLatar, pasangCahaya, rakitan } = await import('/sultan-kaki-lima/src/pasar.js'), { PEMAIN } = await import('/sultan-kaki-lima/src/tokoh.js'), { PAPAN } = await import('/sultan-kaki-lima/src/papan.js');
+    const cahaya = pasangCahaya(S), latar = buatLatar(), alas = buatAlas(); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.14; S.add(latar.grup, alas.jaring); latar.hidup(1.2); cahaya.langit.intensity = 2.4; cahaya.langit.color.set('#ffe0ec'); cahaya.matahari.intensity = 2.7; cahaya.matahari.color.set('#ffd9a8'); S.fog = new THREE.Fog('#c9607a', 13, 34);
+    PAPAN.forEach((p, n) => { if (p.jenis === 'lapak') S.add(buatLapak(n, n === 2 ? 0 : 1 + (n % 3), PEMAIN[(n * 7) % 4].warna)); alas.tulis(n); });
+    const tokoh = [[0, 0, 5.4, 1.12, 0.1], [1, -1.02, 5.15, 0.9, 0.25], [2, 0.98, 5.1, 0.9, -0.25], [3, -0.55, 4.3, 0.9, 0.15]].map(([t, x, z, s, ry]) => { const o = rakitan(PEMAIN[t].buat); o.position.set(x, 0, z); o.scale.setScalar(s); o.rotation.y = ry; S.add(o); return o; });
+    return { lapis: { tokoh }, kam: kamera(21.1, [0, 1.75, 12.5], [0, 1.02, 5.4]), langit: langit([[0, '#6b2f86'], [0.12, '#6b2f86'], [0.28, '#c2477f'], [0.42, '#ff8a5c'], [0.52, '#ffc56b']]) };
+  },
+  async gaib(S) {
+    const { buatKunti, buatPoci, buatWowo } = await import('/tongkrongan-gaib/src/hantu.js'), { buatCahaya, buatRonda, buatTumpukan } = await import('/tongkrongan-gaib/src/panggung.js'), { muatPotret } = await import('/tongkrongan-gaib/src/kartu.js'); await muatPotret(); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25;
+    const ronda = buatRonda(), tumpukan = buatTumpukan(); S.add(buatCahaya(), ronda, tumpukan); [['merah', 3, 0.5], ['kuning', 5, -0.45], ['hijau', 2, 0.2], ['biru', 7, -0.1]].forEach(([warna, angka, sudut]) => tumpukan.userData.taruh({ jenis: 'angka', warna, angka }, sudut)); tumpukan.userData.warna('biru');
+    const kunti = buatKunti({ kartu: 4 }), poci = buatPoci({ kartu: 6 }), wowo = buatWowo({ kartu: 5 }); kunti.scale.setScalar(0.84); kunti.position.set(-1.1, 0.12, -0.7); kunti.rotation.y = 0.36; poci.scale.setScalar(0.86); poci.position.set(1.1, 0, -0.7); poci.rotation.y = -0.36; wowo.scale.setScalar(1.12); wowo.position.set(0, 0.02, -1.95); S.add(kunti, poci, wowo);
+    // Atap, tiang, tikar, dan lampu pos rondanya disembunyikan, supaya bulannya kelihatan. Langit dan pohonnya diperpanjang ke kiri.
+    const bagian = [...ronda.children], meja = bagian.slice(-2), jauh = bagian.filter((o) => (o.isMesh && o.position.z < -2.5) || o.isPoints), halaman = bagian.find((o) => o.isMesh && o.geometry.parameters?.width === 26 && o.geometry.parameters.height === 12);
+    for (const o of bagian) o.visible = meja.includes(o) || jauh.includes(o) || o === halaman; const kiri = jauh[0].clone(); kiri.material = kiri.material.clone(); kiri.material.side = THREE.DoubleSide; kiri.scale.x = -1; kiri.position.x = -29.1; for (const o of [jauh[0], kiri]) { o.scale.multiplyScalar(1.12); o.position.y += 0.9; } S.add(kiri); const tanah = halaman.clone(); tanah.position.x -= 25.9; S.add(tanah);
+    for (const [o, x] of [[jauh[2], -11.4], [jauh[1], -14.2], [jauh[4], -8.7]]) { const p = o.clone(); p.position.x = x; S.add(p); }
+    return { lapis: { wowo: [wowo], kunti: [kunti], poci: [poci], meja: [tumpukan, ...meja] }, kam: kamera(41, [0, 1.95, 4.7], [0, 1.18, -0.8]) };
+  },
+  async tangga(S) {
+    const { pasangCahaya } = await import('/tertimpa-tangga/src/adegan.js'), P = await import('/tertimpa-tangga/src/kampung.js'), G = await import('/tertimpa-tangga/src/tokoh.js'), { boneka, rakit } = await import('/tertimpa-tangga/src/boneka.js'), { V } = await import('/tertimpa-tangga/src/bentuk.js');
+    pasangCahaya(S, V(0, 1.4, -1), 7.7, 4096); S.add(P.buatTanah(), P.buatKotak([8, 11, 16, 21, 27])); for (const [n, t] of [[7, 2], [12, 2], [19, 2], [24, 3]]) S.add(P.buatTangga(n, t));
+    // Barisan bocah berkepala ular kardus mengejar dua warga yang lari ke arah kita.
+    const z = P.JALAN.z, y = P.JALAN.y, bocah = (fn, x, dz, ry, k) => { const o = rakit(fn); o.position.set(x, y, z + dz); o.rotation.y = ry; o.scale.setScalar(k); S.add(o); return o; };
+    const orang = (k, x, dz, ry, pose, muka, skala = 0.42) => { const b = boneka(k); b.skala = skala; b.pose(pose); b.muka(muka); for (let i = 0; i < 40; i++) b.maju(0.04); b.hadap(ry, true); b.akar.position.set(x, y, z + dz); S.add(b.akar); return b.akar; };
+    const ular = [bocah((m) => G.bocah(m, 1, { langkah: -0.5, kepala: [-0.1, 0, 0.08] }), 0.5, -0.7, -0.35, 0.46), bocah((m) => G.kepalaUlar(m, { langkah: 0.5, kepala: [-0.1, 0, 0] }), 0.03, -0.2, 0.06, 0.6)];
+    return { lapis: { ular, warga: [orang('galon', -0.62, 0.4, 0.12, 'senang', 'senang'), orang('bocil', 0.64, 0.42, -0.12, 'senang', 'senang')] }, kam: kamera(20, [0, 1.15, 7.2], [0, 0.52, z]), langit: langit([[0, '#2e9ce8'], [0.45, '#8fd0f5'], [0.6, '#d9f1fb']]) };
+  },
+  async numpang(S) {
+    const { pinggirJalan } = await import('/numpang-lewat/src/kampung.js'), { HANTU3D, orang } = await import('/numpang-lewat/src/tokoh.js'), { GELAP } = await import('/numpang-lewat/src/bentuk.js'); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.3; GELAP.uDekat.value = 7; GELAP.uJauh.value = 17; GELAP.uSisa.value = 0.1; S.add(pinggirJalan()); S.fog = new THREE.Fog('#0b1a22', 6, 17);
+    S.add(new THREE.HemisphereLight('#7fa6c8', '#1c2420', 1.1)); const bulan = new THREE.DirectionalLight('#9cc4ee', 1.5); bulan.position.set(4, 7, -5); S.add(bulan); const api = new THREE.PointLight('#ffae52', 26, 8, 1.3); api.position.set(-1.5, 0.75, 1.7); S.add(api); const muka = new THREE.PointLight('#9fd0ff', 1.5, 4, 1.2); muka.position.set(1.3, 1.5, 0.9); S.add(muka);
+    const D = { vx: 0, vz: 0 }, H = { laju: 0, tinggi: 0, mode: 'ancang', hop: 0, tm: 1 }, a = orang('rara'), b = orang('ferdi'), k = HANTU3D.kunti(); for (let i = 0; i < 60; i++) { a.maju(1 / 60, { ...D, lari: true, vx: 3.4 }, i / 60); b.maju(1 / 60, D, 1.4 + i / 60); k.maju(1 / 60, H, i / 60 + 1); }
+    // Kepala kuntilanaknya menunduk dan miring, supaya matanya kelihatan.
+    k.pudar(1); k.bahan.emissiveIntensity = 0.1; k.akar.traverse((o) => { if (o.material) o.material.transparent = false; if (o.position.y === 0.66) o.rotation.set(0.16, -0.1, 0.24); }); b.akar.position.set(-0.52, 0, 0.75); b.akar.rotation.y = -0.35; a.akar.position.set(0.14, 0, 1.05); a.akar.rotation.y = -0.2; k.akar.position.set(0.5, 0.22, -0.25); k.akar.rotation.y = -0.12; k.akar.scale.setScalar(1.18); S.add(a.akar, b.akar, k.akar);
+    return { lapis: { hantu: [k.akar], penumpang: [b.akar, a.akar] }, kam: kamera(24, [0, 1.3, 6.4], [0, 1.16, 0]), langit: langit([[0, '#05080b'], [0.35, '#0a1a24'], [0.6, '#17323d']]) };
+  },
+};
+const nama = new URLSearchParams(location.search).get('game'), S = new THREE.Scene(), A = await ADEGAN[nama](S);
+window.potret = (mutuLatar = 0.8, mutuTokoh = 0.86) => {
+  const h = {}, [x, y, w, t] = BINGKAI, c = A.kam, bagian = []; S.traverse((o) => { if (o.isMesh || o.isPoints || o.isLine) bagian.push(o); });
+  // Latarnya tetap menerima bayangan tokohnya, jadi tokohnya tidak tampak melayang waktu ditumpuk.
+  const asli = new Map(), buta = (b) => { const n = b.clone(); n.colorWrite = n.depthWrite = false; return n; }; for (const o of Object.values(A.lapis).flat()) o.traverse((m) => { if (m.material) { asli.set(m, m.material); m.material = Array.isArray(m.material) ? m.material.map(buta) : buta(m.material); } });
+  S.background = A.langit || null; c.setViewOffset(KOTAK, KOTAK, x * KOTAK, y * KOTAK, w * KOTAK, t * KOTAK); r.setClearColor(0, 0); r.setSize(w * KOTAK, t * KOTAK, false); r.render(S, c); h.latar = r.domElement.toDataURL('image/webp', mutuLatar);
+  for (const [m, b] of asli) m.material = b; S.background = null; c.clearViewOffset(); r.setSize(TOKOH, TOKOH, false); const jejak = bagian.map((o) => o.layers.mask);
+  for (const [n, isi] of Object.entries(A.lapis)) { const ikut = new Set(); for (const o of isi) o.traverse((m) => ikut.add(m)); for (const o of bagian) o.layers.set(ikut.has(o) ? 0 : 5); r.render(S, c); h[n] = r.domElement.toDataURL('image/webp', mutuTokoh); }
+  bagian.forEach((o, i) => { o.layers.mask = jejak[i]; }); return h;
+}; window.siap = true;
+</script></html>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Potret Mbak Kunti untuk halaman 404</title>
+<script type="importmap">{"imports":{"three":"/situs/pustaka/three-0.187.0/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { buatKunti } from '/tongkrongan-gaib/src/hantu.js';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new THREE.Scene(), k = buatKunti({ kartu: 0 }), l = new THREE.PointLight('#ffd9b8', 5.5, 8, 1.4), d = new THREE.DirectionalLight('#8b9dff', 1.4), c = new THREE.PerspectiveCamera(24, 1, 0.1, 40);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.25; r.setPixelRatio(1); r.setClearColor(0, 0); r.setSize(900, 900, false); k.userData.ekspresi('melotot'); k.rotation.y = -0.22; l.position.set(-1.2, 1.6, 2.4); d.position.set(2.4, 4.5, -3); s.add(k, l, new THREE.HemisphereLight('#a59dff', '#5a2b52', 1.7), d); c.position.set(0, 1.78, 4); c.lookAt(0, 1.66, 0);
+window.potret = () => { r.render(s, c); return r.domElement.toDataURL('image/webp', 0.86); }; window.siap = true;
+</script>
