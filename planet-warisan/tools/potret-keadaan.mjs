@@ -1,0 +1,39 @@
+// Memotret keadaan yang jarang muncul: node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]
+// DAFTAR=ya hanya menampilkan namanya. DPR=2 untuk gambar yang lebih tajam.
+import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tmp/p-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
+// Tiap keadaan: [nama, siapkan(p, U, P)]. p = window.planet, U = ruang.js, P = peta.js. Mengembalikan berapa detik permainan yang diputar sebelum dipotret.
+export const KEADAAN = {
+  judul: () => { planet.A.sudutJudul = 0.05; }, 'judul-lain': () => { planet.A.sudutJudul = 2.6; },
+  mulai: () => { planet.masuk(); planet.k = 1; return 0.9; },
+  menarik: (U, P, taruh) => { taruh('sawah', -0.6, 2.2, 'sawah', -1.4, 0.4, 5); planet.M.x = 0.5; planet.M.y = 0.7; return 0.7; },
+  hujan: (U, P, taruh) => { taruh('sawah', -1.3, 1.3, 'sawah', 0.2, 0.4, 5.5); planet.M.tahan = planet.M.tekan = true; return 1.1; },
+  minum: (U, P, taruh) => { taruh('kolam', -1.5, -0.6, 'kolam', 0.1, 0.1, 2); return 0.7; },
+  danau: (U, P, taruh) => { taruh('danau', -1.2, 2.5, 'danau', 0, 1.2, 3); planet.s.kolam = 0; return 0.8; },
+  penuh: (U, P, taruh) => { taruh('kebun', -2.1, 0.3, 'kebun', -0.9, -0.8, 8); planet.M.x = -0.9; return 0.8; },
+  tanam: (U, P, taruh) => { taruh('sawah', -1.4, 1.5, 'sawah', -3.2, 0.9, 3, false); planet.M.tahan = planet.M.tekan = true; planet.M.x = 0.8; planet.M.y = 0.05; return 0.75; },
+  petik: (U, P, taruh) => { taruh('sawah', -2.1, -1.4, 'sawah', -3.2, 0.9, 3, false); planet.M.x = 0.9; return 0.8; },
+  marah: (U, P, taruh) => { taruh('sawah', 0.4, -2.3, 'sawah', 1.8, -3.0, 6); planet.M.tahan = planet.M.tekan = true; return 1.05; },
+  awas: (U, P, taruh) => { taruh('bukit', -0.4, 2.0, 'bukit', 0.9, 1.4, 6); return 0.5; },
+  malam: (U, P, taruh) => { taruh('ronda', -0.6, 1.9, 'ronda', 1.4, 1.2, 5); planet.s.t = 158; return 0.6; },
+  senja: (U, P, taruh) => { taruh('warung', -0.4, 1.9, 'warung', 0.9, 0.9, 5); planet.s.t = 122; return 0.5; },
+  angin: (U, P, taruh) => { taruh('sawah', 0, 3.3, 'sawah', 1, 2.0, 5); planet.s.hari = 2; planet.s.t = 215; Object.assign(planet.s.angin, { t: 2.2, arah: 0.4 }); return 0.6; },
+  layu: (U, P, taruh) => { taruh('sawah', 0.2, 3.0, 'sawah', -1.0, 1.6, 3); planet.s.hari = 3; planet.s.petak.forEach((p, i) => { p.umur = [3, 2, 1, 0][i % 4]; p.layu = i % 3 === 0; p.basah = i % 5 === 0 ? 1 : 0; }); return 0.5; },
+  gersang: (U, P, taruh) => { taruh('gersang', 0, 0, 'gersang', 0.9, 0.9, 3); planet.s.t = 100; return 0.5; }, pantai: (U, P, taruh) => { taruh('pantai', 0.2, 2.0, 'pantai', 1.4, 1.6, 3); planet.s.t = 140; return 0.5; }, gunung: (U, P, taruh) => { taruh('gunung', 0.8, 3.0, 'gunung', 0, 2.6, 3); return 0.5; },
+  tidur: (U, P, taruh) => { taruh('rumah', 0.7, 1.5, 'sawah', -2, 1, 3, false); planet.s.t = 130; planet.s.petak.forEach((p) => { if (p.umur < 0) p.umur = 0; p.basah = 1; }); planet.M.tahan = planet.M.tekan = true; return 0.5; },
+  pagi: (U, P, taruh) => { KEADAAN.tidur(U, P, taruh); return 1.6; },
+  jeda: (U, P, taruh) => { taruh('sawah', -1.3, 1.3, 'sawah', 0.2, 0.4, 5.5); planet.jedakan(); },
+  hasil: async (U, P, taruh) => { taruh('sawah', 0, 2.6, 'sawah', -3, 0.9, 3, false); Object.assign(planet.s, { hari: 5, lumbung: 16, t: 899.9 }); planet.s.catatan.jarak = 512; planet.s.catatan.kenaJemuran = 2; return 0.5; },
+};
+if (process.env.DAFTAR) { console.log(Object.keys(KEADAAN).join(' ')); process.exit(); }
+const srv = await sajikan(), { browser, page, errors } = await open({ width: +lebar, height: +tinggi, deviceScaleFactor: +(process.env.DPR || 1), hasTouch: true, isMobile: true }, `${srv.url}/planet-warisan/?benih=7&diam=1`); setTimeout(() => { console.log('Lewat batas waktu', errors.slice(0, 4)); browser.process()?.kill('SIGKILL'); process.exit(2); }, 110000).unref();
+try {
+  await page.waitForFunction(() => window.siap, { timeout: 60000 }); await page.evaluate(() => { document.getElementById('memuat')?.remove(); });
+  for (const [nama, fn] of Object.entries(KEADAAN).filter(([n]) => !saring || new RegExp(`^(${saring})$`).test(n))) {
+    const isi = await page.evaluate(async (teks, tidur) => {
+      const U = await import('./src/ruang.js'), P = await import('./src/peta.js'), KEADAAN = { tidur: eval(`(${tidur})`) }; window.KEADAAN = KEADAAN; document.querySelectorAll('.kata,#kabar p').forEach((e) => e.remove()); Object.assign(planet.M, { x: 0, y: 0, tekan: false, tahan: false, tali: false }); planet.otomatis = null;
+      const taruh = (h, x, z, h2, x2, z2, isi, giring = true) => { planet.mulaiBaru(); planet.k = 1; const s = planet.s, n = U.letak(P.HALAMAN[h], x, z); Object.assign(s.orang, { n, hadap: U.kali(U.rangka(n).bawah, -1), v: [0, 0, 0] }); s.kam = U.kali(U.rangka(n).bawah, -1); s.awan.n = U.letak(P.HALAMAN[h2], x2, z2); s.awan.isi = isi; s.awan.v = [0, 0, 0]; s.giring = giring; s.petak.forEach((p, i) => { if (i % 4 < 2 && i > 3) p.basah = 1; }); s.t = 40; planet.s = s; };
+      const m0 = planet.M, simpan = { ...m0 }; const detik = (await eval(`(${teks})`)(U, P, taruh)) || 0; const tahanM = { ...planet.M }; planet.otomatis = () => ({ ...tahanM, tekan: false }); if (tahanM.tekan) { planet.M.tekan = true; } const r = planet.A.renderer, asli = r.render; r.render = () => {}; const n = Math.round(detik * 60); let pertama = true; planet.otomatis = () => { const x = { ...tahanM, tekan: tahanM.tekan && pertama }; pertama = false; return x; }; for (let i = 0; i < n; i++) planet.tampil(1 / 60); r.render = asli; r.shadowMap.needsUpdate = true; planet.tampil(1 / 60); planet.tampil(1 / 60); void simpan; return [r.info.render.triangles, r.info.render.calls, planet.layar];
+    }, fn.toString(), KEADAAN.tidur.toString());
+    if (nama === 'hasil') await new Promise((ok) => setTimeout(ok, 2600)); else await new Promise((ok) => setTimeout(ok, 380)); await page.screenshot({ path: `${awalan}${nama}.png` }); console.log(nama, isi.join(' ')); if (nama === 'jeda' || nama === 'hasil') await page.evaluate(() => { [...document.querySelectorAll('#kotak button')].at(-1).click(); });
+  }
+} catch (e) { console.log(String(e.stack).slice(0, 500)); process.exitCode = 1; } if (errors.length) { console.log(errors.slice(0, 6).join('\n')); process.exitCode = 1; } await browser.close(); srv.tutup();

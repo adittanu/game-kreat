@@ -10,6 +10,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `kancil-lari/` | game lari, kabur dari Pak Tani sampai garis finis | tayang |
 | `tongkrongan-gaib/` | game kartu bareng hantu | versi lawan bot tayang, tiga meja dari lima |
 | `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang |
+| `planet-warisan/` | merawat planet kecil: giring awan hujan dan tanam padi | prototipe sedang dibuat, belum dipasang |
 
 ## Perintah
 
@@ -145,3 +146,57 @@ Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suar
 - Tes di browser: `node sultan-kaki-lima/tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih]`. Skrip ini memainkan satu permainan penuh, memotret tiap layar, dan mencocokkan uang di layar dengan aturan.
 - Gambar panel halaman depan: `node situs/tools/potret-sultan.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs sultan`.
 - Uji banyak permainan sekaligus: `node sultan-kaki-lima/tools/maraton.mjs`, sekitar 45 detik. Uji kenyaringan suara: `node sultan-kaki-lima/tools/tes-suara.mjs`.
+
+## Planet Warisan
+
+Yang diminta pemilik proyek: gabungan game planet kecil bergaya chibi dan Harvest Moon, dengan unsur Indonesia yang kuat. Gaya gambar dan aturannya disetujui pada 27 Desember 2026. Contoh yang disetujui ada di `planet-warisan/gambar/contoh-planet.jpg`.
+
+Prototipenya sedang dibuat sejak 27 Desember 2026 dan belum selesai. Belum ada izin untuk memasangnya di game.kreat.id. Tampilan sementaranya ada di `planet-warisan/gambar/prototipe.jpg`.
+
+Ceritanya, pemain mewarisi planet kecil yang gersang, lalu menghijaukannya sampai bisa mengadakan pesta panen.
+
+### Urutan pengerjaan yang disetujui
+
+1. Prototipe: berjalan keliling planet, menggiring awan hujan, dan menanam padi. Tujuannya mencari tahu apakah menggiring awan itu seru. Sedang dikerjakan.
+2. Versi pertama yang lengkap, disimpan lewat tautan pribadi.
+3. Teman bisa berkunjung.
+4. Naik bajaj ke planet kopi, garam, dan rempah.
+
+### Aturan prototipe
+
+- Lima hari, tiap hari paling lama tiga menit. Matahari mengelilingi planet, jadi selalu ada sisi siang dan sisi malam.
+- Awan diikat dengan tali, lalu ditarik sambil berjalan. Awan yang penuh lebih berat dan menetes sepanjang jalan.
+- Awannya minum sendiri di atas air. Kolam surut setelah satu kali isi penuh, sedangkan danau di balik gunung tidak pernah habis.
+- Padi yang cukup air tumbuh setiap pagi dan matang setelah empat hari. Yang kurang air hanya layu, tidak pernah mati.
+- Padi kuning dipetik dengan melewatinya. Menanam cukup dengan menahan tombol sambil berjalan.
+- Kalau jemuran tetangga kehujanan, pemiliknya melempar sandal ke awan dan sebagian airnya tumpah.
+- Tidur di depan rumah langsung membawa pemain ke pagi berikutnya.
+
+Yang dipilih Claude dan belum dikonfirmasi: semua angkanya, serta batas bintang di 10, 15, dan 19 padi.
+
+### Keadaannya
+
+- Sudah ada: aturan, planet 3D, kendali sentuh dan papan ketik, layar judul, jeda, tidur, hasil, suara, dan simpanan di HP.
+- Belum diperiksa: layar jeda dan hasil, layar miring, sentuhan jari, satu permainan penuh di browser, dan keras suaranya.
+- Belum pernah dicoba: HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan orang.
+
+### Batasan
+
+- Jangan memakai nama atau tokoh Harvest Moon.
+- `situs/tools/bangun.mjs` belum memuat game ini, jadi `pasang.sh` tidak ikut memasangnya.
+
+### Kode yang sudah ada
+
+- `src/angka.js`, `src/peta.js`, dan `src/ruang.js`: angka permainan, isi planet, dan hitungan di permukaan bola.
+- `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON.
+- `src/adegan.js`: gambar 3D dan kamera. Isinya dibantu `planet.js`, `langit.js`, `efek.js`, `benda.js`, `tokoh.js`, dan `bentuk.js`.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama.
+- `src/kata.js`, `src/rasa.js`, dan `src/suara.js`: kalimat, getar dan guncangan, serta suara yang dibuat dari kode.
+- `contoh/`: halaman pembuat gambar konsep, dengan salinan bentuknya sendiri.
+
+### Tes dan alat
+
+- Aturan: `node planet-warisan/tools/tes-aturan.mjs`, beberapa detik.
+- Setelah mengubah angka: `node planet-warisan/tools/timbang.mjs 4 [rapi|cukup|ceroboh|gugup|pemula]`, dengan orang tiruan dari `tools/pilot.js`.
+- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]`. `DAFTAR=ya` menampilkan namanya.
+- Suara: `node planet-warisan/tools/tes-suara.mjs`. Belum pernah dijalankan, dan penyetel kerasnya masih kosong.

@@ -1,0 +1,6 @@
+// Memotret halaman contoh: node planet-warisan/tools/foto.mjs <berkas hasil> [nomor layar, 0 untuk semua] [kerapatan]
+// Dengan nomor "model", yang dipotret tokohnya dari dekat.
+import { open, sajikan } from '../../situs/tools/alat.mjs'; const [hasil, hanya = 0, dpr = 2] = process.argv.slice(2), srv = await sajikan(), { browser, page, errors } = await open({ width: hanya === "model" ? 1200 : +hanya ? 458 : 1306, height: 960, deviceScaleFactor: +dpr }, `${srv.url}/planet-warisan/${hanya === "model" ? "tools/lihat-model.html" : `contoh/index.html?hanya=${hanya}`}`);
+setTimeout(() => { console.log('Lewat batas waktu', errors.slice(0, 5)); browser.process()?.kill('SIGKILL'); process.exit(2); }, 100000).unref();
+process.on('unhandledRejection', (e) => { console.log(e); process.exit(3); });
+try { await page.waitForFunction(() => window.siap, { timeout: 90000 }); await page.screenshot({ path: hasil, fullPage: true, ...(hasil.endsWith('.jpg') && { quality: 90 }) }); console.log(hasil, await page.title()); } catch (e) { console.log(String(e).slice(0, 300)); process.exitCode = 1; } finally { if (errors.length) { console.log(errors.slice(0, 6).join('\n')); process.exitCode = 1; } await browser.close(); srv.tutup(); }

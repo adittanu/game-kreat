@@ -1,0 +1,19 @@
+// Semua angka permainan. Setelah mengubahnya: node tools/tes-aturan.mjs, lalu node tools/timbang.mjs
+export const HARI = 180;          // detik satu hari
+export const JUMLAH_HARI = 5;     // panjang prototipe
+export const JALAN = { laju: 2.9, gesit: 14, badan: 0.24 };
+export const AWAN = {
+  muat: 8, tinggi: 2.75,          // muat dalam satuan air; tinggi dari tanah
+  tali: 1.7, melar: 1.0, kaku: 11, redam: 1.15, lembut: 0.8,   // tali: panjang sebelum kencang. lembut: tarikan pelan waktu talinya kendur
+  berat: 0.9, seret: 0.3,         // awan penuh seberat 1,9 kali awan kosong, dan melambatkan yang menariknya
+  raih: 2.3, hanyut: 0.16, badan: 0.75,
+  haus: 3.4, cium: 1.5, rem: 2.4, // awan haus tertarik ke air yang tercium dari jarak itu, dan lebih mudah diam waktu sedang hujan
+  minum: 2.2, curah: 1.0, jejak: 1.12,                        // air per detik, dan jari-jari hujannya
+  bocor: 6, tetes: 0.3, jejakTetes: 0.62,                     // di atas 6 airnya menetes waktu awannya bergerak
+};
+export const PADI = { matang: 4, siram: 1.2, petik: 0.56, tanam: 0.62, jedaTanam: 0.22 };
+export const KOLAM = { raih: 1.35, danau: 2.3, jatah: 8 };     // kolam kecil surut setelah 8 air, danau tidak pernah habis
+export const JEMURAN = { raih: 0.85, sabar: 0.32, kering: 40, marah: 9, buang: 2, terbang: 0.75 };
+export const ANGIN = { jeda: [16, 30], lama: 3.2, kuat: 1.5, mulai: 2 };
+export const TIDUR = { raih: 1.75, depan: 1.0, tahan: 0.7, mulai: 30 };   // tepat di depan pintu, tidur didahulukan daripada mengikat awan. mulai: setengah menit pertama belum ditawari tidur
+export const BINTANG = [10, 15, 19];
