@@ -1,0 +1,5 @@
+// Memotret monster dari dekat: node monster-kolong/tools/lihat-monster.mjs <folder hasil> [pose,pose]
+import path from 'node:path'; import fs from 'node:fs'; import { open, sajikan } from '../../situs/tools/alat.mjs';
+const [, , folder, pose = 'biasa,lari,takut,capek,senang,kaleng'] = process.argv; fs.mkdirSync(folder, { recursive: true }); const srv = await sajikan(), { browser, page, errors } = await open({ width: 900, height: 480 }, `${srv.url}/situs/ikon.svg`); setTimeout(() => { browser.process()?.kill('SIGKILL'); process.exit(2); }, 55000).unref();
+for (const x of pose.split(',')) { const [n, tambah = ''] = x.split('&'); await page.goto(`${srv.url}/monster-kolong/tools/lihat-monster.html?pose=${n}${tambah && '&' + tambah}`); await page.waitForFunction(() => window.siap, { timeout: 20000 }).catch(() => {}); console.log(x, await page.evaluate(() => window.segitiga), 'segitiga'); await page.screenshot({ path: path.join(folder, `monster-${n}${tambah.replace(/\W/g, '')}.png`) }); }
+if (errors.length) { console.log([...new Set(errors)].slice(0, 5).join('\n')); process.exitCode = 1; } await browser.close(); srv.tutup();
