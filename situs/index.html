@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mau main apa? | game.kreat.id</title>
-<meta name="description" content="Pilih game, lalu langsung main di browser HP. Ada Kancil Lari, dan Tongkrongan Gaib sedang dibuat.">
+<meta name="description" content="Pilih game, lalu langsung main di browser HP. Ada Kancil Lari dan Sultan Kaki Lima, sedangkan Tongkrongan Gaib sedang dibuat.">
 <meta name="theme-color" content="#3d9ce1">
 <link rel="preload" href="huruf/lilita.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="huruf/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Jakarta;src:url(huruf/jakarta.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:Lilita;src:url(huruf/lilita.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Shrikhand;src:url(huruf/shrikhand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Freckle;src:url(huruf/freckle.woff2) format("woff2");font-display:swap}
 
-/* --pw dan --ph: ukuran satu panel. --m: kemiringan batas siang dan malam. --s: sisi kotak adegan tempat tokoh disusun. */
-:root{color-scheme:only light;--kiri:max(var(--tepi),env(safe-area-inset-left));--kanan:max(var(--tepi),env(safe-area-inset-right));--krim:#fffbe8;--hutan:#0f3d2e;--tinta:#0a2b20;--malam:#150f38;--pw:100vw;--ph:max(50svh,422px);--m:clamp(24px,8vw,44px);--celah:6px;--tepi:18px}
+/* --pw dan --ph: ukuran satu panel. --m: kemiringan batas antarpanel. --s: sisi kotak adegan tempat tokoh disusun. */
+:root{color-scheme:only light;--kiri:max(var(--tepi),env(safe-area-inset-left));--kanan:max(var(--tepi),env(safe-area-inset-right));--krim:#fffbe8;--hutan:#0f3d2e;--tinta:#0a2b20;--malam:#150f38;--pw:100vw;--ph:max(45svh,374px);--m:clamp(24px,8vw,44px);--celah:6px;--tepi:18px}
 *{box-sizing:border-box;margin:0}
 img{height:auto}
 html{background:var(--malam);-webkit-text-size-adjust:100%}
@@ -60,6 +61,20 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
 @keyframes lari{to{transform:translateX(-100%)}}
 @keyframes jalan{from{transform:scale(2)}to{transform:scale(1)}}
 
+/* Senja: Sultan Kaki Lima. Papan namanya seperti spanduk warung tenda. */
+.senja{--s:max(min(var(--pw)*.94,var(--ph)*.67),var(--pw)/2.05);margin-top:calc(-1*var(--m));height:calc(var(--ph) + var(--m));color:var(--krim);--batas:polygon(0 var(--m),100% 0,100% calc(100% - var(--m) - var(--celah)),0 calc(100% - var(--celah)))}
+.senja .latar{background:#6b2f86;clip-path:var(--batas)}
+.senja .latar::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(12,48,38,.92) 72%)}
+.senja .adegan{bottom:calc(var(--m) + 46px)}
+.senja .lapak{width:207.7%;height:207.7%;left:-53.85%;top:-53.85%}
+.senja .juragan{width:100%;height:100%;inset:0;transform-origin:50% 85%;animation:goyang 1.5s ease-in-out infinite alternate}
+.senja h2{z-index:1;top:calc(var(--m) + var(--ph)*.045);font-family:Shrikhand,Georgia,serif;font-size:min(var(--pw)*.083,var(--ph)*.092);color:#cf2320}
+.senja h2 span{display:inline-block;padding:.3em .62em .36em;background:#fff1d6;border-block:.15em solid #cf2320;text-shadow:.045em .045em 0 #ffd98a;clip-path:polygon(0 4%,50% 0,100% 4%,99% 96%,50% 100%,1% 96%)}
+.senja .tokoh{z-index:2}
+.senja .bawah{padding-bottom:calc(var(--m) + 18px)}
+.senja .main span{font-family:Shrikhand,Georgia,serif;font-size:25px}
+@keyframes goyang{from{transform:scale(1.006,.994)}to{transform:scale(.996,1.012)}}
+
 /* Malam */
 .malam{--s:min(var(--pw)*1.04,var(--ph)*.9);margin-top:calc(-1*var(--m));height:calc(var(--ph) + var(--m));color:#fff4d4;--batas:polygon(0 var(--m),100% 0,100% 100%,0 100%)}
 .malam .latar{background:var(--malam);clip-path:var(--batas)}
@@ -90,31 +105,37 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
 .kata::after{content:"";position:absolute;right:30px;top:calc(100% - 1px);border:8px solid transparent;border-top:12px solid #fff4d4;border-right-width:0;border-bottom:0}
 .kaget .bawah p,.kaget .nanti span{visibility:hidden}
 
-@media (min-width:600px){.siang .adegan{bottom:calc(var(--m) + 16px)}}
+@media (min-width:600px){:root{--ph:max(50svh,422px)}.siang .adegan{bottom:calc(var(--m) + 16px)}}
 
-/* Layar lebar: siang di kiri, malam di kanan. */
-@media (min-aspect-ratio:4/5){
-  :root{--pw:50vw;--ph:max(100svh,350px);--m:clamp(30px,6vw,100px);--tepi:clamp(18px,3.4vw,52px)}
-  main{display:grid;grid-template-columns:1fr 1fr}
-  header{right:calc(50% + 20px);flex-direction:column;gap:2px;justify-content:flex-start}
-  h1{font-size:clamp(24px,3.1vw,44px)}
+/* Layar lebar: siang, senja, dan malam berjajar dari kiri ke kanan. */
+@media (min-aspect-ratio:1/1){
+  :root{--pw:33.34vw;--ph:max(100svh,340px);--m:clamp(22px,4.4vw,84px);--tepi:clamp(16px,2.2vw,42px)}
+  main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  header{right:calc(66.7% + var(--m)*.6);flex-direction:column;gap:2px;justify-content:flex-start}
+  h1{font-size:clamp(21px,2.5vw,44px)}
   .siang{--s:max(min(var(--pw)*.94,var(--ph)*.72),var(--pw)/2.05);--batas:polygon(0 0,calc(100% - var(--celah)/2) 0,calc(100% - var(--m) - var(--celah)/2) 100%,0 100%)}
-  .siang .adegan{bottom:9%}
-  .siang h2{top:calc(var(--ph)*.135)}
+  .siang .adegan,.senja .adegan{bottom:min(21%,var(--s)*.5)}
+  .bawah{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px}
+  .siang h2{top:calc(var(--ph)*.15);right:var(--m)}
+  .senja{--s:max(min(var(--pw)*.95,var(--ph)*.72),var(--pw)/2.05);margin:0 0 0 calc(-1*var(--m));height:var(--ph);--batas:polygon(calc(var(--m) + var(--celah)/2) 0,calc(100% - var(--celah)/2) 0,calc(100% - var(--m) - var(--celah)/2) 100%,calc(var(--celah)/2) 100%)}
+  .senja h2{top:calc(var(--ph)*.145);left:calc(var(--m)*.8);right:calc(var(--m)*.2);font-size:min(var(--pw)*.086,var(--ph)*.092)}
+  .senja .bawah{padding-bottom:max(24px,5svh);padding-left:calc(var(--tepi) + var(--m)/2)}
   .siang .bawah{padding-bottom:max(24px,5svh);padding-right:calc(var(--tepi) + var(--m))}
   .malam{margin:0 0 0 calc(-1*var(--m));height:var(--ph);--batas:polygon(calc(var(--m) + var(--celah)/2) 0,100% 0,100% 100%,calc(var(--celah)/2) 100%)}
   .malam h2{top:calc(var(--ph)*.145);left:var(--m)}
-  .malam .adegan{bottom:-1%;left:calc(50% + var(--m)/2)}
+  .malam .adegan{bottom:min(14%,var(--s)*.3);left:calc(50% + var(--m)/2)}
   .malam .bawah{padding-bottom:max(24px,5svh);padding-left:calc(var(--tepi) + var(--m)/2)}
-  .bawah p{font-size:clamp(16px,1.55vw,24px)}
-  .main span{min-height:clamp(50px,5vw,80px);padding:0 clamp(26px,3.4vw,56px);border-radius:clamp(16px,1.6vw,26px);font-size:clamp(24px,2.7vw,42px)}
+  .bawah p{font-size:clamp(15px,1.4vw,24px);margin:0}
+  .redup{background:linear-gradient(transparent 50%,var(--malam) 78%)}
+  .main span{min-height:clamp(48px,4.2vw,80px);padding:0 clamp(26px,3vw,56px);border-radius:clamp(16px,1.5vw,26px);font-size:clamp(24px,2.3vw,42px)}
+  .senja .main span{font-size:clamp(23px,2.2vw,40px)}
   .nanti span{min-height:clamp(48px,4.4vw,68px);font-size:clamp(15px,1.4vw,21px)}
   .kata{left:calc(var(--m) + var(--tepi));top:30%;font-size:clamp(16px,1.6vw,22px)}
 }
-@media (min-aspect-ratio:4/5) and (max-height:480px){header{top:10px;flex-direction:row-reverse;justify-content:space-between;right:calc(50% + var(--m)/2)}h1{font-size:18px}header p{font-size:13px}.siang h2,.malam h2{top:44px;font-size:min(var(--pw)*.13,56px)}.malam h2{font-size:min(var(--pw)*.105,46px)}.siang{--s:min(var(--pw)*.94,var(--ph)*.66)}.siang .adegan{bottom:12%}.bawah{gap:10px}.bawah p{font-size:clamp(14px,1.75vw,15px)}}
-@media (hover:hover){.siang:hover .tokoh,.malam:hover .tokoh{transform:scale(1.025)}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){header{top:10px;flex-direction:row-reverse;justify-content:space-between;right:calc(66.7% + var(--m)*.4)}h1{font-size:16px}header p{font-size:12px}.siang h2,.senja h2,.malam h2{top:42px}.siang h2{font-size:min(var(--pw)*.15,56px)}.malam h2{font-size:min(var(--pw)*.108,46px)}.siang,.senja{--s:max(min(var(--pw)*.94,var(--ph)*.7),var(--pw)/2.05)}.siang .adegan,.senja .adegan{bottom:15%}.bawah p{display:none}}
+@media (hover:hover){.siang:hover .tokoh,.senja:hover .tokoh,.malam:hover .tokoh{transform:scale(1.025)}}
 /* Browser lama belum mengenal svh. */
-@supports not (height:1svh){:root{--ph:max(50vh,422px)}@media (min-aspect-ratio:4/5){:root{--ph:max(100vh,350px)}}}
+@supports not (height:1svh){:root{--ph:max(45vh,374px)}@media (min-aspect-ratio:1/1){:root{--ph:max(100vh,340px)}}}
 @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}.jalan{display:none}}
 </style>
 </head>
@@ -133,6 +154,13 @@ h2{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-heigh
     <span class="lari kancil"><img src="gambar/kancil.webp" alt="" fetchpriority="high"></span>
   </div>
   <div class="bawah"><p>Kabur dari Pak Tani sampai garis finis.</p><a class="tombol main" href="kancil-lari/" aria-label="Main Kancil Lari"><span>Main</span></a></div>
+</section>
+
+<section class="panel senja" aria-labelledby="sultan">
+  <div class="latar" aria-hidden="true"><div class="adegan"><img class="lapak" src="gambar/senja.webp" alt="" width="1500" height="1500"></div></div>
+  <h2 id="sultan"><span>Sultan Kaki Lima</span></h2>
+  <div class="adegan tokoh" aria-hidden="true"><img class="juragan" src="gambar/sultan.webp" alt="" width="900" height="900"></div>
+  <div class="bawah"><p>Rebutan lapak, awas ada razia.</p><a class="tombol main" href="sultan-kaki-lima/" aria-label="Main Sultan Kaki Lima"><span>Main</span></a></div>
 </section>
 
 <section class="panel malam" id="malam" aria-labelledby="gaib">

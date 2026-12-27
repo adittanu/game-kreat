@@ -1,0 +1,11 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Lihat model</title><style>body{margin:0;background:#1d3a44}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script><canvas id="c"></canvas>
+<script type="module">
+// Lembar semua model: ?isi=makanan, tokoh, atau lapak
+import * as THREE from 'three'; import { Rakit } from '../src/bentuk.js'; import { MAKANAN } from '../src/makanan.js'; import { PEMAIN, kangParkir, pengunjung } from '../src/tokoh.js'; import { BANGUN } from '../src/lapak.js';
+const isi = new URLSearchParams(location.search).get('isi') || 'makanan', r = new THREE.WebGLRenderer({ canvas: c, antialias: true }); r.setSize(innerWidth, innerHeight); r.setPixelRatio(devicePixelRatio); const s = new THREE.Scene(); s.background = new THREE.Color('#3f7f86'); s.add(new THREE.HemisphereLight('#ffffff', '#7a5a6a', 2)); const l = new THREE.DirectionalLight('#fff0d8', 2.4); l.position.set(-3, 5, 4); s.add(l);
+const daftar = isi === 'makanan' ? Object.values(MAKANAN) : isi === 'tokoh' ? [...PEMAIN.map((p) => p.buat), kangParkir, (r) => pengunjung(r, '#3f86ee', '#e9c383', '#e2342d', '#dba072', true)] : ['Pecel Lele', 'Es Campur', 'Es Duren'].flatMap((n, i) => BANGUN.map((f) => (r) => f(r, n, PEMAIN[i].warna)));
+const kolom = isi === 'makanan' ? 5 : isi === 'tokoh' ? 3 : 4, jx = isi === 'tokoh' ? 1.25 : 1.35, jy = isi === 'makanan' ? 1.5 : isi === 'tokoh' ? 1.8 : 2.4, baris = Math.ceil(daftar.length / kolom);
+daftar.forEach((f, i) => { const k = new Rakit(); f(k); const g = k.jadi({ bayangan: false }); g.position.set(((i % kolom) - (kolom - 1) / 2) * jx, -Math.floor(i / kolom) * jy, 0); g.rotation.x = isi === 'tokoh' ? 0.3 : 0.6; s.add(g); });
+const t = Math.max(baris * jy, (kolom * jx * innerHeight) / innerWidth) / 2 + 0.1, a = innerWidth / innerHeight, cam = new THREE.OrthographicCamera(-t * a, t * a, t, -t, 0.1, 50); cam.position.set(0, -((baris - 1) * jy) / 2 + 0.45, 20); r.render(s, cam); window.siap = true;
+</script></html>

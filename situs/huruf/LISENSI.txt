@@ -2,4 +2,5 @@ Huruf di folder ini berlisensi SIL Open Font License 1.1 (https://openfontlicens
 jakarta.woff2: Plus Jakarta Sans, https://github.com/tokotype/PlusJakartaSans
 lilita.woff2: Lilita One, https://fonts.google.com/specimen/Lilita+One
 freckle.woff2: Freckle Face, https://fonts.google.com/specimen/Freckle+Face
+shrikhand.woff2: Shrikhand, https://fonts.google.com/specimen/Shrikhand
 nunito.woff2: Nunito, https://github.com/googlefonts/nunito

@@ -1,7 +1,7 @@
 // Menyusun seluruh situs ke satu folder: node tools/bangun.mjs <folder tujuan, harus kosong atau belum ada>
-// Isinya halaman depan, Kancil Lari dari ../kancil-lari, serta pustaka dan huruf yang dipakai bersama.
+// Isinya halaman depan, Kancil Lari dari ../kancil-lari, Sultan Kaki Lima dari ../sultan-kaki-lima, serta pustaka dan huruf yang dipakai bersama.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createHash } from 'node:crypto';
-const AKAR = path.resolve(import.meta.dirname, '..'), KANCIL = path.resolve(AKAR, '../kancil-lari'), SITUS = 'https://game.kreat.id/', tuju = path.resolve(process.argv[2] || '');
+const AKAR = path.resolve(import.meta.dirname, '..'), KANCIL = path.resolve(AKAR, '../kancil-lari'), SULTAN = path.resolve(AKAR, '../sultan-kaki-lima'), SITUS = 'https://game.kreat.id/', tuju = path.resolve(process.argv[2] || '');
 if (!process.argv[2] || (fs.existsSync(tuju) && fs.readdirSync(tuju).length)) { console.error('Sebutkan folder tujuan yang masih kosong.'); process.exit(1); }
 const baca = (...p) => fs.readFileSync(path.join(...p), 'utf8'), tulis = (nama, isi) => { const f = path.join(tuju, nama); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, isi); }, salin = (dari, nama) => tulis(nama, fs.readFileSync(dari));
 // Penggantian yang tidak menemukan sasarannya berarti gamenya sudah berubah; lebih baik berhenti daripada memasang halaman rusak.
@@ -26,6 +26,13 @@ k = ganti(k, '</style>\n</head>', `#beranda { pointer-events: auto; align-self: 
 k = ganti(k, '<h1>Kancil Lari</h1>\n', '<h1>Kancil Lari</h1>\n  <button id="beranda" type="button" aria-label="Pilih game lain" onclick="location.href=\'../\'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Game lain</span></button>\n');
 if (/https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(k)) throw new Error('Kancil Lari masih memakai alamat luar.');
 tulis('kancil-lari/index.html', bersidik(k)); for (const n of fs.readdirSync(path.join(KANCIL, 'src'))) salin(path.join(KANCIL, 'src', n), `kancil-lari/src/${n}`);
+
+// Sultan Kaki Lima memakai pustaka dan huruf dari situs/, jadi hanya jalurnya yang diganti. Semua modulnya diminta sekaligus supaya HP tidak menunggu berkas satu per satu.
+let sl = baca(SULTAN, 'index.html').replaceAll('../situs/pustaka/', '../pustaka/').replaceAll('../situs/huruf/', '../huruf/'); const modulSultan = fs.readdirSync(path.join(SULTAN, 'src')).filter((n) => n.endsWith('.js'));
+sl = ganti(sl, '<meta name="theme-color" content="#0f2f3d">', `<meta name="theme-color" content="#0f2f3d">\n${ikon('../')}\n${kartuNama('Sultan Kaki Lima', 'Buka lapak di pasar malam, kabur dari razia, dan jadi juragan. Langsung main di browser HP.', 'sultan-kaki-lima/', 'bagikan-sultan.jpg')}`);
+sl = ganti(sl, '\n<style>', `\n${['../pustaka/three-0.187.0/three.core.js', '../pustaka/three-0.187.0/three.module.js', ...modulSultan.map((n) => `src/${n}`)].map((n) => `<link rel="modulepreload" href="${n}">`).join('\n')}\n<style>`);
+if (/situs\/|https?:\/\/(?!game\.kreat\.id|www\.w3\.org)/.test(sl)) throw new Error('Sultan Kaki Lima masih memakai alamat luar.');
+tulis('sultan-kaki-lima/index.html', bersidik(sl)); for (const n of modulSultan) salin(path.join(SULTAN, 'src', n), `sultan-kaki-lima/src/${n}`);
 
 // Versi terkompres dibuat sekali di sini, jadi nginx tidak perlu mengompres ulang untuk tiap pengunjung.
 let total = 0, padat = 0; const jelajah = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) jelajah(f); else { const isi = fs.readFileSync(f); total += isi.length; if (/\.(html|js|svg|txt)$/.test(f)) { const z = zlib.gzipSync(isi, { level: 9 }); fs.writeFileSync(f + '.gz', z); padat += z.length; } else padat += isi.length; } } }; jelajah(tuju);

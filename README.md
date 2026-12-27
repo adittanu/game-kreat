@@ -1,12 +1,13 @@
 # Game di game.kreat.id
 
-Dua game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id, dilayani dari server ini.
+Tiga game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id, dilayani dari server ini.
 
 | Folder | Isi | Keadaan per 27 Desember 2026 |
 |---|---|---|
 | `situs/` | halaman depan, penyusun situs, dan pemasang ke server | tayang |
 | `kancil-lari/` | game lari, kabur dari Pak Tani sampai garis finis | tayang |
 | `tongkrongan-gaib/` | game kartu bareng hantu | tampilannya ada, gamenya belum dibuat |
+| `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang |
 
 ## Perintah
 
@@ -88,3 +89,41 @@ Ceritanya, pemain kebagian ronda di malam Jumat Kliwon, lalu para hantu mengajak
 - `contoh.html`: adegan contoh. Tambahkan `?adegan=nempel` untuk melihat Mbak Kunti menempel. Hurufnya masih diambil dari Google Fonts, jadi perlu disimpan sendiri sebelum tayang.
 
 Setelah gamenya jadi, tambahkan ke `situs/tools/bangun.mjs` dengan alamat `/tongkrongan-gaib/`, lalu ganti tombol "Sedang dibuat" di `situs/index.html`.
+
+## Sultan Kaki Lima
+
+Yang diminta pemilik proyek: seperti monopoli tapi Indonesia, tidak terlalu serius, temponya cepat, dan mainnya tidak lama. Gayanya low poly supaya ringan dan cepat dibuat. Konsepnya sudah disetujui.
+
+Versi lawan bot tayang di https://game.kreat.id/sultan-kaki-lima/ sejak 27 Desember 2026, lengkap dengan panelnya di halaman depan. Pemilik meminta gamenya tidak dimasukkan ke Artifact. Langkah berikutnya adalah mode online lewat tautan. Contoh gambar yang disetujui ada di `sultan-kaki-lima/gambar/`.
+
+Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suara.
+
+### Aturan
+
+- Empat pemain jalan bersamaan. Tiap ronde semua mendapat dua dadu dan memilih salah satu, jadi cukup satu ketukan per ronde.
+- Kotak kosong: buka lapak. Lapak orang: wajib jajan. Lapak sendiri: naik kelas dari gerobak ke tenda, lalu kios.
+- Yang lewat di depan lapak orang ikut dipanggil dan jajan sedikit.
+- Lewat Gapura: satu lapak naik kelas gratis.
+- Berebut kotak kosong yang sama diselesaikan dengan suit gajah, orang, semut.
+- Razia terjadi dua kali per permainan. Satu sisi yang didatangi truk kelihatan, satu lagi rahasia. Pilih kabur (tutup satu ronde) atau tetap jualan (dapat uang borongan kalau lolos, menebus kalau kena). Gerobak kabur gratis, tenda bayar ongkos bongkar, kios tidak bisa kabur.
+- Tidak ada yang bangkrut. Uang boleh minus sebagai kasbon, tapi yang berutang tidak bisa membuka lapak.
+- Permainan selesai setelah 12 ronde, dan dua ronde terakhir harganya dobel. Pemenangnya yang uang ditambah nilai lapaknya paling besar.
+
+### Batasan
+
+- Jangan memakai nama, logo, atau desain Monopoly.
+- Petugas razia adalah tokoh rekaan. Jangan memakai nama atau seragam Satpol PP.
+- Judulnya belum dicek apakah sudah dipakai game lain.
+- Angka permainan baru ditimbang dengan bot, belum dicoba orang.
+
+### Kode yang sudah ada
+
+- `src/papan.js`: isi papan dan semua angka permainan.
+- `src/aturan.js` dan `src/bot.js`: aturan dan bot, terpisah dari tampilan.
+- `src/bentuk.js`: perakit bentuk low poly. Dagangan, lapak, tokoh, dan pasarnya ada di `makanan.js`, `lapak.js`, `tokoh.js`, dan `pasar.js`.
+- Tes aturan: `node sultan-kaki-lima/tools/tes-aturan.mjs`. Setelah mengubah angka, jalankan juga `node sultan-kaki-lima/tools/timbang.mjs`.
+- `index.html` dan `src/main.js`: gamenya, dari layar judul sampai layar hasil. `?benih=7` mengulang urutan dadu yang sama.
+- `src/panggung.js`: gambar 3D, kamera, dan animasi. `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode. `src/kata.js`: celetukan dan petunjuk.
+- Tes di browser: `node sultan-kaki-lima/tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih]`. Skrip ini memainkan satu permainan penuh, memotret tiap layar, dan mencocokkan uang di layar dengan aturan.
+- Gambar panel halaman depan: `node situs/tools/potret-sultan.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs sultan`.
+- Uji banyak permainan sekaligus: `node sultan-kaki-lima/tools/maraton.mjs`, sekitar 45 detik. Uji kenyaringan suara: `node sultan-kaki-lima/tools/tes-suara.mjs`.
