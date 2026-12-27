@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Lihat model</title><style>body{margin:0}canvas{display:block}</style><script type="importmap">{"imports":{"three":"../../situs/pustaka/three-0.187.0/three.module.js"}}</script>
+<script type="module">
+// Melihat semua orang dan hewan dari dekat.
+import * as THREE from 'three'; import { Model } from '../src/bentuk.js'; import * as T from '../src/tokoh.js';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(1200, 620); document.body.append(r.domElement); const s = new THREE.Scene(); s.background = new THREE.Color('#9fd6e8'); s.add(new THREE.AmbientLight('#cfd8ff', 1.6)); const d = new THREE.DirectionalLight('#fff', 2.6); d.position.set(-3, 5, 6); s.add(d);
+const c = new THREE.PerspectiveCamera(24, 1200 / 620, 0.1, 50); c.position.set(0, 2.4, 11); c.lookAt(0, 1.15, 0); [['pemain', -3.6], ['ibu', -1.7], ['peronda', 0.1], ['kerbau', 2.0], ['ayam', 3.3], ['bebek', 4.1]].forEach(([n, x]) => { const m = new Model(5); T[n](m); const o = m.jadi(); o.position.x = x; o.rotation.y = n === 'kerbau' ? 0.5 : 0; s.add(o); }); r.render(s, c); window.siap = true;
+</script>

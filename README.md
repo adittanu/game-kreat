@@ -1,27 +1,57 @@
 # Game di game.kreat.id
 
-Tiga game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id, dilayani dari server ini.
+Lima game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id, dilayani dari server ini.
 
-Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkrongan Gaib bentuknya halus dan gayanya sudah disetujui lebih dulu, jadi jangan diubah kecuali pemilik memintanya.
+Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkrongan Gaib bentuknya halus dan gayanya sudah disetujui lebih dulu, jadi jangan diubah kecuali pemilik memintanya. Pemilik sudah melihat percobaan low poly-nya dan memilih tetap memakai versi yang halus. Percobaan itu ada di `tongkrongan-gaib/coba-low-poly/` dan tidak dipakai.
 
 | Folder | Isi | Keadaan per 27 Desember 2026 |
 |---|---|---|
 | `situs/` | halaman depan, penyusun situs, dan pemasang ke server | tayang |
 | `kancil-lari/` | game lari, kabur dari Pak Tani sampai garis finis | tayang |
-| `tongkrongan-gaib/` | game kartu bareng hantu | versi lawan bot tayang, tiga meja dari lima |
+| `tongkrongan-gaib/` | game kartu bareng hantu | versi lawan bot dan main bareng teman tayang, tiga meja dari lima |
 | `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang, mode online sudah jadi tapi belum dipasang |
+| `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
+| `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
+| `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
+| `planet-warisan/` | merawat planet kecil: giring awan hujan dan tanam padi | prototipe sedang dibuat, belum dipasang |
 
 ## Perintah
 
+- Panduan membuat game ada di `.claude/skills/`: `game-ui-ux`, `game-feel`, `level-design`, `audio-design`, dan `physics-tuning`. Contoh kodenya untuk Godot dan Unity, jadi yang dipakai di sini prinsip dan cara mengukurnya. Sudah diterapkan di Numpang Lewat, Tongkrongan Gaib, dan Tertimpa Tangga.
 - Tes Kancil Lari: `cd kancil-lari && npm test`, sekitar 80 detik.
 - Susun situs tanpa memasangnya: `node situs/tools/bangun.mjs <folder kosong>`.
 - Pasang versi terbaru: `bash situs/server/pasang.sh`. Skrip ini juga menampilkan cara kembali ke rilis sebelumnya.
+- Skrip itu memasang isi folder kerja apa adanya, termasuk game lain yang belum selesai dan belum di-commit. Kalau hanya satu game yang siap, salin rilis yang tayang, ganti folder game itu dengan hasil `bangun.mjs`, lalu jadikan rilis baru.
+
+## Halaman depan
+
+Pada 27 Desember 2026 pemilik meminta halaman depannya dibuat ulang karena gamenya makin banyak. Hasilnya tayang pada hari yang sama dengan kelima gamenya. Contohnya `situs/contoh/depan-hp.jpg` dan `depan-lebar.jpg`.
+
+- Susunannya seperti halaman komik. Di HP tiap game satu lajur miring, dan yang pertama paling besar. Di layar lebar dua atau tiga game sebaris, dan pembagian barisnya dihitung sendiri menurut banyaknya game.
+- Seluruh panel bisa diketuk, bukan hanya tombolnya.
+- Urutannya dari siang ke malam: Kancil Lari, Tertimpa Tangga, Sultan Kaki Lima, Tongkrongan Gaib, lalu Numpang Lewat. Urutan ini pilihan Claude dan belum dikonfirmasi.
+- Pemilik mengizinkan Tertimpa Tangga dan Numpang Lewat ikut tampil pada 27 Desember 2026. Game baru yang belum diizinkan diberi `tampil: false`, supaya tidak muncul dan tidak dicatat mesin pencari.
+- Memasang halaman depan saja: salin rilis yang tayang, lalu ganti `index.html` beserta `.gz`-nya dan folder `gambar/` dengan hasil `bangun.mjs`.
+
+Menambah game:
+
+1. Tulis satu isian di `situs/daftar-game.mjs`. Keterangan tiap isinya ada di awal berkas itu.
+2. Tambahkan adegannya di `situs/tools/potret-panel.html`, lalu jalankan `node situs/tools/potret-panel.mjs <id>`. Periksa lapisannya di `situs/tools/lihat-lapisan.html?game=<id>`.
+3. Tambahkan penyusunan gamenya di `situs/tools/bangun.mjs` dan pratinjau tautannya di `gambar-bagikan.mjs`.
+4. Jalankan `node situs/tools/tes-depan.mjs hp` dan `node situs/tools/tes-depan.mjs lebar`. Keduanya boleh bersamaan, masing-masing sekitar 20 detik. Awali dengan `ALAMAT=https://game.kreat.id/` untuk memeriksa yang tayang.
+
+`situs/index.html` hanya cetakan, dan isinya disusun `situs/depan.mjs`. Untuk melihat hasilnya: `node situs/tools/foto-depan.mjs <folder hasil> 390x844 1440x900`. Tambahkan `?semua` di belakang ukurannya untuk ikut menampilkan game yang belum diizinkan, atau `?banyak=12` untuk mencoba dua belas game.
+
+Yang belum pernah dicoba: HP sungguhan dan Safari di iPhone.
 
 ## Server
 
 - Yang tayang adalah salinan di `/var/www/game/sekarang`. Perubahan di folder ini baru terlihat setelah dipasang.
 - Pengaturan nginx ada di `/etc/nginx/sites-available/game`, dan sumbernya `situs/server/nginx-game.conf`. Sertifikat https diperpanjang otomatis.
 - Situs hanya mengizinkan berkas dari alamatnya sendiri, jadi huruf dan pustaka harus ikut disimpan di `situs/`.
+- Mode online Tongkrongan Gaib dilayani `gaib-online.service` di port 4331, terpasang sejak 27 Desember 2026. Di nginx yang tayang baru bagian Gaib dan Tertimpa Tangga yang dipasang, sedangkan `nginx-game.conf` juga memuat bagian Sultan Kaki Lima yang belum diizinkan.
+- Mode online Sultan Kaki Lima butuh layanan tambahan, `sultan-online.service` di port 4330. Situs tetap jalan tanpa layanan itu, hanya tombol "Bareng teman" yang tidak muncul.
+- Mode online Tertimpa Tangga juga punya layanan sendiri, `tangga-online.service` di port 4332, terpasang sejak 27 Desember 2026. Tanpa layanan itu, "Main bareng" hanya menawarkan satu HP bergantian.
 - Di server yang sama ada saku.kreat.id dan nutra.kreat.id. Setiap kali pengaturan nginx diubah, pastikan keduanya tetap bisa dibuka.
 - Mesinnya 2 vCPU tanpa GPU, jadi gambar 3D di browser tes lambat. Jalankan paling banyak dua browser sekaligus.
 
@@ -42,9 +72,11 @@ Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suar
 
 ## Tongkrongan Gaib
 
-Versi lawan bot tayang di https://game.kreat.id/tongkrongan-gaib/ sejak 27 Desember 2026 dengan tiga meja pertama. Yang tersisa adalah dua meja terakhir dan mode online. Gaya gambarnya sudah disetujui, contohnya `tongkrongan-gaib/gambar/contoh-meja.png` dan `contoh-nempel.png`.
+Versi lawan bot dan main bareng teman tayang di https://game.kreat.id/tongkrongan-gaib/ sejak 27 Desember 2026 dengan tiga meja pertama. Yang tersisa adalah dua meja terakhir. Gaya gambarnya sudah disetujui, contohnya `tongkrongan-gaib/gambar/contoh-meja.png` dan `contoh-nempel.png`. Tampilan yang tayang ada di `main-tiga-layar.jpg` dan `online-tiga-layar.jpg`, folder yang sama.
 
-Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suara. Ketawa Mbak Kunti masih suara buatan komputer.
+Pada 27 Desember 2026 rasa main, tampilan tombol, gerak benda, dan tempo mejanya diperbaiki dengan empat skill game. Hasilnya baru ada di folder ini, belum dipasang. Contohnya `rasa-sebelum-sesudah.jpg` dan `rasa-tiga-layar.jpg`.
+
+Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, main bareng lewat sinyal seluler, dan enak tidaknya suara. Ketawa Mbak Kunti masih suara buatan komputer.
 
 Ceritanya, pemain kebagian ronda di malam Jumat Kliwon, lalu para hantu mengajak main kartu. Aturan dasarnya seperti UNO. Tiap menang satu meja, jam maju. Kalau pemain bertahan sampai fajar, para hantu bubar. Hantu yang kalah bisa dipakai pemain, lengkap dengan jurusnya.
 
@@ -61,14 +93,20 @@ Ceritanya, pemain kebagian ronda di malam Jumat Kliwon, lalu para hantu mengajak
 - Jangan nengok: lampu mendadak padam, dan semua harus menahan layar untuk tutup mata. Yang telat ambil 2.
 - Teriak "Kliwon!" saat kartu sisa satu. Kalau lupa, hantu lain bisa memergoki.
 
-Dek Tuyul, Tante Kuyang, dan jaga lilin belum ada di game.
+Dek Tuyul baru ada di mode online, sebagai hantu yang bisa dipilih pemain. Tante Kuyang dan jaga lilin belum ada di game.
 
 ### Yang dipilih Claude dan belum dikonfirmasi
 
 - Jurus dipakai sekali per meja. Senter ada dari awal. Lompat, titip nempel, dan gebrak meja dipinjamkan Mas Poci, Mbak Kunti, dan Om Wowo setelah pemain menang di meja mereka.
 - Tiap meja habis setelah 80 giliran. Saat itu yang kartunya paling sedikit menang. Satu ronde sekitar satu setengah sampai enam menit.
 - Setiap kalah, para hantu sedikit mengalah di meja itu. Setelah kalah tiga kali, pemain boleh lewat ke meja berikutnya.
-- Kesulitannya baru ditimbang dengan simulasi. Pemain tiruan menang sekitar 4 dari 10 ronde di dua meja pertama, dan 1 dari 3 di rumah kosong.
+- Kesulitannya baru ditimbang dengan simulasi. Pemain tiruan menang sekitar 4 dari 10 ronde di pos ronda, dan 1 dari 3 di dua meja berikutnya.
+- Hantu tiap meja pasti memegang kartu andalannya sejak awal, supaya gimmick meja itu hampir selalu muncul. Pemain tidak pernah diberi kartu diam-diam.
+- Kartu bergambar datang bergelombang: awalnya tenang, makin malam makin sering. Isi deknya tetap sama. Meja online belum memakai ini.
+- "Jangan nengok" yang pertama kali ditemui pemain dibuat lebih pelan.
+- Pukulan keras mengguncang kamera, menahan gerak sekejap, dan menggetarkan HP. Bisa dimatikan lewat "Matikan guncangan" di menu jeda. Getarnya hanya ada di Android, karena Safari di iPhone tidak mendukungnya.
+- Kartu bisa dilempar dengan sentilan pendek yang cepat. Kalau jarinya turun lagi sebelum lepas, lemparannya batal.
+- Tanda panah di papan nama menunjukkan siapa yang main sesudah pemain.
 
 ### Urutan meja
 
@@ -78,12 +116,20 @@ Dek Tuyul, Tante Kuyang, dan jaga lilin belum ada di game.
 4. Jam 02.00, kuburan: Dek Tuyul dan Tante Kuyang.
 5. Jam 04.00, beringin tua: jaga lilin, ditambah bos penunggu beringin.
 
-### Rencana online
+### Mode online
 
 - Tanpa login: buat meja, dapat tautan, lalu kirim lewat WhatsApp. Teman tinggal mengisi nama dan memilih hantu.
-- Kursi kosong diisi bot. Kalau ada yang putus koneksi, bot menggantikan sampai dia kembali.
-- Server yang mengocok kartu, dan tiap HP hanya menerima kartunya sendiri.
-- Gimmick adu cepat dihitung di HP masing-masing, supaya sinyal lambat tetap adil.
+- Kursi kosong diisi bot, dan teman yang terlambat bisa meneruskan kartu bot di tengah permainan.
+- Server yang mengocok kartu dan menjalankan aturan. Tiap HP hanya menerima kartunya sendiri.
+- Adu cepat Kliwon dan jangan nengok dihitung menurut layar HP masing-masing, supaya sinyal lambat tetap adil.
+
+Yang dipilih Claude dan belum dikonfirmasi:
+
+- Empat hantunya Dek Tuyul, Mbak Kunti, Om Wowo, dan Mas Poci. Jurusnya ikut hantunya: nyolong, titip nempel, gebrak meja, dan lompat.
+- Hanya pembuat meja yang memilih tempat dan memulai. Ketiga tempat langsung terbuka.
+- Tiap giliran ada waktu 25 detik. Kalau habis, bot memainkan satu langkah. Setelah dua kali berturut-turut, bot menggantikan sampai pemainnya menekan "Lanjut main".
+- Yang sinyalnya putus atau pindah aplikasi digantikan bot setelah 12 detik. Kursinya baru boleh diduduki orang lain setelah semenit.
+- Meja yang ditinggal semua orang dihapus setelah 30 menit. Catatan menangnya ikut hilang.
 
 ### Batasan
 
@@ -99,14 +145,23 @@ Dek Tuyul, Tante Kuyang, dan jaga lilin belum ada di game.
 - `index.html` dan `src/main.js`: alur gamenya, dari layar judul sampai layar hasil. Tampilan memainkan kejadian dari aturan satu per satu, lalu mencocokkan diri lagi dengan aturan.
 - `src/adegan.js`: adegan 3D dan animasinya. Tempatnya ada di `panggung.js` dan `tempat.js`, sedangkan hantunya di `hantu.js`, `muka.js`, dan `bentuk.js`.
 - `src/hud.js`, `src/tangan.js`, dan `src/kartu.js`: tulisan dan tombol, kartu di tangan, dan gambar kartu. `src/kata.js`: celetukan dan penjelasan kartu.
-- `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode. `src/gerak.js`: jam permainan yang bisa dijeda dan dipercepat.
+- `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode. `src/gerak.js`: jam permainan yang bisa dijeda, dipercepat, dan ditahan sekejap waktu ada pukulan.
+- `src/rasa.js`: besar kecilnya guncangan, percikan, dan getar tiap kejadian. Semua efek pukulan lewat sini. `src/pegas.js`: fisika lampu gantung, cangkir, dan kartu yang mendarat, dihitung 120 langkah sedetik supaya sama di semua HP.
+- `src/online.js`: layar isi nama, ruang tunggu, dan hasil bersama. `src/sambungan.js`: sambungan ke server. `src/kursi.js`: urutan hantu dan penyaring kartu, supaya tiap pemain melihat dirinya di depan dan tidak bisa mengintip kartu orang.
+- `server/meja.js`: aturan satu meja online, yaitu siapa yang duduk, siapa yang ditunggu, dan kapan bot menggantikan. `server/server.mjs`: servernya, tanpa pustaka tambahan. Meja disimpan ke berkas, jadi permainan tetap lanjut setelah server dimulai ulang.
 
 ### Tes dan alat
 
-- Aturan: `node tongkrongan-gaib/tools/tes-aturan.mjs`. Setelah mengubah angka di `malam.js`, jalankan juga `node tongkrongan-gaib/tools/timbang.mjs`.
-- Permainan di browser: `node tongkrongan-gaib/tools/tes-browser.mjs [ronda|kebun|rumah|sentuh|kejadian|gimik|layar|ukuran]`. Tiap kelompok sekitar setengah sampai satu menit. Awali dengan `ALAMAT=https://game.kreat.id/tongkrongan-gaib/` untuk memeriksa yang tayang.
+- Aturan: `node tongkrongan-gaib/tools/tes-aturan.mjs`. Setelah mengubah angka di `malam.js`, jalankan juga `node tongkrongan-gaib/tools/timbang.mjs` dan `node tongkrongan-gaib/tools/tes-tempo.mjs`. Yang kedua mengukur seberapa sering tiap gimmick muncul, bagian yang sepi, dan apakah ada pemain yang bisa buntu.
+- Fisika dan jeda pukulan: `node tongkrongan-gaib/tools/tes-gerak.mjs`, tanpa browser.
+- Permainan di browser: `node tongkrongan-gaib/tools/tes-browser.mjs [ronda|kebun|rumah|sentuh|kejadian|gimik|rasa|layar|meja-tegak|meja-miring|layar-tegak|layar-miring|bareng-tegak|bareng-miring]`. Tiap kelompok berdiri sendiri dan selesai dalam semenit, jadi dua kelompok boleh dijalankan bersamaan. Awali dengan `ALAMAT=https://game.kreat.id/tongkrongan-gaib/` untuk memeriksa yang tayang. Kelompok `bareng` hanya untuk folder ini, karena mengubah keadaan di servernya langsung.
+- Meja online tanpa browser: `node tongkrongan-gaib/tools/tes-online.mjs`, sekitar 15 detik.
+- Beberapa HP di browser: `node tongkrongan-gaib/tools/coba-online.mjs [tamat|empat|jurus|putus|pergi|kacau|tautan|susul]`. Isi tiap layar dicocokkan dengan server di setiap langkah. Bagian `empat` membuka empat halaman sekaligus, jadi jalankan sendirian.
+- Pasang server online: `bash tongkrongan-gaib/server/pasang.sh`. Kalau kodenya tidak berubah, servernya tidak disentuh. `situs/server/pasang.sh` ikut menjalankannya.
+- Setelah memasang: `ALAMAT=https://game.kreat.id/tongkrongan-gaib/ node tongkrongan-gaib/tools/coba-tayang.mjs [ronda|kebun|rumah]`. Dua HP main satu ronde di situs yang tayang, lalu keluar supaya tidak ada meja yang tertinggal.
+- `tools/keadaan.js` berisi 44 keadaan meja dan pemeriksa tulisan yang saling menutupi. Setiap menambah gimmick atau tombol, tambahkan keadaannya di sini, lalu jalankan `meja-tegak` dan `meja-miring`.
 - Suara: `node tongkrongan-gaib/tools/tes-suara.mjs` mengukur apakah ada yang pecah atau terlalu pelan di speaker HP.
-- Gambar hantu di kartu: `node tongkrongan-gaib/tools/potret.mjs`. Gambar panel halaman depan: `node situs/tools/potret-gaib.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs gaib`.
+- Gambar hantu di kartu: `node tongkrongan-gaib/tools/potret.mjs`. Gambar panel halaman depan: `node situs/tools/potret-panel.mjs gaib`. Gambar halaman 404: `node situs/tools/potret-kaget.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs gaib`.
 
 ## Sultan Kaki Lima
 
@@ -166,7 +221,7 @@ Yang dipilih Claude dan belum dikonfirmasi:
 - `index.html` dan `src/main.js`: gamenya, dari layar judul sampai layar hasil. `?benih=7` mengulang urutan dadu yang sama.
 - `src/panggung.js`: gambar 3D, kamera, dan animasi. `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode. `src/kata.js`: celetukan dan petunjuk.
 - Tes di browser: `node sultan-kaki-lima/tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih]`. Skrip ini memainkan satu permainan penuh, memotret tiap layar, dan mencocokkan uang di layar dengan aturan.
-- Gambar panel halaman depan: `node situs/tools/potret-sultan.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs sultan`.
+- Gambar panel halaman depan: `node situs/tools/potret-panel.mjs sultan`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs sultan`.
 - `server/meja.js`: aturan satu meja online, yaitu siapa yang duduk, siapa yang ditunggu, dan kapan bot menggantikan. `server/server.mjs`: servernya, tanpa pustaka tambahan. Meja disimpan ke berkas, jadi permainan tetap lanjut setelah server dimulai ulang.
 - `src/sambungan.js`: sambungan dari HP ke server. `src/kursi.js`: penerjemah urutan kursi, karena layar selalu menganggap pemiliknya pemain 0.
 - Pasang server online: `bash sultan-kaki-lima/server/pasang.sh`, lalu salin `situs/server/nginx-game.conf` ke nginx. Setelah pertama kali dipasang, `situs/server/pasang.sh` ikut memperbaruinya.
@@ -177,3 +232,318 @@ Yang dipilih Claude dan belum dikonfirmasi:
 - Fisika dan jeda pukulan: `node sultan-kaki-lima/tools/tes-gerak.mjs`. Tempo permainan: `node sultan-kaki-lima/tools/tes-tempo.mjs`. Keduanya tanpa browser, dan yang kedua dijalankan setelah mengubah angka.
 - Tulisan dan tombol di delapan ukuran layar: `node sultan-kaki-lima/tools/tes-layar.mjs [lebarxtinggi ...]`. Awali dengan `SATU=ya LAMA=400` kalau servernya sedang dipakai.
 - `tools/keadaan.js` berisi 37 keadaan layar. Setiap menambah tombol atau kejadian, tambahkan keadaannya di sini. `tools/potret-keadaan.mjs` memotretnya, tapi belum pernah dijalankan.
+
+## Tertimpa Tangga
+
+Yang diminta pemilik proyek: ular tangga bernuansa Indonesia yang tidak seperti ular tangga biasa, ada perangnya dan ada lucunya. Gayanya low poly.
+
+Versi lawan bot bisa dimainkan di https://game.kreat.id/tertimpa-tangga/ sejak 27 Desember 2026, sendirian atau bergantian 2 sampai 4 orang di satu HP. Panelnya di halaman depan diizinkan pemilik dan tayang pada hari yang sama. Mode online lewat tautan dipasang pada hari yang sama atas izin pemilik. Gambarnya ada di `tertimpa-tangga/gambar/`.
+
+Judul, cerita, aturan, dan tokohnya usulan Claude dan belum dikonfirmasi.
+
+Pada 27 Desember 2026 rasa main, tampilan tombol, gerak benda, dan susunan papannya diperbaiki dengan empat skill game. Hasilnya sudah tayang. Contohnya `rasa-sebelum-sesudah.jpg`.
+
+Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan orang.
+
+Ceritanya, tiap 17 Agustus warga Kampung Sukajatuh berebut naik ke puncak bukit demi kipas angin.
+
+### Aturan
+
+- Papannya 45 kotak dalam 9 teras, dengan 5 tangga dan 9 kotak kejutan. Pemainnya selalu empat, dan kursi kosong diisi bot.
+- Papannya diacak bertahap, supaya hal baru datang satu per satu. Teras pertama tidak punya tangga. Kejutan di bawah yang ramah, di tengah yang mengajak ribut, dan di atas campuran.
+- Ularnya mulai di kotak 30, jadi baru mengejar dari belakang sekitar ronde kedua atau ketiga.
+- Tiap giliran pemain melempar tujuh sandal. Yang tengadah dan yang tengkurap dihitung sendiri-sendiri. Satu jumlah dipilih untuk jalan, sisanya menggerakkan ular.
+- Pemain paling belakang boleh melempar ulang sekali tiap giliran.
+- Ularnya barisan bocah berkepala ular kardus. Yang kena kepalanya digotong ke belakang ekor, lalu barisannya bertambah satu.
+- Dua pemain di kotak yang sama perang lewat lomba 17-an: tarik tambang, makan kerupuk, atau gebuk bantal. Yang kalah menggelinding satu teras dan menimpa siapa pun di situ.
+- Tangganya licin. Untuk naik satu teras, pemain mengetuk waktu jarumnya di hijau, lalu memilih berhenti atau lanjut. Yang terpeleset balik ke bawah dan diam satu giliran, lalu tangganya pindah.
+- Di puncak masih ada tiang pinang dengan tiga pijakan. Yang pertama mengambil kipas angin menang. Tiap ada yang merosot, minyaknya menipis dan tiangnya jadi lebih mudah buat semua orang.
+
+### Kotak kejutan
+
+- Kambing hitam: sial berikutnya pindah ke pemain terdepan.
+- Senjata makan tuan: sandalnya melayang ke pemain terdepan, tapi satu dari tiga lemparan balik ke pelemparnya.
+- Ada gula ada semut: pemain terdekat ikut ditarik ke kotak yang sama, jadi langsung lomba.
+- Malu bertanya sesat di jalan: tanya dulu berarti pasti maju 6 kotak lalu diam satu giliran, sok tahu berarti bisa maju atau mundur.
+- Gali lubang tutup lubang: maju 6 kotak sekarang, mundur 8 kotak tiga giliran lagi.
+- Katak dalam tempurung: pilihan di lemparan berikutnya tidak kelihatan.
+
+### Tokoh
+
+- Mas Galon: siapa pun yang dia lewati terdorong mundur 3 kotak.
+- Bang Ojol: punya 2 liter bensin, dan tiap liter menambah satu langkah.
+- Pak RT: lawan yang berhenti di terasnya diam satu giliran. Setelah itu jurusnya istirahat tiga giliran.
+- Bocil Layangan: lolos dua kali dari ular, karena bocahnya teman main dia.
+
+### Mode online
+
+- Pembuat meja mengisi nama dan memilih tokoh, lalu mengirim tautan lewat WhatsApp. Temannya membuka tautan, mengisi nama, dan memilih tokoh lain. Tanpa login.
+- Dua sampai empat orang. Kursi kosong diisi bot, dan teman yang terlambat bisa menggantikan bot di tengah permainan.
+- Server yang mengundi sandal dan menjalankan aturan. HP menjalankan aturan yang sama dari catatan server, jadi papannya selalu sama. Isi kotak kejutan baru dikirim waktu kotaknya diinjak.
+- Lomba dimainkan bersamaan di HP masing-masing. Yang dihitung adalah kapan orangnya mengetuk menurut layarnya sendiri, supaya sinyal lambat tetap adil.
+
+Yang dipilih Claude dan belum dikonfirmasi:
+
+- Waktu menjawab 15 sampai 25 detik, dihitung sejak pertanyaannya tampil di HP masing-masing.
+- Yang sinyalnya hilang atau pindah aplikasi digantikan bot setelah 12 detik, dan bisa kembali kapan saja.
+- Yang dua kali berturut-turut tidak menjawab dimainkan bot sampai dia mengetuk layar.
+- Meja yang ditinggal semua orang dihapus setelah setengah jam.
+
+### Rasa main yang dipilih Claude dan belum dikonfirmasi
+
+- Kotak tempat kepala ular akan berhenti ditandai hijau untuk tiap pilihan. Kartunya menyebut jaraknya kalau ularnya tinggal 1 sampai 7 kotak di belakang.
+- Sandal bisa dilempar lewat tombol atau disentil ke atas. Kuatnya sentilan hanya mengubah gerakannya, bukan hasilnya.
+- Ketukan tepat di tengah hijau mendapat bunyi dan kilau sendiri, tanpa keuntungan apa pun.
+- Pukulan mengguncang kamera, menahan gerak sekejap, dan menggetarkan HP. Yang mengenai pemain lain dibuat lebih pelan. Yang paling keras tetap "Sudah jatuh, tertimpa tangga". Semuanya bisa dimatikan lewat "Guncangan dan getar" di menu jeda. Getarnya hanya ada di Android.
+- Giliran bot yang tidak menyentuh pemain diputar 1,4 sampai 2 kali lebih cepat. Waktu membacanya tidak ikut dipersingkat.
+
+### Batasan
+
+- Jaket Bang Ojol sengaja ungu, supaya tidak mirip perusahaan ojek mana pun.
+- Lagu "Ular Naga Panjangnya" jangan dipakai karena tercatat ciptaan Ibu Sud. Musiknya karangan sendiri.
+- Pemilik memutuskan game ini dan Sultan Kaki Lima dibuat dua-duanya. Supaya tidak kembar, di sini Kang Parkir diganti Mas Galon dan dadu diganti lempar sandal.
+- Pemain terbelakang yang mengatur arah ular sudah dicoba di simulasi dan tidak membantu mengejar.
+- Belum ditemukan game lain berjudul "Tertimpa Tangga" di Google dan Play Store.
+- Angka permainan baru ditimbang dengan bot, belum dicoba orang.
+
+### Kode yang sudah ada
+
+- `src/aturan.js` dan `src/bot.js`: aturan dan bot, terpisah dari tampilan. Aturannya menyerahkan kejadian satu per satu dan berhenti saat butuh jawaban pemain, jadi bisa dipakai lagi oleh server online.
+- `src/lomba.js`: aturan tiga lomba dan jarum keseimbangan.
+- `index.html` dan `src/main.js`: alur gamenya, dari layar judul sampai layar hasil. `?benih=7` mengulang urutan lemparan yang sama, dan `?cepat=3` mempercepat animasinya.
+- `src/adegan.js`: papan 3D, kamera, dan animasinya. `src/gelanggang.js`: tempat lomba. Bentuknya ada di `kampung.js`, `tokoh.js`, `boneka.js`, `benda.js`, dan `bentuk.js`.
+- `src/hud.js`: panel, sandal, dan tulisan di atas papan. `src/kata.js`: celetukan dan petunjuk. `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode.
+- `src/gerak.js`: jam animasi, yang bisa dipercepat dan ditahan sekejap waktu ada pukulan. `src/pegas.js`: fisika tangga yang bergoyang, barisan ular, lemparan, dan tangga roboh, dihitung 120 langkah sedetik supaya sama di semua HP. `src/rasa.js`: besar kecilnya guncangan, jeda, dan getar tiap kejadian. Semua efek pukulan lewat sini.
+- `src/arena.js`: layar lomba, dipakai lomba di satu HP maupun lawan orang di HP lain. `src/tanding.js`: lomba yang bisa diputar ulang dari catatan ketukan, dipakai HP dan server.
+- `src/langkah.js`: satu permainan sebagai daftar jawaban. Server mencatatnya dan HP memutarnya ulang. Kalau `aturan.js`, `langkah.js`, `lomba.js`, atau `tanding.js` berubah, HP dan server harus dipasang bersamaan.
+- `src/online.js`: layar meja, antrean langkah, dan sambungan ulang. `src/sambungan.js`: sambungan ke server. `src/kursi.js`: pembersih nama.
+- `server/meja.js`: aturan satu meja online, yaitu siapa yang duduk, siapa yang ditunggu, dan kapan bot menggantikan. `server/server.mjs`: servernya, tanpa pustaka tambahan. Meja disimpan ke berkas, jadi permainan tetap lanjut setelah server dimulai ulang.
+- Pasang server online: `bash tertimpa-tangga/server/pasang.sh`. Bagiannya di nginx sudah terpasang. `situs/server/pasang.sh` ikut memperbarui servernya.
+
+### Tes dan alat
+
+- Aturan: `node tertimpa-tangga/tools/tes-aturan.mjs`. Setelah mengubah angka, jalankan juga `node tertimpa-tangga/tools/timbang.mjs` dan `node tertimpa-tangga/tools/tes-tempo.mjs`. Yang kedua menjaga supaya hal baru datang satu per satu dan permainannya tidak berlarut-larut.
+- Fisika dan jeda pukulan: `node tertimpa-tangga/tools/tes-gerak.mjs`, tanpa browser.
+- Tulisan dan tombol di delapan ukuran layar: `node tertimpa-tangga/tools/tes-layar.mjs`, sekitar setengah menit. Yang dicari tulisan yang terlalu kecil, terpotong, atau saling menutupi. Skrip ini membuka dua browser, jadi jalankan sendirian.
+- Sentilan jari, papan ketik, guncangan, dan getar: `node tertimpa-tangga/tools/tes-sentuh.mjs`.
+- Lomba: `node tertimpa-tangga/tools/tes-lomba.mjs` menaksir peluang menang orang biasa lawan bot.
+- Permainan di browser: `FOTO=tidak node tertimpa-tangga/tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih] [tokoh,tokoh]`. Skrip ini memainkan satu permainan penuh dan mencocokkan papannya dengan aturan, sekitar setengah menit. Tanpa `FOTO=tidak`, tiap jenis layar ikut dipotret.
+- Suara: `node tertimpa-tangga/tools/tes-suara.mjs` mengukur apakah ada yang pecah atau terlalu pelan di pengeras suara HP.
+- Lomba lewat sinyal lambat: `node tertimpa-tangga/tools/tes-tanding.mjs`, sekitar 5 detik.
+- Meja online tanpa browser: `node tertimpa-tangga/tools/tes-online.mjs [aturan|server]`. Tiap bagian sekitar 10 detik, dan keduanya boleh dijalankan bersamaan.
+- Dua HP di browser: `node tertimpa-tangga/tools/coba-online.mjs <folder hasil> [lebar] [tinggi] [tamat|putus|pergi|keadaan|potret|potret-main|potret-lomba]`. Papan di kedua HP dicocokkan dengan server di setiap langkah. Tiap bagian selesai dalam semenit kalau servernya lengang. `FOTO=tonton` hanya memotret keadaan yang namanya cocok.
+- Setelah memasang: `ALAMAT=https://game.kreat.id/tertimpa-tangga/ node tertimpa-tangga/tools/coba-online.mjs <folder hasil> 390 844 singkat`. Dua HP main beberapa langkah di situs yang tayang, lalu keluar supaya tidak ada meja yang tertinggal. `tes-sentuh.mjs` juga menerima `ALAMAT`.
+
+## Numpang Lewat
+
+Yang diminta pemilik proyek: cara mainnya terinspirasi Dead by Daylight, tapi cepat dan paling lama 10 menit. Hantu dan tokohnya Indonesia, dan suasananya mencekam. Konsep dan judulnya sudah disetujui.
+
+Versi lawan bot yang lengkap ada di https://game.kreat.id/numpang-lewat/ sejak 27 Desember 2026. Panelnya di halaman depan diizinkan pemilik dan tayang pada hari yang sama. Tampilannya ada di `numpang-lewat/gambar/versi-lengkap.jpg`.
+
+Main sebagai hantu selesai dibuat dan dites pada 27 Desember 2026, tapi baru ada di folder ini. Pemasangannya menunggu izin pemilik. Tampilannya ada di `numpang-lewat/gambar/main-hantu.jpg`.
+
+Keputusan pemilik setelah melihat prototipenya, 27 Desember 2026: suasananya sudah cukup tapi lebih mencekam lebih bagus. Tingkat sulitnya medium dulu, karena nanti lawannya orang lewat mode online. Suara dikerjakan paling akhir, termasuk tawa kuntilanak yang mungkin dibuat lewat ElevenLabs.
+
+Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seram tidaknya buat orang. Bunyi pocong, genderuwo, panci, dan lampu kilat masih sementara.
+
+Ceritanya, mobil travel mogok di kampung yang tidak ada di peta. Penumpangnya harus keluar sebelum ayam berkokok tiga kali, karena setelah itu kampungnya lenyap.
+
+### Urutan pengerjaan yang disetujui
+
+1. Prototipe kejar-kejaran: satu peta, satu pemain, dan kuntilanak yang digerakkan bot. Selesai.
+2. Versi lawan bot yang lengkap, dengan tiga hantu dan empat tokoh. Selesai.
+3. Main sebagai hantu. Selesai, belum dipasang.
+4. Online lewat tautan.
+
+### Aturan
+
+- Pemain memilih satu dari empat penumpang. Tiga lainnya digerakkan bot. Hantunya dipilih atau diacak, dan 20 detik pertama dia belum bergerak.
+- Nyalakan empat dari enam petromak. Makin banyak yang memompa bersama, makin cepat. Sesekali muncul cincin yang harus diketuk pada waktunya. Kalau meleset, petromaknya meletup dan hantunya datang.
+- Setelah itu pukul kentongan di salah satu gapura, tunggu empat detik sampai akarnya lepas, lalu keluar.
+- Dorong tuas sedikit untuk jalan tanpa suara, dorong penuh untuk lari.
+- Jangkrik berhenti berbunyi kalau hantunya dekat. Tandanya juga ditulis di layar.
+- Pagar dan jendela bisa dilompati, dan tumpukan bambu bisa dirobohkan ke arah hantu.
+- Sembunyi di lemari, gentong, atau semak, lalu tahan napas waktu dia memeriksa. Selama sembunyi, layarnya mengintip dari celah.
+- Sentuhan pertama membuat orang kesambet. Obatnya cuci muka di sumur, atau diobati teman.
+- Yang kesambet lalu tersentuh lagi disembunyikan di tempat acak. Temannya mencari sambil memukul panci, dan yang disembunyikan menyahut kalau cukup dekat. Hantunya ikut mendengar.
+- Yang disembunyikan bisa lepas sendiri dengan delapan ketukan cincin yang pas. Setelah 50 detik tanpa pertolongan, atau kalau tertangkap lagi sesudahnya, dia gugur.
+- Yang gugur jadi kunang-kunang. Dia terbang menembus dinding dan memberi tanda letak hantu serta teman yang hilang.
+- Tiga atau empat orang pulang berarti penumpang menang, dua berarti seri, dan kurang dari itu hantunya menang.
+- Ayam berkokok di menit 6, 7, dan 8. Tiap kokok hantunya makin cepat. Di kokok ketiga permainan berakhir.
+- Penghuni kampung, orang-orang tanpa muka, berdiri di gelap dan menoleh mengikuti pemain. Mereka tidak bisa menyentuh.
+
+### Hantu
+
+- Kuntilanak: terbang melewati pagar dan dinding, tapi jatuh kalau melintasi petromak yang menyala. Tawanya terbalik, kencang berarti jauh dan pelan berarti dekat.
+- Pocong: berpindah lewat kebun pisang, menyamar jadi pohon pisang, dan menerkam. Arah terkamannya terkunci sesaat sebelum dia melompat, jadi bisa dihindari dengan berbelok. Pagar memaksanya memutar.
+- Genderuwo: menyamar jadi salah satu teman, tapi tidak membawa senter. Dia menerjang dan menghancurkan pagar. Kalau menabrak dinding, dia pusing sebentar. Tandanya bau singkong bakar.
+
+### Tokoh
+
+- Ferdi, sopir travel: memompa petromak sepertiga lebih cepat.
+- Yanti, bidan desa: mengobati hampir dua kali lebih cepat.
+- Rara, kreator uji nyali: lampu kilat HP-nya menyilaukan hantu, sekali tiap permainan.
+- Mbah Karso, tukang pijat: merasakan arah hantu dari jarak 26 meter.
+
+### Main sebagai hantu
+
+- Pemain memilih "Hantu" di layar pilih, lalu salah satu dari tiga hantu. Keempat penumpangnya digerakkan bot.
+- Tujuannya kebalikan dari penumpang. Paling banyak satu orang pulang berarti menang, dua berarti seri, tiga atau empat berarti kalah.
+- Hantunya bisa berjalan setelah 4 detik dan baru bisa menangkap setelah 20 detik.
+- Ada tuas dan dua tombol. Tombol besar isinya berganti: menangkap, memeriksa tempat sembunyi, atau merobek pagar. Tombol kecil untuk jurus.
+- Kuntilanak terbang ke arah tuas dan mendarat kalau tombolnya ditekan lagi. Dia jatuh kalau melintasi petromak yang menyala.
+- Pocong berubah jadi pohon pisang di mana saja, lalu menerkam dari jauh. Selama menyamar, menahan tuas ke arah kebun memindahkannya ke kebun itu.
+- Genderuwo menyamar jadi salah satu penumpang kalau sedang tidak dilihat orang. Kalau sedang dilihat, tombolnya menjadi terjangan.
+- Penumpang hanya kelihatan kalau tidak terhalang dinding. Yang lari meninggalkan tapak menyala, dan bunyi keras muncul sebagai riak di tanah serta tanda di pinggir layar.
+- Kalau lama tidak bertemu siapa-siapa, hantunya mendapat firasat ke arah orang terdekat.
+
+### Yang dipilih Claude dan belum dikonfirmasi
+
+- Semua aturan main sebagai hantu di atas, termasuk batas menang, seri, dan kalah.
+- Di simulasi, pemain hantu menang di sekitar 40% sampai 55% permainan, seri di seperempatnya, dan satu permainan sekitar lima menit. Pemain tiruan yang jago hampir tidak lebih sering menang daripada yang biasa, jadi angka ini perlu dicoba orang.
+- Regu bot lebih pintar waktu pemain jadi hantu, supaya tidak terlalu gampang ditangkap.
+- Memompa satu petromak butuh 68 detik kalau sendirian. Orang kedua dan seterusnya menambah 65%.
+- Satu permainan sekitar empat sampai lima menit di simulasi, dan paling lama delapan menit. Rencananya lima sampai tujuh menit, dan orang biasanya lebih lambat daripada pemain tiruan.
+- Di simulasi, pemain lolos di sekitar 50% sampai 75% permainan, tergantung hantunya. Hantunya menang di sekitar 10% sampai 25%.
+- Hantu lebih sering mendatangi pemain daripada temannya yang digerakkan bot. Kalau pemain sudah tenang lebih dari 32 detik, dia yang diincar.
+- Tiga teman punya kemampuan berbeda-beda: ada yang pemula, ada yang jago.
+- Di permainan pertama seseorang, hantunya kuntilanak kalau pilihannya acak. Dia baru bangun setelah satu petromak menyala, atau setelah 45 detik.
+- Setelah pemain pulang atau gugur, "Lihat hasil" menghitung sisa permainannya tanpa menunggu.
+
+### Batasan
+
+- Jangan memakai nama, tokoh, generator, kait, atau logo Dead by Daylight.
+- Jangan memakai doa, azan, Nyi Roro Kidul, leak, atau lagu "Lingsir Wengi".
+- Tanpa darah. Seramnya dari gelap, sunyi, dan suara.
+- Hantunya dirancang baru, bukan hantu imut dari Tongkrongan Gaib.
+- Muka hantu yang muncul mendadak harus bisa dimatikan di pengaturan. Setelan yang sama juga mematikan senter padam dan penghuni yang muncul di belakang atau di depan celah.
+- Kedipan yang memenuhi layar paling banyak tiga kali sedetik, supaya aman buat orang yang peka cahaya.
+
+### Kode yang sudah ada
+
+- `src/angka.js`: semua angka permainan. `src/peta.js`: isi kampungnya, termasuk kebun pisang dan tempat orang disembunyikan.
+- `src/aturan.js`, `src/hantu.js`, dan `src/ruang.js`: aturan, otak ketiga hantu, serta tabrakan dan pencarian jalan. Semuanya terpisah dari tampilan, dan keadaan permainannya bisa disimpan sebagai JSON. Pemain selalu orang nomor 0.
+- `src/bot.js`: teman yang digerakkan komputer, dipakai juga untuk menimbang angka. Mereka hanya memakai yang bisa diketahui orang.
+- `index.html` dan `src/main.js`: alur gamenya, layar pilih, tuas, tombol, dan tulisan. `?benih=7` mengulang susunan yang sama. `?tokoh=rara&hantu=pocong` langsung memilihkan.
+- `src/adegan.js`: gambar 3D, senter, kegelapan, dan kamera. Bentuknya ada di `kampung.js`, `tokoh.js`, dan `bentuk.js`.
+- `src/penghuni.js`: penghuni kampung. Hanya gambar, jadi tidak mengubah aturan dan tidak perlu dikirim di mode online. `src/tirai.js`: celah tempat sembunyi, dan tangan hantu di pinggir layar.
+- `src/kendali.js`: aturan hantu yang digerakkan orang. `src/pemburu.js`: isi tombol, tanda, bunyi, dan pesan waktu pemain jadi hantu. Alamatnya bisa langsung `?sebagai=hantu&hantu=pocong`.
+- `src/pilot.js`: orang tiruan yang bermain sebagai hantu, hanya untuk tes dan menimbang angka.
+- `src/suara.js`: semua suara, dibuat dari kode. `src/kata.js`: semua kalimat.
+- Aturannya selalu berjalan 60 langkah sedetik, dan `adegan.js` menghaluskan gerak di antaranya. Jangan mengubah letak tokoh dari luar `maju()`.
+
+### Tes dan alat
+
+- Aturan: `node numpang-lewat/tools/tes-aturan.mjs [sendiri|regu|hantu|pemburu|kunti|pocong|wowo]`. Empat kelompok pertama selesai dalam sepuluh detik. Yang `pemburu` untuk hantu yang digerakkan orang. Tiga terakhir sekitar 20 detik per hantu, dan dua kelompok boleh dijalankan bersamaan.
+- Setelah mengubah angka: `node numpang-lewat/tools/timbang.mjs 24 campur [kunti|pocong|wowo]`, sekitar semenit per hantu. Isi `campur` bisa diganti `pemula`, `biasa`, atau `jago`. Tambahkan salah satu dari tiga kata itu di belakang nama hantunya untuk menimbang main sebagai hantu, misalnya `timbang.mjs 18 campur pocong biasa`.
+- Permainan di browser: `FOTO=tidak node numpang-lewat/tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih] [sifat] [hantu] [tokoh]`. Skrip ini memainkan satu permainan penuh dan memeriksa tulisan yang keluar layar atau saling menutupi, sekitar 40 detik. Isi `FOTO` dengan nama keadaan untuk memotretnya, misalnya `FOTO='kejar|sergap'`. Kalau tokohnya diisi `hantu`, skrip ini bermain sebagai hantu.
+- Keadaan yang jarang muncul: `node numpang-lewat/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]`. Isinya 67 keadaan, yang sisi hantu berawalan `h-`, dan `DAFTAR=ya` menampilkan namanya. Setiap menambah tombol atau kejadian, tambahkan keadaannya di sini.
+- Sentuhan jari, pilih tokoh, jeda, layar diputar, dan papan ketik: `node numpang-lewat/tools/tes-sentuh.mjs`, sekitar 40 detik. Untuk sisi hantu: `tes-sentuh-hantu.mjs`. Keduanya boleh bersamaan.
+- Suara: `node numpang-lewat/tools/tes-suara.mjs` mengukur apakah ada yang pecah atau terlalu pelan di pengeras suara HP.
+- Keras satu sesi penuh: `node numpang-lewat/tools/ukur-sesi.mjs [detik] [benih] [hantu]`. Sasarannya sekitar -18 LUFS, dengan puncak paling tinggi -1 dBTP. Butuh ffmpeg.
+- Peta dan irama ketegangan: `node numpang-lewat/tools/ukur-peta.mjs [peta|irama] [banyak] [hantu]`. Jalankan `peta` setelah mengubah `peta.js`, dan `irama` setelah mengubah angka hantu.
+- Bentuk tokoh dan hantu dari dekat: buka `numpang-lewat/tools/lihat-model.html?lihat=orang`, `hantu`, atau `muka`.
+- Awali `coba.mjs` dan kedua `tes-sentuh` dengan `ALAMAT=https://game.kreat.id/numpang-lewat/` untuk memeriksa yang tayang.
+
+## Monster Kolong
+
+Yang diminta pemilik proyek: game yang memakai kamera, seperti menangkap monster. Konsepnya sudah disetujui. Pemilik juga menanyakan apakah monsternya bisa berhubungan dengan benda di sekitar pemain, jadi pengenal benda ikut dimasukkan ke prototipe.
+
+Prototipe tiga monster selesai pada 27 Desember 2026, tapi baru ada di folder ini. Pemasangannya menunggu izin pemilik, karena butuh satu tambahan di pengaturan nginx. Contohnya `prototipe.jpg` dan `dari-balik-kursi.jpg` di `monster-kolong/gambar/`.
+
+Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya menangkap monster di kamar sendiri.
+
+Ceritanya, barang yang sering hilang di rumah dicuri monster kolong. Pemain mendapat selebaran "HILANG", mencari pencurinya lewat kamera belakang, lalu memancingnya masuk kaleng rengginang.
+
+### Aturan
+
+- Sandalung, pencuri sandal sebelah: bersembunyi di balik kursi, sofa, atau tas. Setelah ketahuan dia lari, dan pemain menjaganya di dalam lingkaran sampai capek.
+- Korekor, pencuri korek: bersembunyi di balik gelas, botol, atau remote. Dia pemalu dan hanya mendekat kalau HP-nya didiamkan.
+- Kaoskuki, pencuri kaus kaki: hanya keluar di tempat gelap. Pemain mengarahkan kamera ke kolong, lalu menarik ujung kaus kakinya dengan mengusap layar ke bawah.
+- Penutupnya sama: monsternya mendekati kaleng rengginang, dan pemain menekan lalu menahan layar waktu dia sudah di dalam. Rengginangnya tiga. Kalau habis, dia kabur dan sebagian buruan diulang.
+- Kalau bendanya tidak ada, setelah 9 detik muncul tombol "Tidak ada bendanya" dan monsternya keluar dari mana saja.
+- Setelah tertangkap, monsternya bisa difoto di kamar pemain. Fotonya bisa disimpan atau dikirim ke teman.
+
+### Yang dipilih Claude dan belum dikonfirmasi
+
+- Judul, cerita, ketiga monster, dan semua angka permainan. Menurut pemain tiruan, satu buruan sekitar 10 sampai 27 detik.
+- Bisa dimainkan tanpa kamera. Tempatnya jadi kamar buatan, dan arahnya digeser dengan jari.
+- Gambar kamera hanya diolah di HP pemain, tidak dikirim atau disimpan.
+
+### Batasan
+
+- Browser belum bisa membaca bentuk lantai dan ruangan di iPhone. Letak HP dianggap tetap, dan lantainya dianggap 1,3 meter di bawahnya. Jadi monsternya ikut arah HP, tapi tidak ikut kalau pemain berjalan.
+- Benda yang dikenali terbatas pada daftar 80 benda umum, dan kadang salah. Karena itu komentarnya memakai "kayaknya".
+- Pengenal bendanya sekitar 8 MB, dan baru diunduh setelah pemain memilih memakai kamera. Kalau gagal, gamenya tetap jalan tanpa pengenal benda.
+- Pustaka MediaPipe aslinya mengirim data pemakaian ke Google. Di salinan kita bagian itu sudah dimatikan oleh `tools/ambil-pengenal.mjs`, jadi jangan mengganti berkasnya langsung.
+
+### Kode yang sudah ada
+
+- `src/angka.js` dan `src/aturan.js`: angka dan aturan, terpisah dari tampilan. Keadaan permainannya bisa disimpan sebagai JSON.
+- `src/indra.js`: kamera, arah HP, dan terang gelapnya kamar. `src/benda.js` dan `src/pengenal.js`: pengenal benda, yang berjalan terpisah supaya gambarnya tidak tersendat.
+- `src/adegan.js`: gambar 3D dan animasinya. Bentuknya ada di `monster.js`, `kamar.js`, dan `bentuk.js`.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang urutan yang sama.
+- `src/kata.js`: semua kalimat. `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode.
+- `server/nginx-monster.conf`: tambahan nginx yang mengizinkan pengenal benda, hanya untuk alamat game ini.
+
+### Tes dan alat
+
+- Aturan: `node monster-kolong/tools/tes-aturan.mjs [pasti|sandal|korek|kaus]`, beberapa detik. Kelompok selain `pasti` menaksir lamanya buruan.
+- Permainan di browser: `FOTO=tidak node monster-kolong/tools/coba.mjs <folder hasil> [sandal|korek|kaus|benda|tanpa|izin|layar] [lebar] [tinggi]`. Kamera dan sensornya tiruan. Tiap kelompok selesai dalam semenit, dan dua kelompok boleh dijalankan bersamaan. Isi `FOTO` dengan nama layar untuk memotretnya, misalnya `FOTO='kaleng|foto'`. Awali dengan `ALAMAT=https://game.kreat.id/monster-kolong/` untuk memeriksa yang tayang.
+- Suara: `node monster-kolong/tools/tes-suara.mjs` mengukur apakah ada yang pecah atau terlalu pelan di pengeras suara HP.
+- Bentuk monster dari dekat: `node monster-kolong/tools/lihat-monster.mjs <folder hasil>`.
+- Pasang game ini saja: `bash monster-kolong/server/pasang.sh`. Rilis yang tayang disalin, jadi game lain tidak ikut berubah. Skrip ini juga menambahkan bagian nginx-nya, lalu memeriksa saku.kreat.id dan nutra.kreat.id. Skripnya belum pernah dijalankan.
+
+## Planet Warisan
+
+Yang diminta pemilik proyek: gabungan game planet kecil bergaya chibi dan Harvest Moon, dengan unsur Indonesia yang kuat. Gaya gambar dan aturannya disetujui pada 27 Desember 2026. Contoh yang disetujui ada di `planet-warisan/gambar/contoh-planet.jpg`.
+
+Prototipenya sedang dibuat sejak 27 Desember 2026 dan belum selesai. Belum ada izin untuk memasangnya di game.kreat.id. Tampilan sementaranya ada di `planet-warisan/gambar/prototipe.jpg`.
+
+Ceritanya, pemain mewarisi planet kecil yang gersang, lalu menghijaukannya sampai bisa mengadakan pesta panen.
+
+### Urutan pengerjaan yang disetujui
+
+1. Prototipe: berjalan keliling planet, menggiring awan hujan, dan menanam padi. Tujuannya mencari tahu apakah menggiring awan itu seru. Sedang dikerjakan.
+2. Versi pertama yang lengkap, disimpan lewat tautan pribadi.
+3. Teman bisa berkunjung.
+4. Naik bajaj ke planet kopi, garam, dan rempah.
+
+### Aturan prototipe
+
+- Lima hari, tiap hari paling lama tiga menit. Matahari mengelilingi planet, jadi selalu ada sisi siang dan sisi malam.
+- Awan diikat dengan tali, lalu ditarik sambil berjalan. Awan yang penuh lebih berat dan menetes sepanjang jalan.
+- Awannya minum sendiri di atas air. Kolam surut setelah satu kali isi penuh, sedangkan danau di balik gunung tidak pernah habis.
+- Padi yang cukup air tumbuh setiap pagi dan matang setelah empat hari. Yang kurang air hanya layu, tidak pernah mati.
+- Padi kuning dipetik dengan melewatinya. Menanam cukup dengan menahan tombol sambil berjalan.
+- Kalau jemuran tetangga kehujanan, pemiliknya melempar sandal ke awan dan sebagian airnya tumpah.
+- Tidur di depan rumah langsung membawa pemain ke pagi berikutnya.
+
+Yang dipilih Claude dan belum dikonfirmasi: semua angkanya, serta batas bintang di 10, 15, dan 19 padi.
+
+### Keadaannya
+
+- Sudah ada: aturan, planet 3D, kendali sentuh dan papan ketik, layar judul, jeda, tidur, hasil, suara, dan simpanan di HP.
+- Belum diperiksa: layar jeda dan hasil, layar miring, sentuhan jari, satu permainan penuh di browser, dan keras suaranya.
+- Belum pernah dicoba: HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan orang.
+
+### Batasan
+
+- Jangan memakai nama atau tokoh Harvest Moon.
+- `situs/tools/bangun.mjs` belum memuat game ini, jadi `pasang.sh` tidak ikut memasangnya.
+
+### Kode yang sudah ada
+
+- `src/angka.js`, `src/peta.js`, dan `src/ruang.js`: angka permainan, isi planet, dan hitungan di permukaan bola.
+- `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON.
+- `src/adegan.js`: gambar 3D dan kamera. Isinya dibantu `planet.js`, `langit.js`, `efek.js`, `benda.js`, `tokoh.js`, dan `bentuk.js`.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama.
+- `src/kata.js`, `src/rasa.js`, dan `src/suara.js`: kalimat, getar dan guncangan, serta suara yang dibuat dari kode.
+- `contoh/`: halaman pembuat gambar konsep, dengan salinan bentuknya sendiri.
+
+### Tes dan alat
+
+- Aturan: `node planet-warisan/tools/tes-aturan.mjs`, beberapa detik.
+- Setelah mengubah angka: `node planet-warisan/tools/timbang.mjs 4 [rapi|cukup|ceroboh|gugup|pemula]`, dengan orang tiruan dari `tools/pilot.js`.
+- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]`. `DAFTAR=ya` menampilkan namanya.
+- Suara: `node planet-warisan/tools/tes-suara.mjs`. Belum pernah dijalankan, dan penyetel kerasnya masih kosong.
