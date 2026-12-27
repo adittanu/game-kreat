@@ -37,10 +37,21 @@ export const hargaLewat = (s, i, n) => (s.kotak[n].tingkat && s.kotak[n].milik !
 export const dilewati = (dari, ke) => { const d = []; for (let n = (dari + 1) % 20; n !== ke; n = (n + 1) % 20) d.push(n); return d; };
 export const tujuan = (s, i, p) => (s.pemain[i].bebas ? p.ke : (s.pemain[i].di + s.dadu[i][p.dadu]) % 20);
 
+// Siapa saja yang dadunya juga bisa sampai di lapak kosong ini dan sanggup membukanya. Kalau benar-benar datang bersamaan, mereka suit.
+export const pesaing = (s, i, n) => (s.kotak[n].milik !== null || PAPAN[n].jenis !== 'lapak' ? [] : s.pemain.map((_, x) => x).filter((x) => x !== i && !s.pemain[x].bebas && s.pemain[x].uang >= biayaNaik(s, n) && [0, 1].some((dadu) => tujuan(s, x, { dadu }) === n)));
+
 function bayar(s, ev, dari, ke, n, sebab, lain) { if (dari !== null) s.pemain[dari].uang -= n; if (ke !== null) s.pemain[ke].uang += n; ev.push({ e: 'uang', dari, ke, n, sebab, ...lain }); }
 
+const kocok = (s, d) => { for (let i = d.length; i > 1; i--) { const j = antara(s, 0, i - 1); [d[i - 1], d[j]] = [d[j], d[i - 1]]; } return d; };
+// Di ronde pertama semua orang masih di Gapura, jadi dadunya dibagi: tiap orang punya satu lapak yang tidak bisa direbut siapa pun.
+// Dadu satunya menuju Kang Parkir atau lapak yang juga bisa didatangi satu orang lain. Pembagiannya diacak, jadi tidak ada yang diuntungkan.
+function daduPembuka(s) {
+  const buka = kocok(s, [1, 2, 3, 4, 5, 6].filter((n) => PAPAN[n].jenis === 'lapak')), lain = [1, 2, 3, 4, 5, 6].filter((n) => !buka.slice(0, 4).includes(n)), kedua = kocok(s, [...lain, ...lain]);
+  return s.pemain.map((_, i) => kocok(s, [buka[i], kedua[i]]));
+}
+
 function rondeBaru(s, ev) {
-  s.ronde++; s.tahap = 'pilih'; s.dadu = s.pemain.map(() => { const a = antara(s, 1, 6); let b = antara(s, 1, 5); if (b >= a) b++; return [a, b]; });
+  s.ronde++; s.tahap = 'pilih'; s.dadu = s.ronde === 1 && s.pemain.length === 4 ? daduPembuka(s) : s.pemain.map(() => { const a = antara(s, 1, 6); let b = antara(s, 1, 5); if (b >= a) b++; return [a, b]; });
   ev.push({ e: 'ronde', ke: s.ronde, ramai: jamRamai(s), dadu: s.dadu });
 }
 
@@ -114,6 +125,8 @@ function tutupRonde(s, ev) {
   s.tahap = 'selesai'; const k = s.pemain.map((_, i) => kekayaan(s, i)), atas = Math.max(...k); s.juara = k.map((v, i) => i).filter((i) => k[i] === atas); ev.push({ e: 'selesai', kekayaan: k, juara: s.juara });
 }
 
+// Apakah pemain i harus memilih di tahap ini. Yang tidak perlu memilih cukup menunggu.
+export const perlu = (s, i) => (s.tahap === 'pilih' ? true : s.tahap === 'suit' ? s.suit.some((r) => r.siapa.includes(i)) : s.tahap === 'razia' ? s.kotak.some((k) => k.milik === i) : false);
 export function lakukan(s, pilihan) { const ev = []; ({ pilih: jalan, suit, razia })[s.tahap](s, ev, pilihan); return ev; }
 // Yang boleh diketahui pemain: semuanya, kecuali benih acakan, jadwal razia, dan sisi kedua yang akan didatangi truk.
 // Hasilnya untuk dibaca saja, karena isinya masih menunjuk ke s.

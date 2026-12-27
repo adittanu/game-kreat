@@ -42,7 +42,8 @@ export function buatSuara({ konteks, bisu = false } = {}) {
     // Koin yang datang beruntun terdengar makin tinggi.
     koin: (t) => { koinKe = t - koinLama < 0.4 ? Math.min(koinKe + 1, 9) : 0; koinLama = t; const n = 83 + [0, 2, 4, 7, 9][koinKe % 5] + 12 * Math.floor(koinKe / 5); bunyi(nada(n), t, 0.07, 0.11, { jenis: 'square', saring: 6000 }); bunyi(nada(n + 5), t + 0.05, 0.18, 0.1, { jenis: 'square', saring: 6000 }); },
     bayar: (t) => { urut([76, 71, 67], t, 0.07, 0.16, 0.16); hembus(t, 0.12, 0.12, 5200, { ke: 2500 }); },
-    lapak: (t) => { for (let i = 0; i < 3; i++) hembus(t + i * 0.08, 0.05, 0.4, 900, { q: 2 }); urut([72, 76, 79], t + 0.18, 0.07, 0.25, 0.16); },
+    // Gerobaknya menyentuh tanah, lalu disambut nada naik.
+    lapak: (t) => { bunyi(150, t, 0.16, 0.42, { ke: 58 }); hembus(t, 0.07, 0.42, 700, { q: 1.4 }); hembus(t + 0.07, 0.05, 0.3, 1100, { q: 2 }); urut([72, 76, 79], t + 0.1, 0.07, 0.25, 0.16); },
     naik: (t) => { urut([69, 72, 76, 81, 84], t, 0.065, 0.3, 0.17); hembus(t + 0.2, 0.35, 0.12, 5000, { ke: 8500 }); },
     peluit: (t) => { for (const [a, l] of [[0, 0.12], [0.16, 0.34]]) { bunyi(2350, t + a, l, 0.13, { getar: 0.03, serang: 0.01 }); bunyi(2440, t + a, l, 0.09, { getar: 0.03, serang: 0.01 }); } },
     kejutan: (t) => { urut([64, 68, 71, 76], t, 0.06, 0.2, 0.15); bunyi(nada(83), t + 0.28, 0.5, 0.14, { jenis: 'triangle', getar: 0.012 }); },
@@ -51,13 +52,18 @@ export function buatSuara({ konteks, bisu = false } = {}) {
     kalah: (t) => urut([76, 74, 72, 69, 68, 69], t, 0.15, 0.4, 0.17),
     kabur: (t) => { hembus(t, 0.4, 0.9, 700, { ke: 2600 }); for (let i = 0; i < 6; i++) { hembus(t + i * 0.07, 0.03, 0.6, 1100, { q: 4 }); bunyi(i % 2 ? 260 : 210, t + i * 0.07, 0.05, 0.2, { ke: 140 }); } },
     kena: (t) => { bunyi(200, t, 0.35, 0.35, { ke: 70 }); hembus(t, 0.25, 0.4, 600, { ke: 200 }); urut([64, 60, 57], t + 0.12, 0.1, 0.25, 0.14); },
+    // Dadu mengenai kartu. Pantulan berikutnya makin pelan.
+    tok: (t, k = 1) => { bunyi(520, t, 0.045, 0.3 * k, { jenis: 'triangle', ke: 300 }); hembus(t, 0.03, 0.42 * k, 2300, { q: 2.2 }); },
+    truk: (t) => { hembus(t, 0.32, 0.2, 2600, { ke: 1500, q: 7 }); bunyi(96, t + 0.05, 0.26, 0.4, { ke: 46 }); },
+    sita: (t) => { bunyi(130, t, 0.34, 0.55, { ke: 42 }); hembus(t, 0.16, 0.5, 520, { ke: 240 }); for (let i = 0; i < 4; i++) hembus(t + 0.05 + i * 0.06, 0.04, 0.34 - i * 0.06, 1500 + (i % 2) * 900, { q: 4 }); },
+    genderang: (t) => { for (let i = 0; i < 10; i++) bunyi(170 + (i % 2) * 24, t + i * 0.05, 0.05, 0.05 + i * 0.013, { jenis: 'triangle' }); },
     waktu: (t) => bunyi(980, t, 0.08, 0.26, { jenis: 'triangle' }),
     hujan: (t) => hembus(t, 1.6, 0.22, 3000, { ke: 5200, q: 0.4 }),
     terbang: (t) => { bunyi(330, t, 0.8, 0.13, { jenis: 'triangle', ke: 990, getar: 0.02 }); },
   };
   return {
     siap, get konteks() { return c; }, get bisu() { return bisu; },
-    main(nama, tunda = 0) { if (c && c.state !== 'closed') FX[nama]?.(c.currentTime + 0.005 + tunda); },
+    main(nama, tunda = 0, kuat) { if (c && c.state !== 'closed') FX[nama]?.(c.currentTime + 0.005 + tunda, kuat); },
     bisukan(ya) { bisu = ya; if (c) utama.gain.setTargetAtTime(ya ? 0 : 0.85, c.currentTime, 0.03); },
     gaya(nama) { gaya = nama; },
     musik(ya) { if (!c || main === ya) return; main = ya; clearInterval(jam); musik.gain.setTargetAtTime(ya ? 0.36 : 0, c.currentTime, 0.12); if (ya) { waktu = 0; jam = setInterval(jadwalkan, 70); jadwalkan(); } },

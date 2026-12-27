@@ -15,10 +15,12 @@ export const PANGGILAN = ['Boleh, Kak!', 'Mampir dulu!', 'Cicip dulu, Kak!', 'Ma
 export const panggilan = () => pilih(PANGGILAN);
 
 // Petunjuk di atas pilihan dadu. Tiga ronde pertama menjelaskan aturan, sesudahnya mengabarkan keadaan pasar.
-export function petunjuk(s, pemula) {
+// saingan: ada orang lain yang bisa datang ke kotak yang sama, dan pemain baru belum pernah diberi tahu artinya.
+export function petunjuk(s, pemula, saingan = false) {
   if (s.ronde > s.A.ronde - s.A.ramai) return s.ronde === s.A.ronde ? 'Ronde terakhir. Harga masih dobel.' : 'Jam ramai! Semua harga dobel.';
   if (s.viral !== null) return `${nama(s.viral)} lagi viral, harganya tiga kali lipat.`;
   if (s.hujan) return 'Hujan. Yang panas mahal, yang dingin setengah harga.';
+  if (saingan) return 'Muka di kartu: dia juga bisa ke kotak itu.';
   if (pemula) return ['', 'Kotak kosong bisa jadi lapakmu.', 'Lewat di depan lapak orang juga kena jajan.', 'Berhenti di lapak sendiri membuatnya naik kelas.', 'Lewat Gapura bikin satu lapak naik kelas gratis.'][s.ronde] || 'Ketuk kotak di papan untuk melihat harganya.';
   return 'Ketuk kotak di papan untuk melihat harganya.';
 }

@@ -1,5 +1,5 @@
 // Memainkan game di browser dan memotretnya: node tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih] [kerapatan]
-// Tiap jenis layar dipotret sekali. Pilihannya diketuk seperti pemain biasa, lalu uang di layar dicocokkan dengan aturan main.
+// Tiap jenis layar dipotret sekali, dan FOTO=tidak melewatkannya supaya cepat. Pilihannya diketuk seperti pemain biasa, lalu uang di layar dicocokkan dengan aturan main.
 import { buka, tidur } from './peramban.mjs';
 const [folder, w = 390, h = 844, benih = 7, dpr = 1] = process.argv.slice(2), { page, errors, foto, sudah, tutup } = await buka({ folder, w, h, benih, dpr }), mulai = Date.now(); let ketukan = 0;
 try {

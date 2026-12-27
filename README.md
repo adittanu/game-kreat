@@ -9,7 +9,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `situs/` | halaman depan, penyusun situs, dan pemasang ke server | tayang |
 | `kancil-lari/` | game lari, kabur dari Pak Tani sampai garis finis | tayang |
 | `tongkrongan-gaib/` | game kartu bareng hantu | versi lawan bot tayang, tiga meja dari lima |
-| `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang |
+| `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang, mode online sudah jadi tapi belum dipasang |
 
 ## Perintah
 
@@ -112,9 +112,11 @@ Dek Tuyul, Tante Kuyang, dan jaga lilin belum ada di game.
 
 Yang diminta pemilik proyek: seperti monopoli tapi Indonesia, tidak terlalu serius, temponya cepat, dan mainnya tidak lama. Gayanya low poly supaya ringan dan cepat dibuat. Konsepnya sudah disetujui.
 
-Versi lawan bot tayang di https://game.kreat.id/sultan-kaki-lima/ sejak 27 Desember 2026, lengkap dengan panelnya di halaman depan. Pemilik meminta gamenya tidak dimasukkan ke Artifact. Langkah berikutnya adalah mode online lewat tautan. Contoh gambar yang disetujui ada di `sultan-kaki-lima/gambar/`.
+Versi lawan bot tayang di https://game.kreat.id/sultan-kaki-lima/ sejak 27 Desember 2026, lengkap dengan panelnya di halaman depan. Pemilik meminta gamenya tidak dimasukkan ke Artifact. Mode online lewat tautan selesai dibuat dan dites pada 27 Desember 2026, tapi belum dipasang karena menunggu izin pemilik. Contoh gambar yang disetujui ada di `sultan-kaki-lima/gambar/`.
 
 Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suara.
+
+Pada 27 Desember 2026 rasa main, tampilan tombol, gerak benda, dan tempo permainannya mulai diperbaiki dengan empat skill game. Hasilnya baru ada di folder ini, belum selesai dan belum dipasang. Yang tersisa: gambar makanan sedikit menutupi tulisan di dua kartu pilihan, tujuh ukuran layar lain belum diperiksa, dan suara barunya belum diukur.
 
 ### Aturan
 
@@ -126,6 +128,27 @@ Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suar
 - Razia terjadi dua kali per permainan. Satu sisi yang didatangi truk kelihatan, satu lagi rahasia. Pilih kabur (tutup satu ronde) atau tetap jualan (dapat uang borongan kalau lolos, menebus kalau kena). Gerobak kabur gratis, tenda bayar ongkos bongkar, kios tidak bisa kabur.
 - Tidak ada yang bangkrut. Uang boleh minus sebagai kasbon, tapi yang berutang tidak bisa membuka lapak.
 - Permainan selesai setelah 12 ronde, dan dua ronde terakhir harganya dobel. Pemenangnya yang uang ditambah nilai lapaknya paling besar.
+
+### Mode online
+
+- Pembuat meja mengisi nama, lalu mengirim tautan lewat WhatsApp. Temannya membuka tautan, mengisi nama, dan memilih tokoh. Tanpa login.
+- Dua sampai empat orang. Kursi kosong diisi bot, dan teman yang terlambat bisa menggantikan bot di tengah permainan.
+- Server yang mengocok dadu dan menjalankan aturan. HP hanya mengirim pilihan, lalu memutar kejadian yang diterima. Rahasia seperti sisi kedua truk razia tidak pernah dikirim.
+
+Yang dipilih Claude dan belum dikonfirmasi:
+
+- Waktu memilih 20 detik, dihitung sejak pilihannya tampil di HP masing-masing.
+- Yang sinyalnya hilang atau pindah aplikasi digantikan bot setelah 12 detik, dan bisa kembali kapan saja.
+- Yang dua kali berturut-turut tidak memilih dimainkan bot sampai dia mengetuk layar.
+- Meja yang ditinggal semua orang dihapus setelah setengah jam.
+
+### Rasa main yang dipilih Claude dan belum dikonfirmasi
+
+- Di ronde pertama tiap orang mendapat satu lapak yang tidak bisa direbut. Dulu 8 dari 10 permainan langsung dibuka dengan suit, sekarang 3 dari 10.
+- Razia pertama datang di ronde 4 sampai 6 dan yang kedua di ronde 9 sampai 11, supaya ada jeda sebelum puncaknya. Akibatnya, di 1 dari 10 permainan ada lima ronde sepi berturut-turut, dulunya empat.
+- Jajan gratis cukup dengan 5 permen, dulunya 8. Uang borongan waktu lolos razia sedikit lebih kecil.
+- Muka lawan muncul di kartu pilihan kalau dadunya juga bisa sampai ke kotak itu.
+- Pukulan mengguncang kamera, menahan gerak sekejap, dan menggetarkan HP. Yang mengenai pemain lain dibuat lebih pelan. Semuanya bisa dimatikan lewat "Guncangan dan getar" di menu jeda. Getarnya hanya ada di Android.
 
 ### Batasan
 
@@ -144,4 +167,13 @@ Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suar
 - `src/panggung.js`: gambar 3D, kamera, dan animasi. `src/suara.js`: musik dan efek suara, semuanya dibuat dari kode. `src/kata.js`: celetukan dan petunjuk.
 - Tes di browser: `node sultan-kaki-lima/tools/coba.mjs <folder hasil> [lebar] [tinggi] [benih]`. Skrip ini memainkan satu permainan penuh, memotret tiap layar, dan mencocokkan uang di layar dengan aturan.
 - Gambar panel halaman depan: `node situs/tools/potret-sultan.mjs`. Pratinjau tautannya: `node situs/tools/gambar-bagikan.mjs sultan`.
+- `server/meja.js`: aturan satu meja online, yaitu siapa yang duduk, siapa yang ditunggu, dan kapan bot menggantikan. `server/server.mjs`: servernya, tanpa pustaka tambahan. Meja disimpan ke berkas, jadi permainan tetap lanjut setelah server dimulai ulang.
+- `src/sambungan.js`: sambungan dari HP ke server. `src/kursi.js`: penerjemah urutan kursi, karena layar selalu menganggap pemiliknya pemain 0.
+- Pasang server online: `bash sultan-kaki-lima/server/pasang.sh`, lalu salin `situs/server/nginx-game.conf` ke nginx. Setelah pertama kali dipasang, `situs/server/pasang.sh` ikut memperbaruinya.
+- Tes meja online tanpa browser: `node sultan-kaki-lima/tools/tes-online.mjs`, sekitar 5 detik.
+- Tes dua HP di browser: `node sultan-kaki-lima/tools/coba-online.mjs <folder hasil> [lebar] [tinggi] [potret|potret-main|putus|pergi|tamat]`. Tiap bagian sekitar satu menit. Tambahkan `FOTO=tidak` supaya cepat.
 - Uji banyak permainan sekaligus: `node sultan-kaki-lima/tools/maraton.mjs`, sekitar 45 detik. Uji kenyaringan suara: `node sultan-kaki-lima/tools/tes-suara.mjs`.
+- `src/gerak.js`: jam animasi, yang bisa dipercepat dan ditahan sekejap waktu ada pukulan. `src/pegas.js`: fisika lapak yang jatuh, truk, lemparan, dan serpihan, dihitung 120 langkah sedetik supaya sama di semua HP. `src/rasa.js`: besar kecilnya guncangan, jeda, dan getar tiap kejadian. Semua efek pukulan lewat sini.
+- Fisika dan jeda pukulan: `node sultan-kaki-lima/tools/tes-gerak.mjs`. Tempo permainan: `node sultan-kaki-lima/tools/tes-tempo.mjs`. Keduanya tanpa browser, dan yang kedua dijalankan setelah mengubah angka.
+- Tulisan dan tombol di delapan ukuran layar: `node sultan-kaki-lima/tools/tes-layar.mjs [lebarxtinggi ...]`. Awali dengan `SATU=ya LAMA=400` kalau servernya sedang dipakai.
+- `tools/keadaan.js` berisi 37 keadaan layar. Setiap menambah tombol atau kejadian, tambahkan keadaannya di sini. `tools/potret-keadaan.mjs` memotretnya, tapi belum pernah dijalankan.

@@ -18,8 +18,8 @@ export const ANGKA = {
   jajan: [0, 0.5, 1.1, 2], omzet: 0.1,      // jajan: bagian dari harga lapak per tingkat. omzet: bagian dari jajan yang masuk tiap ronde dari pengunjung
   lewat: 0.3,                               // bagian dari jajan yang dibayar orang yang cuma lewat di depan lapak
   naik: [1, 0.6, 0.9],                      // biaya buka, lalu naik ke tenda, lalu ke kios
-  gapura: 20, parkir: 5, arisan: 10, permen: 8, // permen: kembalian dari tiap jajan; kalau cukup, jajan besar berikutnya gratis
-  razia: [[3, 5], [6, 8]],                  // satu razia di tiap rentang ronde
-  hadiahNekat: 'borong', borong: 0.9,       // 'borong': langsung dapat uang jajan tiap lapak yang lolos. 'dobel': harga dobel satu ronde
+  gapura: 20, parkir: 5, arisan: 10, permen: 5, // permen: kembalian dari tiap jajan; kalau cukup, jajan besar berikutnya gratis
+  razia: [[4, 6], [9, 11]],                 // satu razia di tiap rentang ronde. Ronde 7 dan 8 sengaja tenang, supaya puncaknya di akhir
+  hadiahNekat: 'borong', borong: 0.7,       // 'borong': langsung dapat uang jajan tiap lapak yang lolos. 'dobel': harga dobel satu ronde
   bongkar: 10, tebus: 0.7,                  // ongkos membongkar satu tenda, dan tebusan sebagai bagian dari nilai lapak
 };
