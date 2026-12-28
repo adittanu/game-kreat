@@ -1,6 +1,6 @@
 // Tes menyimpan planet, tanpa browser: node planet-warisan/tools/tes-simpanan.mjs
 // Contoh di tools/simpanan/ dibuat oleh game versi lama yang asli, jadi jangan disunting. Setiap VERSI naik, tambahkan satu contoh dari versi sebelumnya.
-import fs from 'node:fs'; import * as A from '../src/aturan.js'; import { CADANGAN, KUNCI, RUSAK, TAB, buatSimpanan, gudangSementara } from '../src/simpanan.js'; import { pilot } from './pilot.js';
+import fs from 'node:fs'; import * as A from '../src/aturan.js'; import { CADANGAN, KUNCI, RUSAK, TAB, buatSimpanan, gudangSementara } from '../src/simpanan.js'; import { persen } from '../src/hijau.js'; import { pilot } from './pilot.js';
 let lolos = 0; const gagal = [], cek = (nama, ya, isi = '') => { if (ya) lolos++; else gagal.push(`${nama} ${isi}`); }, salin = (x) => JSON.parse(JSON.stringify(x)), contoh = (v) => fs.readFileSync(new URL(`./simpanan/versi-${v}.json`, import.meta.url), 'utf8');
 const sehat = (x, jalur = 's') => { if (typeof x === 'number') return Number.isFinite(x) ? '' : jalur; if (x === null || x === undefined) return jalur; if (typeof x === 'object') for (const k in x) { const h = sehat(x[k], `${jalur}.${k}`); if (h) return h; } return ''; };
 /** Planetnya bukan hanya terbaca, tapi juga bisa dimainkan. */
@@ -8,7 +8,7 @@ const hidup = (s) => { const p = pilot(); for (let i = 0; i < 60 * 20; i++) { A.
 const isiGudang = (teks) => { const g = gudangSementara(); g.setItem(KUNCI, teks); return g; };
 
 /* Versi lama */
-for (let v = 2; v <= A.VERSI; v++) { const lama = JSON.parse(contoh(v)), S = buatSimpanan(isiGudang(contoh(v))), s = S.data.s; cek(`versi ${v} terbaca`, S.keadaan === 'ada' && s?.versi === A.VERSI, S.keadaan); cek(`versi ${v}: hari, tas, dan hati tetap`, s.hari === lama.s.hari && s.tas.padi === lama.s.tas.padi && String(s.suka) === String(lama.s.suka)); cek(`versi ${v}: sawahnya tetap`, s.petak.every((p, i) => p.umur === lama.s.petak[i].umur)); cek(`versi ${v}: setelan dan petunjuk tetap`, S.data.suara && S.data.tahu.petik === 3); cek(`versi ${v} bisa dilanjutkan`, hidup(s) === '', sehat(s)); }
+for (let v = 2; v <= A.VERSI; v++) { const lama = JSON.parse(contoh(v)), S = buatSimpanan(isiGudang(contoh(v))), s = S.data.s; cek(`versi ${v} terbaca`, S.keadaan === 'ada' && s?.versi === A.VERSI, S.keadaan); cek(`versi ${v}: hari, tas, dan hati tetap`, s.hari === lama.s.hari && s.tas.padi === lama.s.tas.padi && String(s.suka) === String(lama.s.suka)); cek(`versi ${v}: planet lama tetap hijau, yang baru sesuai simpanannya`, v < 4 ? persen(s) >= 95 : persen(s) === persen(lama.s), persen(s)); cek(`versi ${v}: sawahnya tetap`, s.petak.every((p, i) => p.umur === lama.s.petak[i].umur)); cek(`versi ${v}: setelan dan petunjuk tetap`, S.data.suara && S.data.tahu.petik === 3); cek(`versi ${v} bisa dilanjutkan`, hidup(s) === '', sehat(s)); }
 { const s = salin(JSON.parse(contoh(A.VERSI)).s), l = A.lengkapi(salin(s)); delete s.kabar; delete l.kabar; const sama = (a, b) => (typeof a === 'number' ? Math.abs(a - b) < 1e-9 : a && typeof a === 'object' ? Object.keys(a).every((k) => sama(a[k], b?.[k])) : a === b); cek('simpanan yang sehat tidak diubah', sama(s, l)); }
 
 /* Yang rusak */

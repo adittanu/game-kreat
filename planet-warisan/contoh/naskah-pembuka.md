@@ -1,8 +1,10 @@
 # Naskah cerita pembuka
 
+Sudah bisa dimainkan sejak 28 Desember 2026, di `src/pembuka/`. Kalimat yang dipakai gamenya ada di `src/pembuka/kata.js`.
+
 Usulan Claude, disetujui pemilik pada 28 Desember 2026. Gambarnya `gambar/contoh-pembuka-1.jpg` dan `contoh-pembuka-2.jpg`.
 
-Lamanya sekitar satu menit. Tombol "Lewati" selalu ada, dan yang melewati langsung sampai di Hari 1. Pemain yang planetnya sudah tersimpan tidak melihatnya lagi, tapi bisa memutarnya dari buku catatan Kakek.
+Lamanya sekitar satu menit. Tombol "Lewati" selalu ada, dan yang melewati langsung sampai di Hari 1. Pemain yang planetnya sudah tersimpan tidak melihatnya lagi, tapi bisa memutarnya lewat "Cerita awal" di layar judul.
 
 ## 1. Paket nyasar (10 detik)
 
@@ -71,4 +73,4 @@ Tombol: Mulai Hari 1.
 - Permintaan foto dari Kakek jadi tujuan pertama, dan alasan adanya tombol foto.
 - Buku catatan jadi tempat foto, kartu pos, resep, dan ikan yang pernah didapat.
 - Kakek membalas lewat kartu pos dari planet lain. Yang pertama datang sesudah pemain mengirim foto. Isinya selalu menyebut "minggu depan pulang".
-- Planetnya mulai dari kering, lalu menghijau sedikit demi sedikit mengikuti yang dirawat pemain. Sekarang planetnya sudah hijau sejak Hari 1, jadi ini perlu diubah.
+- Planetnya mulai dari kering, lalu menghijau sedikit demi sedikit mengikuti yang dirawat pemain. Bagian ini sudah jadi.

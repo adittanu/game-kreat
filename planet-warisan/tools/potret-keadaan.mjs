@@ -4,7 +4,9 @@ import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tm
 // Tiap keadaan: [nama, siapkan(p, U, P)]. p = window.planet, U = ruang.js, P = peta.js. Mengembalikan berapa detik permainan yang diputar sebelum dipotret.
 export const KEADAAN = {
   judul: () => { planet.A.sudutJudul = 0.05; }, 'judul-lain': () => { planet.A.sudutJudul = 2.6; },
+  'judul-hijau': () => { planet.A.sudutJudul = 0.05; planet.A.pamerHijau(true); }, 'judul-kering': () => { planet.A.sudutJudul = 0.05; planet.A.pamerHijau(false); }, 'judul-setengah': () => { planet.A.pamerHijau(false); planet.A.sudutJudul = 0.05; planet.s.hijau = planet.s.hijau.map((v, i) => Math.max(v, Math.sin(i * 0.013) * 0.9)); },
   mulai: () => { planet.masuk(); planet.k = 1; return 0.9; },
+  menghijau: (U, P, taruh) => { taruh('warung', -1.0, 3.4, 'warung', 0.4, 2.9, 8); planet.M.x = 0.35; planet.M.y = -0.2; planet.M.tahan = planet.M.tekan = true; return 4.6; },
   menarik: (U, P, taruh) => { taruh('sawah', -0.6, 2.2, 'sawah', -1.4, 0.4, 5); planet.M.x = 0.5; planet.M.y = 0.7; return 0.7; },
   hujan: (U, P, taruh) => { taruh('sawah', -1.3, 1.3, 'sawah', 0.2, 0.4, 5.5); planet.M.tahan = planet.M.tekan = true; return 1.1; },
   minum: (U, P, taruh) => { taruh('kolam', -1.5, -0.6, 'kolam', 0.1, 0.1, 2); return 0.7; },

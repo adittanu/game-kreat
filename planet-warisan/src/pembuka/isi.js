@@ -1,4 +1,4 @@
-// Bentuk untuk cerita pembuka: kamar kos, paket nyasar, kunci, ruang kemudi bajaj, bulan, dan buku catatan Kakek. Baru dipakai gambar konsep di contoh/pembuka.html, dan dibuat supaya bisa dipakai lagi waktu pembukanya dimainkan.
+// Bentuk untuk cerita pembuka: kamar kos, paket nyasar, kunci, ruang kemudi bajaj, bulan, dan buku catatan Kakek. Dipakai adegan.js di folder ini dan gambar konsep di contoh/pembuka.html.
 import { V, nada, putar } from '../bentuk.js'; import { W, orang } from '../tokoh.js';
 const P2 = Math.PI / 2, TAU = Math.PI * 2, SISI = [-1, 1], { sin, cos, floor, abs } = Math;
 
@@ -34,13 +34,21 @@ export function bingkaiKota(m) { const k = '#e9e0c8'; for (const s of SISI) m.ko
 /* Paket yang nyasar sebelas tahun: penyok, dilakban berkali-kali. Titik nol di alasnya. kupas: 0 sampai 1, lakban yang sudah ditarik. */
 export const DUS = { l: 2.1, t: 1.24, d: 1.6 };
 export function dus(m, { kupas = 0, buka = 0 } = {}) {
+  const { t } = DUS; badanDus(m); ENGSEL.forEach((e, i) => m.di([...e.p, ...e.sumbu.map((s) => s * (buka ? 0.45 + buka * 1.5 : 0))], () => tutupDus(m, i))); if (buka) return;
+  m.kotak(DUS.l, 0.02, 0.03, '#7a5230', [0, t + 0.018, 0]); lakban(m, kupas);
+}
+/** Empat tutupnya, masing-masing dengan engselnya sendiri. sumbu: arah membukanya. */
+export const ENGSEL = [...SISI.map((s) => ({ p: [0, DUS.t + 0.015, s * (DUS.d / 2 - 0.02)], sumbu: [s, 0, 0] })), ...SISI.map((s) => ({ p: [s * (DUS.l / 2 - 0.02), DUS.t - 0.02, 0], sumbu: [0, 0, -s] }))];
+export function tutupDus(m, i) { const { l, d } = DUS, s = i % 2 ? 1 : -1; if (i < 2) m.kotak(l, 0.04, d / 2 - 0.01, '#d19d63', [0, 0, -s * d / 4]); else m.kotak(d / 2, 0.03, d - 0.1, '#bf8a50', [-s * d / 4, 0, 0]); }
+export function badanDus(m) {
   const { l, t, d } = DUS, w = ['#c99459', '#bf8a50', '#d19d63'];
   for (const s of SISI) { m.kotak(l, t, 0.05, w[0], [0, t / 2, s * (d / 2 - 0.02), s * 0.02, 0, 0]); m.kotak(0.05, t, d, w[1], [s * (l / 2 - 0.02), t / 2, 0, 0, 0, s * -0.02]); } m.kotak(l - 0.1, 0.04, d - 0.1, '#8f6236', [0, 0.05, 0]);
-  if (buka) for (const s of SISI) { m.di([0, t, s * (d / 2 - 0.02), s * (0.5 + buka * 1.5), 0, 0], () => m.kotak(l, 0.04, d / 2, w[2], [0, 0, -s * d / 4])); m.di([s * (l / 2 - 0.02), t, 0, 0, 0, s * -(0.4 + buka * 1.5)], () => m.kotak(d / 2, 0.04, d - 0.1, w[1], [-s * d / 4, 0, 0])); }
-  else { for (const s of SISI) m.kotak(l, 0.05, d / 2 - 0.015, w[2], [0, t + 0.01, s * d / 4, s * 0.035, 0, 0]); m.kotak(l, 0.02, 0.03, '#7a5230', [0, t + 0.018, 0]); }
   // Penyok di pojok, dan sisa lakban dari tiap kali dia salah alamat.
-  m.batu(0.16, '#a87542', [l / 2 - 0.06, t - 0.12, d / 2 - 0.05], { rinci: 0 }); m.kotak(0.34, 0.012, 0.2, '#e8d9b0', [-0.6, t + 0.05, 0.52, 0.035, 0.5, 0]); m.kotak(0.3, 0.2, 0.012, '#e8d9b0', [0.78, 0.98, d / 2 + 0.02, 0, 0, -0.4]);
-  if (buka) return; const L = '#f3c14e', x0 = -l / 2 + kupas * l; m.kotak(l / 2 - x0, 0.016, 0.26, L, [(l / 2 + x0) / 2, t + 0.052, 0], { beda: 0.02 }); for (const s of SISI) if (s > 0 || !kupas) m.kotak(0.016, 0.42, 0.26, L, [s * (l / 2 + 0.02), t - 0.17, 0]);
+  m.batu(0.16, '#a87542', [l / 2 - 0.06, t - 0.12, d / 2 - 0.05], { rinci: 0 }); m.kotak(0.3, 0.2, 0.012, '#e8d9b0', [0.78, 0.98, d / 2 + 0.02, 0, 0, -0.4]);
+}
+/** Lakban yang melintang di atas kardus. Ujung kirinya terkelupas dan menggulung sejauh kupas. */
+export function lakban(m, kupas) {
+  const { l, t } = DUS, L = '#f3c14e', x0 = -l / 2 + kupas * l; if (l / 2 - x0 > 0.01) m.kotak(l / 2 - x0, 0.016, 0.26, L, [(l / 2 + x0) / 2, t + 0.052, 0], { beda: 0.02 }); for (const s of SISI) if (s > 0 || !kupas) m.kotak(0.016, 0.42, 0.26, L, [s * (l / 2 + 0.02), t - 0.17, 0]);
   if (kupas) { let p = [x0, t + 0.06]; const n = 7, g = kupas * 0.75; for (let i = 0; i < n; i++) { const a = 2.2 - i * 0.42, q = [p[0] + cos(a) * g * 0.36, p[1] + sin(a) * g * 0.36]; m.bidang([[p[0], p[1], -0.13], [p[0], p[1], 0.13], [q[0], q[1], 0.13], [q[0], q[1], -0.13]], i % 2 ? L : '#ffd873'); p = q; } }
 }
 
@@ -71,7 +79,7 @@ export function kemudi(m) {
 export function tuas(m) { m.ruas([0, 0, 0], [0, 0, 0.42], 0.045, 0.04, '#d9dee6', 7); m.batu(0.13, W.merah, [0, 0, 0.5], { rinci: 2, beda: 0.02 }); }
 export function wiper(m) { m.ruas([0, 0, 0], [0, 0.8, 0.08], 0.018, 0.014, '#22202a', 5); m.ruas([0, 0.38, 0.06], [0, 1.4, 0.16], 0.022, 0.022, '#22202a', 4); }
 /** Hiasan yang tergantung di kaca: sandal jepit kecil. */
-export function gantunganKaca(m) { m.ruas([0, 0, 0], [0, -1.0, 0], 0.012, 0.012, '#fff6e4', 4); m.di([0, -1.24, 0, P2, 0.2, 0.15], () => { m.kotak(0.2, 0.06, 0.44, '#2f7fd0', [0, 0, 0], { atas: 0.92 }); m.kotak(0.165, 0.03, 0.4, '#fff6e4', [0, -0.035, 0]); for (const s of SISI) m.ruas([0, -0.05, -0.12], [s * 0.09, -0.07, 0.06], 0.022, 0.022, W.merah, 5); }); }
+export function gantunganKaca(m) { m.ruas([0, 0, 0], [0, -1.0, 0], 0.012, 0.012, '#fff6e4', 4); m.di([0, -1.24, 0, -P2, -0.2, 0.15], () => { m.kotak(0.2, 0.06, 0.44, '#2f7fd0', [0, 0, 0], { atas: 0.92 }); m.kotak(0.165, 0.03, 0.4, '#fff6e4', [0, -0.035, 0]); for (const s of SISI) m.ruas([0, -0.05, -0.12], [s * 0.09, -0.07, 0.06], 0.022, 0.022, W.merah, 5); }); }
 /** Gang di depan kos, malam dan basah. Jalannya ke arah -z, permukaannya di y = 0. */
 export function gang(m) {
   for (let j = 0; j < 22; j++) for (let i = 0; i < 6; i++) m.kotak(1.02, 0.1, 1.02, ['#4a4a68', '#42425f', '#525274'][(i * 2 + j * 3) % 3], [-2.6 + i * 1.04, -0.05, 2 - j * 1.04], { beda: 0.06 });
@@ -87,9 +95,12 @@ export function bulan(m) {
   const kawah = [[0.5, 0.35, 0.79, 0.3], [-0.42, 0.1, 0.9, 0.24], [0.1, -0.45, 0.88, 0.28], [-0.62, -0.42, 0.66, 0.2], [0.72, -0.2, 0.66, 0.17], [-0.2, 0.62, 0.75, 0.16]].map(([x, y, z, r]) => [V(x, y, z).normalize(), r]);
   m.batu(1, (t) => { const n = t.clone().normalize(); for (const [k, r] of kawah) { const d = n.distanceTo(k); if (d < r * 0.78) return '#b9a889'; if (d < r) return '#fff6dc'; } return '#ecdcb4'; }, [0, 0, 0], { rinci: 9, beda: 0.035 });
 }
-export function anteh(m) { // titik nol di tanah bulan, tinggi rumahnya sekitar 1
+export function anteh(m) { rumahAnteh(m); m.di([...NINI.p, 0, NINI.putar, 0, NINI.skala], () => niniAnteh(m)); }
+/** Tempat duduk Nini Anteh di dalam rumahnya. */
+export const NINI = { p: [0.06, 0.08, 0], putar: 0.35, skala: 0.29 };
+export const niniAnteh = (m, o) => orang(m, { kulit: W.langsat, baju: '#b8447a', rok: '#5a3f98', tangan: [[[-0.5, 0.8, 0.3], [-0.3, 0.8, 0.62]], [[0.5, 0.8, 0.3], [0.3, 0.8, 0.62]]], raut: { mulut: 'senyum', mata: 'merem' }, atas(m) { m.batu(0.61, (t) => (t.z > 0.12 && t.y < 0.26 ? null : '#e9e6f2'), [0, 0.05, -0.05], { rinci: 2 }); m.batu(0.26, '#e9e6f2', [0, 0.52, -0.3]); m.ruas([-0.3, 0.6, -0.3], [0.3, 0.66, -0.3], 0.03, 0.03, W.emas, 4); }, ...o });
+export function rumahAnteh(m) { // titik nol di tanah bulan, tinggi rumahnya sekitar 1
   m.kotak(1.1, 0.08, 0.8, '#a9683a', [0, 0.04, 0]); for (const x of SISI) for (const z of SISI) m.ruas([x * 0.48, 0.05, z * 0.32], [x * 0.48, 0.8, z * 0.32], 0.035, 0.035, '#8a5230', 5); m.tabung(0.16, 0.92, 0.42, 4, '#6a4fa8', [0, 1.0, 0, 0, P2 / 2, 0]); m.tabung(0, 0.17, 0.12, 4, '#8a6fd0', [0, 1.26, 0, 0, P2 / 2, 0]);
-  m.di([0.06, 0.08, 0, 0, 0.35, 0, 0.29], () => orang(m, { kulit: W.langsat, baju: '#b8447a', rok: '#5a3f98', tangan: [[[-0.5, 0.8, 0.3], [-0.3, 0.8, 0.62]], [[0.5, 0.8, 0.3], [0.3, 0.8, 0.62]]], raut: { mulut: 'senyum', mata: 'merem' }, atas(m) { m.batu(0.61, (t) => (t.z > 0.12 && t.y < 0.26 ? null : '#e9e6f2'), [0, 0.05, -0.05], { rinci: 2 }); m.batu(0.26, '#e9e6f2', [0, 0.52, -0.3]); m.ruas([-0.3, 0.6, -0.3], [0.3, 0.66, -0.3], 0.03, 0.03, W.emas, 4); } }));
   m.di([-0.62, 0.02, 0.5, 0, 0.6, 0, 0.62], () => { m.batu(0.2, '#2a2436', [0, 0.2, 0, 0, 0, 0, [0.85, 1, 0.9]], { rinci: 1 }); m.batu(0.16, '#2a2436', [0, 0.46, 0.06], { rinci: 1 }); for (const s of SISI) { m.tabung(0, 0.06, 0.1, 4, '#2a2436', [s * 0.09, 0.62, 0.05]); m.batu(0.028, '#fff3a0', [s * 0.06, 0.48, 0.2], { beda: 0, terang: 1.4 }); } });
 }
 /** Kain batik panjang yang ditenun di bulan dan melambai di antariksa. */
@@ -106,6 +117,8 @@ export function pensil(m) { m.ruas([0, 0, -0.55], [0, 0, 0.45], 0.05, 0.05, '#2f
 export function selotip(m, w = '#ffe08acc') { m.kotak(0.34, 0.008, 0.12, w.slice(0, 7), [0, 0, 0], { beda: 0.02 }); }
 /** Sandal jepit terbang. */
 export function sandal(m) { m.kotak(0.17, 0.05, 0.36, '#2f7fd0', [0, 0, 0], { atas: 0.92 }); m.kotak(0.14, 0.02, 0.32, '#fff6e4', [0, 0.03, 0]); m.kotak(0.15, 0.04, 0.05, '#e2452f', [0, 0.07, 0.05]); }
+/** Kertas cokelat yang membungkus bajajnya, dilihat dari dalam. s: -1 separuh kiri, 1 separuh kanan. Titik nol di tepi luarnya. */
+export function bungkus(m, s) { const n = 9, a = -0.2, b = 2.9, ujung = (i) => -s * (1.42 + (i % 2 ? 0.1 : -0.08) + 0.05 * sin(i * 2.3)); for (let i = 0; i < n; i++) { const y0 = a + ((b - a) * i) / n, y1 = a + ((b - a) * (i + 1)) / n; m.bidang([[0, y0, 0], [ujung(i), y0, 0], [ujung(i + 1), y1, 0], [0, y1, 0]], i % 2 ? '#c99459' : '#c28c52', 0.04); } m.kotak(0.14, 1.1, 0.012, '#f3c14e', [-s * 0.7, 1.6, 0.02, 0, 0, s * 0.5]); }
 /** Kertas cokelat bekas bungkus bajaj, sobek dan terbang tertinggal. */
 export function sobekan(m) { for (const [x, y, z, a, s] of [[0, 0, 0, 0.3, 1], [0.7, -0.5, 0.2, 1.4, 0.7], [-0.5, -0.9, -0.2, 2.2, 0.8], [0.3, -1.5, 0.1, 0.9, 0.55]]) m.di([x, y, z, a, a * 2, a * 0.7, s], () => { m.bidang([[-0.3, 0, -0.2], [0.1, 0.08, -0.28], [0.34, 0.02, 0.05], [0.02, -0.05, 0.26]], '#c99459'); m.bidang([[-0.3, 0, -0.2], [0.02, -0.05, 0.26], [-0.28, 0.04, 0.2]], '#b9824a'); }); }
 export { putar };

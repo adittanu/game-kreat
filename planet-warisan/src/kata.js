@@ -30,4 +30,8 @@ export const SIMPAN = {
   jedaGagal: 'Planetnya belum bisa disimpan di HP ini, jadi jangan ditutup dulu. Coba kosongkan sedikit penyimpanannya, atau keluar dari mode penyamaran.', gagal: 'Planetnya belum bisa disimpan. Jangan ditutup dulu.',
   cadangan: 'Simpanan terakhir tidak terbaca, jadi planetnya kembali ke tadi pagi.', rusak: 'Simpanan lama tidak terbaca, jadi planetnya mulai dari awal.', lebihBaru: 'Planetmu disimpan oleh versi game yang lebih baru. Muat ulang dulu halamannya.',
 };
-export const pagi = ({ tumbuh, layu, matang }) => (matang ? `${matang} petak siap dipanen.` : tumbuh ? `${tumbuh} petak bertambah tinggi.` : 'Belum ada yang tumbuh.') + (layu ? ` ${layu} petak layu karena kurang air, tapi masih hidup.` : '');
+/** Muncul sekali, waktu tanah pertama kali menghijau karena dihujani. */
+export const HIJAU = 'Tanah yang kena hujan ikut menghijau';
+/** Tulisan di menu jeda. */
+export const persenHijau = (n) => `${n}% planetmu sudah hijau.`;
+export const pagi = ({ tumbuh, layu, matang, hijau, naik }) => (matang ? `${matang} petak siap dipanen.` : tumbuh ? `${tumbuh} petak bertambah tinggi.` : 'Belum ada yang tumbuh.') + (layu ? ` ${layu} petak layu karena kurang air, tapi masih hidup.` : '') + (naik > 0 ? ` Planetmu ${hijau}% hijau.` : '');

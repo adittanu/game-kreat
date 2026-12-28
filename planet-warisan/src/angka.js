@@ -19,3 +19,9 @@ export const MASAK = { padi: 3, raih: 1.05, bawa: 3 };         // padi untuk sat
 export const MANCING = { raih: 0.75, mulai: 2 };              // jarak dari ujung dermaga. Mulai hari kedua pemain diberi tahu ada dermaga
 export const BAKAR = { raih: 0.8 };                           // jarak dari depan panggangan di tepi danau
 export const KASIH = { raih: 1.15, ronda: 1.75 };             // pos ronda lebih lebar, jadi jaraknya lebih jauh
+export const HIJAU = {
+  titik: 420, raih: 2.15, penuh: 0.75,   // banyaknya titik di permukaan, jarak hujan masih terasa di tanah, dan jarak yang kena penuh
+  siram: 0.42, mekar: 0.5,               // hijau per satuan air. mekar: batas tanahnya dianggap sudah hidup
+  rambat: 0.08, pudar: 0.78, sebelah: 3.2, // tiap pagi hijaunya merambat ke titik di sebelahnya, paling tinggi 0,72 kalinya
+  kasih: 0.3, halaman: 3.6,              // tetangga yang senang ikut menyiram halamannya
+};

@@ -1,5 +1,6 @@
 // Bingkai semua kegiatan dari dekat: membuka dan menutup layarnya, membaca jari, menjalankan aturan 60 langkah sedetik, petunjuk, jeda, dan hasil.
 // Kegiatan baru cukup membuat satu berkas dengan susunan seperti masak/masak.js. Bingkai ini tidak perlu diubah. TOMBOL.lagi di kata.js menambah tombol untuk langsung mengulang, dan ikonUkur mengganti gambar kecil di samping pengukur. Isi SERU di kata.js boleh berupa fungsi (kejadian, keadaan).
+// Pilihan lain, dipakai cerita pembuka: tirai[langkah] menutup layar sebentar sebelum pindah tempat, tampil() mengisi tulisan sendiri, tepi() mengatur ruang untuk tulisan, redup() memelankan musiknya, bantu() menggantikan jari selama Spasi ditahan, dan langsung menutup kegiatannya tanpa layar hasil.
 import { buatPanggung } from './panggung.js'; import { buatRasa } from '../rasa.js';
 const $ = (id) => document.getElementById(id), { min, max, sin, cos, PI } = Math, tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms)), titik = (p) => [p.x ?? p[0], p.y ?? p[1], p.z ?? p[2]];
 
@@ -11,40 +12,42 @@ export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simp
   const tutupIris = async (ya) => { iris.classList.toggle('tutup', ya); await tunggu(tenang ? 20 : 430); };
 
   /** Membuka satu kegiatan. Mengembalikan hasilnya, atau null kalau pemain berhenti di tengah jalan. siap() dipanggil begitu layarnya gelap. */
-  function buka(modul, { benih = 1, terang = 1, bekal, siap } = {}) {
+  function buka(modul, { benih = 1, terang = 1, bekal, siap, alat } = {}) {
     return new Promise((selesai) => { (async () => {
-      await tutupIris(true); siap?.(); const P = buatPanggung(renderer, { terang, tenang, latar: modul.latar }), G = modul.buat(P), k = modul.aturan.mulai(benih, { terang, ...bekal }); P.bolehGuncang = boleh();
+      await tutupIris(true); siap?.(); const P = buatPanggung(renderer, { terang, tenang, latar: modul.latar }), G = modul.buat(P, alat), k = modul.aturan.mulai(benih, { terang, ...bekal }); P.bolehGuncang = boleh();
       A = { modul, P, G, k, selesai, layar: 'main', sisa: 0, tahan: 0, diam: 0, hantuT: 0, saran: '', lamaSaran: 0, ingat: {}, D: {}, menutup: false, rasa: buatRasa({ guncang: P.guncang, tahan: (ms) => { A.tahan = max(A.tahan, ms / 1000); }, boleh, tenang, daftar: modul.rasa }) };
-      suara.tambahEfek(modul.suara); suara.iringan(true); wadah.hidden = false; jeda = false; wadah.classList.remove('hasil'); $('ukurIkon').innerHTML = modul.ikonUkur || IKON_API; $('titik').replaceChildren(...modul.aturan.URUT.map(() => document.createElement('i'))); $('cukup').classList.add('tidakAda'); $('seru').textContent = '';
-      ukur(); P.bidik(G.BIDIK[k.langkah], 0); hud(0); G.gambar(0.016, k, A.layar); P.gambar(0.016); P.render(); await tutupIris(false); $('berhenti').focus({ preventScroll: true });
+      suara.tambahEfek(modul.suara); suara.iringan(!modul.tirai); wadah.hidden = false; jeda = false; wadah.className = modul.kelas || ''; $('ukurIkon').innerHTML = modul.ikonUkur || IKON_API; $('titik').replaceChildren(...modul.aturan.URUT.map(() => document.createElement('i'))); $('cukup').classList.add('tidakAda'); $('seru').textContent = '';
+      ukur(); P.bidik(G.BIDIK[k.langkah], 0); hud(0); G.gambar(0.016, k, A.layar); P.gambar(0.016); P.render(); await tutupIris(false); (modul.bantu ? wadah : $('berhenti')).focus({ preventScroll: true });
     })(); });
   }
-  async function tutup(hasil) { if (!A || A.menutup) return; A.menutup = true; const { selesai, P } = A; suara.terusBerhenti(); await tutupIris(true); wadah.hidden = true; P.bersih(); A = null; suara.iringan(false); suara.lepasEfek(); selesai(hasil); await tunggu(60); tutupIris(false); }
+  async function tutup(hasil) { if (!A || A.menutup) return; A.menutup = true; const { selesai, P } = A; suara.terusBerhenti(); await tutupIris(true); wadah.hidden = true; A.G.bersih?.(); P.bersih(); A = null; suara.iringan(false); suara.lepasEfek(); selesai(hasil); await tunggu(60); tutupIris(false); }
 
-  const TEPI = () => { const datar = innerWidth > innerHeight; return datar ? { atas: 58, bawah: 6 } : { atas: 128, bawah: 26 }; };
+  const TEPI = () => { const datar = innerWidth > innerHeight; if (A.modul.tepi) return A.modul.tepi(A.k, datar); return datar ? { atas: 58, bawah: 6 } : { atas: 128, bawah: 26 }; };
   function ukur() { if (!A) return; if (A.layar === 'main') A.P.ukur(TEPI()); else { const k = $('kotak').getBoundingClientRect(), datar = innerWidth > innerHeight; A.P.ukur(datar ? { kanan: innerWidth - k.left, atas: 10, bawah: 10 } : { bawah: innerHeight - k.top, atas: 24 }); } }
 
   /* Satu langkah aturan, dan yang ditimbulkannya */
   function langkah() {
     const { modul, k, G, P } = A; modul.aturan.maju(k, A.otomatis ? A.otomatis(k) : G.masukan(k)); modul.bunyi?.(k, suara.bunyi, A.D); const daftar = k.kabar; k.kabar = [];
-    for (const e of daftar) { const b = modul.bunyiKejadian(e); if (b) suara.bunyi(...b); A.rasa(e.jenis); G.kejadian(e, k); const seru = modul.kata.SERU[e.jenis], teks = typeof seru === 'function' ? seru(e, k) : seru; if (teks) serukan(teks); if (e.jenis === 'langkah') { G.jari.lepas(); P.bidik(G.BIDIK[e.langkah]); A.diam = 9; } if (e.jenis === 'selesai') akhiri(); }
+    for (const e of daftar) { const b = modul.bunyiKejadian(e); if (b) suara.bunyi(...b); A.rasa(e.jenis); G.kejadian(e, k); const seru = modul.kata.SERU[e.jenis], teks = typeof seru === 'function' ? seru(e, k) : seru; if (teks) serukan(teks); if (e.jenis === 'langkah') { G.jari.lepas(); A.diam = 9; if (modul.tirai?.[e.langkah]) { pindahTempat(e.langkah); return; } if (modul.tepi) ukur(); P.bidik(G.BIDIK[e.langkah]); } if (e.jenis === 'selesai') akhiri(); }
   }
+  /** Menutup layar sebentar, menyiapkan tempat berikutnya, lalu membukanya lagi. Aturannya ikut menunggu. */
+  async function pindahTempat(langkah) { const a = A; a.pindah = true; suara.terusBerhenti(); await tutupIris(true); if (A !== a || a.menutup) return; a.G.pindah(langkah); ukur(); a.P.bidik(a.G.BIDIK[langkah], 0); a.pindah = false; a.sisa = 0; hud(0); a.G.gambar(0.016, a.k, a.layar); a.P.gambar(0.016); a.P.render(); await tutupIris(false); }
   function serukan(teks) { const el = $('seru'); el.textContent = teks; el.classList.remove('muncul'); void el.offsetWidth; el.classList.add('muncul'); }
 
   async function akhiri() {
-    const a = A, h = a.modul.hasil(a.k); a.layar = h.bidik; suara.terusBerhenti(); G0().jari.lepas(); wadah.classList.add('hasil'); a.P.bidik(a.G.BIDIK[h.bidik], 0.9); if (!h.bintang) suara.bunyi(a.modul.gagal || 'petok'); await tunggu(tenang ? 50 : 700); if (A !== a) return;
+    if (A.modul.langsung) { tutup(A.modul.hasil(A.k)); return; } const a = A, h = a.modul.hasil(a.k); a.layar = h.bidik; suara.terusBerhenti(); G0().jari.lepas(); wadah.classList.add('hasil'); a.P.bidik(a.G.BIDIK[h.bidik], 0.9); if (!h.bintang) suara.bunyi(a.modul.gagal || 'petok'); await tunggu(tenang ? 50 : 700); if (A !== a) return;
     const bin = lembar.bintang(h.bintang), B = a.modul.kata.TOMBOL || {}; if (h.bintang) suara.bunyi('selesai'); for (let i = 0; i < h.bintang; i++) setTimeout(() => suara.bunyi('bintang', i), 500 + i * 280);
     lembar.buka([lembar.buat('h2', h.judul), bin, lembar.buat('p', h.kata), ...(B.lagi ? [lembar.tombol(B.lagi, () => { lembar.tutup(); tutup({ ...h, lagi: true }); }, 'utama')] : []), lembar.tombol(h.bintang ? B.bawa || 'Bawa' : B.kembali || 'Kembali', () => { lembar.tutup(); tutup(h); }, B.lagi ? 'kedua' : 'utama')], () => { lembar.tutup(); tutup(h); }, 'bawah'); ukur();
   }
   const G0 = () => A.G;
-  function jedakan() { if (!A || jeda || A.layar !== 'main' || A.menutup || !A.modul) return; jeda = true; A.G.jari.lepas(); suara.terusBerhenti(); suara.redupkan(true); const B = A.modul.kata.BERHENTI, lanjut = () => { lembar.tutup(); jeda = false; suara.redupkan(false); }; lembar.buka([lembar.buat('h2', B.judul), lembar.buat('p', B.isi), lembar.tombol('Lanjut', lanjut, 'utama'), ...lembar.saklar(() => { if (A) A.P.bolehGuncang = boleh(); }), lembar.tombol('Berhenti', () => { lanjut(); tutup(null); })], lanjut); }
+  function jedakan() { if (!A || jeda || A.layar !== 'main' || A.menutup || !A.modul) return; jeda = true; A.G.jari.lepas(); suara.terusBerhenti(); suara.redupkan(true); const B = A.modul.kata.BERHENTI, lanjut = () => { lembar.tutup(); jeda = false; suara.redupkan(!!A?.modul.redup?.(A.k)); }; lembar.buka([lembar.buat('h2', B.judul), lembar.buat('p', B.isi), lembar.tombol('Lanjut', lanjut, 'utama'), ...lembar.saklar(() => { if (A) A.P.bolehGuncang = boleh(); }), lembar.tombol(B.tombol || 'Berhenti', () => { lanjut(); tutup(null); })], lanjut); }
 
   /* Tulisan dan pengukur. Hanya diubah kalau isinya berganti. */
   const ubah = (nama, isi, fn) => { if (A.ingat[nama] !== isi) { A.ingat[nama] = isi; fn(isi); } };
   function hud(dt) {
     const { modul, k, G, P } = A, n = modul.aturan.saran(k), main = A.layar === 'main'; if (n !== A.saran) { if (A.saran && A.lamaSaran > 1) { tahu[A.saran] = (tahu[A.saran] || 0) + 1; simpan(); } A.saran = n; A.lamaSaran = 0; A.hantuT = 0; } A.lamaSaran += dt;
     ubah('kata', main ? modul.kata.PETUNJUK[n] : '', (v) => { $('perintah').textContent = v; $('perintah').classList.toggle('pudar', !v); $('perintah').classList.remove('baru'); void $('perintah').offsetWidth; $('perintah').classList.add('baru'); }); ubah('titik', modul.aturan.URUT.findIndex((g) => g.includes(k.langkah)), (v) => [...$('titik').children].forEach((el, i) => { el.className = i < v ? 'sudah' : i === v ? 'kini' : ''; }));
-    const u = main ? modul.pengukur?.(k) : null; ubah('ukurAda', !!u, (v) => $('pengukur').classList.toggle('tidakAda', !v)); if (u) { ubah('jarum', Math.round(u.nilai * 200), (v) => { $('jarum').style.left = `${v / 2}%`; }); ubah('zona', `${u.dari} ${u.ke}`, () => { $('zona').style.left = `${u.dari * 100}%`; $('zona').style.width = `${(u.ke - u.dari) * 100}%`; }); ubah('ukurKata', u.kata, (v) => { $('ukurKata').textContent = v; $('pengukur').dataset.isi = u.nilai < u.dari ? 'kurang' : u.nilai > u.ke + 0.06 ? 'lebih' : 'pas'; }); ubah('bintangKini', u.bintang, (v) => { $('bintangKini').hidden = v === null; [...$('bintangKini').children].forEach((el, i) => { el.className.baseVal = i < v ? 'ada' : ''; }); }); }
+    modul.tampil?.(k, P, G); if (modul.redup && !jeda) ubah('redup', modul.redup(k), suara.redupkan); const u = main ? modul.pengukur?.(k) : null; ubah('ukurAda', !!u, (v) => $('pengukur').classList.toggle('tidakAda', !v)); if (u) { ubah('jarum', Math.round(u.nilai * 200), (v) => { $('jarum').style.left = `${v / 2}%`; }); ubah('zona', `${u.dari} ${u.ke}`, () => { $('zona').style.left = `${u.dari * 100}%`; $('zona').style.width = `${(u.ke - u.dari) * 100}%`; }); ubah('ukurKata', u.kata, (v) => { $('ukurKata').textContent = v; $('pengukur').dataset.isi = u.nilai < u.dari ? 'kurang' : u.nilai > u.ke + 0.06 ? 'lebih' : 'pas'; }); ubah('bintangKini', u.bintang, (v) => { $('bintangKini').hidden = v === null; [...$('bintangKini').children].forEach((el, i) => { el.className.baseVal = i < v ? 'ada' : ''; }); }); }
     ubah('cukup', !!(main && modul.bolehCukup?.(k)), (v) => $('cukup').classList.toggle('tidakAda', !v)); if (main) gambarHantu(dt, G.petunjuk(n, k), P, n);
   }
   /* Jari hantu menirukan gerakan yang diminta. Muncul waktu pemain belum pernah melakukannya, atau lama diam. */
@@ -57,18 +60,20 @@ export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simp
   }
 
   function tampil(dt) {
-    if (!A || wadah.hidden) return; const { P, G, k, modul } = A, jalan = !jeda && !A.menutup;
-    if (jalan) { if (A.layar === 'main') { if (A.tahan > 0) A.tahan -= dt; else { A.sisa += dt * laju; let n = 0; while (A.sisa >= 1 / 60 && n++ < 6 * max(1, laju) && A.layar === 'main') { A.sisa -= 1 / 60; langkah(); } if (A.sisa > 0.2) A.sisa = 0; } if (A.layar === 'main') suara.terus(modul.terus(k)); } G.gambar(dt, k, A.layar); }
+    if (!A || wadah.hidden) return; const { P, G, k, modul } = A, jalan = !jeda && !A.menutup && !A.pindah;
+    if (jalan) { if (A.layar === 'main') { if (A.tahan > 0) A.tahan -= dt; else { A.sisa += dt * laju; let n = 0; while (A.sisa >= 1 / 60 && n++ < 6 * max(1, laju) && A.layar === 'main' && !A.pindah && !A.menutup) { A.sisa -= 1 / 60; langkah(); } if (A.sisa > 0.2) A.sisa = 0; } if (A.layar === 'main') suara.terus(modul.terus(k)); } G.gambar(dt, k, A.layar); }
     P.gambar(jeda ? 0 : dt); hud(jeda ? 0 : dt); P.render();
   }
 
   /* Jari. Beberapa jari boleh sekaligus: satu mengaduk, satu memutar kenop. */
-  const bisa = () => A && A.layar === 'main' && !jeda && !A.menutup && !iris.classList.contains('tutup');
+  const bisa = () => A && A.layar === 'main' && !jeda && !A.menutup && !A.pindah && !iris.classList.contains('tutup');
   wadah.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; e.preventDefault(); suara.siapkan(); if (!bisa()) return; try { wadah.setPointerCapture(e.pointerId); } catch { /* jarinya sudah diangkat */ } A.G.jari.turun(e.pointerId, e.clientX, e.clientY, e.pointerType === 'touch', A.k); });
   wadah.addEventListener('pointermove', (e) => { if (bisa()) for (const q of e.getCoalescedEvents?.() || [e]) A.G.jari.geser(e.pointerId, q.clientX, q.clientY); }); for (const n of ['pointerup', 'pointercancel']) wadah.addEventListener(n, (e) => { if (A) A.G.jari.naik(e.pointerId, A.k, n === 'pointercancel' || !bisa()); });
   $('berhenti').addEventListener('click', jedakan); $('cukup').addEventListener('click', () => { if (!bisa()) return; suara.bunyi('ketuk'); A.modul.aturan.maju(A.k, { cukup: true }); langkahKosong(); });
   // Tombol selesai memajukan aturan sekali di luar giliran, jadi kejadiannya harus langsung didengar.
   const langkahKosong = () => { const lama = A.otomatis; A.otomatis = () => ({}); langkah(); if (A) A.otomatis = lama; };
   addEventListener('resize', ukur);
+  // Spasi atau Enter yang ditahan menggantikan jari, kalau kegiatannya mendukung.
+  const spasi = (e) => (e.code === 'Space' || e.code === 'Enter') && A?.modul.bantu && !(document.activeElement?.tagName === 'BUTTON' && e.type === 'keydown'); addEventListener('keydown', (e) => { if (!spasi(e) || !bisa()) return; e.preventDefault(); suara.siapkan(); A.otomatis = A.modul.bantu; }); addEventListener('keyup', (e) => { if (spasi(e)) A.otomatis = null; });
   return { buka, tutup, tampil, jedakan, get aktif() { return !!A; }, get A() { return A; }, get jeda() { return jeda; }, set laju(v) { laju = v; } };
 }
