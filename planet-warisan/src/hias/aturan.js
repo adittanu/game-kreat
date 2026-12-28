@@ -1,6 +1,6 @@
 // Aturan menghias planet, terpisah dari tampilan: letak yang boleh dipakai, membeli, memindahkan, dan menyimpan barang, serta tanaman yang tumbuh tiap pagi.
 // s.hias = { taruh: [{ j: jenis, n: letak, a: putaran, hari: hari dipasang }], gudang: { jenis: banyaknya }, puji: jenis yang sudah dipuji tiap tetangga, hariPuji }.
-import * as U from '../ruang.js'; import { BARANG, HIAS, JALAN } from '../angka.js'; import { AIR, BAKARAN, BATU, BENDA, CERMIN, DAPUR, DERMAGA, HALAMAN, JAGA, JEMURAN3, KERBAU, OYEN, PINTU, TETANGGA } from '../peta.js'; import * as Hijau from '../hijau.js';
+import * as U from '../ruang.js'; import { BARANG, HIAS, JALAN } from '../angka.js'; import { AIR, BAKARAN, BATU, BENDA, CERMIN, DAPUR, DERMAGA, HALAMAN, JAGA, JEMURAN3, KERBAU, OYEN, PINTU, TETANGGA } from '../peta.js'; 
 const { jarak, letak, lokal, menuju, geser, rangka, sudut, satukan, panjang } = U, { min, max, sin, cos, PI, round } = Math;
 export const JENIS = Object.keys(BARANG), KELOMPOK = ['tanaman', 'hiasan', 'jalan'], isiKelompok = (kel) => JENIS.filter((j) => BARANG[j].kel === kel);
 /** Isi awalnya: beberapa barang peninggalan Kakek di gudang, supaya bisa langsung dicoba tanpa uang. */
@@ -20,7 +20,7 @@ export const lingkaran = (j, n, a, apa = 'jejak') => bulat(j, apa).map(([x, z, r
 export const lebar = (j) => max(...bulat(j, 'jejak').map(([x, z, r]) => Math.hypot(x, z) + r));
 const di = (h, x, z) => letak(HALAMAN[h], x, z), longgar = (r) => (r > 0.5 ? 0.2 : 0.06);
 // Benda yang sudah ada di planet, termasuk yang hanya gambar: semak, batu, hewan, dan tamu yang menunggu di samping warung.
-const TERPAKAI = [...BENDA.map(([, h, x, z, o]) => ({ n: di(h, x, z), r: max(o.r || 0.16, 0.12), longgar: longgar(o.r) })), ...JEMURAN3.flatMap((j) => [-0.9, -0.45, 0, 0.45, 0.9].map((s) => ({ n: di(j.h, j.x + s * cos(j.putar), j.z - s * sin(j.putar)), r: 0.18 }))), ...BATU.map(([x, z, r]) => ({ n: di('gersang', x, z), r })), { n: di('sawah', ...KERBAU), r: 0.62 }, { n: di('kandang', 0.58, 0.5), r: 0.6 }, { n: di('warung', -2.15, 0.1), r: 0.72 }, { n: di('warung', -1.42, 0.86), r: 0.42 }];
+const TERPAKAI = [...BENDA.map(([, h, x, z, o]) => ({ n: di(h, x, z), r: max(o.r || 0.16, 0.12), longgar: longgar(o.r) })), ...JEMURAN3.flatMap((j) => [-0.9, -0.45, 0, 0.45, 0.9].map((s) => ({ n: di(j.h, j.x + s * cos(j.putar), j.z - s * sin(j.putar)), r: 0.18 }))), ...BATU.map(([x, z, r]) => ({ n: di('padang', x, z), r })), { n: di('sawah', ...KERBAU), r: 0.62 }, { n: di('kandang', 0.58, 0.5), r: 0.6 }, { n: di('warung', -2.15, 0.1), r: 0.72 }, { n: di('warung', -1.42, 0.86), r: 0.42 }];
 // Tempat berdiri yang tidak boleh tertutup, supaya semua kegiatan tetap bisa didatangi. Di depan lemari, garis pandang kameranya juga dikosongkan.
 const PANDANG = [0.95, 1.6, 2.25].map((d) => ({ n: letak(CERMIN.n, sin(CERMIN.putar) * d, cos(CERMIN.putar) * d), r: 0.4 }));
 const LEWAT = [[PINTU, 0.7], [DAPUR, 0.55], [BAKARAN, 0.55], [JAGA, 0.75], [CERMIN.n, 0.7], [OYEN.n, 0.2], ...TETANGGA.slice(0, 3).map((n) => [n, 0.75]), [di('ronda', 0, 1.35), 0.6], [di('danau', DERMAGA.x, 3.05), 0.55], [di('danau', DERMAGA.x, 2.6), 0.5]].map(([n, r]) => ({ n, r })).concat(PANDANG);
@@ -30,7 +30,7 @@ const tergusur = (t) => lingkaran(t.j, t.n, t.a).some((c) => jarak(c.n, CERMIN.l
 export function halangan(s, j, n, a = 0, kecuali = null) {
   const B = BARANG[j]; for (const c of lingkaran(j, n, a)) { if (kena(Object.values(AIR), c.n, c.r + 0.1)) return 'air'; if (SAWAH(c.n, c.r)) return 'sawah'; if (KEBUN(c.n, c.r) || kena(TERPAKAI, c.n, c.r, B.datar)) return 'benda'; if (!B.datar && kena(LEWAT, c.n, c.r)) return 'lewat'; }
   if (B.r || B.halang) for (const c of lingkaran(j, n, a, 'halang')) if (jarak(c.n, s.orang.n) < c.r + JALAN.badan) return 'orang';
-  const jauh = lebar(j) + 1.4; for (const t of s.hias.taruh) { if (t === kecuali || jarak(t.n, n) > jauh) continue; if (t.j === j && B.jeda) { if (jarak(t.n, n) < B.jeda * 0.6) return 'rapat'; continue; } const L = lingkaran(t.j, t.n, t.a); for (const c of lingkaran(j, n, a)) if (kena(L, c.n, c.r * 0.94)) return 'rapat'; } return null;
+  for (const c of lingkaran(j, n, a)) if (kena(s.musim.boneka, c.n, c.r)) return 'rapat'; const jauh = lebar(j) + 1.4; for (const t of s.hias.taruh) { if (t === kecuali || jarak(t.n, n) > jauh) continue; if (t.j === j && B.jeda) { if (jarak(t.n, n) < B.jeda * 0.6) return 'rapat'; continue; } const L = lingkaran(t.j, t.n, t.a); for (const c of lingkaran(j, n, a)) if (kena(L, c.n, c.r * 0.94)) return 'rapat'; } return null;
 }
 /** Letak terdekat dari n yang boleh dipakai. Dicari melingkar, makin lama makin jauh. */
 export function cariTempat(s, j, n, a = 0) { if (!halangan(s, j, n, a)) return n; const { kanan, bawah } = rangka(n); for (let d = 0.35; d < 7; d += 0.35) { const banyak = max(8, round(d * 7)); for (let i = 0; i < banyak; i++) { const t = (i / banyak) * 2 * PI, q = geser(n, U.tambah(U.kali(kanan, cos(t)), bawah, sin(t)), d); if (!halangan(s, j, q, a)) return q; } } return n; }
@@ -60,8 +60,8 @@ export function sambung(s, j, dari, ke, paling = 12) {
 /* Yang terjadi di planet */
 /** 0 baru ditanam sampai 1 sudah besar. Barang yang bukan tanaman selalu 1. */
 export const besarnya = (s, t) => (BARANG[t.j].tumbuh ? min(1, max(0, s.hari - t.hari) / BARANG[t.j].tumbuh) : 1);
-/** Dipanggil tiap pergantian hari: tanamannya menghijaukan tanah di sekitarnya. */
-export function pagi(s) { for (const t of s.hias.taruh) { const h = BARANG[t.j].hijau; if (h) Hijau.rawatTanaman(s, t.n, h * (0.5 + 0.5 * besarnya(s, t))); } }
+/** Tanaman, yang di musim kembang memunculkan kembang liar di dekatnya. */
+export const bertunas = (j) => !!BARANG[j].tumbuh;
 // Lingkaran yang menghalangi jalan disimpan per barang, dan dihitung lagi hanya kalau barangnya pindah.
 const INGAT = new WeakMap(), padat = (t) => { let c = INGAT.get(t); if (!c || c.n !== t.n || c.a !== t.a) { c = { n: t.n, a: t.a, isi: lingkaran(t.j, t.n, t.a, 'halang') }; INGAT.set(t, c); } return c.isi; };
 /** Barang di sekitar n yang tidak bisa dilewati, sebagai daftar { n, r }. */

@@ -9,7 +9,7 @@ export const pegang = (nama) => `Geser ${nama.toLowerCase()} ke tempatnya.`, gor
 export const TOLAK = { air: 'Itu air. Geser ke darat.', sawah: 'Itu sawah. Geser sedikit.', benda: 'Sudah ada isinya. Geser sedikit.', lewat: 'Itu buat lewat. Geser sedikit.', orang: 'Kamu berdiri di situ. Geser sedikit.', rapat: 'Terlalu rapat. Geser sedikit.' };
 export const kurang = (jumlah) => `Uangmu kurang ${jumlah}. Cari lagi di warung Kakek.`, penuh = 'Planetnya sudah penuh. Simpan dulu beberapa barang.', tersimpan = (nama) => `${nama} masuk gudang. Bisa dipasang lagi kapan saja.`, habis = 'Uangnya habis.';
 /** Muncul sekali, waktu tanaman pertama dipasang. */
-export const TANAMAN = 'Tanamannya tumbuh sendiri, dan tanah di sekitarnya ikut menghijau';
+export const TANAMAN = 'Tanamannya tumbuh sendiri. Di musim kembang, kembang liar muncul di dekatnya.';
 /** Ucapan tetangga waktu melihat barang baru di dekat tempatnya. */
 export const PUJI = {
   melati: 'Wangi melati, ya? Pantas saya betah.', sepatu: 'Bunga sepatunya merah sekali. Saya suka.', bugenvil: 'Bugenvilnya bikin planet ini cerah.', pisang: 'Kalau berbuah, saya dibagi, ya.', bambu: 'Adem dengar bambunya bergesekan.', kelapa: 'Nah, sekarang ada tempat berteduh.', mangga: 'Mangga! Anak-anak pasti memanjat.',

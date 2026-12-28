@@ -45,11 +45,11 @@ export function lantai(m, l, d, gaya) {
 }
 /** Satu daun jendela. s: -1 yang kiri, 1 yang kanan. Engselnya di titik nol. */
 export function daunJendela(m, s) { const l = (BINGKAI.u1 - BINGKAI.u0) / 2 - 0.006, t = BINGKAI.v1 - BINGKAI.v0 - 0.01, w = '#3f9a86'; for (const x of [0.035, l - 0.035]) m.kotak(0.07, t, 0.035, w, [-s * x, t / 2, 0]); for (const y of [0.04, t / 2, t - 0.04]) m.kotak(l, 0.08, 0.035, w, [-s * l / 2, y, 0]); for (let i = 0; i < 10; i++) m.kotak(l - 0.12, 0.05, 0.014, nada('#6cc4ac', 0.92 + (i % 2) * 0.1), [-s * l / 2, 0.1 + i * 0.0885, 0, 0.5, 0, 0]); m.batu(0.022, '#e0b040', [-s * (l - 0.035), t / 2, 0.03], { rinci: 0 }); }
-/** Tanah dan tanaman di luar rumah. hijau: 0 kering sampai 1, mengikuti planet pemain. */
-export function halaman(m, l, d, R, hijau) {
-  const tanah = (t) => { const k = 0.5 + 0.5 * sin(t.x * 1.7 + sin(t.z * 1.3) * 2) * cos(t.z * 1.1 + t.x * 0.4), a = floor(abs(sin(t.x * 9 + t.z * 5)) * 3); return k * 0.55 + 0.4 < hijau + 0.08 ? ['#8bcf58', '#7cc34e', '#97d862'][a] : ['#d9b673', '#cda562', '#e0c083'][a]; }; m.batu(R, (t) => (t.y < R * 0.45 ? null : tanah(t)), [l / 2, -R - 0.27, d / 2, 0, 0.2, 0], { rinci: 24, beda: 0.03 });
-  const di = (x, z, fn, a = 0, s = 1) => { const r2 = (x - l / 2) ** 2 + (z - d / 2) ** 2; m.di([x, -0.29 - r2 / (2 * R), z, 0, a, 0, s], fn); }, kering = hijau < 0.35;
-  di(-1.9, -1.5, () => (kering ? B.pohonMati(m) : B.mangga(m)), 0.4, kering ? 1.15 : 0.95); di(3.4, -2.6, () => B.pisang(m), 1.2, 0.85); di(-2.6, 1.0, () => B.kelapa(m, 2.6), 2.2, 0.8); for (const [x, z, w, b] of [[1.0, -0.75, '#5fb848', '#ff6a7e'], [2.7, -0.8, '#6cc04e', '#ffd048'], [-0.8, 0.9, '#5fb848', '#ffffff'], [-0.75, 3.8, '#6cc04e', '#ff6a7e'], [l + 0.9, d - 0.6, '#5fb848', '#ffd048'], [l - 0.8, d + 0.85, '#6cc04e', '#ff8ab0'], [0.7, d + 0.8, '#5fb848', '#ffffff']]) di(x, z, () => B.semak(m, kering ? '#c2a558' : w, kering ? '#d9b26a' : b), x * 3, 0.62);
+/** Tanah di luar rumah, atau pohonnya saja. Dipisah karena pohonnya ikut berbunga di musim kembang. */
+export function halaman(m, l, d, R, pohon = false) {
+  const tanah = (t) => ['#8bcf58', '#7cc34e', '#97d862'][floor(abs(sin(t.x * 9 + t.z * 5)) * 3)]; if (!pohon) m.batu(R, (t) => (t.y < R * 0.45 ? null : tanah(t)), [l / 2, -R - 0.27, d / 2, 0, 0.2, 0], { rinci: 24, beda: 0.03 });
+  const di = (x, z, fn, a = 0, s = 1) => { const r2 = (x - l / 2) ** 2 + (z - d / 2) ** 2; m.di([x, -0.29 - r2 / (2 * R), z, 0, a, 0, s], fn); };
+  if (pohon) { di(-1.9, -1.5, () => B.mangga(m), 0.4, 0.95); return; } di(3.4, -2.6, () => B.pisang(m), 1.2, 0.85); di(-2.6, 1.0, () => B.kelapa(m, 2.6), 2.2, 0.8); for (const [x, z, w, b] of [[1.0, -0.75, '#5fb848', '#ff6a7e'], [2.7, -0.8, '#6cc04e', '#ffd048'], [-0.8, 0.9, '#5fb848', '#ffffff'], [-0.75, 3.8, '#6cc04e', '#ff6a7e'], [l + 0.9, d - 0.6, '#5fb848', '#ffd048'], [l - 0.8, d + 0.85, '#6cc04e', '#ff8ab0'], [0.7, d + 0.8, '#5fb848', '#ffffff']]) di(x, z, () => B.semak(m, w, b), x * 3, 0.62);
   // Batu pijak dari pintu.
   for (let i = 0; i < 4; i++) di(-0.45 - i * 0.55, (AMBANG.u0 + AMBANG.u1) / 2 + (i % 2) * 0.14, () => m.tabung(0.2, 0.22, 0.07, 7, '#c9c2b8', [0, 0.02, 0, 0, i, 0]));
 }

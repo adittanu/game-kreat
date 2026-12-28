@@ -1,7 +1,7 @@
 // Isi planet: tempat, benda, dan yang menghalangi jalan. Dipakai aturan dan gambar, jadi yang terlihat selalu sama dengan yang ditabrak.
 import { arah, jarak, letak, lokal } from './ruang.js';
 // Semuanya di belahan atas. Separuh bawah planet sengaja kosong untuk kegiatan berikutnya. Planetnya dibesarkan dua kali pada 28 Desember 2026 karena layarnya bikin pusing, dan jarak antartempatnya dipertahankan.
-export const HALAMAN = { sawah: arah(18.5, -6), rumah: arah(15, -92), gunung: arah(23, 162), kebun: arah(35, 26), kolam: arah(41, -26), warung: arah(22.5, 56), ronda: arah(34, 78), gersang: arah(67, -22), kandang: arah(31, -64), danau: arah(58, 176), bukit: arah(36, -128), pantai: arah(42, 132) };
+export const HALAMAN = { sawah: arah(18.5, -6), rumah: arah(15, -92), gunung: arah(23, 162), kebun: arah(35, 26), kolam: arah(41, -26), warung: arah(22.5, 56), ronda: arah(34, 78), padang: arah(67, -22), kandang: arah(31, -64), danau: arah(58, 176), bukit: arah(36, -128), pantai: arah(42, 132) };
 export const PETAK = { n: 4, jarak: 0.98 };
 export const LETAK_PETAK = Array.from({ length: PETAK.n ** 2 }, (_, k) => letak(HALAMAN.sawah, ((k % PETAK.n) - 1.5) * PETAK.jarak, (Math.floor(k / PETAK.n) - 1.5) * PETAK.jarak));
 // [jenis, halaman, x, z, { putar, skala, r: jari-jari yang tidak bisa dilewati, isi: pilihan bentuk }]
@@ -15,7 +15,7 @@ export const BENDA = [
   ['rumah', 'bukit', -1.5, -0.5, { putar: 0.35, isi: ['#f7c67a', '#b84c30'], r: 0.78 }], ['kelapa', 'bukit', -2.4, 0.6, { isi: [2.3, -1], r: 0.16 }], ['semak', 'bukit', 1.5, 1.2, { r: 0 }],
   ['rumah', 'pantai', 1.5, -0.6, { putar: -0.35, isi: ['#9fc4ee', '#cf5a36'], r: 0.78 }], ['bambu', 'pantai', 2.6, 0.5, { skala: 0.85, r: 0.36 }], ['kelapa', 'pantai', -1.7, -1.3, { isi: [2.2, 1], r: 0.16 }],
   ['kelapa', 'danau', -3.1, 0.2, { isi: [2.4, -1], r: 0.16 }], ['kelapa', 'danau', 3.1, -0.4, { isi: [2.1, 1], r: 0.16 }], ['bambu', 'danau', 2.5, 2.0, { skala: 0.75, r: 0.34 }], ['semak', 'danau', -2.5, 1.7, { isi: ['#5fb848', '#ff8ab0'], r: 0 }], ['panggangan', 'danau', -1.32, 2.52, { putar: 0.12, skala: 0.95, r: 0.42 }],
-  ['pohonMati', 'gersang', -2.2, -2.6, { skala: 1.1, r: 0.14 }], ['pohonMati', 'gersang', 1.9, -2.3, { putar: 1.2, skala: 0.85, r: 0.14 }], ['pohonMati', 'gersang', 0.4, 1.6, { putar: 2.6, r: 0.14 }],
+  ['flamboyan', 'padang', -2.2, -2.6, { skala: 1.1, r: 0.2 }], ['flamboyan', 'padang', 1.9, -2.3, { putar: 1.2, skala: 0.85, r: 0.18 }], ['semak', 'padang', 0.4, 1.6, { putar: 2.6, r: 0 }],
 ];
 export const JEMURAN3 = [
   { h: 'sawah', x: 1.95, z: -3.3, putar: -0.12, siapa: 0, ix: -1.25, iz: 0.2 }, { h: 'bukit', x: 0.55, z: 0.2, putar: 0.3, siapa: 1, ix: 1.3, iz: 0.3 }, { h: 'pantai', x: -0.35, z: 0.5, putar: -0.3, siapa: 2, ix: -1.3, iz: 0.35 },
@@ -46,6 +46,6 @@ export const HALANGAN = [
   ...BENDA.filter((b) => b[4].r).map(([, h, x, z, o]) => ({ n: letak(HALAMAN[h], x, z), r: o.r })), ...Object.values(AIR).map(({ n, r }) => ({ n, r, air: true })),
   ...JEMURAN3.flatMap((j) => [-0.95, 0.95].map((s) => ({ n: letak(HALAMAN[j.h], j.x + s * Math.cos(j.putar), j.z - s * Math.sin(j.putar)), r: 0.1 }))), ...JEMURAN3.map((j) => ({ n: j.orang, r: 0.26 })),
 ];
-/** Batu di tanah gersang: [x, z, besar]. Hanya gambar, tidak menghalangi. */
+/** Batu di padang: [x, z, besar]. Hanya gambar, tidak menghalangi. */
 export const BATU = [[-1.0, -3.0, 0.34], [-0.6, -2.9, 0.2], [0.8, -3.0, 0.26], [2.7, -2.4, 0.3], [-3.0, -1.2, 0.4], [0.2, -1.0, 0.2], [1.4, 0.6, 0.3], [-1.3, 0.9, 0.24]];
 export const GUNUNG = { n: HALAMAN.gunung, r: 1.55 };

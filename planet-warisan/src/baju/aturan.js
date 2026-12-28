@@ -1,6 +1,6 @@
 // Aturan ganti baju, terpisah dari tampilan: yang dimiliki, yang dipakai, membeli, hadiah, dan komentar tetangga.
 // s.baju = { pakai: { tempat: pakaian, '' kalau kosong }, warna: { pakaian: pilihan warnanya, juga kulit dan rambut }, punya: yang dibeli atau dihadiahkan, baru: hadiah yang belum dilihat, puji: pakaian yang sudah dikomentari tiap tetangga, hariPuji }.
-import { BAJU, KULIT, PAKAIAN, WARNA_RAMBUT } from '../angka.js'; import { TETANGGA } from '../peta.js'; import { jarak } from '../ruang.js'; import { tingkatHati } from '../obrolan/aturan.js'; import * as Hijau from '../hijau.js';
+import { BAJU, KULIT, PAKAIAN, WARNA_RAMBUT } from '../angka.js'; import { TETANGGA } from '../peta.js'; import { jarak } from '../ruang.js'; import { tingkatHati } from '../obrolan/aturan.js';
 const { min, max, floor } = Math, angka = Number.isFinite;
 export const JENIS = Object.keys(PAKAIAN), TEMPAT = ['rambut', 'kepala', 'atas', 'bawah', 'kaki', 'muka', 'badan', 'bawa'];
 /** Pembagian lacinya. Kulit ikut di laci badan, dan yang ditempelkan ke badan jadi satu di laci tambahan. */
@@ -38,7 +38,7 @@ export function acak(s, r = Math.random) { const pilih = (d) => d[floor(r() * d.
 /* Hadiah */
 /** Sudah sejauh mana satu hadiah: [sekarang, yang dibutuhkan]. */
 export function kemajuan(s, j) {
-  const h = PAKAIAN[j].hadiah; if (h.hati) return [tingkatHati(s, h.hati[0]), h.hati[1]]; if (h.ikan) return [Object.keys(s.ikan).filter((i) => i !== 'sandal').length, h.ikan]; if (h.sandal) return [s.ikan.sandal?.kali || 0, h.sandal]; if (h.masak) return [s.resep[h.masak]?.terbaik || 0, 3]; return [Hijau.persen(s), h.hijau];
+  const h = PAKAIAN[j].hadiah; if (h.hati) return [tingkatHati(s, h.hati[0]), h.hati[1]]; if (h.ikan) return [Object.keys(s.ikan).filter((i) => i !== 'sandal').length, h.ikan]; if (h.sandal) return [s.ikan.sandal?.kali || 0, h.sandal]; if (h.masak) return [s.resep[h.masak]?.terbaik || 0, 3]; return [s.musim.hitung[h.musim[0]], h.musim[1]];
 }
 /** Hadiah yang syaratnya baru terpenuhi langsung masuk lemari. Mengembalikan daftarnya. */
 export function terimaHadiah(s) { const h = JENIS.filter((j) => { if (!PAKAIAN[j].hadiah || s.baju.punya[j]) return false; const [kini, perlu] = kemajuan(s, j); return kini >= perlu; }); for (const j of h) { s.baju.punya[j] = true; s.baju.baru.push(j); } return h; }

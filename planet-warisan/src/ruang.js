@@ -26,7 +26,7 @@ export const letak = (tengah, x = 0, z = 0) => satukan(bawa(satukan([x, R, z]), 
 /** Kebalikan letak(): x dan z satu titik, dihitung dari tengahnya. */
 export const lokal = (tengah, n) => { const v = bawa(n, tengah, Y); return [(v[0] / v[1]) * R, (v[2] / v[1]) * R]; };
 /** Geser n dengan laju v selama dt. */
-export function geser(n, v, dt) { const l = panjang(v); if (l * dt < 1e-9) return n; const a = (l * dt) / R; return satukan(tambah(kali(n, cos(a)), v, sin(a) / l)); }
+export function geser(n, v, dt) { const l = panjang(v); if (Math.abs(l * dt) < 1e-9) return n; const a = (l * dt) / R; return satukan(tambah(kali(n, cos(a)), v, sin(a) / l)); }
 /** Putar v mengelilingi n. */
 export const putar = (v, n, a) => tambah(tambah(kali(v, cos(a)), silang(n, v), sin(a)), n, titik(n, v) * (1 - cos(a)));
 /** Sudut dari a ke b dilihat dari luar planet, antara -PI dan PI. */

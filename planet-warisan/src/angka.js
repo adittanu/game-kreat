@@ -19,11 +19,13 @@ export const MASAK = { padi: 3, raih: 1.05, bawa: 3 };         // padi untuk sat
 export const MANCING = { raih: 0.75, mulai: 2 };              // jarak dari ujung dermaga. Mulai hari kedua pemain diberi tahu ada dermaga
 export const BAKAR = { raih: 0.8 };                           // jarak dari depan panggangan di tepi danau
 export const KASIH = { raih: 1.15, ronda: 1.75 };             // pos ronda lebih lebar, jadi jaraknya lebih jauh
-export const HIJAU = {
-  titik: 420, raih: 2.15, penuh: 0.75,   // banyaknya titik di permukaan, jarak hujan masih terasa di tanah, dan jarak yang kena penuh
-  siram: 0.42, mekar: 0.5,               // hijau per satuan air. mekar: batas tanahnya dianggap sudah hidup
-  rambat: 0.08, pudar: 0.78, sebelah: 3.2, // tiap pagi hijaunya merambat ke titik di sebelahnya, paling tinggi 0,72 kalinya
-  kasih: 0.3, halaman: 3.6,              // tetangga yang senang ikut menyiram halamannya
+/* Musim. hari: lamanya satu musim. pindah: bagian hari pertama yang dipakai untuk berganti suasana. */
+export const MUSIM = {
+  hari: 4, pindah: 0.35, kolam: 5, hangat: 3000, jemuran: { sabar: 0.55, kering: 18 },   // kolam: jatah airnya di musim kemarau. hangat: tambahan harga masakan di musim salju
+  kembang: { banyak: 6, hias: 4, batas: 10, raih: 0.55 },                                // hias: tambahan dari tanaman yang sudah besar
+  layang: { mulai: 20, paksa: 80, lama: 44, jatuh: 14, jauh: 4.4, laju: 1.7, raih: 0.8, uang: 4000, ajar: 3 },   // jatuh: detik terakhir, waktu layangannya sudah tergeletak. paksa: detik terakhir menunggu pemain melepas awannya. ajar: ditunjukkan sampai pernah dapat sebanyak ini
+  hujan: { mulai: 3, lama: 21, basah: 12 }, banjir: { petak: 6, air: 0.9, sedot: 1.6 }, pelangi: { lama: 75, jauh: [5, 8], raih: 1, uang: 5000, ajar: 2 },
+  bola: { awal: 0.22, jadi: 0.4, paling: 0.62, tumbuh: 0.02, hujan: 0.06, lurus: 7, banyak: 2 }, boneka: { batas: 3, r: 0.36 },
 };
 
 /* Warung. Semua uang dalam rupiah dan kelipatan seribu. Yang membatasi penghasilan sehari adalah banyaknya pembeli, bukan banyaknya barang. */
@@ -36,23 +38,23 @@ export const BENAHI = [{ id: 'cat', harga: 25000 }, { id: 'bangku', harga: 45000
 export const ribuan = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.'), rupiah = (n) => `Rp${ribuan(n)}`;
 
 /* Menghias planet. mulai: hari pertama pemain diberi tahu. batas: paling banyak barang yang terpasang, supaya tetap ringan di HP. puji: berapa macam barang yang menambah hati tiap tetangga. */
-export const HIAS = { mulai: 3, batas: 150, puji: 6, lihat: 3.4, penuh: 0.9, raih: 2.6, gudang: { sepatu: 3, melati: 2, pisang: 1, obor: 1, batu: 8 } };
+export const HIAS = { mulai: 3, batas: 150, puji: 6, lihat: 3.4, gudang: { sepatu: 3, melati: 2, pisang: 1, obor: 1, batu: 8 } };
 /* Barang hiasan, urut seperti di lacinya. luas: jari-jari tempat yang dipakainya. r: jari-jari yang tidak bisa dilewati, kosong kalau bisa diinjak. jejak dan halang: sama, untuk barang yang bentuknya bukan bulat, ditulis [x, z, jari-jari].
-   tumbuh: hari sampai besar. hijau: tiap pagi tanah di sekitarnya menghijau sebanyak ini. jeda: jarak antarpotong, untuk barang yang dipasang dengan menggeser jari. datar: boleh menutupi jalan dan depan pintu. nyala: [tinggi, warna, terang, besar pendarnya] waktu malam. */
+   tumbuh: hari sampai besar. jeda: jarak antarpotong, untuk barang yang dipasang dengan menggeser jari. datar: boleh menutupi jalan dan depan pintu. nyala: [tinggi, warna, terang, besar pendarnya] waktu malam. */
 export const BARANG = {
-  melati: { kel: 'tanaman', harga: 2000, luas: 0.27, tumbuh: 2, hijau: 0.06 }, sepatu: { kel: 'tanaman', harga: 3000, luas: 0.27, tumbuh: 2, hijau: 0.06 }, bugenvil: { kel: 'tanaman', harga: 6000, luas: 0.32, r: 0.16, tumbuh: 3, hijau: 0.1 }, pisang: { kel: 'tanaman', harga: 8000, luas: 0.36, r: 0.15, tumbuh: 3, hijau: 0.14 },
-  bambu: { kel: 'tanaman', harga: 10000, luas: 0.42, r: 0.34, tumbuh: 3, hijau: 0.16 }, kelapa: { kel: 'tanaman', harga: 14000, luas: 0.4, r: 0.16, tumbuh: 4, hijau: 0.18 }, mangga: { kel: 'tanaman', harga: 18000, luas: 0.55, r: 0.2, tumbuh: 5, hijau: 0.22 },
+  melati: { kel: 'tanaman', harga: 2000, luas: 0.27, tumbuh: 2 }, sepatu: { kel: 'tanaman', harga: 3000, luas: 0.27, tumbuh: 2 }, bugenvil: { kel: 'tanaman', harga: 6000, luas: 0.32, r: 0.16, tumbuh: 3 }, pisang: { kel: 'tanaman', harga: 8000, luas: 0.36, r: 0.15, tumbuh: 3 },
+  bambu: { kel: 'tanaman', harga: 10000, luas: 0.42, r: 0.34, tumbuh: 3 }, kelapa: { kel: 'tanaman', harga: 14000, luas: 0.4, r: 0.16, tumbuh: 4 }, mangga: { kel: 'tanaman', harga: 18000, luas: 0.55, r: 0.2, tumbuh: 5 },
   gentong: { kel: 'hiasan', harga: 5000, luas: 0.24, r: 0.2 }, obor: { kel: 'hiasan', harga: 8000, luas: 0.18, r: 0.07, nyala: [0.98, '#ffa040', 9, 2.0] }, umbul: { kel: 'hiasan', harga: 9000, luas: 0.2, r: 0.07 }, bangku: { kel: 'hiasan', harga: 12000, jejak: [[-0.26, 0, 0.24], [0.26, 0, 0.24]], halang: [[-0.28, 0, 0.17], [0.28, 0, 0.17]] },
   kincir: { kel: 'hiasan', harga: 18000, luas: 0.34, r: 0.12 }, sangkar: { kel: 'hiasan', harga: 22000, luas: 0.24, r: 0.07 }, ayunan: { kel: 'hiasan', harga: 30000, jejak: [[-0.55, 0, 0.26], [0, 0, 0.3], [0.55, 0, 0.26]], halang: [[-0.6, 0, 0.16], [0, 0, 0.2], [0.6, 0, 0.16]] }, becak: { kel: 'hiasan', harga: 45000, jejak: [[0, -0.34, 0.34], [0, 0.32, 0.42]], halang: [[0, -0.34, 0.24], [0, 0.32, 0.36]] },
   saung: { kel: 'hiasan', harga: 60000, luas: 0.98, r: 0.78, nyala: [1.02, '#ffb14a', 8, 2.0] }, gapura: { kel: 'hiasan', harga: 80000, jejak: [[-0.95, 0, 0.3], [0.95, 0, 0.3]], halang: [[-0.95, 0, 0.2], [0.95, 0, 0.2]], nyala: [1.62, '#ffb14a', 8, 2.2] },
-  batu: { kel: 'jalan', harga: 1000, luas: 0.17, jeda: 0.44, datar: true }, pagar: { kel: 'jalan', harga: 1000, jeda: 0.5, jejak: [[-0.14, 0, 0.1], [0.14, 0, 0.1]], halang: [[-0.16, 0, 0.11], [0.16, 0, 0.11]] }, tehtehan: { kel: 'jalan', harga: 2000, jeda: 0.42, luas: 0.19, r: 0.17, tumbuh: 2, hijau: 0.03 },
+  batu: { kel: 'jalan', harga: 1000, luas: 0.17, jeda: 0.44, datar: true }, pagar: { kel: 'jalan', harga: 1000, jeda: 0.5, jejak: [[-0.14, 0, 0.1], [0.14, 0, 0.1]], halang: [[-0.16, 0, 0.11], [0.16, 0, 0.11]] }, tehtehan: { kel: 'jalan', harga: 2000, jeda: 0.42, luas: 0.19, r: 0.17, tumbuh: 2 },
 };
 
 /* Ganti baju. raih: jarak dari depan cermin. mulai: hari pertama pemain diajak ke lemari. puji: berapa macam pakaian yang menambah hati tiap tetangga. lihat: jarak tetangga mulai berkomentar. */
 export const BAJU = { raih: 0.72, mulai: 4, puji: 5, lihat: 2.4 };
 export const KULIT = ['#f3cda0', '#ecb884', '#d9955c', '#b06c3c', '#7d4a2c'], WARNA_RAMBUT = ['#33211e', '#5a3524', '#96603a', '#d9b066', '#b9b3b0', '#a8402c', '#3f63b8'];
 /* Isi lemari, urut seperti di lacinya. di: tempat memakainya, satu tempat hanya bisa satu. warna: pilihan warnanya, tiap pilihan [utama, kedua, aksen]. Yang tanpa harga dan tanpa hadiah sudah ada di lemari sejak awal.
-   hadiah: didapat karena perbuatan. hati: [tetangga ke berapa, berapa hati], ikan: berapa jenis yang pernah didapat, sandal: pernah mengail sandal, masak: resep yang pernah tiga bintang, hijau: berapa persen planetnya hijau. */
+   hadiah: didapat karena perbuatan. hati: [tetangga ke berapa, berapa hati], ikan: berapa jenis yang pernah didapat, sandal: pernah mengail sandal, masak: resep yang pernah tiga bintang, musim: [yang didapat dari musim, berapa kali]. */
 export const PAKAIAN = {
   pendek: { di: 'rambut' }, belah: { di: 'rambut' }, ikal: { di: 'rambut' }, kuncir: { di: 'rambut' }, gerai: { di: 'rambut' }, kepang: { di: 'rambut' }, sanggul: { di: 'rambut' }, gundul: { di: 'rambut' },
 
@@ -67,7 +69,8 @@ export const PAKAIAN = {
   blangkon: { di: 'kepala', harga: 18000, warna: [['#6b4026', '#e0b878', '#3a2116'], ['#2f3f6e', '#d9c08a', '#1c2644'], ['#7a2f3a', '#f0d9a0', '#4a1a22']] },
   pancing: { di: 'kepala', hadiah: { ikan: 4 }, warna: [['#c9b27a', '#a9925c', '#e2452f'], ['#6f9a6a', '#567d52', '#ffc62e'], ['#5f8fb8', '#4a759a', '#ff8a2e']] },
   koki: { di: 'kepala', hadiah: { masak: 'nasgor' }, warna: [['#ffffff', '#f0ece0'], ['#ffd9e2', '#f3bccb']] },
-  daun: { di: 'kepala', hadiah: { hijau: 30 }, warna: [['#4fae4a', '#7cc64e', '#ff8ab0'], ['#e0a02c', '#d8743c', '#fff6e4']] },
+  daun: { di: 'kepala', hadiah: { musim: ['kembang', 8] }, warna: [['#4fae4a', '#7cc64e', '#ff8ab0'], ['#e0a02c', '#d8743c', '#fff6e4']] },
+  kupluk: { di: 'kepala', hadiah: { musim: ['boneka', 1] }, warna: [['#d9443a', '#fff6e4', '#ffc62e'], ['#2f7fd0', '#fff6e4', '#8fd0ff'], ['#3f8a5a', '#fff6e4', '#ff8ab0']] },
 
   garis: { di: 'atas', warna: [['#f4efe0', '#e2452f'], ['#f4efe0', '#2f7fd0'], ['#ffd76a', '#2c6e5c'], ['#8fd0ff', '#ffffff']] },
   batik: { di: 'atas', warna: [['#6b4026', '#d9a55c', '#f3e0b8'], ['#2f4f8c', '#8fb4e0', '#f6efd8'], ['#2c6e5c', '#8ac0a0', '#f6e0a8'], ['#8c2f3f', '#e08f7a', '#f6e0a8']] },
@@ -96,8 +99,10 @@ export const PAKAIAN = {
   selempang: { di: 'badan', warna: [['#1f6b5c', '#f0d9a0'], ['#8c2f3f', '#f0d9a0'], ['#3b4f9c', '#ffd76a']] },
   kumis: { di: 'muka', harga: 3000, warna: [['#2a1a1c'], ['#8a5a36'], ['#d9d4cc']] },
   kacamata: { di: 'muka', harga: 6000, warna: [['#23222e', '#5a6a8a'], ['#e2452f', '#ffb0a0'], ['#ffc62e', '#fff0b8']] },
+  syal: { di: 'badan', harga: 8000, warna: [['#e2452f', '#fff6e4'], ['#3b6fc0', '#ffd76a'], ['#8f5fb8', '#ffd9e2'], ['#2c8a6e', '#fff6e4']] },
+  payung: { di: 'bawa', hadiah: { musim: ['pelangi', 2] }, warna: [['#5fae48', '#86cc5a', '#c9b27a'], ['#3f9a6a', '#6cc08a', '#b98a52'], ['#e0b040', '#f0cc68', '#a86c38']] },
   tas: { di: 'bawa', harga: 10000, warna: [['#d9b356', '#b98a3a', '#e2452f'], ['#8fb86a', '#6f9a4e', '#ffc62e'], ['#c97a5a', '#a85f42', '#fff6e4']] },
-  layangan: { di: 'bawa', harga: 14000, warna: [['#e2452f', '#ffffff', '#ffc62e'], ['#2f7fd0', '#ffd23e', '#ffffff'], ['#8f5fb8', '#ff8ab0', '#ffd23e']] },
+  layangan: { di: 'bawa', hadiah: { musim: ['layang', 3] }, warna: [['#e2452f', '#ffffff', '#ffc62e'], ['#2f7fd0', '#ffd23e', '#ffffff'], ['#8f5fb8', '#ff8ab0', '#ffd23e']] },
   ronda: { di: 'badan', hadiah: { hati: [3, 2] }, warna: [['#7a2f3a', '#5f2430', '#e8c98a'], ['#2f5f7a', '#244a60', '#e8dcc0'], ['#4a6b3f', '#395430', '#f0d9a0']] },
   celemek: { di: 'badan', hadiah: { masak: 'ikanBakar' }, warna: [['#fff1d6', '#e2574a'], ['#8fd0c0', '#fff6e4'], ['#ffd76a', '#c25a2c']] },
   ayam: { di: 'bawa', hadiah: { hati: [1, 3] }, warna: [['#fff1d6', '#e2574a'], ['#c9713a', '#3b4f9c'], ['#3a3644', '#ffc62e']] },
@@ -122,7 +127,7 @@ export const PERABOT = {
   vas: { kel: 'kecil', harga: 3000, u: [1, 1], betah: 1 }, teko: { kel: 'kecil', harga: 4000, u: [1, 1], betah: 1 }, kaktus: { kel: 'kecil', harga: 4000, u: [1, 1], betah: 1 }, celengan: { kel: 'kecil', harga: 5000, u: [1, 1], guna: 'bunyi', betah: 1 }, monstera: { kel: 'kecil', harga: 7000, u: [1, 1], betah: 2 }, congklak: { kel: 'kecil', harga: 8000, u: [1, 1], guna: 'bunyi', betah: 2 },
   mesinTik: { kel: 'kecil', harga: 12000, u: [1, 1], guna: 'bunyi', betah: 2 }, telepon: { kel: 'kecil', harga: 15000, u: [1, 1], guna: 'bunyi', betah: 2 }, tv: { kel: 'kecil', harga: 38000, u: [1, 1], guna: 'nyala', cahaya: [0.35, '#9fc4ff', 4], betah: 4 }, nastar: { kel: 'kecil', hadiah: { hati: [0, 3] }, u: [1, 1], guna: 'bunyi', betah: 2 }, catur: { kel: 'kecil', hadiah: { hati: [3, 3] }, u: [1, 1], guna: 'bunyi', betah: 3 }, piala: { kel: 'kecil', hadiah: { ikan: 5 }, u: [1, 1], betah: 4 },
 
-  foto: { kel: 'dinding', u: [2, 3], betah: 2 }, kalender: { kel: 'dinding', harga: 3000, u: [2, 3], betah: 1 }, umbul: { kel: 'dinding', harga: 5000, u: [6, 2], betah: 1 }, layangan: { kel: 'dinding', harga: 6000, u: [3, 3], betah: 1 }, piring: { kel: 'dinding', harga: 7000, u: [4, 2], betah: 1 }, lukisan: { kel: 'dinding', harga: 8000, u: [4, 3], betah: 2 },
+  foto: { kel: 'dinding', u: [2, 3], betah: 2 }, pigura: { kel: 'dinding', harga: 4000, u: [2, 3], betah: 1 }, kalender: { kel: 'dinding', harga: 3000, u: [2, 3], betah: 1 }, umbul: { kel: 'dinding', harga: 5000, u: [6, 2], betah: 1 }, layangan: { kel: 'dinding', harga: 6000, u: [3, 3], betah: 1 }, piring: { kel: 'dinding', harga: 7000, u: [4, 2], betah: 1 }, lukisan: { kel: 'dinding', harga: 8000, u: [4, 3], betah: 2 },
   lampuDinding: { kel: 'dinding', harga: 9000, u: [1, 2], guna: 'nyala', cahaya: [0.12, '#ffb35a', 5], betah: 2 }, cermin: { kel: 'dinding', harga: 10000, u: [2, 3], betah: 2 }, topeng: { kel: 'dinding', harga: 11000, u: [2, 2], betah: 2 }, rekor: { kel: 'dinding', harga: 12000, u: [4, 2], betah: 2 }, gunungan: { kel: 'dinding', harga: 14000, u: [2, 4], betah: 3 }, jam: { kel: 'dinding', harga: 18000, u: [2, 4], guna: 'bunyi', betah: 3 }, bordir: { kel: 'dinding', hadiah: { hati: [1, 2] }, u: [3, 2], betah: 3 }, sirih: { kel: 'dinding', hadiah: { hati: [2, 2] }, u: [2, 3], betah: 3 },
 
   tikar: { kel: 'alas', u: [4, 3], betah: 1 }, keset: { kel: 'alas', harga: 3000, u: [2, 1], betah: 1 }, perca: { kel: 'alas', harga: 9000, u: [3, 3], betah: 2 }, permadani: { kel: 'alas', harga: 15000, u: [4, 3], betah: 2 }, batik: { kel: 'alas', harga: 20000, u: [5, 3], betah: 3 }, macan: { kel: 'alas', harga: 30000, u: [4, 3], guna: 'bunyi', betah: 4 },
@@ -132,3 +137,5 @@ export const GAYA = {
   gedek: { di: 'dinding', betah: 0 }, kapur: { di: 'dinding', harga: 15000, betah: 2 }, papan: { di: 'dinding', harga: 20000, betah: 3 }, bata: { di: 'dinding', harga: 24000, betah: 3 }, kawung: { di: 'dinding', harga: 32000, betah: 4 },
   plester: { di: 'lantai', betah: 0 }, bambu: { di: 'lantai', harga: 14000, betah: 2 }, ubin: { di: 'lantai', harga: 20000, betah: 3 }, jati: { di: 'lantai', harga: 26000, betah: 3 }, tegel: { di: 'lantai', harga: 36000, betah: 4 },
 };
+/** Foto: mulai hari ke berapa diajak memotret sekali, hati yang dibutuhkan supaya tetangga mau diajak, upah titipan acak dari Kakek, banyaknya rumpun padi yang harus kelihatan, dan sekecil apa bendanya boleh terlihat dibanding tinggi foto. album, surat, dan stiker: paling banyak berapa yang disimpan. */
+export const FOTO = { mulai: 6, hati: 1, upah: 10000, padi: 4, kecil: 0.05, album: 40, surat: 48, stiker: 12 };

@@ -3,13 +3,15 @@ import * as THREE from 'three'; import { Model, nada } from './bentuk.js';
 export const W = { kulit: '#d9955c', sawo: '#b06c3c', langsat: '#ecb884', hitam: '#2a1a1c', putih: '#fff6e4', merah: '#e2452f', jerami: '#f0c868', kayu: '#96603a', bambu: '#d9b356', daun: '#4fae4a', biru: '#2f7fd0', emas: '#ffc62e' };
 const P2 = Math.PI / 2, SISI = [-1, 1];
 
-/* Muka chibi: mata hitam lonjong, pipi merah, mulut kecil. Titik nol di tengah kepala. */
-export function muka(m, { mata = 'bulat', mulut = 'senyum', pipi = '#ee7f68', alis = '#3a2116', kumis = null } = {}) {
+/* Muka chibi: mata hitam lonjong, pipi merah, mulut kecil. Titik nol di tengah kepala. tekuk: miringnya alis, makin besar makin galak. */
+const max0 = (v) => Math.max(0, v);
+export function muka(m, { mata = 'bulat', mulut = 'senyum', pipi = '#ee7f68', alis = '#3a2116', kumis = null, tekuk = -0.2 } = {}) {
   for (const s of SISI) {
     m.di([s * 0.215, 0.0, 0.525, 0, s * 0.34, 0], () => {
-      if (mata === 'merem') for (const k of SISI) m.kotak(0.1, 0.045, 0.03, W.hitam, [k * 0.04, 0, 0.01, 0, 0, k * -0.5], { beda: 0 });
-      else { m.batu(0.092, W.hitam, [0, 0, 0, 0, 0, 0, [0.86, 1.3, 0.4]], { rinci: 1, beda: 0 }); m.batu(0.034, '#ffffff', [0.024, 0.05, 0.036, 0, 0, 0, [1, 1, 0.5]], { beda: 0, terang: 1.4 }); }
-      if (alis) m.kotak(0.15, 0.036, 0.03, alis, [0, 0.215, -0.02, -0.1, 0, s * -0.2], { beda: 0 });
+      if (mata === 'merem' || (mata === 'kedip' && s > 0)) for (const k of SISI) m.kotak(0.1, 0.045, 0.03, W.hitam, [k * 0.04, 0, 0.01, 0, 0, k * -0.5], { beda: 0 });
+      else if (mata === 'ketawa') for (const k of SISI) m.kotak(0.15, 0.042, 0.03, W.hitam, [0, k * 0.034, 0.012, 0, 0, s * k * 0.5], { beda: 0 });
+      else { const b = mata === 'lebar' ? 1.3 : 1; if (b > 1) m.batu(0.15, '#ffffff', [0, 0, -0.03, 0, 0, 0, [1, 1.2, 0.36]], { rinci: 2, beda: 0, terang: 1.1 }); m.batu(0.092, W.hitam, [0, 0, b > 1 ? 0.012 : 0, 0, 0, 0, b > 1 ? [0.72, 0.92, 0.4] : [0.86, 1.3, 0.4]], { rinci: 1, beda: 0 }); m.batu(0.034, '#ffffff', [0.024, 0.05, 0.036, 0, 0, 0, [1, 1, 0.5]], { beda: 0, terang: 1.4 }); }
+      if (alis) m.kotak(0.15, 0.036, 0.03, alis, [0, 0.215 + (mata === 'lebar' ? 0.06 : 0) - max0(tekuk) * 0.09, -0.02 + max0(tekuk) * 0.05, -0.1, 0, s * tekuk], { beda: 0 });
     });
     m.batu(0.085, pipi, [s * 0.365, -0.145, 0.425, 0, s * 0.66, 0, [1.15, 0.72, 0.3]], { beda: 0 });
   }
@@ -17,6 +19,8 @@ export function muka(m, { mata = 'bulat', mulut = 'senyum', pipi = '#ee7f68', al
     if (mulut === 'senyum') for (const k of SISI) m.kotak(0.085, 0.034, 0.03, '#6b2a1c', [k * 0.034, 0, 0, 0, 0, k * 0.42], { beda: 0 });
     if (mulut === 'mangap') { m.tabung(0.11, 0.11, 0.03, 8, '#8a2320', [0, 0.02, -0.01, P2, 0, 0], { dari: -P2, lebar: Math.PI, beda: 0 }); m.kotak(0.17, 0.028, 0.02, '#ffffff', [0, 0.004, 0.014], { beda: 0 }); }
     if (mulut === 'o') m.tabung(0.05, 0.05, 0.03, 7, '#7a1f1c', [0, -0.02, 0, P2, 0, 0], { beda: 0 });
+    if (mulut === 'datar') m.kotak(0.15, 0.034, 0.03, '#6b2a1c', [0, 0, 0], { beda: 0 }); if (mulut === 'manyun') for (const k of SISI) m.kotak(0.08, 0.034, 0.03, '#6b2a1c', [k * 0.032, 0, 0, 0, 0, k * -0.42], { beda: 0 });
+    if (mulut === 'melet') { m.kotak(0.17, 0.034, 0.03, '#6b2a1c', [0, 0.01, 0], { beda: 0 }); m.batu(0.062, '#ff6f7d', [0.02, -0.045, 0.012, 0, 0, 0, [0.86, 1.05, 0.4]], { rinci: 1, beda: 0 }); }
     if (kumis) for (const k of SISI) m.kotak(0.17, 0.06, 0.05, kumis, [k * 0.075, 0.055, 0.01, 0, 0, k * -0.22]);
   });
 }

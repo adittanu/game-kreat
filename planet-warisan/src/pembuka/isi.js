@@ -57,7 +57,7 @@ export function kunci(m) {
   for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU, b = ((i + 1) / 12) * TAU; m.ruas([cos(a) * 0.15, 0.1 + sin(a) * 0.13, 0], [cos(b) * 0.15, 0.1 + sin(b) * 0.13, 0], 0.058, 0.058, '#e2452f', 6); }
   m.ruas([0, -0.03, 0], [0, -0.62, 0], 0.045, 0.04, '#e9d48a', 6); for (const [y, l] of [[-0.42, 0.13], [-0.5, 0.09], [-0.58, 0.13]]) m.kotak(l, 0.05, 0.05, '#e9d48a', [l / 2, y, 0]);
 }
-export function gantunganPlanet(m) { let p = [0, 0.22, 0]; for (let i = 0; i < 5; i++) { const q = [0.1 + i * 0.09, 0.3 - i * 0.03, 0.02]; m.ruas(p, q, 0.02, 0.02, i % 2 ? '#d9dee6' : '#aeb8c4', 5); p = q; } m.di([0.68, 0.14, 0.02], () => { m.batu(0.2, (t) => (sin(t.x * 21) + cos(t.y * 17 + t.z * 9) > 0.1 ? '#5fae45' : '#c98d52'), [0, 0, 0], { rinci: 2 }); m.di([0, 0.18, 0], () => { m.kotak(0.1, 0.07, 0.08, '#fff1dc', [0, 0.03, 0]); m.tabung(0, 0.1, 0.08, 4, '#d9502f', [0, 0.1, 0]); }); }); }
+export function gantunganPlanet(m) { let p = [0, 0.22, 0]; for (let i = 0; i < 5; i++) { const q = [0.1 + i * 0.09, 0.3 - i * 0.03, 0.02]; m.ruas(p, q, 0.02, 0.02, i % 2 ? '#d9dee6' : '#aeb8c4', 5); p = q; } m.di([0.68, 0.14, 0.02], () => { m.batu(0.2, (t) => (sin(t.x * 21) + cos(t.y * 17 + t.z * 9) > -0.2 ? '#6cc04a' : '#4fa9dc'), [0, 0, 0], { rinci: 2 }); m.di([0, 0.18, 0], () => { m.kotak(0.1, 0.07, 0.08, '#fff1dc', [0, 0.03, 0]); m.tabung(0, 0.1, 0.08, 4, '#d9502f', [0, 0.1, 0]); }); }); }
 
 /* Ruang kemudi bajaj yang sempit, dilihat dari kursi sopir. Depannya ke -z. Titik nol di tengah dasbor. */
 export const KEMUDI = { ukur: [-0.62, 0.13, 0.56], tuas: [0, 0.12, 0.42], kunci: [0.55, 0.0, 0.62], miring: -0.62 };

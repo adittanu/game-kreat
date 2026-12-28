@@ -1,5 +1,5 @@
 // Gambar dapurnya, dan cara jari menggerakkan isinya. Hanya membaca keadaan dari masak/aturan.js, tidak pernah mengubahnya.
-import * as THREE from 'three'; import { Model, V } from '../bentuk.js'; import * as T from '../tokoh.js'; import * as I from './isi.js'; import { BUMBU, HIASAN, ISI, MINYAK, WAJAN, lantai } from './aturan.js';
+import * as THREE from 'three'; import { Model, V } from '../bentuk.js'; import { JENIS } from '../musim/bahan.js'; import * as T from '../tokoh.js'; import * as I from './isi.js'; import { BUMBU, HIASAN, ISI, MINYAK, WAJAN, lantai } from './aturan.js';
 import { buatAliran, buatApi } from '../dekat/efek.js'; import { lajuJari, putaran, sentilan } from '../dekat/jari.js'; import { ayunkan } from '../ruang.js';
 const { sin, cos, PI, min, max, hypot, abs, sqrt, floor } = Math, P2 = PI / 2, C = (w) => new THREE.Color(w);
 const COBEK = V(-4.4, 0, 0.1), WJ = V(0, I.TUNGKU + 0.12, 0), PIRING = V(4.4, 0, -0.1), NAMPAN = 1.42, KN = V(I.KENOP.x, I.KENOP.y, I.KENOP.z);
@@ -13,7 +13,7 @@ const BIDIK = {
 
 export function buatDapur(P) {
   const { S } = P, benda = P.benda, wadah = (letak, ...isi) => { const g = P.grup(); g.position.copy(letak); isi.forEach((fn) => benda(fn, { induk: g })); return g; };
-  benda(I.ruang, { benih: 11, bayang: false }); wadah(V(-4.4, 1.3, -2.45), I.rak); wadah(V(4.4, 1.3, -2.45), I.rak); wadah(V(-0.35, 0.62, -2.6), I.bingkaiJendela); wadah(V(1.55, 1.0, -2.5), I.gantungan); benda((m) => I.pemandangan(m, P.terang), { induk: wadah(V(-0.35, 0.62, -2.62)), bahan: new THREE.MeshBasicMaterial({ vertexColors: true }), bayang: false }); wadah(V(2.75, 0, -1.5), I.melon); benda(I.kompor); wadah(V(COBEK.x + 0.1, 0, -1.35), I.talenan);
+  benda(I.ruang, { benih: 11, bayang: false }); wadah(V(-4.4, 1.3, -2.45), I.rak); wadah(V(4.4, 1.3, -2.45), I.rak); wadah(V(-0.35, 0.62, -2.6), I.bingkaiJendela); wadah(V(1.55, 1.0, -2.5), I.gantungan); benda((m) => I.pemandangan(m, P.terang), { induk: wadah(V(-0.35, 0.62, -2.62)), musim: JENIS.hijau, bahan: new THREE.MeshBasicMaterial({ vertexColors: true }), bayang: false }); wadah(V(2.75, 0, -1.5), I.melon); benda(I.kompor); wadah(V(COBEK.x + 0.1, 0, -1.35), I.talenan);
   const alas = wadah(KN, I.alasKenop); alas.rotation.x = -I.KENOP.miring; const kenop = P.grup(); kenop.position.copy(KN); kenop.rotation.order = 'XYZ'; benda(I.kenop, { induk: kenop });
 
   /* Cobek */

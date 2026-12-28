@@ -1,5 +1,5 @@
 // Panggung kegiatan dari dekat: adegan sendiri dengan kamera yang selalu memuat bidikannya, di layar tegak maupun miring. Dipakai semua kegiatan, dari memasak sampai mancing.
-import * as THREE from 'three'; import { BAHAN, Model, V } from '../bentuk.js'; import { buatPercik, buatUap } from './efek.js'; import { buatTangan } from './tangan.js';
+import * as THREE from 'three'; import { BAHAN, Model, V } from '../bentuk.js'; import { BAHAN_MUSIM, KINI, ikutMusim, tandai } from '../musim/bahan.js'; import { buatPercik, buatUap } from './efek.js'; import { buatTangan } from './tangan.js';
 const { sin, cos, tan, PI, min, max } = Math, halus = (k) => k * k * (3 - 2 * k), campur = (a, b, k) => a + (b - a) * k;
 
 export function buatPanggung(r, { terang = 1, tenang = false, latar = '#8a5f3c' } = {}) {
@@ -24,15 +24,20 @@ export function buatPanggung(r, { terang = 1, tenang = false, latar = '#8a5f3c' 
   /* Tangan masuk dari sudut bawah layar, supaya tidak menutupi yang ada di tengah. */
   const bahu = (s) => { X.set(s * (L > T ? 0.66 : 1.5), L > T ? -1.5 : -1.02, 0.5).unproject(kam); const a = X.sub(kam.position).normalize(); return kam.position.clone().addScaledVector(a, kini.D * 0.72); };
 
+  /** Salju atau kelopak bunga yang jatuh di luar ruangan, menurut musimnya. dari dan sampai: sudut ruangnya. */
+  let udara = null; const Mu = new THREE.Matrix4(), Eu = new THREE.Euler(), Qu = new THREE.Quaternion(), Su = V(1, 1, 1);
+  function cuaca(dari, sampai) { const salju = KINI.value.w > 0.5; if (!salju && KINI.value.x < 0.5) return; const n = salju ? 90 : 16, o = new THREE.InstancedMesh(salju ? new THREE.IcosahedronGeometry(0.035, 0) : new THREE.CircleGeometry(0.06, 4).scale(1, 0.6, 1), new THREE.MeshLambertMaterial({ color: '#ffffff', side: THREE.DoubleSide, emissive: salju ? '#bccdf0' : '#ff9fc0', emissiveIntensity: salju ? 0.4 : 0.2 }), n); o.frustumCulled = false; S.add(o); if (!salju) for (let i = 0; i < n; i++) o.setColorAt(i, new THREE.Color(['#ffb3cd', '#ffffff', '#ff9fc0'][i % 3])); udara = { o, dari, sampai, laju: salju ? 0.75 : 0.5, B: Array.from({ length: n }, () => [Math.random(), Math.random(), Math.random(), Math.random() * 6.28]) }; }
+  function gambarUdara(dt) { const { o, dari, sampai, laju, B } = udara; B.forEach((q, i) => { q[1] -= (laju * (0.7 + 0.6 * (q[3] / 6.28)) * dt) / (sampai[1] - dari[1]); if (q[1] < 0) { q[1] += 1; q[0] = Math.random(); q[2] = Math.random(); } Eu.set(t * 1.7 + q[3], q[3], t * 1.1); o.setMatrixAt(i, Mu.compose(X.set(campur(dari[0], sampai[0], q[0]) + 0.25 * sin(t * 1.1 + q[3]), campur(dari[1], sampai[1], q[1]), campur(dari[2], sampai[2], q[2])), Qu.setFromEuler(Eu), Su)); }); o.instanceMatrix.needsUpdate = true; }
+
   function gambar(dt) {
-    t += dt; percik.gambar(dt); uap.gambar(dt); if (k < 1) { k = min(1, k + dt / lama); const e = halus(k); kini.ke.lerpVectors(dari.ke, tuju.ke, e); for (const n of ['D', 'miring', 'putar', 'fov']) kini[n] = campur(dari[n], tuju[n], e); }
+    t += dt; if (udara) gambarUdara(dt); percik.gambar(dt); uap.gambar(dt); if (k < 1) { k = min(1, k + dt / lama); const e = halus(k); kini.ke.lerpVectors(dari.ke, tuju.ke, e); for (const n of ['D', 'miring', 'putar', 'fov']) kini[n] = campur(dari[n], tuju[n], e); }
     trauma = max(0, trauma - dt * 1.7); const { ke, D, miring, putar } = kini; kam.fov = kini.fov; kam.position.set(ke.x + sin(putar) * cos(miring) * D, ke.y + sin(miring) * D, ke.z + cos(putar) * cos(miring) * D); kam.lookAt(ke); geserX += ((tepi.kiri - tepi.kanan) / 2 - geserX) * (k ? 1 : min(1, dt * 8)); geserY += ((tepi.atas - tepi.bawah) / 2 - geserY) * (k ? min(1, dt * 9) : 1); kam.setViewOffset(L, T, -geserX, -geserY, L, T);
     if (trauma > 0) { const g = trauma * trauma * 0.3, x = t * 31; kam.translateX(sin(x * 1.7) * g * 0.5); kam.translateY(sin(x * 2.3) * g * 0.4); kam.rotateZ(sin(x * 1.1) * g * 0.06); } kam.updateMatrixWorld();
     surya.target.position.copy(ke); surya.position.copy(ke).add(arah.surya); lampu.position.copy(ke).add(arah.lampu);
   }
-  return { S, kam, terang, percik, uap, tangan, bidik, ukur, gambar, diBidang, kePiksel, yangKena, bahu, surya, lampu, sekitar, arah,
+  return { S, kam, terang, cuaca, percik, uap, tangan, bidik, ukur, gambar, diBidang, kePiksel, yangKena, bahu, surya, lampu, sekitar, arah,
     render() { r.shadowMap.needsUpdate = true; r.render(S, kam); }, guncang(v) { if (boleh && !tenang) trauma = min(1, trauma + v); }, set bolehGuncang(v) { boleh = v; if (!v) trauma = 0; }, get trauma() { return trauma; }, get ukuran() { return { L, T }; }, get sampai() { return k >= 1; },
-    /** Bentuk dari Model, langsung masuk adegan. */
-    benda(fn, { benih = 5, bahan = BAHAN, induk = S, bayang = true } = {}) { const m = new Model(benih); fn(m); const o = m.jadi(bahan); o.castShadow = bayang; induk.add(o); return o; }, grup(induk = S) { const g = new THREE.Group(); induk.add(g); return g; },
-    bersih() { S.traverse((o) => { o.geometry?.dispose(); if (o.material && o.material !== BAHAN) { o.material.map?.dispose(); o.material.dispose(); } o.dispose?.(); }); surya.shadow.map?.dispose(); } };
+    /** Bentuk dari Model, langsung masuk adegan. musim: jenis mukanya dari musim/bahan.js, untuk yang di luar ruangan. */
+    benda(fn, { benih = 5, musim, bahan = musim === undefined ? BAHAN : BAHAN_MUSIM, induk = S, bayang = true } = {}) { const m = new Model(benih); fn(m); const o = m.jadi(bahan); if (musim !== undefined) { o.geometry.setAttribute('musim', new THREE.BufferAttribute(tandai(m, musim), 4, true)); if (bahan !== BAHAN_MUSIM) ikutMusim(bahan); } o.castShadow = bayang; induk.add(o); return o; }, grup(induk = S) { const g = new THREE.Group(); induk.add(g); return g; },
+    bersih() { S.traverse((o) => { o.geometry?.dispose(); if (o.material && o.material !== BAHAN && o.material !== BAHAN_MUSIM) { o.material.map?.dispose(); o.material.dispose(); } o.dispose?.(); }); surya.shadow.map?.dispose(); } };
 }

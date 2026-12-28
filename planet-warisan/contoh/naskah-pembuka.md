@@ -48,7 +48,7 @@ Jari: geser untuk belok. Tidak bisa gagal. Kalau menyenggol cangkir di planet Ko
 
 ## 5. Mendarat (10 detik)
 
-Bajajnya menukik di depan sawah. Planetnya kering, tinggal sedikit yang hijau. Daster Bu Tuti ikut tersangkut, jadi sandalnya ikut menyambut.
+Bajajnya menukik di depan sawah. Rumputnya sudah tinggi dan sawahnya kosong. Daster Bu Tuti ikut tersangkut, jadi sandalnya ikut menyambut.
 
 > Bu Tuti: Kamu cucunya? Katanya datang minggu depan.
 >
@@ -56,7 +56,7 @@ Bajajnya menukik di depan sawah. Planetnya kering, tinggal sedikit yang hijau. D
 >
 > Bu Nining: Saya sudah bilang ke semua orang, kamu pasti datang.
 >
-> Bu Ratmi: Planetnya kering. Duduk dulu, baru kaget.
+> Bu Ratmi: Sawahnya tidak ada yang urus. Duduk dulu, baru kaget.
 
 Jari: ketuk untuk lanjut.
 
@@ -64,7 +64,7 @@ Jari: ketuk untuk lanjut.
 
 > Halaman pertama diisi Kakek. Sisanya masih kosong.
 
-Di halaman kiri ada foto planet waktu hijau dan tulisan Kakek: "Kalau sudah hijau lagi, fotokan buat Kakek, ya." Di halaman kanan ada foto Hari 1 yang masih cokelat, dan dua tempat kosong.
+Di halaman kiri ada foto planet waktu panen dan tulisan Kakek: "Kalau sudah panen lagi, fotokan buat Kakek, ya." Di halaman kanan ada foto Hari 1 yang sawahnya masih kosong, dan dua tempat kosong.
 
 Tombol: Mulai Hari 1.
 
@@ -73,4 +73,4 @@ Tombol: Mulai Hari 1.
 - Permintaan foto dari Kakek jadi tujuan pertama, dan alasan adanya tombol foto.
 - Buku catatan jadi tempat foto, kartu pos, resep, dan ikan yang pernah didapat.
 - Kakek membalas lewat kartu pos dari planet lain. Yang pertama datang sesudah pemain mengirim foto. Isinya selalu menyebut "minggu depan pulang".
-- Planetnya mulai dari kering, lalu menghijau sedikit demi sedikit mengikuti yang dirawat pemain. Bagian ini sudah jadi.
+- Planetnya selalu hijau. Pada 28 Desember 2026 pemilik meminta tanah yang kering dihapus dan diganti dengan musim.

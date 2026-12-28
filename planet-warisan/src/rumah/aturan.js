@@ -1,6 +1,6 @@
 // Aturan isi rumah, terpisah dari tampilan: letak yang boleh dipakai, membeli, memindahkan, membersihkan rumah yang lama kosong, tingkat betah, hadiah, dan jalan di antara perabot.
 // Lantainya kotak-kotak: x ke kanan, z ke depan. Dinding belakang bernama B dan dinding kiri bernama K, dan pembagiannya setengah kotak: u menyusuri dindingnya dari sudut, v tingginya dari lantai.
-// s.rumah = { luas, isi: [{ j: jenis, x, z, a: putaran 0 sampai 3, nyala } atau { j, w: dindingnya, u, v, nyala }], gudang: { jenis: banyaknya }, gaya: { dinding, lantai, punya }, debu, sarang, jendela, kardus: yang belum dibersihkan, siap: sudah pernah dimasuki, tingkat, kucing: hari datangnya, tamu: { hari, siapa }, baru: hadiah yang belum dilihat, puji }.
+// s.rumah = { luas, isi: [{ j: jenis, x, z, a: putaran 0 sampai 3, nyala } atau { j, w: dindingnya, u, v, nyala, foto: nomor foto di album, khusus pigura }], gudang: { jenis: banyaknya }, gaya: { dinding, lantai, punya }, debu, sarang, jendela, kardus: yang belum dibersihkan, siap: sudah pernah dimasuki, tingkat, kucing: hari datangnya, tamu: { hari, siapa }, baru: hadiah yang belum dilihat, puji }.
 import { BETAH, GAYA, LUAS, PERABOT, RUMAH } from '../angka.js'; import { TETANGGA } from '../peta.js'; import { tingkatHati } from '../obrolan/aturan.js';
 const { min, max, floor, hypot, sin } = Math, angka = Number.isFinite, bulat = Number.isInteger, objek = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 export const JENIS = Object.keys(PERABOT), KELOMPOK = ['perabot', 'kecil', 'dinding', 'alas'], isiKelompok = (kel) => JENIS.filter((j) => PERABOT[j].kel === kel), GAYANYA = Object.keys(GAYA);
@@ -48,6 +48,10 @@ export function pindah(s, t, p) {
 /** Barangnya masuk gudang, beserta yang ada di atasnya. Mengembalikan daftar yang ikut masuk. */
 export function masukGudang(s, t) { const r = s.rumah, semua = r.isi.includes(t) ? [t, ...penumpang(r, t)] : []; r.isi = r.isi.filter((q) => !semua.includes(q)); for (const q of semua) r.gudang[q.j] = punya(s, q.j) + 1; return semua; }
 export function nyalakan(s, t) { if (PERABOT[t.j].guna !== 'nyala') return null; if (t.nyala) delete t.nyala; else t.nyala = true; return !!t.nyala; }
+/** Memasang foto dari album ke pigura. id: nomor fotonya, atau null untuk mengosongkan. */
+export function pajang(s, t, id) { if (t?.j !== 'pigura' || !s.rumah.isi.includes(t)) return false; if (angka(id)) t.foto = id; else delete t.foto; return true; }
+/** Nomor semua foto yang sedang dipajang. */
+export const dipajang = (s) => new Set(s.rumah.isi.filter((t) => t.foto).map((t) => t.foto));
 
 /* Dinding, lantai, dan memperluas rumah */
 export const punyaGaya = (s, g) => !GAYA[g].harga || !!s.rumah.gaya.punya[g];
@@ -108,7 +112,7 @@ export function rapikan(s) {
   const r = s.rumah, d = awal(), ya = (x) => (x ? 1 : 0); r.luas = max(0, min(LUAS.length - 1, floor(r.luas))); r.gudang = Object.fromEntries(Object.entries(r.gudang).filter(([j, n]) => PERABOT[j] && angka(n) && n >= 0).map(([j, n]) => [j, floor(n)]));
   r.gaya.punya = Object.fromEntries(Object.keys(objek(r.gaya.punya) ? r.gaya.punya : {}).filter((g) => GAYA[g]?.harga && r.gaya.punya[g]).map((g) => [g, true])); for (const k of ['dinding', 'lantai']) if (GAYA[r.gaya[k]]?.di !== k || !punyaGaya(s, r.gaya[k])) r.gaya[k] = d.gaya[k];
   const lama = r.isi.filter((t) => objek(t) && PERABOT[t.j] && (diDinding(t.j) ? bulat(t.u) && bulat(t.v) : bulat(t.x) && bulat(t.z) && bulat(t.a))).slice(0, RUMAH.batas); r.isi = []; const asli = [...lama], jadi = new Map(), urut = { alas: 0, perabot: 1, kecil: 2, dinding: 3 };
-  for (const t of lama.sort((a, b) => urut[PERABOT[a.j].kel] - urut[PERABOT[b.j].kel])) { const q = { j: t.j, ...letaknya(t.j, t.w ? t : { ...t, a: ((t.a % 4) + 4) % 4 }) }; if (PERABOT[t.j].guna === 'nyala' && t.nyala) q.nyala = true; if (halangan(s, t.j, q)) r.gudang[t.j] = punya(s, t.j) + 1; else { r.isi.push(q); jadi.set(t, q); } }
+  for (const t of lama.sort((a, b) => urut[PERABOT[a.j].kel] - urut[PERABOT[b.j].kel])) { const q = { j: t.j, ...letaknya(t.j, t.w ? t : { ...t, a: ((t.a % 4) + 4) % 4 }) }; if (PERABOT[t.j].guna === 'nyala' && t.nyala) q.nyala = true; if (t.j === 'pigura' && angka(t.foto)) q.foto = t.foto; if (halangan(s, t.j, q)) r.gudang[t.j] = punya(s, t.j) + 1; else { r.isi.push(q); jadi.set(t, q); } }
   r.isi = asli.filter((t) => jadi.has(t)).map((t) => jadi.get(t));
   r.debu = r.debu.map(ya); r.sarang = r.sarang.map(ya); r.tingkat = max(1, min(BETAH.length, floor(r.tingkat))); r.tamu.siapa = max(0, min(TETANGGA.length - 1, floor(r.tamu.siapa))); r.baru = r.baru.filter((j) => PERABOT[j]?.hadiah && sudahDapat(s, j)); r.puji = d.puji.map((_, i) => (Array.isArray(r.puji[i]) ? [...new Set(r.puji[i].filter((j) => PERABOT[j]))] : [])); return r;
 }
