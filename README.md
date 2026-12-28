@@ -13,7 +13,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
 | `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
-| `planet-warisan/` | merawat planet kecil tanpa akhir: giring awan, tanam padi, masak, mancing, bakar ikan, dan jaga warung dari dekat, lalu menghias planetnya | konsepnya diperluas pada 28 Desember 2026, tahap 1 dari 5 sedang dikerjakan, cerita pembuka, warung, dan menghias planetnya sudah bisa dimainkan, belum dipasang |
+| `planet-warisan/` | merawat planet kecil tanpa akhir: giring awan, tanam padi, menghias planetnya, ganti baju, serta masak, mancing, bakar ikan, dan jaga warung dari dekat | konsepnya diperluas pada 28 Desember 2026, tahap 1 dari 5 selesai, belum dipasang |
 
 ## Perintah
 
@@ -506,9 +506,9 @@ Yang diminta pemilik proyek:
 - ada cerita di awal, lalu pemain membentuk planetnya sesuka hati: membangun rumah, mengisi dalamnya, ganti baju, dan beternak
 - bisa terbang ke planet orang lain, memamerkan planet ke media sosial, dan bermain bersama: mancing, mengobrol, dan menambang di bulan
 
-Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `menghijau.jpg`, dan `menghias.jpg`, folder yang sama. Belum ada izin untuk memasangnya di game.kreat.id.
+Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `menghijau.jpg`, `menghias.jpg`, dan `ganti-baju.jpg`, folder yang sama. Belum ada izin untuk memasangnya di game.kreat.id.
 
-Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, atau `?pembuka` untuk langsung membuka bagiannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
+Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, atau `?pembuka` untuk langsung membuka bagiannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
 
 ### Konsep yang disepakati
 
@@ -533,9 +533,9 @@ Cerita pembukanya disetujui pada hari yang sama, dan sekarang sudah bisa dimaink
 
 ### Tahap yang disetujui
 
-Fondasi, nasi goreng, memancing, bakar ikan, cerita awal, warung, dan menghias planet sudah selesai. Berikutnya ganti baju. Urutannya:
+Fondasi, nasi goreng, memancing, bakar ikan, cerita awal, warung, menghias planet, dan ganti baju sudah selesai. Berikutnya tahap 2. Urutannya:
 
-1. Cerita awal (selesai), warung untuk mendapat uang (selesai), menghias planet (selesai), dan ganti baju.
+1. Selesai: cerita awal, warung untuk mendapat uang, menghias planet, dan ganti baju.
 2. Isi rumah, dan foto untuk dipamerkan.
 3. Simpanan di server, dan kunjungan lewat tautan. Pemilik planetnya tidak perlu sedang online.
 4. Bulan dan menambang bahan bangunan.
@@ -638,6 +638,19 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 - Tetangga memuji barang baru di dekat tempatnya, paling banyak sekali sehari. Enam pujian pertama tiap tetangga menambah hatinya.
 - Dengan papan ketik: panah menggeser, R memutar, Enter memasang, Delete menyimpan, dan Escape membatalkan.
 
+### Ganti baju
+
+- Lemari Kakek ada di halaman depan rumah, karena tidak muat lewat pintu. Mulai hari keempat pemain diajak ke sana sekali.
+- Di depan lemari, orangnya terlihat dari dekat dan bisa diputar dengan jari. Mengetuk bagian badannya membuka laci yang cocok.
+- Pakaiannya diketuk atau ditarik ke badan. Semua yang dimiliki bisa diganti warnanya tanpa membayar.
+- Ada 41 pakaian, 8 gaya rambut, 7 warna rambut, dan 5 warna kulit. Rambut, kulit, dan sepuluh pakaian gratis sejak awal, termasuk batik, sarung, dan peci Kakek.
+- Yang dijual boleh dicoba dulu. Kalau tidak dibeli, pakaiannya kembali ke lemari waktu selesai.
+- Sembilan pakaian tidak dijual dan didapat dari bermain. Contohnya daster dari Bu Tuti, topi koki dari nasi goreng tiga bintang, topi pancing dari empat jenis ikan, dan mahkota daun dari planet yang 30% hijau. Syaratnya ditulis di lemari.
+- Tombol Acak memilihkan setelan dari yang sudah dimiliki.
+- Bajunya ikut terlihat di planet, dan lengannya ikut terlihat waktu memasak, memancing, membakar, dan jaga warung. Kain dan sarung membuat langkahnya lebih kecil, tapi tidak lebih lambat.
+- Tetangga mengomentari pakaian yang baru dilihatnya, paling banyak sekali sehari. Lima komentar pertama tiap tetangga menambah hatinya.
+- Dengan papan ketik: panah memutar orangnya, Enter memakai, dan Escape menutup lemari. Selama di depan lemari, planetnya berhenti.
+
 ### Mengobrol dengan tetangga
 
 - Tetangga yang punya cerita baru diberi tanda balon di atas kepalanya. Dekati, lalu ketuk Ngobrol. Masakan yang sedang dibawa tetap didahulukan.
@@ -648,7 +661,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 ### Simpanan pemain
 
 - Planetnya disimpan di browser tiap lima detik, dan tiap pagi dibuat satu cadangan. Kalau simpanannya rusak, cadangan itu yang dipakai dan pemainnya diberi tahu.
-- `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, dan `?pembuka` tidak menyentuh planet yang tersimpan. Sebelum 28 Desember 2026 siang, dua yang pertama menimpanya.
+- `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, dan `?pembuka` tidak menyentuh planet yang tersimpan. Sebelum 28 Desember 2026 siang, dua yang pertama menimpanya.
 - Kalau planetnya dibuka di dua tab, yang terakhir dimainkan yang berhak menyimpan.
 - Kalau HP-nya menolak menyimpan, pemain diberi tahu supaya tidak menutup halamannya dulu.
 - Menambah isi keadaan cukup menulis nilai awalnya di `mulai()`. Kalau arti isinya berubah, naikkan `VERSI`, tambahkan satu langkah di `NAIK` pada `aturan.js`, dan simpan satu contoh versi lamanya di `tools/simpanan/`.
@@ -672,6 +685,8 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 - Paling banyak 150 barang terpasang, supaya gambarnya tetap ringan di HP.
 - Tanaman ikut menghijaukan planet. Setelah tiga puluh hari, orang tiruan yang tidak menanam sampai di 28%, yang membenahi warung dulu lalu menanam 37%, dan yang uangnya habis untuk tanaman 61%.
 - Hiasan yang bukan tanaman belum ada gunanya selain dipandang dan dipuji tetangga.
+- Daftar pakaian, harganya (2 sampai 18 ribu rupiah), syarat hadiahnya, letak lemari, dan ajakan di hari keempat. Pakaian belum ada gunanya selain dipandang dan dikomentari.
+- Kerbaunya pindah ke tepi depan sawah, karena di tempat lama dia menutupi pemain yang sedang ganti baju. Pohon dan bangunan juga tidak bisa ditaruh tepat di depan lemari.
 - Menurut orang tiruan, satu pembeli dilayani sekitar 10 sampai 17 detik.
 - Menurut orang tiruan, sekali memancing sekitar 20 detik dan hampir selalu dapat ikan. Yang terus menggulung waktu ikannya lari putus senarnya di 7 dari 10 kali.
 - Menurut orang tiruan, satu ikan dibakar sekitar 30 sampai 45 detik. Yang biasa saja mendapat tiga bintang di hampir 9 dari 10 percobaan, jadi mungkin masih terlalu gampang. Yang tidak pernah membalik ikannya selalu hangus.
@@ -693,12 +708,14 @@ HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan
 - `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON. Bahan disimpan di `tas`, piring yang dibawa di `masakan`, catatan masakan di `resep`, catatan ikan di `ikan`, serta uang di `uang` dan `warung`. `lengkapi()` memperbarui simpanan lama, jadi setiap menambah isi keadaan, nilai awalnya cukup ditulis di `mulai()`.
 - `src/hijau.js`: hijau tidaknya tanah, disimpan di 420 titik. `src/tanah.js` menggambarnya, dan warna keringnya ikut menempel di tiap bentuk lewat `catat()` di `planet.js`.
 - `src/adegan.js`: gambar 3D dan kamera. Isinya dibantu `planet.js`, `langit.js`, `efek.js`, `benda.js`, `tokoh.js`, dan `bentuk.js`.
-- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, `?masak` langsung membuka dapur, `?mancing` langsung ke dermaga, `?bakar` langsung ke panggangan, `?warung` langsung ke warung, `?hias` membuka mode menghias dengan uang yang banyak, dan `?pembuka` memutar ceritanya. `?lewati` menghilangkan cerita pembuka, dipakai tes.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, `?masak` langsung membuka dapur, `?mancing` langsung ke dermaga, `?bakar` langsung ke panggangan, `?warung` langsung ke warung, `?hias` membuka mode menghias dengan uang yang banyak, `?baju` membuka lemari dengan sebagian hadiahnya, dan `?pembuka` memutar ceritanya. `?lewati` menghilangkan cerita pembuka, dipakai tes.
 - `src/pembuka/`: cerita pembuka, dengan susunan yang sama seperti kegiatan dari dekat. `adegan.js` meminjam planet yang asli, lalu mengembalikannya lewat `kembalikanPlanet()`.
 - `src/kata.js`, `src/rasa.js`, dan `src/suara.js`: kalimat, getar dan guncangan, serta suara yang dibuat dari kode.
 - `src/simpanan.js`: menyimpan, memulihkan, dan menjaga dua tab. `src/obrolan/aturan.js` menjalankan obrolan, dan isinya di `src/obrolan/kata.js`.
 - `src/hias/`: menghias planet. `aturan.js` (tempat yang boleh, membeli, gudang, menggores, pujian) dites tanpa browser. `isi.js` bentuk barangnya, `gambar.js` menggambar semuanya sekaligus tiap jenis, `hias.js` laci, jari, dan kameranya, dan `kata.js` kalimatnya. Keadaannya di `hias`, dan harganya di `BARANG` pada `angka.js`.
 - Menambah barang hiasan: satu isian di `BARANG`, bentuknya di `BADAN` dan `IKON` pada `isi.js` (yang bergerak di `GERAK`), nama dan pujiannya di `kata.js`, lalu periksa di `tools/lihat-hias.html?lihat=<nama>`.
+- `src/baju/`: ganti baju. `aturan.js` (yang dimiliki dan dipakai, membeli, hadiah, acak, komentar) dan `kata.js` dites tanpa browser. `isi.js` bentuk pakaian dan badannya, dan `baju.js` laci, jari, serta kameranya. Keadaannya di `baju`, dan daftarnya di `PAKAIAN` pada `angka.js`. Kosong ditulis `''`, bukan `null`.
+- Menambah pakaian: satu isian di `PAKAIAN` dengan tempat, harga atau syarat hadiah, dan warnanya, bentuknya di `isi.js`, nama, cerita, dan komentarnya di `kata.js`, lalu periksa di `tools/lihat-baju.html?lihat=<nama>`.
 - Warungnya satu-satunya bangunan yang tidak digabung ke planet, karena bentuknya berubah tiap dibenahi. Bentuknya `warung()` di `benda.js`, dan dipasang `adegan.js`.
 - Cahaya langit dan tanah serta bayangan yang lebih pendek sudah dicoba. Gambarnya dan bebannya hampir sama, jadi tidak dipakai.
 - `contoh/index.html`: halaman pembuat gambar konsep pertama, dengan salinan bentuknya sendiri. `contoh/pembuka.html`: gambar cerita pembuka, dengan bentuk dari `src/`. Bentuk barunya dari `src/pembuka/isi.js`, sama dengan yang dipakai gamenya. Memotretnya: `node planet-warisan/tools/foto.mjs <berkas hasil> pembuka:1,2,3 1.6`.
@@ -725,7 +742,7 @@ Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pad
 
 ### Tes dan alat
 
-- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Aturan memancing: `node planet-warisan/tools/tes-mancing.mjs`. Aturan membakar: `node planet-warisan/tools/tes-bakar.mjs`. Aturan jaga warung: `node planet-warisan/tools/tes-warung.mjs`. Aturan pembuka: `node planet-warisan/tools/tes-pembuka.mjs`. Aturan menghias: `node planet-warisan/tools/tes-hias.mjs`, dan tambahkan `ukur` untuk menaksir hijaunya planet setelah tiga puluh hari. Semuanya beberapa detik.
+- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Aturan memancing: `node planet-warisan/tools/tes-mancing.mjs`. Aturan membakar: `node planet-warisan/tools/tes-bakar.mjs`. Aturan jaga warung: `node planet-warisan/tools/tes-warung.mjs`. Aturan pembuka: `node planet-warisan/tools/tes-pembuka.mjs`. Aturan menghias: `node planet-warisan/tools/tes-hias.mjs`, dan tambahkan `ukur` untuk menaksir hijaunya planet setelah tiga puluh hari. Aturan ganti baju: `node planet-warisan/tools/tes-baju.mjs`. Semuanya beberapa detik.
 - Simpanan: `node planet-warisan/tools/tes-simpanan.mjs`. Obrolan: `node planet-warisan/tools/tes-obrolan.mjs`, dan awali dengan `BACA=ya` untuk mencetak semua kalimatnya. Jalankan setiap menambah cerita, karena yang dicari jalan buntu dan kalimat yang tidak muat.
 - Setelah mengubah angka: `node planet-warisan/tools/timbang.mjs 4 [rapi|cukup|ceroboh|gugup|pemula]`, dengan orang tiruan dari `tools/pilot.js`.
 - Planet di browser: `FOTO=tidak node planet-warisan/tools/coba.mjs <folder hasil> [hari|lanjut|sentuh|obrol|simpanan] [lebar] [tinggi]`. `hari` memainkan tiga hari pertama dengan orang tiruan, `lanjut` memainkan tiga hari di planet yang sudah berumur sebelas hari, `sentuh` memeriksa jari, tidur, jeda, dan layar diputar, `obrol` memeriksa obrolan dan setelan ketuk, dan `simpanan` memeriksa simpanan rusak, HP penuh, dan dua tab.
@@ -734,7 +751,8 @@ Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pad
 - Membakar di browser: `FOTO=tidak node planet-warisan/tools/coba-bakar.mjs <folder hasil> [bakar|sela] [lebar] [tinggi]`. `bakar` berjalan ke panggangan, membakar satu ikan dengan sentuhan jari, lalu mengantarnya. `sela` memeriksa tas tanpa ikan, jeda, dua jari, ikan mentah dan hangus, serta layar diputar.
 - Jaga warung di browser: `FOTO=tidak node planet-warisan/tools/coba-warung.mjs <folder hasil> [jual|sela] [lebar] [tinggi]`. `jual` berjalan ke warung, melayani semua pembeli dengan sentuhan jari, lalu membenahi warungnya. `sela` memeriksa tanpa dagangan, salah ambil, beras dan uang yang kebanyakan, bon, jeda, layar diputar, dan tutup di tengah jalan.
 - Menghias di browser: `FOTO=tidak node planet-warisan/tools/coba-hias.mjs <folder hasil> [pasang|sela] [lebar] [tinggi]`. `pasang` mengetuk dan menarik barang dari laci, memutar, memasang, menyimpan, dan menggores pagar dengan jari, lalu memuat ulang halamannya. `sela` memeriksa memutar planet, dua jari, layar diputar, papan ketik, uang kurang, planet penuh, dan pujian tetangga.
+- Ganti baju di browser: `FOTO=tidak node planet-warisan/tools/coba-baju.mjs <folder hasil> [ganti|sela] [lebar] [tinggi]`. `ganti` berjalan ke lemari, mengganti baju dan warnanya, memutar orangnya, menarik topi ke badan, membeli, melepas, lalu memuat ulang halamannya. `sela` memeriksa uang kurang, hadiah yang terkunci, mencoba tanpa membeli, acak, layar diputar, papan ketik, dan komentar tetangga.
 - Cerita pembuka di browser: `FOTO=tidak node planet-warisan/tools/coba-pembuka.mjs <folder hasil> [cerita|sela] [lebar] [tinggi]`. `cerita` menjalani semua adegan dengan sentuhan jari sampai Hari 1. `sela` memeriksa Lewati, jeda, layar diputar, papan ketik, menonton lagi, dan mulai dari awal.
 - Tiap bagian `coba` selesai dalam semenit, dan dua bagian boleh bersamaan. Tanpa `FOTO=tidak`, tiap langkahnya ikut dipotret. Untuk membakar dan jaga warung, tiap langkahnya baru dipotret dengan `FOTO=semua`.
-- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet, `potret-masak.mjs` untuk dapur, `potret-mancing.mjs` untuk danau, `potret-bakar.mjs` untuk panggangan, `potret-warung.mjs` untuk warung, `potret-hias.mjs` untuk menghias, dan `potret-pembuka.mjs` untuk cerita pembuka. `DAFTAR=ya` menampilkan namanya. Untuk dapur, danau, panggangan, dan warung, `MALAM=ya` memotret malam harinya. Bentuk ikan dan alatnya dari dekat: buka `tools/lihat-mancing.html?lihat=ikan` atau `benda`, dan `tools/lihat-bakar.html` dengan isian yang sama.
+- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet, `potret-masak.mjs` untuk dapur, `potret-mancing.mjs` untuk danau, `potret-bakar.mjs` untuk panggangan, `potret-warung.mjs` untuk warung, `potret-hias.mjs` untuk menghias, `potret-baju.mjs` untuk ganti baju, dan `potret-pembuka.mjs` untuk cerita pembuka. `BAJU=kebaya` di depan `potret-masak.mjs` mengganti baju kokinya. `DAFTAR=ya` menampilkan namanya. Untuk dapur, danau, panggangan, dan warung, `MALAM=ya` memotret malam harinya. Bentuk ikan dan alatnya dari dekat: buka `tools/lihat-mancing.html?lihat=ikan` atau `benda`, dan `tools/lihat-bakar.html` dengan isian yang sama.
 - Suara: `node planet-warisan/tools/tes-suara.mjs`, beberapa detik. Tambahkan `setel` untuk menulis ulang penyetel kerasnya, atau `setel bakar` untuk satu kegiatan saja. Untuk suara planetnya, `setel planet`.

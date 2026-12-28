@@ -47,3 +47,58 @@ export const BARANG = {
   saung: { kel: 'hiasan', harga: 60000, luas: 0.98, r: 0.78, nyala: [1.02, '#ffb14a', 8, 2.0] }, gapura: { kel: 'hiasan', harga: 80000, jejak: [[-0.95, 0, 0.3], [0.95, 0, 0.3]], halang: [[-0.95, 0, 0.2], [0.95, 0, 0.2]], nyala: [1.62, '#ffb14a', 8, 2.2] },
   batu: { kel: 'jalan', harga: 1000, luas: 0.17, jeda: 0.44, datar: true }, pagar: { kel: 'jalan', harga: 1000, jeda: 0.5, jejak: [[-0.14, 0, 0.1], [0.14, 0, 0.1]], halang: [[-0.16, 0, 0.11], [0.16, 0, 0.11]] }, tehtehan: { kel: 'jalan', harga: 2000, jeda: 0.42, luas: 0.19, r: 0.17, tumbuh: 2, hijau: 0.03 },
 };
+
+/* Ganti baju. raih: jarak dari depan cermin. mulai: hari pertama pemain diajak ke lemari. puji: berapa macam pakaian yang menambah hati tiap tetangga. lihat: jarak tetangga mulai berkomentar. */
+export const BAJU = { raih: 0.72, mulai: 4, puji: 5, lihat: 2.4 };
+export const KULIT = ['#f3cda0', '#ecb884', '#d9955c', '#b06c3c', '#7d4a2c'], WARNA_RAMBUT = ['#33211e', '#5a3524', '#96603a', '#d9b066', '#b9b3b0', '#a8402c', '#3f63b8'];
+/* Isi lemari, urut seperti di lacinya. di: tempat memakainya, satu tempat hanya bisa satu. warna: pilihan warnanya, tiap pilihan [utama, kedua, aksen]. Yang tanpa harga dan tanpa hadiah sudah ada di lemari sejak awal.
+   hadiah: didapat karena perbuatan. hati: [tetangga ke berapa, berapa hati], ikan: berapa jenis yang pernah didapat, sandal: pernah mengail sandal, masak: resep yang pernah tiga bintang, hijau: berapa persen planetnya hijau. */
+export const PAKAIAN = {
+  pendek: { di: 'rambut' }, belah: { di: 'rambut' }, ikal: { di: 'rambut' }, kuncir: { di: 'rambut' }, gerai: { di: 'rambut' }, kepang: { di: 'rambut' }, sanggul: { di: 'rambut' }, gundul: { di: 'rambut' },
+
+  caping: { di: 'kepala', warna: [['#f2cf76', '#dfb558', '#b98a3a'], ['#a9cf7a', '#8dbb60', '#5f8a3c'], ['#f3a9b8', '#e78fa2', '#b8566e']] },
+  peci: { di: 'kepala', warna: [['#2b2936', '#3d3b4c', '#d9b356'], ['#1f5c46', '#2f7a5f', '#f0d9a0'], ['#7a2434', '#983347', '#f0d9a0']] },
+  kerudung: { di: 'kepala', warna: [['#57b8a8'], ['#ef7f9a'], ['#f0b23e'], ['#8f7fd0'], ['#f3ead2'], ['#3f4f86']] },
+  bunga: { di: 'kepala', harga: 2000, warna: [['#e2452f', '#ffd23e'], ['#ffd23e', '#e2452f'], ['#fff6e4', '#ffc62e'], ['#ff8ab0', '#ffd23e']] },
+  panci: { di: 'kepala', harga: 4000, warna: [['#c3c9d3', '#9aa3b2', '#3a4050'], ['#4d9a6a', '#dfeee0', '#2c5a3e'], ['#d9573f', '#f3e0c8', '#3a4050']] },
+  bandana: { di: 'kepala', harga: 5000, warna: [['#e2452f', '#ffffff'], ['#2f7fd0', '#ffffff'], ['#ffc62e', '#e2452f']] },
+  udeng: { di: 'kepala', harga: 12000, warna: [['#fff6e4', '#ffc62e'], ['#b5303a', '#ffc62e'], ['#33313f', '#fff6e4']] },
+  helm: { di: 'kepala', harga: 15000, warna: [['#ff8a2e', '#fff6e4', '#2a2f45'], ['#2f9bd8', '#fff6e4', '#2a2f45'], ['#7a5fc0', '#ffd23e', '#2a2f45']] },
+  blangkon: { di: 'kepala', harga: 18000, warna: [['#6b4026', '#e0b878', '#3a2116'], ['#2f3f6e', '#d9c08a', '#1c2644'], ['#7a2f3a', '#f0d9a0', '#4a1a22']] },
+  pancing: { di: 'kepala', hadiah: { ikan: 4 }, warna: [['#c9b27a', '#a9925c', '#e2452f'], ['#6f9a6a', '#567d52', '#ffc62e'], ['#5f8fb8', '#4a759a', '#ff8a2e']] },
+  koki: { di: 'kepala', hadiah: { masak: 'nasgor' }, warna: [['#ffffff', '#f0ece0'], ['#ffd9e2', '#f3bccb']] },
+  daun: { di: 'kepala', hadiah: { hijau: 30 }, warna: [['#4fae4a', '#7cc64e', '#ff8ab0'], ['#e0a02c', '#d8743c', '#fff6e4']] },
+
+  garis: { di: 'atas', warna: [['#f4efe0', '#e2452f'], ['#f4efe0', '#2f7fd0'], ['#ffd76a', '#2c6e5c'], ['#8fd0ff', '#ffffff']] },
+  batik: { di: 'atas', warna: [['#6b4026', '#d9a55c', '#f3e0b8'], ['#2f4f8c', '#8fb4e0', '#f6efd8'], ['#2c6e5c', '#8ac0a0', '#f6e0a8'], ['#8c2f3f', '#e08f7a', '#f6e0a8']] },
+  singlet: { di: 'atas', harga: 3000, warna: [['#ffffff', '#e4e8ef'], ['#5fc6c0', '#48aaa4'], ['#ff8a5a', '#e87444']] },
+  ponco: { di: 'atas', harga: 7000, warna: [['#ffd23e', '#f0b92a'], ['#48a9ee', '#3590d4'], ['#ff8fb0', '#e8759a']] },
+  pantai: { di: 'atas', harga: 9000, warna: [['#f2603e', '#ffd76a', '#ffffff'], ['#2a9d9a', '#ffd76a', '#ffffff'], ['#5a4fb0', '#ff8ab0', '#ffe9a8']] },
+  jersey: { di: 'atas', harga: 10000, warna: [['#e2452f', '#ffffff'], ['#2c8a4e', '#ffd23e'], ['#2f5fc0', '#8fd0ff'], ['#2b2936', '#ff8a2e']] },
+  koko: { di: 'atas', harga: 12000, warna: [['#ffffff', '#c9d6e4', '#7fa8c8'], ['#bfe0ee', '#8fc0d8', '#3f7fa0'], ['#bfe0b4', '#8fc088', '#3f8050']] },
+  lurik: { di: 'atas', harga: 14000, warna: [['#6b4a34', '#c9a06a', '#2f2420'], ['#3b4f7a', '#a9bcd8', '#222b44'], ['#4a6b4a', '#c0d0a0', '#28382a']] },
+  daster: { di: 'atas', hadiah: { hati: [0, 2] }, warna: [['#ff9fb4', '#ffffff', '#e2452f'], ['#8fc8f0', '#ffffff', '#ffc62e'], ['#c8a8e8', '#ffffff', '#ff8ab0']] },
+  kebaya: { di: 'atas', hadiah: { hati: [2, 3] }, warna: [['#f06a8a', '#ffd9e2', '#ffc62e'], ['#37a79c', '#cdeee6', '#ffc62e'], ['#fff1d6', '#f0c868', '#d9573f'], ['#8f5fb8', '#e8d5f3', '#ffc62e']] },
+
+  kolor: { di: 'bawah', warna: [['#37506e', '#2b4058'], ['#b98a52', '#9f7542'], ['#c23a2c', '#a32e22'], ['#3f7a4e', '#32633f']] },
+  sarung: { di: 'bawah', warna: [['#2c6e5c', '#1f5246', '#f0d9a0'], ['#8c2f3f', '#6e2230', '#f0d9a0'], ['#3b4f9c', '#2c3c7a', '#ffffff'], ['#6f4a94', '#563775', '#ffd76a']] },
+  rok: { di: 'bawah', warna: [['#e2574a', '#c94438'], ['#ffc62e', '#e6ac18'], ['#37a79c', '#2a8d84'], ['#4a5fae', '#3b4d92']] },
+  celana: { di: 'bawah', harga: 8000, warna: [['#3a3a4a', '#2c2c3a'], ['#4a6fa5', '#3a5a8a'], ['#a5825a', '#8a6a46'], ['#f3ead2', '#dccfae']] },
+  olahraga: { di: 'bawah', harga: 9000, warna: [['#2b2f4a', '#ffffff'], ['#c23a2c', '#ffd23e'], ['#2c8a4e', '#ffffff']] },
+  jarik: { di: 'bawah', harga: 11000, warna: [['#7a4a2a', '#d9a55c', '#f3e0b8'], ['#2f3f6e', '#8fa4d0', '#f3e0b8'], ['#7a2f4a', '#e0a08f', '#f6e0a8']] },
+
+  jepit: { di: 'kaki', warna: [['#2f9bd8', '#ffffff'], ['#e2452f', '#ffffff'], ['#3fae5a', '#ffd23e'], ['#ffc62e', '#e2452f']] },
+  bakiak: { di: 'kaki', harga: 4000, warna: [['#c98a52', '#a86c38', '#e2452f'], ['#c98a52', '#a86c38', '#2c8a4e'], ['#7a4a2c', '#5f3820', '#ffc62e']] },
+  bot: { di: 'kaki', harga: 9000, warna: [['#3f7a4e', '#2f5f3c'], ['#ffc62e', '#e0a818'], ['#e2574a', '#c04034'], ['#33313f', '#24222e']] },
+  kets: { di: 'kaki', harga: 13000, warna: [['#ffffff', '#e2452f'], ['#e2452f', '#ffffff'], ['#2b2936', '#ffffff'], ['#5fc6c0', '#ffffff']] },
+  selen: { di: 'kaki', hadiah: { sandal: 1 }, warna: [['#2f7fd0', '#e2452f', '#ffffff'], ['#ffc62e', '#8f5fb8', '#ffffff'], ['#3fae5a', '#ff8ab0', '#ffffff']] },
+
+  selempang: { di: 'badan', warna: [['#1f6b5c', '#f0d9a0'], ['#8c2f3f', '#f0d9a0'], ['#3b4f9c', '#ffd76a']] },
+  kumis: { di: 'muka', harga: 3000, warna: [['#2a1a1c'], ['#8a5a36'], ['#d9d4cc']] },
+  kacamata: { di: 'muka', harga: 6000, warna: [['#23222e', '#5a6a8a'], ['#e2452f', '#ffb0a0'], ['#ffc62e', '#fff0b8']] },
+  tas: { di: 'bawa', harga: 10000, warna: [['#d9b356', '#b98a3a', '#e2452f'], ['#8fb86a', '#6f9a4e', '#ffc62e'], ['#c97a5a', '#a85f42', '#fff6e4']] },
+  layangan: { di: 'bawa', harga: 14000, warna: [['#e2452f', '#ffffff', '#ffc62e'], ['#2f7fd0', '#ffd23e', '#ffffff'], ['#8f5fb8', '#ff8ab0', '#ffd23e']] },
+  ronda: { di: 'badan', hadiah: { hati: [3, 2] }, warna: [['#7a2f3a', '#5f2430', '#e8c98a'], ['#2f5f7a', '#244a60', '#e8dcc0'], ['#4a6b3f', '#395430', '#f0d9a0']] },
+  celemek: { di: 'badan', hadiah: { masak: 'ikanBakar' }, warna: [['#fff1d6', '#e2574a'], ['#8fd0c0', '#fff6e4'], ['#ffd76a', '#c25a2c']] },
+  ayam: { di: 'bawa', hadiah: { hati: [1, 3] }, warna: [['#fff1d6', '#e2574a'], ['#c9713a', '#3b4f9c'], ['#3a3644', '#ffc62e']] },
+};

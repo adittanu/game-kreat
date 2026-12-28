@@ -26,19 +26,23 @@ export const SENDI = { badan: [0, 0, 0], kaki0: [-0.18, 0.66, 0], kaki1: [0.18, 
 export function orang(m, { bagian, ...o } = {}) { if (!bagian) return kerangka(m, o, () => true); m.di(SENDI[bagian].map((v) => -v), () => kerangka(m, o, (b) => b === bagian)); }
 /** Orang yang bisa bergerak: satu kelompok dengan bagian badan, kepala, kaki0, kaki1, tangan0, dan tangan1. */
 export function rakitOrang(fn, o = {}, benih = 9) { const g = new THREE.Group(); g.bagian = {}; for (const b of Object.keys(SENDI)) { const m = new Model(benih); fn(m, { langkah: 0, tangan: [], ...o, bagian: b }); if (!m.p.length) continue; const x = m.jadi(); x.position.set(...SENDI[b]); g.add(x); g.bagian[b] = x; } return g; }
-function kerangka(m, { kulit = W.kulit, baju = W.merah, lengan = baju, celana = '#3d5a80', kakinya = kulit, sandal = '#2f7fd0', langkah = 0, rok = null, tangan = [], kepala = [], raut, badan, atas }, ada) {
-  if (!rok) SISI.forEach((s, i) => ada(`kaki${i}`) && m.di([s * 0.18, 0.5, 0, s * langkah, 0, 0], () => { m.kotak(0.33, 0.25, 0.36, celana, [0, -0.06, 0], { atas: 0.96 }); m.kotak(0.19, 0.24, 0.2, kakinya, [0, -0.28, 0]); m.kotak(0.27, 0.07, 0.44, sandal, [0, -0.45, 0.06], { atas: 0.94 }); }));
+function kerangka(m, { kulit = W.kulit, baju = W.merah, lengan = baju, celana = '#3d5a80', kakinya = kulit, sandal = '#2f7fd0', langkah = 0, rok = null, tangan = [], kepala = [], raut, badan, atas, tubuh, tungkai, hasta = kulit }, ada) {
+  // tubuh, tungkai, dan hasta menggantikan baju, kaki, dan lengan bawah yang baku. Dipakai pemain, karena pakaiannya bisa berganti.
+  if (!rok) SISI.forEach((s, i) => ada(`kaki${i}`) && m.di([s * 0.18, 0.5, 0, s * langkah, 0, 0], () => { if (tungkai) return tungkai(m, s); m.kotak(0.33, 0.25, 0.36, celana, [0, -0.06, 0], { atas: 0.96 }); m.kotak(0.19, 0.24, 0.2, kakinya, [0, -0.28, 0]); m.kotak(0.27, 0.07, 0.44, sandal, [0, -0.45, 0.06], { atas: 0.94 }); }));
   else if (ada('badan')) { m.tabung(0.36, 0.52, 0.5, 9, rok, [0, 0.32, 0]); for (const s of SISI) m.kotak(0.24, 0.1, 0.36, sandal, [s * 0.18, 0.05, 0.14]); }
-  if (ada('badan')) { m.tabung(0.31, 0.43, 0.6, 9, baju, [0, 0.76, 0]); badan?.(m); }
-  SISI.forEach((s, i) => { if (!ada(`tangan${i}`)) return; const [siku, ujung] = tangan[i] || [[s * 0.55, 0.74, 0.08], [s * 0.56, 0.54, 0.26]]; m.ruas([s * 0.3, 0.97, 0], siku, 0.14, 0.13, lengan, 6); m.ruas(siku, ujung, 0.1, 0.085, kulit, 6); m.batu(0.125, kulit, ujung, { rinci: 0 }); });
+  if (ada('badan')) { if (tubuh) tubuh(m); else m.tabung(0.31, 0.43, 0.6, 9, baju, [0, 0.76, 0]); badan?.(m); }
+  SISI.forEach((s, i) => { if (!ada(`tangan${i}`)) return; const [siku, ujung] = tangan[i] || [[s * 0.55, 0.74, 0.08], [s * 0.56, 0.54, 0.26]]; m.ruas([s * 0.3, 0.97, 0], siku, 0.14, 0.13, lengan, 6); m.ruas(siku, ujung, 0.1, 0.085, hasta, 6); m.batu(0.125, kulit, ujung, { rinci: 0 }); });
   if (ada('kepala')) m.di([0, 1.52, 0, ...kepala, ...(kepala.length ? [] : [0, 0, 0]), 1.16], () => { m.batu(0.56, kulit, [0, 0, 0, 0, 0.3, 0, [1.08, 0.94, 1]], { beda: 0.03, rinci: 2 }); for (const s of SISI) m.batu(0.1, nada(kulit, 0.92), [s * 0.6, -0.06, 0, 0, 0, 0, [0.6, 1.1, 0.8]], { rinci: 0 }); muka(m, raut); atas?.(m); });
 }
-export const rambut = (m, h = '#33211e') => { m.batu(0.605, (t) => ((t.z > 0.12 && t.y < 0.2) || t.y < -0.24 ? null : h), [0, 0.05, -0.05, 0, 0.3, 0, [1.06, 0.98, 1]], { rinci: 2, beda: 0.05 }); for (const [x, a] of [[-0.3, 0.5], [-0.1, 0.2], [0.12, -0.15], [0.32, -0.45]]) m.tabung(0.13, 0.02, 0.2, 4, h, [x, 0.24, 0.47, 0.25, 0.4, a]); };
+/** Rambut pendek berponi. batas: yang lebih tinggi dari ini dibuang, supaya tidak menembus topi. */
+export const rambut = (m, h = '#33211e', batas = 9, berponi = true) => { m.batu(0.605, (t) => ((t.z > 0.12 && t.y < 0.2) || t.y < -0.24 || t.y > batas ? null : h), [0, 0.05, -0.05, 0, 0.3, 0, [1.06, 0.98, 1]], { rinci: 2, beda: 0.05 }); if (berponi) poni(m, h); };
+/** Poni yang menempel di dahi: [putaran dari depan, miringnya, panjangnya]. */
+export const poni = (m, h, daftar = [[-0.56, 0.3], [-0.2, 0.16], [0.17, -0.12, 0.22], [0.54, -0.34]]) => { for (const [a, k, l = 0.2] of daftar) m.di([0, 0.25, -0.02, 0, a, 0], () => m.tabung(0.14, 0.02, l, 4, h, [0, 0, 0.515, 0.2, 0.4, k, [1, 1, 0.55]])); };
 
-export function caping(m) { // topi petani dari anyaman bambu
-  const w = (t, n, r) => (r() > 0.5 ? '#f2cf76' : '#dfb558'); m.tabung(0.5, 1.02, 0.24, 12, w, [0, 0, 0], { buka: true }); m.tabung(0.03, 0.5, 0.26, 12, w, [0, 0.25, 0], { buka: true }); m.tabung(1.03, 1.05, 0.05, 12, '#b98a3a', [0, -0.13, 0], { buka: true }); m.tabung(0.505, 0.515, 0.035, 12, '#b98a3a', [0, 0.125, 0], { buka: true }); m.tabung(0, 0.07, 0.09, 6, '#b98a3a', [0, 0.4, 0]);
+export function caping(m, [a, b, tepi] = ['#f2cf76', '#dfb558', '#b98a3a']) { // topi petani dari anyaman bambu
+  const w = (t, n, r) => (r() > 0.5 ? a : b); m.tabung(0.5, 1.02, 0.24, 12, w, [0, 0, 0], { buka: true }); m.tabung(0.03, 0.5, 0.26, 12, w, [0, 0.25, 0], { buka: true }); m.tabung(1.03, 1.05, 0.05, 12, tepi, [0, -0.13, 0], { buka: true }); m.tabung(0.505, 0.515, 0.035, 12, tepi, [0, 0.125, 0], { buka: true }); m.tabung(0, 0.07, 0.09, 6, tepi, [0, 0.4, 0]);
 }
-const selempang = (m) => { const n = 14, P = (i) => { const a = (i / n) * Math.PI * 2, x = Math.cos(a), z = Math.sin(a), y = 0.76 + x * 0.27, r = 0.47 - (y - 0.46) * 0.17; return [x * r, y, z * r]; }; for (let i = 0; i < n; i++) m.ruas(P(i), P(i + 1.15), 0.095, 0.095, ['#1f6b5c', '#1f6b5c', '#f0d9a0'][i % 3], 5); };
+export const selempang = (m, [k, a] = ['#1f6b5c', '#f0d9a0']) => { const n = 14, P = (i) => { const a = (i / n) * Math.PI * 2, x = Math.cos(a), z = Math.sin(a), y = 0.76 + x * 0.27, r = 0.47 - (y - 0.46) * 0.17; return [x * r, y, z * r]; }; for (let i = 0; i < n; i++) m.ruas(P(i), P(i + 1.15), 0.095, 0.095, [k, k, a][i % 3], 5); };
 
 /* Tokoh pemain: pewaris planet, sekaligus pawang hujan. */
 export function pemain(m, { topi = 1, ...o } = {}) {
