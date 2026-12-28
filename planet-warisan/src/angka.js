@@ -34,3 +34,16 @@ export const HARGA = { beras: 3000, mujair: 6000, nila: 8000, lele: 9000, mas: 1
 export const BENAHI = [{ id: 'cat', harga: 25000 }, { id: 'bangku', harga: 45000, pembeli: 1 }, { id: 'kerupuk', harga: 70000 }, { id: 'lampu', harga: 110000, pembeli: 1 }, { id: 'papan', harga: 160000, pembeli: 1 }];
 /** 12000 jadi 12.000. */
 export const ribuan = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.'), rupiah = (n) => `Rp${ribuan(n)}`;
+
+/* Menghias planet. mulai: hari pertama pemain diberi tahu. batas: paling banyak barang yang terpasang, supaya tetap ringan di HP. puji: berapa macam barang yang menambah hati tiap tetangga. */
+export const HIAS = { mulai: 3, batas: 150, puji: 6, lihat: 3.4, penuh: 0.9, raih: 2.6, gudang: { sepatu: 3, melati: 2, pisang: 1, obor: 1, batu: 8 } };
+/* Barang hiasan, urut seperti di lacinya. luas: jari-jari tempat yang dipakainya. r: jari-jari yang tidak bisa dilewati, kosong kalau bisa diinjak. jejak dan halang: sama, untuk barang yang bentuknya bukan bulat, ditulis [x, z, jari-jari].
+   tumbuh: hari sampai besar. hijau: tiap pagi tanah di sekitarnya menghijau sebanyak ini. jeda: jarak antarpotong, untuk barang yang dipasang dengan menggeser jari. datar: boleh menutupi jalan dan depan pintu. nyala: [tinggi, warna, terang, besar pendarnya] waktu malam. */
+export const BARANG = {
+  melati: { kel: 'tanaman', harga: 2000, luas: 0.27, tumbuh: 2, hijau: 0.06 }, sepatu: { kel: 'tanaman', harga: 3000, luas: 0.27, tumbuh: 2, hijau: 0.06 }, bugenvil: { kel: 'tanaman', harga: 6000, luas: 0.32, r: 0.16, tumbuh: 3, hijau: 0.1 }, pisang: { kel: 'tanaman', harga: 8000, luas: 0.36, r: 0.15, tumbuh: 3, hijau: 0.14 },
+  bambu: { kel: 'tanaman', harga: 10000, luas: 0.42, r: 0.34, tumbuh: 3, hijau: 0.16 }, kelapa: { kel: 'tanaman', harga: 14000, luas: 0.4, r: 0.16, tumbuh: 4, hijau: 0.18 }, mangga: { kel: 'tanaman', harga: 18000, luas: 0.55, r: 0.2, tumbuh: 5, hijau: 0.22 },
+  gentong: { kel: 'hiasan', harga: 5000, luas: 0.24, r: 0.2 }, obor: { kel: 'hiasan', harga: 8000, luas: 0.18, r: 0.07, nyala: [0.98, '#ffa040', 9, 2.0] }, umbul: { kel: 'hiasan', harga: 9000, luas: 0.2, r: 0.07 }, bangku: { kel: 'hiasan', harga: 12000, jejak: [[-0.26, 0, 0.24], [0.26, 0, 0.24]], halang: [[-0.28, 0, 0.17], [0.28, 0, 0.17]] },
+  kincir: { kel: 'hiasan', harga: 18000, luas: 0.34, r: 0.12 }, sangkar: { kel: 'hiasan', harga: 22000, luas: 0.24, r: 0.07 }, ayunan: { kel: 'hiasan', harga: 30000, jejak: [[-0.55, 0, 0.26], [0, 0, 0.3], [0.55, 0, 0.26]], halang: [[-0.6, 0, 0.16], [0, 0, 0.2], [0.6, 0, 0.16]] }, becak: { kel: 'hiasan', harga: 45000, jejak: [[0, -0.34, 0.34], [0, 0.32, 0.42]], halang: [[0, -0.34, 0.24], [0, 0.32, 0.36]] },
+  saung: { kel: 'hiasan', harga: 60000, luas: 0.98, r: 0.78, nyala: [1.02, '#ffb14a', 8, 2.0] }, gapura: { kel: 'hiasan', harga: 80000, jejak: [[-0.95, 0, 0.3], [0.95, 0, 0.3]], halang: [[-0.95, 0, 0.2], [0.95, 0, 0.2]], nyala: [1.62, '#ffb14a', 8, 2.2] },
+  batu: { kel: 'jalan', harga: 1000, luas: 0.17, jeda: 0.44, datar: true }, pagar: { kel: 'jalan', harga: 1000, jeda: 0.5, jejak: [[-0.14, 0, 0.1], [0.14, 0, 0.1]], halang: [[-0.16, 0, 0.11], [0.16, 0, 0.11]] }, tehtehan: { kel: 'jalan', harga: 2000, jeda: 0.42, luas: 0.19, r: 0.17, tumbuh: 2, hijau: 0.03 },
+};

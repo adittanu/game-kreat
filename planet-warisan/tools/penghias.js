@@ -1,0 +1,6 @@
+// Orang tiruan yang menghias planet, dipakai tes dan waktu menimbang harga. Dia memilih tempat lewat cariTempat(), sama seperti barang yang baru diambil pemain dari laci.
+import * as U from '../src/ruang.js'; import * as H from '../src/hias/aturan.js'; import { BARANG } from '../src/angka.js'; import { HALAMAN } from '../src/peta.js';
+/** Memasang semua isi gudang di sekitar rumah. Mengembalikan banyaknya yang terpasang. */
+export function pakaiGudang(s, tengah = HALAMAN.rumah) { let n = 0; for (const j of H.JENIS) while (H.punya(s, j) > 0) { const q = H.cariTempat(s, j, U.letak(tengah, 1.2 + n * 0.37, 2.4)); if (!H.pasang(s, j, q)) break; n++; } return n; }
+/** Belanja sampai uangnya tinggal sisa. pilih: jenis yang dibeli bergantian, dan letaknya tersebar di seluruh planet. */
+export function belanja(s, { sisa = 0, pilih = ['mangga', 'bugenvil', 'pisang', 'melati'], paling = 3 } = {}) { let n = 0; for (let i = 0; i < paling; i++) { const ke = s.catatan.hias, j = pilih[ke % pilih.length]; if (s.uang - BARANG[j].harga < sisa) break; const y = 0.95 - 1.7 * ((ke * 0.618) % 1), a = ke * 2.4, r = Math.sqrt(1 - y * y), q = H.cariTempat(s, j, [Math.cos(a) * r, y, Math.sin(a) * r]); if (!H.pasang(s, j, q)) break; n++; } return n; }

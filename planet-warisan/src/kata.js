@@ -5,6 +5,7 @@ export const PETUNJUK = {
   masak: 'Padinya cukup buat nasi goreng. Ke dapur di samping rumah.', kasih: 'Mumpung hangat. Antar ke tetangga, lalu ketuk Kasih.',
   bakar: 'Ikannya enak dibakar. Panggangannya di tepi danau, dekat dermaga.',
   warung: 'Pembeli sudah menunggu di warung Kakek.',
+  hias: 'Kakek menyimpan bibit dan hiasan di gudang. Ketuk Hias untuk memasangnya.',
   mancing: 'Sawahnya beres. Coba mancing di dermaga, di danau balik gunung.',
 };
 /** Dipakai kalau setelan "Tombol cukup diketuk" menyala. */

@@ -1,5 +1,5 @@
 // Aturan Planet Warisan, terpisah dari tampilan. Permainannya tidak ada akhirnya, dan keadaannya bisa disimpan sebagai JSON. maju() dipanggil 60 kali sedetik.
-import * as U from './ruang.js'; import { HARI, JALAN, AWAN, PADI, KOLAM, JEMURAN, ANGIN, TIDUR, MANCING, MASAK, BAKAR, KASIH, WARUNG, HARGA, BENAHI } from './angka.js'; import { AIR, BAKARAN, DAPUR, DERMAGA, GUNUNG, HALAMAN, HALANGAN, JAGA, JEMURAN3, LETAK_PETAK, MULAI, PINTU, TETANGGA, diDermaga } from './peta.js'; import { ceritaBaru } from './obrolan/aturan.js'; import * as Hijau from './hijau.js';
+import * as U from './ruang.js'; import { HARI, JALAN, AWAN, PADI, KOLAM, JEMURAN, ANGIN, TIDUR, MANCING, MASAK, BAKAR, KASIH, WARUNG, HARGA, BENAHI, HIAS } from './angka.js'; import { AIR, BAKARAN, DAPUR, DERMAGA, GUNUNG, HALAMAN, HALANGAN, JAGA, JEMURAN3, LETAK_PETAK, MULAI, PINTU, TETANGGA, diDermaga } from './peta.js'; import { ceritaBaru } from './obrolan/aturan.js'; import * as Hijau from './hijau.js'; import * as Hias from './hias/aturan.js';
 const { jarak, menuju, rebahkan, satukan, panjang, tambah, kali, titik, geser, bawa, rangka, sudut, putar, jepit } = U, { min, max, exp, PI, sin, cos } = Math;
 export const LANGKAH = 1 / 60, VERSI = 4;
 const acak = (s) => { s.benih = (s.benih * 16807) % 2147483647; return (s.benih - 1) / 2147483646; }, antara = (s, [a, b]) => a + (b - a) * acak(s);
@@ -13,11 +13,13 @@ export function mulai(benih = 7) {
     awan: { n: [...MULAI.awan], v: [0, 0, 0], isi: 3, minum: false, netes: false, kenyang: false, bentur: 0 },
     petak: LETAK_PETAK.map((_, k) => ({ umur: umur[Math.floor(k / 4)], basah: 0, layu: umur[Math.floor(k / 4)] === 2 })), kolam: KOLAM.jatah, hijau,
     jemuran: JEMURAN3.map(() => ({ basah: 0, marah: 0, sandal: 0 })), angin: { t: 0, tunggu: 20, arah: 0 },
-    catatan: { petik: 0, tanam: 0, tumbuh: 0, layu: 0, siram: 0, buang: 0, kenaJemuran: 0, tetes: 0, jarak: 0, minum: 0, mancing: 0, hijau: Hijau.persen({ hijau }) },
+    catatan: { petik: 0, tanam: 0, tumbuh: 0, layu: 0, siram: 0, buang: 0, kenaJemuran: 0, tetes: 0, jarak: 0, minum: 0, mancing: 0, hias: 0, hijau: Hijau.persen({ hijau }) },
     /* Bagian yang dipakai bersama semua kegiatan. tas: bahan menurut namanya. masakan: piring yang sedang dibawa. resep: catatan tiap masakan. ikan: berapa kali tiap jenis tertangkap dan yang terpanjang dalam cm. suka dan makan: hati tiap tetangga, dan hari terakhir dia dikasih. obrolan: cerita yang sudah didengar, jawaban yang diingat tetangga, dan hari terakhir mengobrol dengan masing-masing. */
     tas: { padi: 0 }, masakan: [], resep: {}, ikan: {}, suka: TETANGGA.map(() => 0), makan: TETANGGA.map(() => 0), obrolan: { selesai: {}, ingat: {}, hari: TETANGGA.map(() => 0) },
     /* uang dalam rupiah. warung: hari terakhir dibuka dan banyaknya yang sudah dilayani hari itu, sesi: berapa kali dibuka, punya: yang sudah dibenahi, bon: utang tiap tetangga dan hari berutangnya. */
-    hariMancing: 0, uang: 0, warung: { hari: 0, laku: 0, sesi: 0, total: 0, punya: {}, bon: TETANGGA.map(() => 0), bonHari: TETANGGA.map(() => 0) } };
+    hariMancing: 0, uang: 0, warung: { hari: 0, laku: 0, sesi: 0, total: 0, punya: {}, bon: TETANGGA.map(() => 0), bonHari: TETANGGA.map(() => 0) },
+    /* Barang yang dipasang pemain dan yang masih di gudang. Isinya dijelaskan di hias/aturan.js. */
+    hias: Hias.awal() };
 }
 /* Menaikkan simpanan lama satu versi demi satu versi. Yang sudah pernah dimainkan orang jangan pernah dihapus. Menambah isi keadaan tidak perlu versi baru, cukup nilai awalnya di mulai().
    Versi 1 tidak ada di sini karena belum pernah dibagikan ke siapa pun. */
@@ -40,7 +42,7 @@ export function lengkapi(s) {
   const dasar = mulai(s.benih % 9999 || 1), h = rapikan(s, dasar), bersih = (o, boleh) => Object.fromEntries(Object.entries(o).filter(([, v]) => boleh(v)));
   h.kabar = []; h.hari = max(1, Math.floor(h.hari)); h.t = jepit(h.t, (h.hari - 1) * HARI, h.hari * HARI); h.kolam = jepit(h.kolam, 0, KOLAM.jatah); h.awan.isi = jepit(h.awan.isi, 0, AWAN.muat); h.hijau = h.hijau.map((v) => jepit(v, 0, 1)); for (const p of h.petak) { p.umur = jepit(Math.round(p.umur), -1, PADI.matang); p.basah = jepit(p.basah, 0, 1); }
   h.tas = { padi: 0, ...bersih(h.tas, (v) => angka(v) && v >= 0) }; h.masakan = h.masakan.filter((p) => objek(p) && angka(p.bintang) && typeof p.resep === 'string').slice(0, MASAK.bawa); h.ikan = bersih(h.ikan, (v) => objek(v) && angka(v.kali) && angka(v.cm)); h.resep = bersih(h.resep, (v) => objek(v) && angka(v.kali));
-  h.uang = max(0, Math.round(h.uang / 1000) * 1000); h.warung.bon = h.warung.bon.map((v) => max(0, v)); h.warung.punya = Object.fromEntries(BENAHI.filter((b) => h.warung.punya[b.id]).map((b) => [b.id, true]));
+  Hias.rapikan(h.hias); h.uang = max(0, Math.round(h.uang / 1000) * 1000); h.warung.bon = h.warung.bon.map((v) => max(0, v)); h.warung.punya = Object.fromEntries(BENAHI.filter((b) => h.warung.punya[b.id]).map((b) => [b.id, true]));
   for (const [o, d] of [[h.orang, dasar.orang], [h.awan, dasar.awan]]) o.n = panjang(o.n) > 0.5 ? satukan(o.n) : d.n; if (panjang(h.kam) < 0.5) h.kam = kali(rangka(h.orang.n).bawah, -1); return h;
 }
 /** Ambil atau tambah isi tas. Mengembalikan false kalau bahannya kurang, dan tasnya tidak berubah. */
@@ -84,7 +86,7 @@ export function maju(s, m, dt = LANGKAH) {
   /* Orang */
   const kuat = min(1, Math.hypot(m.x || 0, m.y || 0)), kanan = U.silang(s.kam, o.n), berat = s.giring && jarak(o.n, a.n) > AWAN.tali * 0.9 ? 1 - AWAN.seret * (a.isi / AWAN.muat) : 1, laju = JALAN.laju * berat;
   const mau = kuat > 0.08 ? kali(satukan(tambah(kali(kanan, m.x), s.kam, m.y)), laju * min(1, kuat * 1.15)) : [0, 0, 0]; o.v = tambah(mau, tambah(o.v, mau, -1), exp(-JALAN.gesit * dt)); if (panjang(o.v) < 0.01) o.v = [0, 0, 0];
-  let n = geser(o.n, o.v, dt); const papan = diDermaga(o.n); if (papan) n = pijak(n); for (let ulang = 0; ulang < 2; ulang++) for (const h of HALANGAN) { if (papan && h.air) continue; const d = jarak(n, h.n), r = h.r + JALAN.badan; if (d < r && d > 1e-6) n = geser(h.n, kali(menuju(h.n, n), r), 1); }
+  let n = geser(o.n, o.v, dt); const papan = diDermaga(o.n), hiasan = Hias.dekatnya(s, o.n); if (papan) n = pijak(n); for (let ulang = 0; ulang < 2; ulang++) for (const h of hiasan.length ? [...hiasan, ...HALANGAN] : HALANGAN) { if (papan && h.air) continue; const d = jarak(n, h.n), r = h.r + JALAN.badan; if (d < r && d > 1e-6) n = geser(h.n, kali(menuju(h.n, n), r), 1); }
   const l = panjang(o.v); if (l > 0.25) { const mauHadap = kali(o.v, 1 / l), k = sudut(o.hadap, mauHadap, o.n); o.hadap = putar(o.hadap, o.n, k * (1 - exp(-13 * dt))); }
   for (const k of ['v', 'hadap']) o[k] = rebahkan(bawa(o[k], lama, n), n); o.hadap = satukan(o.hadap); o.n = n; const pindah = jarak(lama, n); o.jalan = pindah / dt; s.catatan.jarak += pindah;
   // Arah kamera ikut lengkung planet, lalu pelan-pelan kembali ke arah baku supaya rumah-rumah tetap menghadap layar. Di dekat kutub bawah arah bakunya berputar cepat, jadi tarikannya dilemahkan. Putarannya paling cepat 11 derajat sedetik, karena layar yang berputar sendiri bikin pusing.
@@ -143,7 +145,7 @@ function basahi(s, r, banyak, deras) {
 /** Padi yang cukup air bertambah umur sehari. Yang kurang air layu dan menunggu, tidak pernah mati. */
 function gantiHari(s) {
   let tumbuh = 0, layu = 0, matang = 0; s.petak.forEach((p) => { if (p.umur >= 0 && !siapPanen(p)) { if (p.basah >= 1) { p.umur++; p.layu = false; tumbuh++; if (siapPanen(p)) matang++; } else { p.layu = true; layu++; } } p.basah = 0; });
-  s.catatan.tumbuh += tumbuh; s.catatan.layu += layu; s.kolam = KOLAM.jatah; s.hari++; Hijau.rambat(s); const hijau = Hijau.persen(s), naik = hijau - s.catatan.hijau; s.catatan.hijau = hijau; kabar(s, 'pagi', { hari: s.hari, tumbuh, layu, matang, hijau, naik });
+  s.catatan.tumbuh += tumbuh; s.catatan.layu += layu; s.kolam = KOLAM.jatah; Hias.pagi(s); s.hari++; Hijau.rambat(s); const hijau = Hijau.persen(s), naik = hijau - s.catatan.hijau; s.catatan.hijau = hijau; kabar(s, 'pagi', { hari: s.hari, tumbuh, layu, matang, hijau, naik });
 }
 /** Hasil memasak masuk ke planet. bintang 0 berarti hangus dan dimakan ayam atau kucing. ikan: jenis yang dibakar, hanya untuk ikan bakar. */
 export function terimaMasakan(s, { resep, bintang, ikan }) {
@@ -192,7 +194,7 @@ export function saran(s) {
   // Mulai hari kedua sebagian hasilnya dijual. Masakan dibagikan dua hari sekali, selebihnya untuk warung.
   // Kalau dagangannya masih kurang dari pembelinya, mancing dulu sekali.
   const isi = dagangan(s), jual = s.hari >= WARUNG.mulai && s.warung.hari !== s.hari && isi.length > 0, mancing = s.hari >= MANCING.mulai && s.hariMancing !== s.hari && s.warung.hari !== s.hari && isi.reduce((n, d) => n + d.harga.length, 0) < sisaPembeli(s);
-  if (perlu) return { apa: 'awan', n: s.awan.n, sisa: perlu }; if (adaIkan && !s.resep.ikanBakar) return bakar; if (s.masakan.length && (!jual || s.hari - max(...s.makan) >= 2)) return kasih(s); if (cukup && s.resep.nasgor.hari !== s.hari) return masak; if (adaIkan && s.resep.ikanBakar.hari !== s.hari) return bakar; if (mancing) return { apa: 'mancing', n: DERMAGA.n }; if (jual) return { apa: 'warung', n: JAGA }; return { apa: 'tidur', n: PINTU };
+  if (perlu) return { apa: 'awan', n: s.awan.n, sisa: perlu }; if (adaIkan && !s.resep.ikanBakar) return bakar; if (s.masakan.length && (!jual || s.hari - max(...s.makan) >= 2)) return kasih(s); if (cukup && s.resep.nasgor.hari !== s.hari) return masak; if (adaIkan && s.resep.ikanBakar.hari !== s.hari) return bakar; if (mancing) return { apa: 'mancing', n: DERMAGA.n }; if (jual) return { apa: 'warung', n: JAGA }; if (s.hari >= HIAS.mulai && !s.catatan.hias && Hias.adaGudang(s)) return { apa: 'hias', n: null }; return { apa: 'tidur', n: PINTU };
 }
 // Didahulukan yang paling lama tidak dikasih, lalu yang paling dekat, supaya semua kebagian.
 const kasih = (s) => { const lama = (k) => s.makan[k] || 0, awal = min(...TETANGGA.map((_, k) => lama(k))), i = terdekat(TETANGGA, s.orang.n, (k) => lama(k) === awal)[0]; return { apa: 'kasih', n: TETANGGA[i] }; };

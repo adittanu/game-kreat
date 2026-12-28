@@ -40,4 +40,6 @@ export const HALANGAN = [
   ...BENDA.filter((b) => b[4].r).map(([, h, x, z, o]) => ({ n: letak(HALAMAN[h], x, z), r: o.r })), ...Object.values(AIR).map(({ n, r }) => ({ n, r, air: true })),
   ...JEMURAN3.flatMap((j) => [-0.95, 0.95].map((s) => ({ n: letak(HALAMAN[j.h], j.x + s * Math.cos(j.putar), j.z - s * Math.sin(j.putar)), r: 0.1 }))), ...JEMURAN3.map((j) => ({ n: j.orang, r: 0.26 })),
 ];
+/** Batu di tanah gersang: [x, z, besar]. Hanya gambar, tidak menghalangi. */
+export const BATU = [[-1.0, -3.0, 0.34], [-0.6, -2.9, 0.2], [0.8, -3.0, 0.26], [2.7, -2.4, 0.3], [-3.0, -1.2, 0.4], [0.2, -1.0, 0.2], [1.4, 0.6, 0.3], [-1.3, 0.9, 0.24]];
 export const GUNUNG = { n: HALAMAN.gunung, r: 1.55 };
