@@ -1,7 +1,9 @@
 // Bingkai semua kegiatan dari dekat: membuka dan menutup layarnya, membaca jari, menjalankan aturan 60 langkah sedetik, petunjuk, jeda, dan hasil.
-// Kegiatan baru cukup membuat satu berkas dengan susunan seperti masak/masak.js. Bingkai ini tidak perlu diubah.
+// Kegiatan baru cukup membuat satu berkas dengan susunan seperti masak/masak.js. Bingkai ini tidak perlu diubah. TOMBOL.lagi di kata.js menambah tombol untuk langsung mengulang, dan ikonUkur mengganti gambar kecil di samping pengukur.
 import { buatPanggung } from './panggung.js'; import { buatRasa } from '../rasa.js';
 const $ = (id) => document.getElementById(id), { min, max, sin, cos, PI } = Math, tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms)), titik = (p) => [p.x ?? p[0], p.y ?? p[1], p.z ?? p[2]];
+
+const IKON_API = $('ukurIkon').innerHTML;
 
 /** renderer: dipakai bersama planetnya. lembar: { buka, tutup, buat, tombol } dari main.js. boleh(): guncangan diizinkan. tahu: petunjuk yang sudah pernah dilihat. */
 export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simpan }) {
@@ -9,11 +11,11 @@ export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simp
   const tutupIris = async (ya) => { iris.classList.toggle('tutup', ya); await tunggu(tenang ? 20 : 430); };
 
   /** Membuka satu kegiatan. Mengembalikan hasilnya, atau null kalau pemain berhenti di tengah jalan. siap() dipanggil begitu layarnya gelap. */
-  function buka(modul, { benih = 1, terang = 1, siap } = {}) {
+  function buka(modul, { benih = 1, terang = 1, bekal, siap } = {}) {
     return new Promise((selesai) => { (async () => {
-      await tutupIris(true); siap?.(); const P = buatPanggung(renderer, { terang, tenang, latar: modul.latar }), G = modul.buat(P), k = modul.aturan.mulai(benih); P.bolehGuncang = boleh();
+      await tutupIris(true); siap?.(); const P = buatPanggung(renderer, { terang, tenang, latar: modul.latar }), G = modul.buat(P), k = modul.aturan.mulai(benih, { terang, ...bekal }); P.bolehGuncang = boleh();
       A = { modul, P, G, k, selesai, layar: 'main', sisa: 0, tahan: 0, diam: 0, hantuT: 0, saran: '', lamaSaran: 0, ingat: {}, D: {}, menutup: false, rasa: buatRasa({ guncang: P.guncang, tahan: (ms) => { A.tahan = max(A.tahan, ms / 1000); }, boleh, tenang, daftar: modul.rasa }) };
-      suara.tambahEfek(modul.suara); suara.iringan(true); wadah.hidden = false; jeda = false; wadah.classList.remove('hasil'); $('titik').replaceChildren(...modul.aturan.URUT.map(() => document.createElement('i'))); $('cukup').classList.add('tidakAda'); $('seru').textContent = '';
+      suara.tambahEfek(modul.suara); suara.iringan(true); wadah.hidden = false; jeda = false; wadah.classList.remove('hasil'); $('ukurIkon').innerHTML = modul.ikonUkur || IKON_API; $('titik').replaceChildren(...modul.aturan.URUT.map(() => document.createElement('i'))); $('cukup').classList.add('tidakAda'); $('seru').textContent = '';
       ukur(); P.bidik(G.BIDIK[k.langkah], 0); hud(0); G.gambar(0.016, k, A.layar); P.gambar(0.016); P.render(); await tutupIris(false); $('berhenti').focus({ preventScroll: true });
     })(); });
   }
@@ -30,9 +32,9 @@ export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simp
   function serukan(teks) { const el = $('seru'); el.textContent = teks; el.classList.remove('muncul'); void el.offsetWidth; el.classList.add('muncul'); }
 
   async function akhiri() {
-    const a = A, h = a.modul.hasil(a.k); a.layar = h.bidik; suara.terusBerhenti(); G0().jari.lepas(); wadah.classList.add('hasil'); a.P.bidik(a.G.BIDIK[h.bidik], 0.9); if (!h.bintang) suara.bunyi('petok'); await tunggu(tenang ? 50 : 700); if (A !== a) return;
-    const bin = lembar.bintang(h.bintang); suara.bunyi(h.bintang ? 'selesai' : 'petok'); for (let i = 0; i < h.bintang; i++) setTimeout(() => suara.bunyi('bintang', i), 500 + i * 280);
-    lembar.buka([lembar.buat('h2', h.judul), bin, lembar.buat('p', h.kata), lembar.tombol(h.bintang ? 'Bawa' : 'Kembali', () => { lembar.tutup(); tutup(h); }, 'utama')], () => { lembar.tutup(); tutup(h); }, 'bawah'); ukur();
+    const a = A, h = a.modul.hasil(a.k); a.layar = h.bidik; suara.terusBerhenti(); G0().jari.lepas(); wadah.classList.add('hasil'); a.P.bidik(a.G.BIDIK[h.bidik], 0.9); if (!h.bintang) suara.bunyi(a.modul.gagal || 'petok'); await tunggu(tenang ? 50 : 700); if (A !== a) return;
+    const bin = lembar.bintang(h.bintang), B = a.modul.kata.TOMBOL || {}; if (h.bintang) suara.bunyi('selesai'); for (let i = 0; i < h.bintang; i++) setTimeout(() => suara.bunyi('bintang', i), 500 + i * 280);
+    lembar.buka([lembar.buat('h2', h.judul), bin, lembar.buat('p', h.kata), ...(B.lagi ? [lembar.tombol(B.lagi, () => { lembar.tutup(); tutup({ ...h, lagi: true }); }, 'utama')] : []), lembar.tombol(h.bintang ? B.bawa || 'Bawa' : B.kembali || 'Kembali', () => { lembar.tutup(); tutup(h); }, B.lagi ? 'kedua' : 'utama')], () => { lembar.tutup(); tutup(h); }, 'bawah'); ukur();
   }
   const G0 = () => A.G;
   function jedakan() { if (!A || jeda || A.layar !== 'main' || A.menutup || !A.modul) return; jeda = true; A.G.jari.lepas(); suara.terusBerhenti(); suara.redupkan(true); const B = A.modul.kata.BERHENTI, lanjut = () => { lembar.tutup(); jeda = false; suara.redupkan(false); }; lembar.buka([lembar.buat('h2', B.judul), lembar.buat('p', B.isi), lembar.tombol('Lanjut', lanjut, 'utama'), ...lembar.saklar(() => { if (A) A.P.bolehGuncang = boleh(); }), lembar.tombol('Berhenti', () => { lanjut(); tutup(null); })], lanjut); }

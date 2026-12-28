@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planet Warisan</title>
-<meta name="description" content="Rawat planet kecil warisan kakek. Giring awan hujan ke sawah, tanam padi, lalu masak nasi goreng buat tetangga. Langsung main di browser HP.">
+<meta name="description" content="Rawat planet kecil warisan kakek. Giring awan hujan ke sawah, tanam padi, mancing di danau, lalu masak nasi goreng buat tetangga. Langsung main di browser HP.">
 <meta name="theme-color" content="#1b1a45">
 <link rel="preload" href="../situs/huruf/grandstander.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../situs/huruf/nunito.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@ h1,h2,strong,.besar{font-family:Grand,system-ui,sans-serif;font-weight:900;line-
 .pil small{display:block;font:800 13.5px/1.1 Nunito;color:var(--tinta2);margin-top:2px}
 #jam{width:44px;height:44px;flex:none;display:block}
 #lumbung{margin-left:auto;padding:0 14px 0 8px;gap:5px;font-size:22px}#lumbung img{width:38px;height:38px;display:block}#lumbung.tambah{animation:tambah .3s}@keyframes tambah{40%{transform:scale(1.14)}}
-#bawaan{display:flex;align-items:center;gap:4px;margin-left:5px;padding-left:9px;border-left:2.500px solid #e3d3a6}#bawaan.tidakAda{display:none}.kata{z-index:2}
+#bawaan,#ikan{display:flex;align-items:center;gap:4px;margin-left:5px;padding-left:9px;border-left:2.500px solid #e3d3a6}#bawaan.tidakAda,#ikan.tidakAda{display:none}.kata{z-index:2}
 #jeda{pointer-events:auto;width:54px;height:54px;border-radius:27px;background:var(--krim);display:grid;place-items:center;flex:none}#jeda i{width:17px;height:19px;border:solid var(--tinta);border-width:0 5px}
 
 /* Kendali. Tuasnya pindah ke tempat jempol menyentuh. */
@@ -45,18 +45,30 @@ h1,h2,strong,.besar{font-family:Grand,system-ui,sans-serif;font-weight:900;line-
 #lama{position:absolute;inset:-11px;width:150px;height:150px;pointer-events:none;overflow:visible}#lama circle{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round}
 #tali{position:absolute;right:calc(var(--kanan) + 152px);bottom:calc(var(--bawah) + 6px);min-width:78px;height:54px;padding:3px 16px 0;border-radius:27px;background:var(--krim);font:800 17px/1 Grand;transition:transform .16s cubic-bezier(.3,1.6,.5,1),opacity .16s,visibility .16s}#tali.tidakAda{transform:scale(.6);opacity:0;visibility:hidden}#tali:active{transform:scale(.94)}
 
+/* Tombol papan ketik hanya disebut waktu papan ketiknya dipakai. */
+.ketik #aksi:after,.ketik #tali:after{position:absolute;z-index:1;left:50%;top:-12px;transform:translateX(-50%);padding:3px 9px 2px;border-radius:9px;background:var(--tinta);color:var(--krim);font:800 13px/1.15 Nunito}.ketik #aksi:after{content:"Spasi"}.ketik #tali:after{content:"E"}
 /* Petunjuk, kabar singkat, dan penunjuk arah. */
 #petunjuk{position:absolute;left:50%;top:calc(var(--atas) + 66px);transform:translateX(-50%);width:max-content;max-width:min(300px,calc(100vw - 40px));padding:9px 17px 10px;border-radius:20px;background:#2a2450e0;color:#fff6dc;font-size:16px;line-height:1.24;text-align:center;text-wrap:balance;transition:opacity .25s;pointer-events:none}#petunjuk.pudar{opacity:0}
 #kabar{position:absolute;left:50%;top:calc(var(--atas) + 66px);transform:translateX(-50%);display:grid;justify-items:center;gap:6px;width:max-content;max-width:calc(100vw - 40px);pointer-events:none}#kabar.turun{top:calc(var(--atas) + 134px)}
 #kabar p{padding:7px 15px 8px;border-radius:18px;background:var(--krim);font-size:15.5px;animation:kabar 2.6s forwards}@keyframes kabar{0%{opacity:0;transform:translateY(-8px)}8%,85%{opacity:1;transform:none}100%{opacity:0}}
 #arah{position:absolute;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;transition:opacity .25s}#arah.pudar{opacity:0}#arah b{position:absolute;inset:5px;border-radius:50%;background:var(--krim);display:grid;place-items:center}#arah img{width:38px;height:38px;object-fit:contain}#arah i{position:absolute;inset:0}#arah i:after{content:"";position:absolute;left:50%;top:-11px;margin-left:-9px;border:solid transparent;border-width:0 9px 13px;border-bottom-color:var(--kuning)}
 .kata{position:absolute;left:0;top:0;width:max-content;max-width:206px;padding:9px 15px 10px;border-radius:19px;background:#fff;font:800 16px/1.22 Nunito;text-align:center;text-wrap:balance;pointer-events:none;animation:muncul .22s cubic-bezier(.3,1.5,.5,1)}.kata:after{content:"";position:absolute;left:var(--ekor,50%);bottom:-10px;border:solid transparent;border-width:11px 9px 0;border-top-color:#fff;margin-left:-9px}.kata.marah{background:#ffe0d6;color:#8a1f10}.kata.marah:after{border-top-color:#ffe0d6}@keyframes muncul{from{opacity:0;scale:.7}}
+/* Tanda tetangga yang punya cerita baru, dan kotak obrolannya. */
+#cerita{position:absolute;left:0;top:0;width:50px;height:40px;margin:-40px 0 0 -25px;pointer-events:none;transition:opacity .2s}#cerita.pudar{opacity:0}#cerita svg{width:100%;height:100%;animation:angguk 1.7s infinite ease-in-out}@keyframes angguk{0%,55%,100%{transform:none}65%{transform:translateY(-5px) rotate(-5deg)}80%{transform:translateY(-2px) rotate(4deg)}}
+#main.obrol>:not(#papan){visibility:hidden}
+#obrol{position:fixed;left:0;right:0;bottom:0;display:grid;justify-items:center;padding:0 var(--kanan) var(--bawah) var(--kiri);pointer-events:none}
+#obrolKotak{width:min(430px,100%);padding:17px 20px 19px;border-radius:28px;background:var(--krim);display:grid;gap:12px;pointer-events:auto;animation:naik .3s cubic-bezier(.3,1.25,.5,1)}
+#obrolKotak:focus{outline:none}
+#obrolAtas{display:flex;align-items:center;justify-content:space-between;gap:12px}#obrolAtas strong{font-size:22px;padding-top:3px}#obrolHati{display:flex;gap:3px}#obrolHati svg{width:21px;height:19px;fill:#dccfa6}#obrolHati svg.ada{fill:#ff5d6c}
+#obrolKata{min-height:3.9em;font:800 18px/1.3 Nunito;text-wrap:pretty}#obrolKata.baru{animation:perintah .24s cubic-bezier(.3,1.5,.5,1)}
+#obrolPilih{display:grid;gap:9px}#obrolPilih button{min-height:50px;padding:5px 18px 3px;border-radius:25px;background:#efe2bd;font:800 17px/1.15 Grand;text-align:center}#obrolPilih button.lanjut{background:var(--kuning);box-shadow:0 5px 0 var(--kuning2)}#obrolPilih button:active{transform:scale(.97)}#obrol :focus-visible{outline-color:var(--air)}
 .hati{position:absolute;left:0;top:0;width:30px;height:28px;margin:-14px -15px;fill:#ff5d6c;stroke:#fff;stroke-width:2.500px;stroke-linejoin:round;pointer-events:none}
 .tambah1{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px;pointer-events:none}
 
 /* Layar judul, jeda, dan hasil. */
 #judul{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--atas) + 34px) var(--kanan) calc(var(--bawah) + 22px) var(--kiri);pointer-events:none;transition:opacity .35s}#judul.pergi{pointer-events:none;opacity:0}#judul button{pointer-events:auto}
 #judul h1{font-size:clamp(50px,16vw,76px);line-height:.88;color:var(--krim);text-align:center;letter-spacing:-.5px;text-shadow:0 4px 0 #2a2458,0 0 26px #2a245899}#judul h1 b{display:block;color:var(--kuning);font-weight:900}
+#catatan{padding:9px 17px 10px;border-radius:20px;background:#2a2450e0;color:#fff6dc;font-size:16px;line-height:1.26;text-align:center;text-wrap:balance}
 .tumpuk{display:grid;gap:15px;justify-items:center;width:min(300px,100%)}
 .utama{width:100%;min-height:62px;padding:5px 20px 0;border-radius:31px;background:var(--kuning);box-shadow:0 6px 0 var(--kuning2);font:900 23px/1.1 Grand}.utama:active{transform:translateY(5px);box-shadow:0 1px 0 var(--kuning2)}
 .kedua{min-height:50px;padding:3px 24px 0;border-radius:25px;background:var(--krim);font:800 17px/1.1 Grand}.kedua:active{transform:scale(.96)}
@@ -82,30 +94,32 @@ h1,h2,strong,.besar{font-family:Grand,system-ui,sans-serif;font-weight:900;line-
 #memuat{position:fixed;inset:0;display:grid;place-items:center;background:var(--malam);color:var(--krim);font:800 18px Nunito;transition:opacity .4s}#memuat.pergi{opacity:0;pointer-events:none}
 @media (min-aspect-ratio:1/1){#judul{justify-content:center;align-items:flex-start;gap:clamp(18px,6vh,44px);padding-left:max(var(--kiri),7vw)}.tumpuk{width:min(290px,34vw)}#lembar.bawah{place-items:center end;padding-right:calc(var(--kanan) + 2vw)}#lembar.bawah #kotak{width:min(360px,44vw)}}
 @media (min-aspect-ratio:1/1) and (max-height:520px){#pengukur{left:auto;right:var(--kanan);bottom:calc(var(--bawah) - 4px);transform:none}#perintah{top:var(--atas);max-width:min(430px,56vw);font-size:17.5px;padding:8px 18px 7px}#titik{top:calc(var(--atas) + 48px)}#titik i{height:8px;width:8px}#titik i.kini{width:22px}#seru{font-size:38px}}
-@media (max-height:520px){#judul h1{font-size:min(66px,19vh)}#aksi{width:112px;height:112px;bottom:calc(var(--bawah) - 2px)}#aksi img{width:56px;height:48px}#air,#lama{width:134px;height:134px}#tali{right:calc(var(--kanan) + 134px);bottom:calc(var(--bawah) - 4px)}#kotak{padding:14px 22px 16px;gap:8px;width:min(480px,100%)}#kotak h2{font-size:25px}#kotak p{font-size:15.5px}#kotak .utama{min-height:52px}.bintang svg{width:48px;height:48px}.saklar{min-height:44px}#petunjuk{top:var(--atas);max-width:calc(100vw - 440px);min-width:230px;font-size:15.5px}#kabar{top:calc(var(--atas) + 62px)}#kabar.turun{top:calc(var(--atas) + 76px)}#lembar{place-items:center}}
+@media (max-height:520px){#judul h1{font-size:min(66px,19vh)}#aksi{width:112px;height:112px;bottom:calc(var(--bawah) - 2px)}#aksi img{width:56px;height:48px}#air,#lama{width:134px;height:134px}#tali{right:calc(var(--kanan) + 134px);bottom:calc(var(--bawah) - 4px)}#kotak{padding:14px 22px 16px;gap:8px;width:min(480px,100%)}#kotak h2{font-size:25px}#kotak p{font-size:15.5px}#kotak .utama{min-height:52px}.bintang svg{width:48px;height:48px}.saklar{min-height:44px}#petunjuk{top:var(--atas);max-width:calc(100vw - 440px);min-width:230px;font-size:15.5px}#kabar{top:calc(var(--atas) + 62px)}#kabar.turun{top:calc(var(--atas) + 76px)}#lembar{place-items:center}#lembar.jeda #kotak{width:min(610px,100%);grid-template-columns:1fr 1fr;column-gap:28px}#lembar.jeda #kotak>:not(.saklar,.kedua){grid-column:1/-1}#obrolKotak{width:min(600px,72vw);padding:12px 20px 14px;gap:8px;border-radius:24px}#obrolKata{min-height:2.6em;font-size:17px}#obrolPilih{grid-auto-flow:column;grid-auto-columns:1fr}#obrolPilih button{min-height:46px;padding:4px 10px 2px;font-size:16px}}
 #hari{white-space:nowrap}
-@media (max-width:380px){#papan{gap:6px}.pil{gap:7px;padding-right:12px;font-size:16px}#jam{width:38px;height:38px}#lumbung{padding:0 10px 0 6px;gap:3px;font-size:19px}#lumbung img{width:30px;height:30px}#bawaan{margin-left:3px;padding-left:5px;gap:2px;border-left-width:2px}}
+@media (max-width:380px){#papan{gap:6px}.pil{gap:7px;padding-right:12px;font-size:16px}#jam{width:38px;height:38px}#lumbung{padding:0 10px 0 6px;gap:3px;font-size:19px}#lumbung img{width:30px;height:30px}#bawaan,#ikan{margin-left:3px;padding-left:5px;gap:2px;border-left-width:2px}}
 @media (max-width:350px){.pil{font-size:14.5px;padding-right:9px}#jam{width:32px;height:32px}#jeda{width:48px}#lumbung{font-size:17px}#lumbung img{width:26px;height:26px}#aksi{width:112px;height:112px}#aksi img{width:56px;height:48px}#air,#lama{width:134px;height:134px}#tali{right:calc(var(--kanan) + 130px)}}
-@media (prefers-reduced-motion:reduce){.kata,#kotak,.bintang svg.ada,#lembar.bawah #kotak,#perintah.baru,#pengukur>svg{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.kata,#kotak,#obrolKotak,#obrolKata.baru,#cerita svg,.bintang svg.ada,#lembar.bawah #kotak,#perintah.baru,#pengukur>svg{animation:none!important}}
 </style>
 </head>
 <body>
 <canvas id="adegan"></canvas>
 <div id="main" hidden>
-  <div id="papan"><div class="pil"><svg id="jam" viewBox="-22 -22 44 44" aria-hidden="true"><circle r="21" fill="none" stroke="#e3d3a6" stroke-width="2.6"/><circle id="sisaHari" r="21" fill="none" stroke="#e2452f" stroke-width="2.6" stroke-dasharray="132" transform="rotate(-90)"/><circle r="17.6" fill="#2f2a66"/><path d="M3.5 -17.2A17.6 17.6 0 1 0 3.5 17.2A21.5 21.5 0 0 1 3.5 -17.2Z" fill="#ffd048"/><circle cx="8" cy="-8" r="1.2" fill="#fff6dc"/><circle cx="12" cy="5" r="1" fill="#fff6dc"/><circle id="titikJam" r="4.6" fill="#e2452f" stroke="#fff" stroke-width="2.2"/></svg><div><span id="hari">Hari 1</span><small id="waktu">Pagi</small></div></div><div class="pil" id="lumbung"><img alt="Panen"><span id="panen">0</span><div id="bawaan" class="tidakAda"><img alt="Masakan"><span>1</span></div></div><button id="jeda" aria-label="Jeda"><i></i></button></div>
+  <div id="papan"><div class="pil"><svg id="jam" viewBox="-22 -22 44 44" aria-hidden="true"><circle r="21" fill="none" stroke="#e3d3a6" stroke-width="2.6"/><circle id="sisaHari" r="21" fill="none" stroke="#e2452f" stroke-width="2.6" stroke-dasharray="132" transform="rotate(-90)"/><circle r="17.6" fill="#2f2a66"/><path d="M3.5 -17.2A17.6 17.6 0 1 0 3.5 17.2A21.5 21.5 0 0 1 3.5 -17.2Z" fill="#ffd048"/><circle cx="8" cy="-8" r="1.2" fill="#fff6dc"/><circle cx="12" cy="5" r="1" fill="#fff6dc"/><circle id="titikJam" r="4.6" fill="#e2452f" stroke="#fff" stroke-width="2.2"/></svg><div><span id="hari">Hari 1</span><small id="waktu">Pagi</small></div></div><div class="pil" id="lumbung"><img alt="Panen"><span id="panen">0</span><div id="bawaan" class="tidakAda"><img alt="Masakan"><span>1</span></div><div id="ikan" class="tidakAda"><img alt="Ikan"><span>1</span></div></div><button id="jeda" aria-label="Jeda"><i></i></button></div>
   <div id="arah" class="pudar"><i></i><b><img alt=""></b></div>
   <div id="petunjuk" class="pudar" role="status"></div><div id="kabar" role="status"></div>
+  <div id="cerita" class="pudar" aria-hidden="true"><svg viewBox="0 0 50 40"><path d="M14 3h22a12 12 0 0 1 0 25h-6l-5 9-5-9h-6a12 12 0 0 1 0-25Z" fill="#fff" stroke="#2a2450" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="15.500" r="3" fill="#2a2450"/><circle cx="25" cy="15.500" r="3" fill="#2a2450"/><circle cx="34" cy="15.500" r="3" fill="#2a2450"/></svg></div>
   <div id="tuas" class="diam"><i></i></div>
   <button id="tali" class="tidakAda">Lepas</button>
   <button id="aksi" class="tidakAda"><svg id="air" viewBox="-75 -75 150 150"><circle class="dasar" r="70"/><circle class="isi" r="70" stroke-dasharray="0 440" transform="rotate(-90)"/></svg><svg id="lama" viewBox="-75 -75 150 150"><circle r="70" stroke-dasharray="0 440" transform="rotate(-90)"/></svg><img alt=""><span></span></button>
 </div>
+<div id="obrol" hidden><div id="obrolKotak" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="obrolNama" aria-describedby="obrolKata"><div id="obrolAtas"><strong id="obrolNama"></strong><div id="obrolHati" role="img"></div></div><p id="obrolKata" role="status"></p><div id="obrolPilih"></div></div></div>
 <div id="dekat" hidden>
   <button id="berhenti" aria-label="Berhenti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><div id="titik"></div><button id="cukup" class="tidakAda">Selesai</button>
   <div id="perintah" role="status"></div><div id="seru" aria-hidden="true"></div>
-  <div id="pengukur" class="tidakAda"><svg viewBox="0 0 27 32" aria-hidden="true"><path d="M13.500 1C15 8 24 11 24 20.500a10.500 10.500 0 0 1-21 0C3 15 7 13.500 8 9c2 1 3 2.500 3.500 4.500C13.500 10 14 5 13.500 1Z" fill="#ff8f2e"/><path d="M13.500 15c.8 3.500 5 4.500 5 8.500a5 5 0 0 1-10 0c0-3 3.500-4 5-8.500Z" fill="#ffe08a"/></svg><span id="ukurKata"></span><div id="batang"><div id="zona"></div><div id="jarum"></div></div><div id="bintangKini" hidden></div></div>
+  <div id="pengukur" class="tidakAda"><svg id="ukurIkon" viewBox="0 0 27 32" aria-hidden="true"><path d="M13.500 1C15 8 24 11 24 20.500a10.500 10.500 0 0 1-21 0C3 15 7 13.500 8 9c2 1 3 2.500 3.500 4.500C13.500 10 14 5 13.500 1Z" fill="#ff8f2e"/><path d="M13.500 15c.8 3.500 5 4.500 5 8.500a5 5 0 0 1-10 0c0-3 3.500-4 5-8.500Z" fill="#ffe08a"/></svg><span id="ukurKata"></span><div id="batang"><div id="zona"></div><div id="jarum"></div></div><div id="bintangKini" hidden></div></div>
   <div id="hantu" class="pudar" aria-hidden="true"><i></i><svg viewBox="0 0 48 48"><path d="M16 5.500c0-5 7.500-5 7.500 0V20l2.500-1.500c2-.8 4 .2 4.500 2 2-1.200 4.800-.3 5.300 2 2.700-.7 5.200.8 5.200 4v7.500C41 41.500 36.500 46 29 46h-3.500c-5 0-8-2-10.500-6L7.500 28.500c-2-3.500 2-6.500 5-3.800l3.500 3.300Z" fill="#fff" stroke="#2a2450" stroke-width="3" stroke-linejoin="round"/></svg></div>
 </div>
-<div id="judul" hidden><h1>Planet<b>Warisan</b></h1><div class="tumpuk"><button class="utama" id="mulai">Main</button><button class="kedua" id="baru" hidden>Mulai dari awal</button></div></div>
+<div id="judul" hidden><h1>Planet<b>Warisan</b></h1><div class="tumpuk"><p id="catatan" role="status" hidden></p><button class="utama" id="mulai">Main</button><button class="kedua" id="baru" hidden>Mulai dari awal</button></div></div>
 <div id="gelap" class="kosong"><div><strong></strong><p></p></div></div>
 <div id="iris"></div>
 <div id="lembar" hidden><div id="kotak" role="dialog" aria-modal="true"></div></div>

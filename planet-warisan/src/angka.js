@@ -16,4 +16,5 @@ export const JEMURAN = { raih: 0.85, sabar: 0.32, kering: 40, marah: 9, buang: 2
 export const ANGIN = { jeda: [16, 30], lama: 3.2, kuat: 1.5, mulai: 2 };
 export const TIDUR = { raih: 1.75, depan: 1.0, tahan: 0.7, mulai: 30 };   // tepat di depan pintu, tidur didahulukan daripada mengikat awan. mulai: setengah menit pertama belum ditawari tidur
 export const MASAK = { padi: 3, raih: 1.05, bawa: 3 };         // padi untuk satu piring, dan paling banyak piring yang dibawa
+export const MANCING = { raih: 0.75, mulai: 2 };              // jarak dari ujung dermaga. Mulai hari kedua pemain diberi tahu ada dermaga
 export const KASIH = { raih: 1.15, ronda: 1.75 };             // pos ronda lebih lebar, jadi jaraknya lebih jauh

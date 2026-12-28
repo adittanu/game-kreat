@@ -1,6 +1,7 @@
 // Isi planet: tempat, benda, dan yang menghalangi jalan. Dipakai aturan dan gambar, jadi yang terlihat selalu sama dengan yang ditabrak.
-import { arah, letak } from './ruang.js';
-export const HALAMAN = { sawah: arah(37, -6), rumah: arah(30, -92), gunung: arah(46, 162), kebun: arah(70, 26), kolam: arah(82, -26), warung: arah(45, 56), ronda: arah(68, 78), gersang: arah(134, -22), kandang: arah(62, -64), danau: arah(116, 176), bukit: arah(72, -128), pantai: arah(84, 132) };
+import { arah, jarak, letak, lokal } from './ruang.js';
+// Semuanya di belahan atas. Separuh bawah planet sengaja kosong untuk kegiatan berikutnya. Planetnya dibesarkan dua kali pada 28 Desember 2026 karena layarnya bikin pusing, dan jarak antartempatnya dipertahankan.
+export const HALAMAN = { sawah: arah(18.5, -6), rumah: arah(15, -92), gunung: arah(23, 162), kebun: arah(35, 26), kolam: arah(41, -26), warung: arah(22.5, 56), ronda: arah(34, 78), gersang: arah(67, -22), kandang: arah(31, -64), danau: arah(58, 176), bukit: arah(36, -128), pantai: arah(42, 132) };
 export const PETAK = { n: 4, jarak: 0.98 };
 export const LETAK_PETAK = Array.from({ length: PETAK.n ** 2 }, (_, k) => letak(HALAMAN.sawah, ((k % PETAK.n) - 1.5) * PETAK.jarak, (Math.floor(k / PETAK.n) - 1.5) * PETAK.jarak));
 // [jenis, halaman, x, z, { putar, skala, r: jari-jari yang tidak bisa dilewati, isi: pilihan bentuk }]
@@ -24,6 +25,10 @@ export const MULAI = { orang: letak(HALAMAN.rumah, 0.9, 1.75), awan: letak(HALAM
 export const PINTU = letak(HALAMAN.rumah, 0.62, 1.32);
 /** Tempat berdiri waktu memasak, di depan pawon. */
 export const DAPUR = letak(HALAMAN.rumah, -1.14, 2.62);
+/** Dermaga di danau: papan yang menjorok ke air. x tengahnya, dari dan ke: ujung air dan ujung darat, lebar: setengahnya. */
+export const DERMAGA = { x: 0.1, dari: 1.0, ke: 2.8, lebar: 0.33, tinggi: 0.17, n: letak(HALAMAN.danau, 0.1, 1.22) };
+/** Letak di atas dermaga [x, z], atau null kalau di luarnya. */
+export const diDermaga = (n) => { if (jarak(n, HALAMAN.danau) > 3.2) return null; const [x, z] = lokal(HALAMAN.danau, n); return Math.abs(x - DERMAGA.x) <= DERMAGA.lebar + 0.02 && z > DERMAGA.dari - 0.05 && z < DERMAGA.ke ? [x, z] : null; };
 /** Yang bisa dikasih masakan: tiga pemilik jemuran, lalu penjaga pos ronda. */
 export const TETANGGA = [...JEMURAN3.map((j) => j.orang), HALAMAN.ronda];
 /** Lingkaran yang tidak bisa dilewati: { n, r }. Tiang jemuran dan pemiliknya ikut. */

@@ -1,5 +1,5 @@
 // Hitungan di permukaan bola, tanpa pustaka. Letak ditulis sebagai arah dari pusat planet [x, y, z] sepanjang 1. Laju ditulis dalam satuan planet per detik dan selalu menyusuri permukaan.
-export const R = 6.5;
+export const R = 13;
 const { sqrt, sin, cos, acos, max, min, abs, PI } = Math;
 export const titik = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const silang = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -23,6 +23,8 @@ const Y = [0, 1, 0];
 export const rangka = (n) => ({ kanan: bawa([1, 0, 0], Y, n), bawah: bawa([0, 0, 1], Y, n) });
 /** Letak di sekitar satu titik: x ke kanan, z mendekati kamera. */
 export const letak = (tengah, x = 0, z = 0) => satukan(bawa(satukan([x, R, z]), Y, tengah));
+/** Kebalikan letak(): x dan z satu titik, dihitung dari tengahnya. */
+export const lokal = (tengah, n) => { const v = bawa(n, tengah, Y); return [(v[0] / v[1]) * R, (v[2] / v[1]) * R]; };
 /** Geser n dengan laju v selama dt. */
 export function geser(n, v, dt) { const l = panjang(v); if (l * dt < 1e-9) return n; const a = (l * dt) / R; return satukan(tambah(kali(n, cos(a)), v, sin(a) / l)); }
 /** Putar v mengelilingi n. */

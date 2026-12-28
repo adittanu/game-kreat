@@ -57,3 +57,5 @@ export class Model {
     const o = new THREE.Mesh(g, bahan); o.castShadow = o.receiveShadow = true; return o;
   }
 }
+/** Benda putar dari garis tepinya: [[jari-jari, tinggi], ...]. Arah garisnya dirapikan sendiri, karena permukaan yang terbalik jadi gelap. dalam: yang terlihat sisi dalamnya. */
+export const putar = (m, garis, n, warna, T, { dalam = false, ...o } = {}) => { const luas = garis.reduce((a, [x, y], i) => { const [p, q] = garis[(i + 1) % garis.length]; return a + x * q - p * y; }, 0), g = luas > 0 !== dalam ? garis : [...garis].reverse(); m.tambah(new THREE.LatheGeometry(g.map(([x, y]) => new THREE.Vector2(x, y)), n), warna, T, { per: 2, ...o }); };
