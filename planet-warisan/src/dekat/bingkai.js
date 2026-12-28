@@ -1,5 +1,5 @@
 // Bingkai semua kegiatan dari dekat: membuka dan menutup layarnya, membaca jari, menjalankan aturan 60 langkah sedetik, petunjuk, jeda, dan hasil.
-// Kegiatan baru cukup membuat satu berkas dengan susunan seperti masak/masak.js. Bingkai ini tidak perlu diubah. TOMBOL.lagi di kata.js menambah tombol untuk langsung mengulang, dan ikonUkur mengganti gambar kecil di samping pengukur.
+// Kegiatan baru cukup membuat satu berkas dengan susunan seperti masak/masak.js. Bingkai ini tidak perlu diubah. TOMBOL.lagi di kata.js menambah tombol untuk langsung mengulang, dan ikonUkur mengganti gambar kecil di samping pengukur. Isi SERU di kata.js boleh berupa fungsi (kejadian, keadaan).
 import { buatPanggung } from './panggung.js'; import { buatRasa } from '../rasa.js';
 const $ = (id) => document.getElementById(id), { min, max, sin, cos, PI } = Math, tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms)), titik = (p) => [p.x ?? p[0], p.y ?? p[1], p.z ?? p[2]];
 
@@ -19,7 +19,7 @@ export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simp
       ukur(); P.bidik(G.BIDIK[k.langkah], 0); hud(0); G.gambar(0.016, k, A.layar); P.gambar(0.016); P.render(); await tutupIris(false); $('berhenti').focus({ preventScroll: true });
     })(); });
   }
-  async function tutup(hasil) { if (!A || A.menutup) return; A.menutup = true; const { selesai, P } = A; suara.terusBerhenti(); await tutupIris(true); wadah.hidden = true; P.bersih(); A = null; suara.iringan(false); selesai(hasil); await tunggu(60); tutupIris(false); }
+  async function tutup(hasil) { if (!A || A.menutup) return; A.menutup = true; const { selesai, P } = A; suara.terusBerhenti(); await tutupIris(true); wadah.hidden = true; P.bersih(); A = null; suara.iringan(false); suara.lepasEfek(); selesai(hasil); await tunggu(60); tutupIris(false); }
 
   const TEPI = () => { const datar = innerWidth > innerHeight; return datar ? { atas: 58, bawah: 6 } : { atas: 128, bawah: 26 }; };
   function ukur() { if (!A) return; if (A.layar === 'main') A.P.ukur(TEPI()); else { const k = $('kotak').getBoundingClientRect(), datar = innerWidth > innerHeight; A.P.ukur(datar ? { kanan: innerWidth - k.left, atas: 10, bawah: 10 } : { bawah: innerHeight - k.top, atas: 24 }); } }
@@ -27,7 +27,7 @@ export function buatBingkai({ renderer, suara, lembar, boleh, tenang, tahu, simp
   /* Satu langkah aturan, dan yang ditimbulkannya */
   function langkah() {
     const { modul, k, G, P } = A; modul.aturan.maju(k, A.otomatis ? A.otomatis(k) : G.masukan(k)); modul.bunyi?.(k, suara.bunyi, A.D); const daftar = k.kabar; k.kabar = [];
-    for (const e of daftar) { const b = modul.bunyiKejadian(e); if (b) suara.bunyi(...b); A.rasa(e.jenis); G.kejadian(e, k); if (modul.kata.SERU[e.jenis]) serukan(modul.kata.SERU[e.jenis]); if (e.jenis === 'langkah') { G.jari.lepas(); P.bidik(G.BIDIK[e.langkah]); A.diam = 9; } if (e.jenis === 'selesai') akhiri(); }
+    for (const e of daftar) { const b = modul.bunyiKejadian(e); if (b) suara.bunyi(...b); A.rasa(e.jenis); G.kejadian(e, k); const seru = modul.kata.SERU[e.jenis], teks = typeof seru === 'function' ? seru(e, k) : seru; if (teks) serukan(teks); if (e.jenis === 'langkah') { G.jari.lepas(); P.bidik(G.BIDIK[e.langkah]); A.diam = 9; } if (e.jenis === 'selesai') akhiri(); }
   }
   function serukan(teks) { const el = $('seru'); el.textContent = teks; el.classList.remove('muncul'); void el.offsetWidth; el.classList.add('muncul'); }
 

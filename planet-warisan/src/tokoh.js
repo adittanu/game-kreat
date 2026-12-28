@@ -23,7 +23,7 @@ export function muka(m, { mata = 'bulat', mulut = 'senyum', pipi = '#ee7f68', al
 
 /* Kerangka orang. tangan = [[siku, telapak], [siku, telapak]] untuk kiri dan kanan layar. bagian: hanya membuat satu bagian, dengan titik nol di sendinya, supaya bisa digerakkan. */
 export const SENDI = { badan: [0, 0, 0], kaki0: [-0.18, 0.66, 0], kaki1: [0.18, 0.66, 0], tangan0: [-0.3, 0.97, 0], tangan1: [0.3, 0.97, 0], kepala: [0, 1.12, 0] };
-function orang(m, { bagian, ...o } = {}) { if (!bagian) return kerangka(m, o, () => true); m.di(SENDI[bagian].map((v) => -v), () => kerangka(m, o, (b) => b === bagian)); }
+export function orang(m, { bagian, ...o } = {}) { if (!bagian) return kerangka(m, o, () => true); m.di(SENDI[bagian].map((v) => -v), () => kerangka(m, o, (b) => b === bagian)); }
 /** Orang yang bisa bergerak: satu kelompok dengan bagian badan, kepala, kaki0, kaki1, tangan0, dan tangan1. */
 export function rakitOrang(fn, o = {}, benih = 9) { const g = new THREE.Group(); g.bagian = {}; for (const b of Object.keys(SENDI)) { const m = new Model(benih); fn(m, { langkah: 0, tangan: [], ...o, bagian: b }); if (!m.p.length) continue; const x = m.jadi(); x.position.set(...SENDI[b]); g.add(x); g.bagian[b] = x; } return g; }
 function kerangka(m, { kulit = W.kulit, baju = W.merah, lengan = baju, celana = '#3d5a80', kakinya = kulit, sandal = '#2f7fd0', langkah = 0, rok = null, tangan = [], kepala = [], raut, badan, atas }, ada) {

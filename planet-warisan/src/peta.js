@@ -14,7 +14,7 @@ export const BENDA = [
   ['orangSawah', 'sawah', 2.45, 0.5, { skala: 0.95, r: 0.12 }], ['semak', 'sawah', -2.7, 1.5, { isi: ['#6cc04a', '#ffd23e'], r: 0 }],
   ['rumah', 'bukit', -1.5, -0.5, { putar: 0.35, isi: ['#f7c67a', '#b84c30'], r: 0.78 }], ['kelapa', 'bukit', -2.4, 0.6, { isi: [2.3, -1], r: 0.16 }], ['semak', 'bukit', 1.5, 1.2, { r: 0 }],
   ['rumah', 'pantai', 1.5, -0.6, { putar: -0.35, isi: ['#9fc4ee', '#cf5a36'], r: 0.78 }], ['bambu', 'pantai', 2.6, 0.5, { skala: 0.85, r: 0.36 }], ['kelapa', 'pantai', -1.7, -1.3, { isi: [2.2, 1], r: 0.16 }],
-  ['kelapa', 'danau', -3.1, 0.2, { isi: [2.4, -1], r: 0.16 }], ['kelapa', 'danau', 3.1, -0.4, { isi: [2.1, 1], r: 0.16 }], ['bambu', 'danau', 2.5, 2.0, { skala: 0.75, r: 0.34 }], ['semak', 'danau', -2.5, 1.7, { isi: ['#5fb848', '#ff8ab0'], r: 0 }],
+  ['kelapa', 'danau', -3.1, 0.2, { isi: [2.4, -1], r: 0.16 }], ['kelapa', 'danau', 3.1, -0.4, { isi: [2.1, 1], r: 0.16 }], ['bambu', 'danau', 2.5, 2.0, { skala: 0.75, r: 0.34 }], ['semak', 'danau', -2.5, 1.7, { isi: ['#5fb848', '#ff8ab0'], r: 0 }], ['panggangan', 'danau', -1.32, 2.52, { putar: 0.12, skala: 0.95, r: 0.42 }],
   ['pohonMati', 'gersang', -2.2, -2.6, { skala: 1.1, r: 0.14 }], ['pohonMati', 'gersang', 1.9, -2.3, { putar: 1.2, skala: 0.85, r: 0.14 }], ['pohonMati', 'gersang', 0.4, 1.6, { putar: 2.6, r: 0.14 }],
 ];
 export const JEMURAN3 = [
@@ -27,6 +27,8 @@ export const PINTU = letak(HALAMAN.rumah, 0.62, 1.32);
 export const DAPUR = letak(HALAMAN.rumah, -1.14, 2.62);
 /** Dermaga di danau: papan yang menjorok ke air. x tengahnya, dari dan ke: ujung air dan ujung darat, lebar: setengahnya. */
 export const DERMAGA = { x: 0.1, dari: 1.0, ke: 2.8, lebar: 0.33, tinggi: 0.17, n: letak(HALAMAN.danau, 0.1, 1.22) };
+/** Tempat berdiri waktu membakar ikan, di depan panggangan dan dekat dermaga. */
+export const BAKARAN = letak(HALAMAN.danau, -1.25, 3.24);
 /** Letak di atas dermaga [x, z], atau null kalau di luarnya. */
 export const diDermaga = (n) => { if (jarak(n, HALAMAN.danau) > 3.2) return null; const [x, z] = lokal(HALAMAN.danau, n); return Math.abs(x - DERMAGA.x) <= DERMAGA.lebar + 0.02 && z > DERMAGA.dari - 0.05 && z < DERMAGA.ke ? [x, z] : null; };
 /** Yang bisa dikasih masakan: tiga pemilik jemuran, lalu penjaga pos ronda. */

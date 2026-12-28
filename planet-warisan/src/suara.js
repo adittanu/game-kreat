@@ -22,12 +22,14 @@ const EFEK = {
   kokok: (t) => { for (const [w, a, b, l] of [[0, 620, 760, 0.12], [0.16, 700, 860, 0.1], [0.3, 840, 1080, 0.16], [0.48, 1080, 700, 0.55]]) { nada(a, t + w, l, { jenis: 'sawtooth', kuat: 0.12, ke: b, serang: 0.02 }); nada(a * 2, t + w, l, { jenis: 'triangle', kuat: 0.08, ke: b * 2, serang: 0.02 }); } }, dikasih: (t, n = 1) => { SKALA.slice(0, n + 2).forEach((_, i) => kalimba(naik(i + n, 1), t + i * 0.08, 0.24)); nada(420, t + 0.05, 0.16, { jenis: 'triangle', kuat: 0.16, ke: 640, serang: 0.03 }); nada(600, t + 0.24, 0.2, { jenis: 'triangle', kuat: 0.16, ke: 470, serang: 0.03 }); }, bintang: (t, n = 0) => { [0, 4, 7].forEach((s, i) => angklung(hz(s + n * 5, 1), t + i * 0.07, 0.16, efek, 4)); }, selesai: (t) => { [523, 659, 784, 659, 784, 1047].forEach((f, i) => { angklung(f, t + i * 0.16, 0.2, efek, 4); nada(f / 2, t + i * 0.16, 0.22, { jenis: 'triangle', kuat: 0.16 }); }); },
 };
 const ALAT = { nada, desis, kalimba, angklung, hz, naik };
-/** Suara milik satu kegiatan, ditambahkan waktu kegiatannya dibuka. efek: fungsi yang menerima alat di atas dan mengembalikan daftar bunyi. */
-export function tambahEfek({ efek: buat, KERAS: keras = {}, TERUS: terus = {} }) { Object.assign(EFEK, buat(ALAT)); Object.assign(KERAS, keras); Object.assign(TERUS, terus); }
+/** Suara milik satu kegiatan, dipasang waktu kegiatannya dibuka dan dilepas waktu ditutup, jadi nama yang sama tidak menimpa suara planetnya. efek: fungsi yang menerima alat di atas dan mengembalikan daftar bunyi. */
+let DEKAT = {}, kerasDekat = {}, TERUS = {}; const alir = {};
+export function tambahEfek({ efek: buat, KERAS: keras = {}, TERUS: terus = {} }) { lepasEfek(); DEKAT = buat(ALAT); kerasDekat = keras; TERUS = terus; }
+export function lepasEfek() { for (const n in alir) { alir[n].s.stop(K.currentTime + 0.5); delete alir[n]; } DEKAT = {}; kerasDekat = {}; TERUS = {}; }
 export const DAFTAR = Object.keys(EFEK);
 // Penyetel keras tiap efek, dihitung dari hasil ukur tools/tes-suara.mjs.
-const KERAS = { selesai: 1.54, kena: 3.08, bintang: 1.45, marah: 3.79, bentur: 4.16, dikasih: 0.63, petik: 2.53, kokok: 1.51, ikat: 0.99, penuh: 0.61, tidur: 0.54, lempar: 1.19, subur: 0.7, habis: 0.69, surut: 1.1, tanam: 3.24, lepas: 1.16, angin: 0.65, ketuk: 3.11, gumam: 1, minum: 1.43, tetes: 2.78, langkah: 3.9 }, TERUS = {}, alir = {};
-export function bunyi(nama, x) { if (!K || !nyala || K.state !== 'running' || !EFEK[nama]) return; const saluran = efek; efek = K.createGain(); efek.gain.value = KERAS[nama] ?? 1; efek.connect(saluran); try { EFEK[nama](K.currentTime + 0.005, x); } finally { efek = saluran; } }
+const KERAS = { selesai: 1.54, kena: 3.08, bintang: 1.45, marah: 3.79, bentur: 4.16, dikasih: 0.63, petik: 2.53, kokok: 1.51, ikat: 0.99, penuh: 0.61, tidur: 0.54, lempar: 1.19, subur: 0.7, habis: 0.69, surut: 1.1, tanam: 3.24, lepas: 1.16, angin: 0.65, ketuk: 3.11, gumam: 1, minum: 1.43, tetes: 2.78, langkah: 3.9 };
+export function bunyi(nama, x) { if (!K || !nyala || K.state !== 'running' || !(DEKAT[nama] || EFEK[nama])) return; const dekat = DEKAT[nama], saluran = efek; efek = K.createGain(); efek.gain.value = (dekat ? kerasDekat : KERAS)[nama] ?? 1; efek.connect(saluran); try { (dekat || EFEK[nama])(K.currentTime + 0.005, x); } finally { efek = saluran; } }
 
 /* Suara alam yang terus berjalan: hujan, jangkrik di sisi malam, dan burung di sisi siang. */
 function buatAlam() {
@@ -40,8 +42,8 @@ export function suasana({ deras = 0, malam = 0, hidup = true }) {
   if (hidup && nyala && malam < 0.3 && t > S.burung) { S.burung = t + 2.5 + Math.random() * 5; const f = 2300 + Math.random() * 1100, n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) nada(f * (1 + (i % 2) * 0.12), t + 0.02 + i * 0.13, 0.08, { kuat: 0.03, ke: f * 1.25, tujuan: alam }); }
 }
 /** Suara yang terus berbunyi selama kegiatan, misalnya api dan tumisan. isi: { nama: 0 sampai 1 }. */
-export function terus(isi) { if (!K || K.state !== 'running') return; for (const n in isi) { const c = TERUS[n]; if (!c || (!alir[n] && isi[n] < 0.01)) continue; if (!alir[n]) { const s = K.createBufferSource(), b = K.createBiquadFilter(), g = K.createGain(); s.buffer = derau; s.loop = true; b.type = c.jenis; b.frequency.value = c.f; b.Q.value = c.q; g.gain.value = 0; s.connect(b).connect(g).connect(alam); s.start(0, Math.random()); alir[n] = g.gain; } alir[n].setTargetAtTime(isi[n] * c.keras * (0.88 + Math.random() * 0.24), K.currentTime, 0.06); } }
-export const terusBerhenti = () => { for (const n in alir) alir[n].setTargetAtTime(0, K.currentTime, 0.12); };
+export function terus(isi) { if (!K || K.state !== 'running') return; for (const n in isi) { const c = TERUS[n]; if (!c || (!alir[n] && isi[n] < 0.01)) continue; if (!alir[n]) { const s = K.createBufferSource(), b = K.createBiquadFilter(), g = K.createGain(); s.buffer = derau; s.loop = true; b.type = c.jenis; b.frequency.value = c.f; b.Q.value = c.q; g.gain.value = 0; s.connect(b).connect(g).connect(alam); s.start(0, Math.random()); alir[n] = { s, g: g.gain }; } alir[n].g.setTargetAtTime(isi[n] * c.keras * (0.88 + Math.random() * 0.24), K.currentTime, 0.06); } }
+export const terusBerhenti = () => { for (const n in alir) alir[n].g.setTargetAtTime(0, K.currentTime, 0.12); };
 let kendang = false; /** Menambah kendang di musiknya selama memasak. */
 export const iringan = (ya) => { kendang = ya; };
 

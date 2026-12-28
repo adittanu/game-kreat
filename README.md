@@ -13,7 +13,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
 | `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
-| `planet-warisan/` | merawat planet kecil tanpa akhir: giring awan, tanam padi, masak, dan mancing dari dekat | tahap 2 dari 5 dikerjakan, belum dipasang |
+| `planet-warisan/` | merawat planet kecil tanpa akhir: giring awan, tanam padi, masak, mancing, dan bakar ikan dari dekat | konsepnya diperluas pada 28 Desember 2026, tahap 1 dari 5 yang baru belum dimulai, belum dipasang |
 
 ## Perintah
 
@@ -503,22 +503,45 @@ Yang diminta pemilik proyek:
 - fiturnya sangat lengkap, misalnya memancing, memasak, dan pindah planet
 - kegiatannya dilihat dari dekat dan dikerjakan dengan jari, misalnya memasukkan bumbu, memutar kenop kompor, dan mengaduk wajan
 - tidak ada tamatnya, jadi pemain terus merawat planetnya
+- ada cerita di awal, lalu pemain membentuk planetnya sesuka hati: membangun rumah, mengisi dalamnya, ganti baju, dan beternak
+- bisa terbang ke planet orang lain, memamerkan planet ke media sosial, dan bermain bersama: mancing, mengobrol, dan menambang di bulan
 
-Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, dan `obrolan.jpg`, folder yang sama. Belum ada izin untuk memasangnya di game.kreat.id.
+Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, dan `obrolan.jpg`, folder yang sama. Belum ada izin untuk memasangnya di game.kreat.id.
 
-Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak` atau `?mancing` untuk langsung membuka kegiatannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
+Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?mancing`, atau `?bakar` untuk langsung membuka kegiatannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
 
-Ceritanya, pemain mewarisi planet kecil yang gersang, lalu menghijaukannya sampai bisa mengadakan pesta panen.
+### Konsep yang disepakati
+
+Disepakati pada 28 Desember 2026, setelah pemilik meminta berhenti menambah fitur dan membahas konsepnya lagi.
+
+Intinya: rawat planet kecil warisan Kakek, bentuk sesukamu, lalu pamerkan dan kunjungi planet teman. Tiap kegiatan harus menghasilkan sesuatu yang bisa dibangun, dipakai, atau dipamerkan.
+
+Keputusan pemilik:
+
+- Kakek merantau, tidak meninggal.
+- Bagian online hanya untuk teman yang punya tautannya. Mengobrol dengan orang asing dan jual beli antarpemain tidak dibuat dulu.
+- Tumbuk padi ditunda, dan pekerjaan dimulai dari tahap 1 di bawah.
+- Planetnya mulai dari kering, lalu menghijau sesuai yang dirawat pemain.
+
+Supaya awet dimainkan:
+
+- Tiap hari: bertani, beternak, memancing, dan memasak untuk mendapat uang dan bahan.
+- Tiap beberapa hari: membangun atau menghias satu hal.
+- Sesekali: planet baru, musim, pesta panen, dan kartu pos Kakek.
+
+Cerita pembukanya disetujui pada hari yang sama, dan belum bisa dimainkan. Naskahnya di `planet-warisan/contoh/naskah-pembuka.md`, gambarnya `contoh-pembuka-1.jpg` dan `contoh-pembuka-2.jpg` di folder `gambar/`. Singkatnya, paket dari Kakek nyasar sebelas tahun. Pemain terbang naik bajaj ke planetnya yang sudah kering, lalu mengisi buku catatan Kakek.
 
 ### Tahap yang disetujui
 
-1. Fondasi: kamera dekat, gerakan jari, tas bahan, simpanan, dan nasi goreng sebagai contoh. Selesai pada 27 Desember 2026.
-2. Enam kegiatan, dikerjakan enam subagent: memancing, bakar ikan, tumbuk padi, kopi tubruk, warung dan pesanan, serta kebun dan ternak. Memancing selesai pada 28 Desember 2026, dikerjakan tanpa subagent. Lima lainnya belum dimulai.
-3. Pindah planet, dikerjakan empat subagent: naik bajaj, planet Garam (awannya diusir), planet Kopi (petik yang merah), dan planet Rempah (perahu antarpulau).
-4. Pelengkap, dikerjakan empat subagent: batik, layangan, kerbau, serta rumah dan buku koleksi.
-5. Penyatuan: tetangga, musim, pesta panen, dan keseimbangan harga.
+Fondasi, nasi goreng, memancing, dan bakar ikan sudah selesai. Urutan berikutnya:
 
-Tiap subagent bekerja di salinan proyeknya sendiri. Di akhir tiap tahap hasilnya digabung, dites, dan gayanya disamakan.
+1. Cerita awal, warung untuk mendapat uang, menghias planet, dan ganti baju.
+2. Isi rumah, dan foto untuk dipamerkan.
+3. Simpanan di server, dan kunjungan lewat tautan. Pemilik planetnya tidak perlu sedang online.
+4. Bulan dan menambang bahan bangunan.
+5. Mancing dan mengobrol bareng.
+
+Yang diselipkan satu per satu di antaranya: tumbuk padi, kopi tubruk, kebun dan ternak, batik, layangan, kerbau, planet Garam, Kopi, dan Rempah, musim, pesta panen, serta keseimbangan harga. Subagent hanya dipakai kalau pemilik setuju.
 
 ### Ukuran planet dan rasa pusing
 
@@ -539,6 +562,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 - Tidur di depan rumah langsung membawa pemain ke pagi berikutnya.
 - Tiga padi bisa dimasak jadi nasi goreng di dapur samping rumah. Masakannya dibawa ke tetangga, dan tetangga yang marah jadi reda.
 - Di ujung dermaga danau, tombolnya menjadi Mancing. Mulai hari kedua pemain diberi tahu soal dermaga ini.
+- Panggangan ikannya di tepi danau, di sebelah dermaga. Satu ikan dari tas jadi satu ikan bakar, yang dibawa ke tetangga seperti nasi goreng.
 
 ### Memasak nasi goreng
 
@@ -558,6 +582,15 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 - Ikan yang lepas tidak merugikan apa-apa. Yang didapat masuk tas, dan ukuran terpanjangnya dicatat.
 - Selama memancing, planetnya berhenti.
 
+### Membakar ikan
+
+- Urutannya: pilih ikan, gosok sisiknya, iris tiga garis, kipas baranya, panggang, lalu peras jeruk limau. Lele tidak bersisik, jadi yang digosok lendirnya.
+- Tiap sisi ikan matang, terolesi, dan gosong sendiri-sendiri. Bumbu dioleskan ke sisi atas, lalu ikannya dibalik supaya bumbunya mengilap kena bara.
+- Gagang ditarik sedikit ke atas untuk mengintip bagian bawah, dan ditarik terus untuk membalik. Ditarik ke bawah berarti diangkat. Yang masih mentah ditolak.
+- Bara yang redup dikipas lagi, sedangkan yang terlalu panas membuat gosong. Kipasnya bisa digerakkan jari kedua.
+- Sesekali lemaknya menyambar jadi api. Angkat ikannya sebentar sampai apinya padam.
+- Berhenti di tengah jalan tidak menghabiskan ikan, sedangkan yang hangus menghabiskannya. Selama membakar, planetnya berhenti.
+
 ### Mengobrol dengan tetangga
 
 - Tetangga yang punya cerita baru diberi tanda balon di atas kepalanya. Dekati, lalu ketuk Ngobrol. Masakan yang sedang dibawa tetap didahulukan.
@@ -568,7 +601,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 ### Simpanan pemain
 
 - Planetnya disimpan di browser tiap lima detik, dan tiap pagi dibuat satu cadangan. Kalau simpanannya rusak, cadangan itu yang dipakai dan pemainnya diberi tahu.
-- `?masak` dan `?mancing` tidak menyentuh planet yang tersimpan. Sebelum 28 Desember 2026 siang, keduanya menimpanya.
+- `?masak`, `?mancing`, dan `?bakar` tidak menyentuh planet yang tersimpan. Sebelum 28 Desember 2026 siang, dua yang pertama menimpanya.
 - Kalau planetnya dibuka di dua tab, yang terakhir dimainkan yang berhak menyimpan.
 - Kalau HP-nya menolak menyimpan, pemain diberi tahu supaya tidak menutup halamannya dulu.
 - Menambah isi keadaan cukup menulis nilai awalnya di `mulai()`. Kalau arti isinya berubah, naikkan `VERSI`, tambahkan satu langkah di `NAIK` pada `aturan.js`, dan simpan satu contoh versi lamanya di `tools/simpanan/`.
@@ -582,12 +615,13 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 
 ### Yang dipilih Claude dan belum dikonfirmasi
 
-- Nama keempat tetangga (Bu Tuti, Bu Nining, Bu Ratmi, dan Pak Ujang) serta 14 ceritanya. Di dalamnya sudah disinggung bajaj ke planet lain dan pesta panen, yang baru ada di tahap 3 dan 5.
-- Semua angkanya, letak dapur dan dermaga, urutan memasak dan memancing, jenis ikan, serta ucapan tetangga.
-- Ikannya belum bisa dipakai untuk apa-apa sampai ada bakar ikan dan warung. Memancing juga belum dibatasi per hari.
+- Nama keempat tetangga (Bu Tuti, Bu Nining, Bu Ratmi, dan Pak Ujang) serta 14 ceritanya. Di dalamnya sudah disinggung bajaj ke planet lain dan pesta panen, yang belum dibuat.
+- Semua angkanya, letak dapur, dermaga, dan panggangan, urutan memasak, memancing, dan membakar, jenis ikan, serta ucapan tetangga.
+- Ikannya baru bisa dibakar, dan belum bisa dijual sampai ada warung. Memancing dan membakar juga belum dibatasi per hari.
 - Menurut orang tiruan, sekali memancing sekitar 20 detik dan hampir selalu dapat ikan. Yang terus menggulung waktu ikannya lari putus senarnya di 7 dari 10 kali.
+- Menurut orang tiruan, satu ikan dibakar sekitar 30 sampai 45 detik. Yang biasa saja mendapat tiga bintang di hampir 9 dari 10 percobaan, jadi mungkin masih terlalu gampang. Yang tidak pernah membalik ikannya selalu hangus.
 - Hati tetangga baru berguna untuk membuka cerita. Orang yang rajin berkunjung mendengar semuanya dalam sekitar sebelas hari.
-- Sawahnya masih gampang. Orang tiruan yang ceroboh pun panennya sama dengan yang rapi. Ini diatur di tahap 5.
+- Sawahnya masih gampang. Orang tiruan yang ceroboh pun panennya sama dengan yang rapi. Ini diatur waktu harganya diseimbangkan.
 
 ### Yang belum pernah dicoba
 
@@ -603,25 +637,25 @@ HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan
 - `src/angka.js`, `src/peta.js`, dan `src/ruang.js`: angka permainan, isi planet, dan hitungan di permukaan bola.
 - `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON. Bahan disimpan di `tas`, piring yang dibawa di `masakan`, catatan masakan di `resep`, dan catatan ikan di `ikan`. `lengkapi()` memperbarui simpanan lama, jadi setiap menambah isi keadaan, nilai awalnya cukup ditulis di `mulai()`.
 - `src/adegan.js`: gambar 3D dan kamera. Isinya dibantu `planet.js`, `langit.js`, `efek.js`, `benda.js`, `tokoh.js`, dan `bentuk.js`.
-- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, `?masak` langsung membuka dapur, dan `?mancing` langsung ke dermaga.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, `?masak` langsung membuka dapur, `?mancing` langsung ke dermaga, dan `?bakar` langsung ke panggangan.
 - `src/kata.js`, `src/rasa.js`, dan `src/suara.js`: kalimat, getar dan guncangan, serta suara yang dibuat dari kode.
 - `src/simpanan.js`: menyimpan, memulihkan, dan menjaga dua tab. `src/obrolan/aturan.js` menjalankan obrolan, dan isinya di `src/obrolan/kata.js`.
 - Cahaya langit dan tanah serta bayangan yang lebih pendek sudah dicoba. Gambarnya dan bebannya hampir sama, jadi tidak dipakai.
-- `contoh/`: halaman pembuat gambar konsep, dengan salinan bentuknya sendiri.
+- `contoh/index.html`: halaman pembuat gambar konsep pertama, dengan salinan bentuknya sendiri. `contoh/pembuka.html`: gambar cerita pembuka, dengan bentuk dari `src/`. Yang baru ada di `src/pembuka/isi.js` dan belum dipakai gamenya. Memotretnya: `node planet-warisan/tools/foto.mjs <berkas hasil> pembuka:1,2,3 1.6`.
 
 ### Menambah kegiatan dari dekat
 
 `src/dekat/` dipakai semua kegiatan dan biasanya tidak perlu diubah: `bingkai.js` (layar, jari, petunjuk, jeda, hasil), `panggung.js` (kamera dan cahaya), `tangan.js`, `efek.js` (percik, uap, api, aliran), dan `jari.js` (memutar dan menyentil).
 
-Tiap kegiatan punya folder sendiri. Contohnya `src/masak/` dan `src/mancing/`:
+Tiap kegiatan punya folder sendiri. Contohnya `src/masak/`, `src/mancing/`, dan `src/bakar/`:
 
 1. `aturan.js`: `URUT`, `mulai(benih, bekal)`, `maju(k, masukan)`, `hasil(k)`, dan `saran(k)`. Tanpa gambar, supaya bisa dites tanpa browser.
 2. `isi.js`: bentuk bendanya, dan bentuk hasil akhirnya untuk tombol.
-3. `dapur.js` atau `danau.js`: gambar, `BIDIK` atau bidikan kamera tiap langkah, dan `petunjuk` untuk jari hantu. `jari` mengubah sentuhan jadi masukan aturan.
-4. `kata.js` dan `suara.js`: kalimat, bunyi, dan `SASARAN` keras tiap bunyi.
-5. `masak.js` atau `mancing.js`: menyambungkan semuanya. Berkas inilah yang dibuka `bingkai.js`. Isian `ikonUkur`, `gagal`, dan `TOMBOL.lagi` di `kata.js` boleh dikosongkan.
+3. `dapur.js`, `danau.js`, atau `tungku.js`: gambar, `BIDIK` atau bidikan kamera tiap langkah, dan `petunjuk` untuk jari hantu. `jari` mengubah sentuhan jadi masukan aturan.
+4. `kata.js` dan `suara.js`: kalimat, bunyi, dan `SASARAN` keras tiap bunyi. Isi `SERU` boleh berupa fungsi. Bunyinya hanya berlaku selama kegiatannya terbuka, jadi namanya boleh sama dengan bunyi planet.
+5. `masak.js`, `mancing.js`, atau `bakar.js`: menyambungkan semuanya. Berkas inilah yang dibuka `bingkai.js`. Isian `ikonUkur`, `gagal`, dan `TOMBOL.lagi` di `kata.js` boleh dikosongkan.
 
-Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pada `main.js` dan `tools/tes-suara.mjs`, lalu buat orang tiruannya seperti `tools/koki.js` atau `tools/pemancing.js`. Kalau kegiatannya ikut disarankan di planet, ajari juga `tools/pilot.js`, supaya tes lima harinya tidak macet.
+Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pada `main.js` dan `tools/tes-suara.mjs`, lalu buat orang tiruannya seperti `tools/koki.js`, `tools/pemancing.js`, atau `tools/pembakar.js`. Kalau kegiatannya ikut disarankan di planet, ajari juga `tools/pilot.js` dan bagian `hari` di `tools/coba.mjs`, supaya tes lima harinya tidak macet.
 
 - Benda bulat dibuat dengan `putar()` di `bentuk.js`, karena permukaan yang terbalik jadi gelap.
 - Pegas dihitung lewat `ayunkan()` di `ruang.js`. Tanpa itu, bendanya bisa membesar tanpa batas waktu gambarnya tersendat.
@@ -629,12 +663,13 @@ Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pad
 
 ### Tes dan alat
 
-- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Aturan memancing: `node planet-warisan/tools/tes-mancing.mjs`. Ketiganya beberapa detik.
+- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Aturan memancing: `node planet-warisan/tools/tes-mancing.mjs`. Aturan membakar: `node planet-warisan/tools/tes-bakar.mjs`. Semuanya beberapa detik.
 - Simpanan: `node planet-warisan/tools/tes-simpanan.mjs`. Obrolan: `node planet-warisan/tools/tes-obrolan.mjs`, dan awali dengan `BACA=ya` untuk mencetak semua kalimatnya. Jalankan setiap menambah cerita, karena yang dicari jalan buntu dan kalimat yang tidak muat.
 - Setelah mengubah angka: `node planet-warisan/tools/timbang.mjs 4 [rapi|cukup|ceroboh|gugup|pemula]`, dengan orang tiruan dari `tools/pilot.js`.
 - Planet di browser: `FOTO=tidak node planet-warisan/tools/coba.mjs <folder hasil> [hari|sentuh|obrol|simpanan] [lebar] [tinggi]`. `hari` memainkan lima hari penuh dengan orang tiruan, `sentuh` memeriksa jari, tidur, jeda, dan layar diputar, `obrol` memeriksa obrolan dan setelan ketuk, dan `simpanan` memeriksa simpanan rusak, HP penuh, dan dua tab.
 - Memasak di browser: `FOTO=tidak node planet-warisan/tools/coba-masak.mjs <folder hasil> [masak|sela] [lebar] [tinggi]`. `masak` memasak satu piring dengan sentuhan jari lalu mengantarnya, dan `sela` memeriksa jeda, dua jari, serta layar diputar.
 - Memancing di browser: `FOTO=tidak node planet-warisan/tools/coba-mancing.mjs <folder hasil> [mancing|sela] [lebar] [tinggi]`. `mancing` berjalan ke dermaga lalu memancing dua kali, dan `sela` memeriksa jeda, dua jari, senar putus, serta layar diputar.
-- Tiap bagian `coba` selesai dalam semenit, dan dua bagian boleh bersamaan. Tanpa `FOTO=tidak`, tiap langkahnya ikut dipotret.
-- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet, `potret-masak.mjs` untuk dapur, dan `potret-mancing.mjs` untuk danau. `DAFTAR=ya` menampilkan namanya. Di dapur dan danau, `MALAM=ya` memotret malam harinya. Bentuk ikan dan alatnya dari dekat: buka `tools/lihat-mancing.html?lihat=ikan` atau `benda`.
-- Suara: `node planet-warisan/tools/tes-suara.mjs`, beberapa detik. Tambahkan `setel` untuk menulis ulang penyetel kerasnya.
+- Membakar di browser: `FOTO=tidak node planet-warisan/tools/coba-bakar.mjs <folder hasil> [bakar|sela] [lebar] [tinggi]`. `bakar` berjalan ke panggangan, membakar satu ikan dengan sentuhan jari, lalu mengantarnya. `sela` memeriksa tas tanpa ikan, jeda, dua jari, ikan mentah dan hangus, serta layar diputar.
+- Tiap bagian `coba` selesai dalam semenit, dan dua bagian boleh bersamaan. Tanpa `FOTO=tidak`, tiap langkahnya ikut dipotret. Untuk membakar, tiap langkahnya baru dipotret dengan `FOTO=semua`.
+- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet, `potret-masak.mjs` untuk dapur, `potret-mancing.mjs` untuk danau, dan `potret-bakar.mjs` untuk panggangan. `DAFTAR=ya` menampilkan namanya. Selain di planet, `MALAM=ya` memotret malam harinya. Bentuk ikan dan alatnya dari dekat: buka `tools/lihat-mancing.html?lihat=ikan` atau `benda`, dan `tools/lihat-bakar.html` dengan isian yang sama.
+- Suara: `node planet-warisan/tools/tes-suara.mjs`, beberapa detik. Tambahkan `setel` untuk menulis ulang penyetel kerasnya, atau `setel bakar` untuk satu kegiatan saja.

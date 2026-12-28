@@ -11,7 +11,7 @@ function badan(m, cincin, warna, n = 10) {
 const sirip = (m, titik, w, beda = 0.06) => m.bidang(titik, w, beda), mata = (m, x, y, z, r = 0.042) => { for (const s of SISI) { m.batu(r, '#ffffff', [s * x, y, z], { rinci: 1, beda: 0 }); m.batu(r * 0.62, '#1d1a2e', [s * (x + r * 0.58), y + r * 0.1, z + r * 0.22], { rinci: 1, beda: 0 }); } };
 const perut = (atas, tengah, bawah) => (t, u) => (u > 0.45 ? atas : u > -0.4 ? tengah : bawah);
 /* Tiap ikan: cincin badannya, letak sambungan ekornya, warna, dan tambahannya. */
-const RUPA = {
+export const RUPA = {
   mujair: { potong: 4, cincin: [[0.5, 0.02, 0.025, -0.02], [0.41, 0.075, 0.11, -0.01], [0.24, 0.11, 0.2, 0.01], [0.02, 0.11, 0.22, 0.01], [-0.14, 0.08, 0.15, 0.01], [-0.3, 0.032, 0.07, 0]], warna: (t, u, j) => (u > 0.5 ? '#54684f' : u < -0.55 ? '#d9dcb0' : j % 2 ? '#74896a' : '#8da07c'),
     depan(m) { mata(m, 0.085, 0.045, 0.35); sirip(m, [[0, 0.19, 0.24], [0, 0.32, 0.14], [0, 0.33, -0.1], [0, 0.15, -0.14]], '#5d7156'); for (const s of SISI) sirip(m, [[s * 0.1, 0, 0.2], [s * 0.21, -0.07, 0.04], [s * 0.12, -0.08, 0.1]], '#a6b38c'); sirip(m, [[0, -0.18, 0.14], [0, -0.3, 0.02], [0, -0.19, 0.0]], '#c9794a'); }, ekor(m) { sirip(m, [[0, 0.07, -0.28], [0, 0.19, -0.5], [0, 0, -0.45], [0, -0.19, -0.5], [0, -0.07, -0.28]], '#d5744a'); } },
   nila: { potong: 4, cincin: [[0.5, 0.02, 0.025, -0.02], [0.41, 0.08, 0.12, 0], [0.22, 0.12, 0.215, 0.015], [0.0, 0.115, 0.225, 0.01], [-0.16, 0.08, 0.14, 0.005], [-0.3, 0.034, 0.075, 0]], warna: perut('#f07a55', '#ff9a72', '#ffe0c8'),
