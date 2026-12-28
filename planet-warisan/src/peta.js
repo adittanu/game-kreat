@@ -29,6 +29,8 @@ export const DAPUR = letak(HALAMAN.rumah, -1.14, 2.62);
 export const DERMAGA = { x: 0.1, dari: 1.0, ke: 2.8, lebar: 0.33, tinggi: 0.17, n: letak(HALAMAN.danau, 0.1, 1.22) };
 /** Tempat berdiri waktu membakar ikan, di depan panggangan dan dekat dermaga. */
 export const BAKARAN = letak(HALAMAN.danau, -1.25, 3.24);
+/** Tempat berdiri di depan warung Kakek, di jalan setapak. */
+export const JAGA = letak(HALAMAN.warung, -0.1, 1.5);
 /** Letak di atas dermaga [x, z], atau null kalau di luarnya. */
 export const diDermaga = (n) => { if (jarak(n, HALAMAN.danau) > 3.2) return null; const [x, z] = lokal(HALAMAN.danau, n); return Math.abs(x - DERMAGA.x) <= DERMAGA.lebar + 0.02 && z > DERMAGA.dari - 0.05 && z < DERMAGA.ke ? [x, z] : null; };
 /** Yang bisa dikasih masakan: tiga pemilik jemuran, lalu penjaga pos ronda. */

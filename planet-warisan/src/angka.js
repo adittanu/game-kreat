@@ -25,3 +25,12 @@ export const HIJAU = {
   rambat: 0.08, pudar: 0.78, sebelah: 3.2, // tiap pagi hijaunya merambat ke titik di sebelahnya, paling tinggi 0,72 kalinya
   kasih: 0.3, halaman: 3.6,              // tetangga yang senang ikut menyiram halamannya
 };
+
+/* Warung. Semua uang dalam rupiah dan kelipatan seribu. Yang membatasi penghasilan sehari adalah banyaknya pembeli, bukan banyaknya barang. */
+export const WARUNG = { raih: 0.8, mulai: 2, pembeli: 3, bungaBon: 1000 };   // mulai: hari pertama pemain diberi tahu soal warung. bungaBon: tambahan waktu bonnya dilunasi
+/** Harga satuan. nasgor dan bakar menurut bintangnya, dan bakar ditambahkan ke harga ikan mentahnya. */
+export const HARGA = { beras: 3000, mujair: 6000, nila: 8000, lele: 9000, mas: 12000, gabus: 14000, gurame: 16000, nasgor: [0, 10000, 13000, 16000], bakar: [0, 4000, 8000, 12000], kerupuk: 2000 };
+/** Yang bisa dibenahi di warung Kakek. pembeli: tambahan pembeli tiap hari. */
+export const BENAHI = [{ id: 'cat', harga: 25000 }, { id: 'bangku', harga: 45000, pembeli: 1 }, { id: 'kerupuk', harga: 70000 }, { id: 'lampu', harga: 110000, pembeli: 1 }, { id: 'papan', harga: 160000, pembeli: 1 }];
+/** 12000 jadi 12.000. */
+export const ribuan = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, '.'), rupiah = (n) => `Rp${ribuan(n)}`;

@@ -3,9 +3,9 @@
 // setel: menghitung ulang penyetel KERAS dan menuliskannya ke berkas suaranya. Jalankan dua kali, karena yang keras ikut diredam. Tambahkan nama kegiatannya, misalnya setel bakar, supaya yang lain tidak ikut berubah.
 import fs from 'node:fs'; import { open, sajikan } from '../../situs/tools/alat.mjs';
 // Suara tiap kegiatan dari dekat. Sasarannya ditulis di berkas suaranya sendiri. Kegiatan baru cukup ditambahkan di sini.
-const KEGIATAN = ['masak', 'mancing', 'bakar', 'pembuka'];
+const KEGIATAN = ['masak', 'mancing', 'bakar', 'warung', 'pembuka'];
 // Sasaran keras dalam dB. Yang sering berbunyi dibuat pelan, yang jarang dan penting dibuat keras.
-const SASARAN = { selesai: -18, dikasih: -21, kena: -18, kokok: -21, marah: -20, bintang: -20, bentur: -21, penuh: -22, ikat: -22, petik: -21, habis: -24, surut: -24, lepas: -25, hijau: -25, subur: -24, tanam: -24, lempar: -24, angin: -25, tidur: -23, ketuk: -26, minum: -29, tetes: -32, gumam: -27, langkah: -34, musik: -29, hujan: -27, malam: -36 };
+const SASARAN = { selesai: -18, benahi: -19, uang: -22, dikasih: -21, kena: -18, kokok: -21, marah: -20, bintang: -20, bentur: -21, penuh: -22, ikat: -22, petik: -21, habis: -24, surut: -24, lepas: -25, hijau: -25, subur: -24, tanam: -24, lempar: -24, angin: -25, tidur: -23, ketuk: -26, minum: -29, tetes: -32, gumam: -27, langkah: -34, musik: -29, hujan: -27, malam: -36 };
 const srv = await sajikan(), { browser, page, errors } = await open({ width: 300, height: 300 }, `${srv.url}/situs/ikon.svg`); setTimeout(() => { console.log('Lewat batas waktu'); browser.process()?.kill('SIGKILL'); process.exit(2); }, 58000).unref();
 const hasil = await page.evaluate(async (KEGIATAN) => {
   const LAJU = 32000, keluar = []; let ctx = null, lama = 2; window.AudioContext = function () { ctx = new OfflineAudioContext(1, LAJU * lama, LAJU); Object.defineProperty(ctx, 'state', { get: () => 'running' }); return ctx; };

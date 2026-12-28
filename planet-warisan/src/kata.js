@@ -4,11 +4,12 @@ export const PETUNJUK = {
   kolam: 'Awannya haus. Bawa ke kolam, dia minum sendiri.', danau: 'Kolamnya sudah surut. Masih ada danau di balik gunung.', lepas: 'Semua padi sudah basah. Ketuk Lepas.', tidur: 'Semua beres. Pulang, lalu tahan Tidur di depan rumah.',
   masak: 'Padinya cukup buat nasi goreng. Ke dapur di samping rumah.', kasih: 'Mumpung hangat. Antar ke tetangga, lalu ketuk Kasih.',
   bakar: 'Ikannya enak dibakar. Panggangannya di tepi danau, dekat dermaga.',
+  warung: 'Pembeli sudah menunggu di warung Kakek.',
   mancing: 'Sawahnya beres. Coba mancing di dermaga, di danau balik gunung.',
 };
 /** Dipakai kalau setelan "Tombol cukup diketuk" menyala. */
 export const PETUNJUK_KETUK = { tanam: 'Ketuk Tanam, lalu berjalan di petak kosong.', siram: 'Tarik awannya ke atas sawah, lalu ketuk Hujan.', tidur: 'Semua beres. Pulang, lalu ketuk Tidur di depan rumah.' };
-export const TOMBOL = { giring: 'Giring', hujan: 'Hujan', kosong: 'Kosong', tanam: 'Tanam', tidur: 'Tidur', masak: 'Masak', kasih: 'Kasih', mancing: 'Mancing', bakar: 'Bakar', ngobrol: 'Ngobrol', stop: 'Stop' };
+export const TOMBOL = { giring: 'Giring', hujan: 'Hujan', kosong: 'Kosong', tanam: 'Tanam', tidur: 'Tidur', masak: 'Masak', kasih: 'Kasih', mancing: 'Mancing', bakar: 'Bakar', warung: 'Warung', ngobrol: 'Ngobrol', stop: 'Stop' };
 export const IBU = {
   awas: ['Awas, jemuran saya jangan kehujanan!', 'Eh, awannya jangan ke sini. Lagi jemur.', 'Mau hujan di mana itu? Jangan di sini, ya.'],
   basah: ['Aduh, jemuran saya!', 'Baru juga kering!', 'Sandal mana, sandal!'],
@@ -29,6 +30,14 @@ export const SIMPAN = {
   jeda: 'Planetnya ikut berhenti. Boleh ditutup, besok bisa dilanjutkan.', percobaan: 'Ini planet percobaan, jadi tidak disimpan. Planetmu sendiri aman.', direbut: 'Planetnya sedang dibuka di tab lain. Kalau dilanjutkan di sini, yang di sana berhenti.',
   jedaGagal: 'Planetnya belum bisa disimpan di HP ini, jadi jangan ditutup dulu. Coba kosongkan sedikit penyimpanannya, atau keluar dari mode penyamaran.', gagal: 'Planetnya belum bisa disimpan. Jangan ditutup dulu.',
   cadangan: 'Simpanan terakhir tidak terbaca, jadi planetnya kembali ke tadi pagi.', rusak: 'Simpanan lama tidak terbaca, jadi planetnya mulai dari awal.', lebihBaru: 'Planetmu disimpan oleh versi game yang lebih baru. Muat ulang dulu halamannya.',
+};
+/** Lembar warung: uang, yang bisa dijual, dan yang bisa dibenahi. */
+export const WARUNG = {
+  judul: 'Warung Kakek', uang: 'Uangmu', buka: 'Buka warung', tutup: 'Kembali', benahi: 'Benahi warungnya', beres: 'Semuanya sudah dibenahi. Warungnya ramai lagi.',
+  kosong: 'Belum ada yang bisa dijual. Bawa padi, ikan, atau masakan ke sini.', habis: 'Pembeli hari ini sudah pulang semua. Besok mereka datang lagi.', menunggu: (n) => `${n} pembeli sudah menunggu.`,
+  lunas: (nama, jumlah) => `${nama} melunasi bonnya, ${jumlah}.`, kurang: (jumlah) => `Kurang ${jumlah}`, dapat: (jumlah) => `Dapat ${jumlah}`, cukup: (nama) => `Uangmu cukup buat ${nama}`,
+  isi: { cat: ['Cat baru', 'Dindingnya cerah lagi'], bangku: ['Bangku panjang', 'Pembeli bertambah satu'], kerupuk: ['Kaleng kerupuk', 'Bisa ikut dijual'], lampu: ['Lampu warna-warni', 'Pembeli bertambah satu'], papan: ['Papan nama', 'Pembeli bertambah satu'] },
+  jadi: { cat: 'Warungnya cerah lagi', bangku: 'Pembeli bisa duduk sekarang', kerupuk: 'Kerupuknya siap dijual', lampu: 'Warungnya terang sampai malam', papan: 'Warung Kakek punya nama lagi' }, buat: { cat: 'mengecat warung', bangku: 'beli bangku', kerupuk: 'beli kaleng kerupuk', lampu: 'pasang lampu', papan: 'pasang papan nama' },
 };
 /** Muncul sekali, waktu tanah pertama kali menghijau karena dihujani. */
 export const HIJAU = 'Tanah yang kena hujan ikut menghijau';
