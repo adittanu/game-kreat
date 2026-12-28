@@ -102,3 +102,33 @@ export const PAKAIAN = {
   celemek: { di: 'badan', hadiah: { masak: 'ikanBakar' }, warna: [['#fff1d6', '#e2574a'], ['#8fd0c0', '#fff6e4'], ['#ffd76a', '#c25a2c']] },
   ayam: { di: 'bawa', hadiah: { hati: [1, 3] }, warna: [['#fff1d6', '#e2574a'], ['#c9713a', '#3b4f9c'], ['#3a3644', '#ffc62e']] },
 };
+
+/* Isi rumah. mulai: hari pertama pemain diajak masuk. kotak: besar satu kotak lantai, dan dinding dibagi setengahnya. tinggi: tinggi dinding dalam bagian itu. batas: paling banyak barang di dalam. puji: berapa macam barang yang menambah hati tiap tetangga. debu: banyaknya gumpalan debu waktu pertama masuk. */
+export const RUMAH = { mulai: 5, kotak: 0.5, tinggi: 9, batas: 70, puji: 6, debu: 24 };
+/** Besar rumahnya dalam kotak: lebar dan dalam. Yang pertama besar aslinya, selanjutnya dibeli berurutan. */
+export const LUAS = [{ l: 8, d: 7 }, { l: 10, d: 8, harga: 60000 }, { l: 12, d: 9, harga: 140000 }];
+/** Nilai yang dibutuhkan untuk naik ke tiap tingkat betah. */
+export const BETAH = [0, 14, 30, 52, 80];
+/* Perabot, urut seperti di lacinya. kel: perabot berdiri di lantai, kecil boleh di lantai atau di atas meja, dinding digantung, dan alas digelar. u: lebar dan dalam dalam kotak, atau lebar dan tinggi dalam setengah kotak untuk yang digantung. meja: tinggi permukaannya kalau barang kecil boleh ditaruh di atasnya.
+   guna: yang terjadi kalau diketuk. nyala: bisa dinyalakan. duduk: letak duduknya dari tengah barang, [x, tinggi, z]. cahaya: [tinggi, warna, terang] waktu menyala. betah: nilainya untuk rumah.
+   hadiah: tidak dijual. hati: [tetangga ke berapa, berapa hati], ikan: berapa jenis yang pernah didapat, betah: tingkat betah yang harus dicapai. Yang tanpa harga dan tanpa hadiah peninggalan Kakek. */
+export const PERABOT = {
+  dipan: { kel: 'perabot', u: [2, 3], guna: 'tidur', kasur: 0.36, betah: 2 }, meja: { kel: 'perabot', u: [2, 2], meja: 0.42, betah: 1 }, kursi: { kel: 'perabot', u: [1, 1], guna: 'duduk', duduk: [[0, 0.3, 0.02]], betah: 1 },
+  kursiRotan: { kel: 'perabot', harga: 9000, u: [1, 1], guna: 'duduk', duduk: [[0, 0.27, 0.02]], betah: 2 }, lincak: { kel: 'perabot', harga: 14000, u: [3, 1], guna: 'duduk', duduk: [[-0.36, 0.3, 0.04], [0.36, 0.3, 0.04]], betah: 2 }, bufet: { kel: 'perabot', harga: 24000, u: [3, 1], meja: 0.6, betah: 3 }, mejaMakan: { kel: 'perabot', harga: 28000, u: [3, 2], meja: 0.5, betah: 3 },
+  rak: { kel: 'perabot', harga: 18000, u: [2, 1], betah: 3 }, lemariKaca: { kel: 'perabot', harga: 34000, u: [2, 1], betah: 4 }, kipas: { kel: 'perabot', harga: 16000, u: [1, 1], guna: 'nyala', betah: 2 }, guci: { kel: 'perabot', harga: 12000, u: [1, 1], betah: 2 }, sepeda: { kel: 'perabot', harga: 40000, u: [3, 1], guna: 'bunyi', betah: 4 },
+  mesinJahit: { kel: 'perabot', harga: 32000, u: [2, 1], guna: 'bunyi', betah: 3 }, akuarium: { kel: 'perabot', harga: 45000, u: [2, 1], guna: 'nyala', cahaya: [0.75, '#7fd8ff', 3], betah: 4 }, gong: { kel: 'perabot', harga: 36000, u: [2, 1], guna: 'bunyi', betah: 4 }, ranjang: { kel: 'perabot', harga: 65000, u: [3, 4], guna: 'tidur', kasur: 0.44, betah: 5 }, goyang: { kel: 'perabot', hadiah: { betah: 4 }, u: [1, 2], guna: 'duduk', duduk: [[0, 0.33, 0]], betah: 5 },
+
+  lampuMinyak: { kel: 'kecil', u: [1, 1], guna: 'nyala', cahaya: [0.3, '#ffb35a', 5], betah: 1 }, radio: { kel: 'kecil', u: [1, 1], guna: 'nyala', betah: 2 }, kaleng: { kel: 'kecil', u: [1, 1], guna: 'bunyi', betah: 1 },
+  vas: { kel: 'kecil', harga: 3000, u: [1, 1], betah: 1 }, teko: { kel: 'kecil', harga: 4000, u: [1, 1], betah: 1 }, kaktus: { kel: 'kecil', harga: 4000, u: [1, 1], betah: 1 }, celengan: { kel: 'kecil', harga: 5000, u: [1, 1], guna: 'bunyi', betah: 1 }, monstera: { kel: 'kecil', harga: 7000, u: [1, 1], betah: 2 }, congklak: { kel: 'kecil', harga: 8000, u: [1, 1], guna: 'bunyi', betah: 2 },
+  mesinTik: { kel: 'kecil', harga: 12000, u: [1, 1], guna: 'bunyi', betah: 2 }, telepon: { kel: 'kecil', harga: 15000, u: [1, 1], guna: 'bunyi', betah: 2 }, tv: { kel: 'kecil', harga: 38000, u: [1, 1], guna: 'nyala', cahaya: [0.35, '#9fc4ff', 4], betah: 4 }, nastar: { kel: 'kecil', hadiah: { hati: [0, 3] }, u: [1, 1], guna: 'bunyi', betah: 2 }, catur: { kel: 'kecil', hadiah: { hati: [3, 3] }, u: [1, 1], guna: 'bunyi', betah: 3 }, piala: { kel: 'kecil', hadiah: { ikan: 5 }, u: [1, 1], betah: 4 },
+
+  foto: { kel: 'dinding', u: [2, 3], betah: 2 }, kalender: { kel: 'dinding', harga: 3000, u: [2, 3], betah: 1 }, umbul: { kel: 'dinding', harga: 5000, u: [6, 2], betah: 1 }, layangan: { kel: 'dinding', harga: 6000, u: [3, 3], betah: 1 }, piring: { kel: 'dinding', harga: 7000, u: [4, 2], betah: 1 }, lukisan: { kel: 'dinding', harga: 8000, u: [4, 3], betah: 2 },
+  lampuDinding: { kel: 'dinding', harga: 9000, u: [1, 2], guna: 'nyala', cahaya: [0.12, '#ffb35a', 5], betah: 2 }, cermin: { kel: 'dinding', harga: 10000, u: [2, 3], betah: 2 }, topeng: { kel: 'dinding', harga: 11000, u: [2, 2], betah: 2 }, rekor: { kel: 'dinding', harga: 12000, u: [4, 2], betah: 2 }, gunungan: { kel: 'dinding', harga: 14000, u: [2, 4], betah: 3 }, jam: { kel: 'dinding', harga: 18000, u: [2, 4], guna: 'bunyi', betah: 3 }, bordir: { kel: 'dinding', hadiah: { hati: [1, 2] }, u: [3, 2], betah: 3 }, sirih: { kel: 'dinding', hadiah: { hati: [2, 2] }, u: [2, 3], betah: 3 },
+
+  tikar: { kel: 'alas', u: [4, 3], betah: 1 }, keset: { kel: 'alas', harga: 3000, u: [2, 1], betah: 1 }, perca: { kel: 'alas', harga: 9000, u: [3, 3], betah: 2 }, permadani: { kel: 'alas', harga: 15000, u: [4, 3], betah: 2 }, batik: { kel: 'alas', harga: 20000, u: [5, 3], betah: 3 }, macan: { kel: 'alas', harga: 30000, u: [4, 3], guna: 'bunyi', betah: 4 },
+};
+/** Dinding dan lantai. Yang tanpa harga sudah terpasang sejak Kakek tinggal di situ. */
+export const GAYA = {
+  gedek: { di: 'dinding', betah: 0 }, kapur: { di: 'dinding', harga: 15000, betah: 2 }, papan: { di: 'dinding', harga: 20000, betah: 3 }, bata: { di: 'dinding', harga: 24000, betah: 3 }, kawung: { di: 'dinding', harga: 32000, betah: 4 },
+  plester: { di: 'lantai', betah: 0 }, bambu: { di: 'lantai', harga: 14000, betah: 2 }, ubin: { di: 'lantai', harga: 20000, betah: 3 }, jati: { di: 'lantai', harga: 26000, betah: 3 }, tegel: { di: 'lantai', harga: 36000, betah: 4 },
+};

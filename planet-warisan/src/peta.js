@@ -23,6 +23,8 @@ export const JEMURAN3 = [
 export const AIR = { kolam: { n: HALAMAN.kolam, r: 1.12 }, danau: { n: HALAMAN.danau, r: 2.05 } };
 export const MULAI = { orang: letak(HALAMAN.rumah, 0.9, 1.75), awan: letak(HALAMAN.sawah, -3.2, 0.9) };
 export const PINTU = letak(HALAMAN.rumah, 0.62, 1.32);
+/** Oyen duduk di samping pintu sesudah dia tinggal di rumah Kakek. putar: arah hadapnya. */
+export const OYEN = { n: letak(HALAMAN.rumah, 1.56, 1.24), x: 1.56, z: 1.24, putar: 0.2 };
 /** Tempat berdiri waktu memasak, di depan pawon. */
 export const DAPUR = letak(HALAMAN.rumah, -1.14, 2.62);
 /** Tempat berdiri waktu ganti baju, di depan lemari Kakek. Lemarinya di halaman karena tidak muat lewat pintu. putar: arah hadapnya, sama dengan lemarinya. */
