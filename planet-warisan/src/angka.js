@@ -1,6 +1,5 @@
 // Semua angka permainan. Setelah mengubahnya: node tools/tes-aturan.mjs, lalu node tools/timbang.mjs
-export const HARI = 180;          // detik satu hari
-export const JUMLAH_HARI = 5;     // panjang prototipe
+export const HARI = 180;          // detik satu hari. Harinya tidak ada batasnya
 export const JALAN = { laju: 2.9, gesit: 14, badan: 0.24 };
 export const AWAN = {
   muat: 8, tinggi: 2.75,          // muat dalam satuan air; tinggi dari tanah
@@ -16,4 +15,5 @@ export const KOLAM = { raih: 1.35, danau: 2.3, jatah: 8 };     // kolam kecil su
 export const JEMURAN = { raih: 0.85, sabar: 0.32, kering: 40, marah: 9, buang: 2, terbang: 0.75 };
 export const ANGIN = { jeda: [16, 30], lama: 3.2, kuat: 1.5, mulai: 2 };
 export const TIDUR = { raih: 1.75, depan: 1.0, tahan: 0.7, mulai: 30 };   // tepat di depan pintu, tidur didahulukan daripada mengikat awan. mulai: setengah menit pertama belum ditawari tidur
-export const BINTANG = [10, 15, 19];
+export const MASAK = { padi: 3, raih: 1.05, bawa: 3 };         // padi untuk satu piring, dan paling banyak piring yang dibawa
+export const KASIH = { raih: 1.15, ronda: 1.75 };             // pos ronda lebih lebar, jadi jaraknya lebih jauh

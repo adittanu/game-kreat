@@ -1,0 +1,38 @@
+// Panggung kegiatan dari dekat: adegan sendiri dengan kamera yang selalu memuat bidikannya, di layar tegak maupun miring. Dipakai semua kegiatan, dari memasak sampai mancing.
+import * as THREE from 'three'; import { BAHAN, Model, V } from '../bentuk.js'; import { buatPercik, buatUap } from './efek.js'; import { buatTangan } from './tangan.js';
+const { sin, cos, tan, PI, min, max } = Math, halus = (k) => k * k * (3 - 2 * k), campur = (a, b, k) => a + (b - a) * k;
+
+export function buatPanggung(r, { terang = 1, tenang = false, latar = '#8a5f3c' } = {}) {
+  const S = new THREE.Scene(), kam = new THREE.PerspectiveCamera(32, 1, 0.1, 60); S.background = new THREE.Color(latar);
+  /* Cahaya siang dari jendela. Malamnya redup dan kebiruan, dengan lampu minyak yang hangat. */
+  const surya = new THREE.DirectionalLight('#fff1d2', campur(1.1, 3.1, terang)), sekitar = new THREE.HemisphereLight(terang > 0.5 ? '#dfe9ff' : '#8f98ff', '#c98f5c', campur(1.35, 1.75, terang)), lampu = new THREE.PointLight('#ffb35a', campur(26, 0, terang), 14, 1.5);
+  surya.castShadow = true; surya.shadow.mapSize.set(1024, 1024); Object.assign(surya.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 20 }); surya.shadow.normalBias = 0.02; surya.shadow.bias = -0.0008; S.add(surya, surya.target, sekitar, lampu);
+  const percik = buatPercik(S), uap = buatUap(S), tangan = [buatTangan(S, -1), buatTangan(S, 1)];
+
+  let L = 1, T = 1, trauma = 0, t = 0, dari = null, tuju = null, k = 1, lama = 0.6, boleh = true, tepi = { atas: 0, bawah: 0, kiri: 0, kanan: 0 }, geserX = 0, geserY = 0; const kini = { ke: V(), D: 6, miring: 0.9, putar: 0 };
+  /** Bidikan: { ke: [x, y, z] tengahnya, l dan t: lebar dan tinggi yang harus muat, miring: sudut dari datar, putar }. datar: penggantinya di layar miring. */
+  const hitung = (b0) => { const b = L > T && b0.datar ? { ...b0, ...b0.datar } : b0, h = tan((kam.fov * PI) / 360), lu = max(80, L - tepi.kiri - tepi.kanan), tu = max(80, T - tepi.atas - tepi.bawah); return { ke: V(...b.ke), D: max(b.t / 2 / (h * (tu / T)), b.l / 2 / (h * (lu / T))), miring: b.miring ?? 0.9, putar: b.putar ?? 0, asal: b0 }; };
+  const bidik = (b, detik = 0.65) => { tuju = hitung(b); dari = { ...kini, ke: kini.ke.clone() }; lama = tenang ? 0.01 : detik; k = detik ? 0 : 1; if (!detik) Object.assign(kini, tuju, { ke: tuju.ke.clone() }); };
+  const ukur = (tepiBaru = tepi) => { tepi = { atas: 0, bawah: 0, kiri: 0, kanan: 0, ...tepiBaru }; L = r.domElement.clientWidth || innerWidth; T = r.domElement.clientHeight || innerHeight; kam.aspect = L / T; if (tuju) { const b = hitung(tuju.asal); tuju = b; if (k >= 1) { dari = { ...kini, ke: kini.ke.clone() }; k = 0; lama = tenang ? 0.01 : 0.45; } } kam.updateProjectionMatrix(); };
+
+  const sinar = new THREE.Raycaster(), P2 = new THREE.Vector2(), bidang = new THREE.Plane(V(0, 1, 0), 0), X = V();
+  /** Titik di bidang datar setinggi y yang ada tepat di bawah jari. */
+  const diBidang = (x, y, tinggi = 0) => { P2.set((x / L) * 2 - 1, 1 - (y / T) * 2); sinar.setFromCamera(P2, kam); bidang.constant = -tinggi; return sinar.ray.intersectPlane(bidang, V()); };
+  const kePiksel = (p) => { X.set(p.x ?? p[0], p.y ?? p[1], p.z ?? p[2]).project(kam); return { x: (X.x * 0.5 + 0.5) * L, y: (0.5 - X.y * 0.5) * T }; };
+  /** Benda terdekat dari jari, menurut jaraknya di layar. daftar: [[nama, titik, jari-jari piksel]]. */
+  const yangKena = (x, y, daftar) => { let b = null, d = 1; for (const [nama, p, luas = 60] of daftar) { const q = kePiksel(p), e = Math.hypot(q.x - x, q.y - y) / luas; if (e < d) { d = e; b = nama; } } return b; };
+  /* Tangan masuk dari sudut bawah layar, supaya tidak menutupi yang ada di tengah. */
+  const bahu = (s) => { X.set(s * (L > T ? 0.66 : 1.5), L > T ? -1.5 : -1.02, 0.5).unproject(kam); const a = X.sub(kam.position).normalize(); return kam.position.clone().addScaledVector(a, kini.D * 0.72); };
+
+  function gambar(dt) {
+    t += dt; percik.gambar(dt); uap.gambar(dt); if (k < 1) { k = min(1, k + dt / lama); const e = halus(k); kini.ke.lerpVectors(dari.ke, tuju.ke, e); for (const n of ['D', 'miring', 'putar']) kini[n] = campur(dari[n], tuju[n], e); }
+    trauma = max(0, trauma - dt * 1.7); const { ke, D, miring, putar } = kini; kam.position.set(ke.x + sin(putar) * cos(miring) * D, ke.y + sin(miring) * D, ke.z + cos(putar) * cos(miring) * D); kam.lookAt(ke); geserX += ((tepi.kiri - tepi.kanan) / 2 - geserX) * (k ? 1 : min(1, dt * 8)); geserY += ((tepi.atas - tepi.bawah) / 2 - geserY) * (k ? min(1, dt * 9) : 1); kam.setViewOffset(L, T, -geserX, -geserY, L, T);
+    if (trauma > 0) { const g = trauma * trauma * 0.3, x = t * 31; kam.translateX(sin(x * 1.7) * g * 0.5); kam.translateY(sin(x * 2.3) * g * 0.4); kam.rotateZ(sin(x * 1.1) * g * 0.06); } kam.updateMatrixWorld();
+    surya.target.position.copy(ke); surya.position.set(ke.x - 3.8, ke.y + 8, ke.z + 2.6); lampu.position.set(ke.x + 1.7, ke.y + 3.2, ke.z - 0.6);
+  }
+  return { S, kam, terang, percik, uap, tangan, bidik, ukur, gambar, diBidang, kePiksel, yangKena, bahu, surya, lampu,
+    render() { r.shadowMap.needsUpdate = true; r.render(S, kam); }, guncang(v) { if (boleh && !tenang) trauma = min(1, trauma + v); }, set bolehGuncang(v) { boleh = v; if (!v) trauma = 0; }, get trauma() { return trauma; }, get ukuran() { return { L, T }; }, get sampai() { return k >= 1; },
+    /** Bentuk dari Model, langsung masuk adegan. */
+    benda(fn, { benih = 5, bahan = BAHAN, induk = S, bayang = true } = {}) { const m = new Model(benih); fn(m); const o = m.jadi(bahan); o.castShadow = bayang; induk.add(o); return o; }, grup(induk = S) { const g = new THREE.Group(); induk.add(g); return g; },
+    bersih() { S.traverse((o) => { o.geometry?.dispose(); if (o.material && o.material !== BAHAN) { o.material.map?.dispose(); o.material.dispose(); } o.dispose?.(); }); surya.shadow.map?.dispose(); } };
+}

@@ -1,5 +1,5 @@
 // Orang tiruan untuk tes dan menimbang angka. Dia hanya memakai tuas dan tombol, sama seperti pemain. hati: seberapa hati-hati menghindari jemuran (0 sampai 1), penuh: seberapa penuh awannya diisi. pikir: berapa detik dia diam dulu tiap ganti pekerjaan.
-import * as U from '../src/ruang.js'; import { AIR, GUNUNG, HALANGAN, JEMURAN3, LETAK_PETAK, PINTU } from '../src/peta.js'; import { AWAN, PADI } from '../src/angka.js'; import * as A from '../src/aturan.js';
+import * as U from '../src/ruang.js'; import { AIR, DAPUR, GUNUNG, HALANGAN, JEMURAN3, LETAK_PETAK, PINTU } from '../src/peta.js'; import { AWAN, PADI } from '../src/angka.js'; import * as A from '../src/aturan.js';
 const { jarak, menuju, tambah, kali, satukan, rebahkan, titik, silang } = U;
 // Titik hujan yang masuk akal: tepat di atas satu petak, atau di antara dua petak. Petak yang kena sudah dihitung di depan.
 const TITIK = LETAK_PETAK.flatMap((p, i) => LETAK_PETAK.slice(i).filter((q) => jarak(p, q) <= 1.5).map((q) => { const n = satukan(tambah(p, q)); return { n, kena: LETAK_PETAK.flatMap((t, k) => (jarak(t, n) < AWAN.jejak * 0.9 ? [k] : [])) }; }));
@@ -29,6 +29,7 @@ export function pilot({ hati = 1, penuh = 1, gugup = 0, pikir = 0, benih = 3 } =
     else if (g.apa === 'tanam') { Object.assign(m, jalan(s, g.n, 0.05)); m.tahan = true; m.tekan = A.aksi(s) === 'tanam' && !s.menanam; }
     else if (g.apa === 'awan') { Object.assign(m, jalan(s, g.n, 0.4)); if (A.jarakAwan(s) < AWAN.raih * 0.8) m.tali = true; }
     else if (g.apa === 'tidur') { if (jarak(s.orang.n, PINTU) < 0.6) { m.tahan = true; m.tekan = !tahan; } else Object.assign(m, jalan(s, g.n, 0.3)); }
+    else if (g.apa === 'masak' || g.apa === 'kasih') { const sampai = A.aksi(s) === g.apa && (g.apa === 'kasih' || jarak(s.orang.n, DAPUR) < 0.6); if (sampai) { m.tahan = true; m.tekan = !tahan; } else Object.assign(m, jalan(s, g.n, 0.2)); }
     else if (g.apa === 'lepas') m.tali = true;
     else if (g.apa === 'isi') { // berdiri di seberang airnya, supaya awannya tertarik melintas di atasnya
       const a = AIR[g.air]; if (A.airDiBawah(s)) { tepi = null; return m; } if (!tepi || tepi.air !== g.air || ++tunggu > 360) { tunggu = 0; const w = jarak(s.awan.n, a.n) > 0.2 ? menuju(a.n, s.awan.n) : [0, 0, 0]; tepi = { air: g.air, n: U.geser(a.n, kali(w, -(a.r + 0.4)), 1) }; } Object.assign(m, jalan(s, tepi.n, 0.1)); }
@@ -40,4 +41,5 @@ export function pilot({ hati = 1, penuh = 1, gugup = 0, pikir = 0, benih = 3 } =
   };
 }
 /** Memainkan satu permainan penuh. Mengembalikan keadaan akhir dan catatan tiap hari. */
-export function mainkan(benih, sifat = {}, tiap) { const s = A.mulai(benih), p = pilot({ ...sifat, benih: benih + 5 }), hari = []; let awalHari = 0, n = 0, kerja = 0; const jumlah = {}; while (!s.selesai && n++ < 60 * 1200) { const lama = s.hari, t = s.t; A.maju(s, p(s)); kerja += 1 / 60; for (const k of s.kabar) { jumlah[k.jenis] = (jumlah[k.jenis] || 0) + 1; if (k.jenis === 'tidur') hari.push({ hari: lama, kerja: +kerja.toFixed(1), jam: +(t % 180).toFixed(0) }); if (k.jenis === 'pagi' || k.jenis === 'selesai') kerja = 0; } tiap?.(s, n); s.kabar.length = 0; } return { s, hari, jumlah, detik: n / 60 }; }
+/** Memainkan beberapa hari. Permainannya sendiri tidak ada akhirnya. masak: bintang tiap masakan, atau fungsi (ke berapa). */
+export function mainkan(benih, { hariHari = 5, masak = 2, ...sifat } = {}, tiap) { const s = A.mulai(benih), p = pilot({ ...sifat, benih: benih + 5 }), hari = []; let n = 0, kerja = 0; const jumlah = {}; while (s.hari <= hariHari && n++ < 60 * 200 * hariHari) { const lama = s.hari, t = s.t; A.maju(s, p(s)); kerja += 1 / 60; for (const k of s.kabar) { jumlah[k.jenis] = (jumlah[k.jenis] || 0) + 1; if (k.jenis === 'tidur') hari.push({ hari: lama, kerja: +kerja.toFixed(1), jam: +(t % 180).toFixed(0) }); if (k.jenis === 'pagi') kerja = 0; } if (s.kabar.some((k) => k.jenis === 'bukaMasak')) A.terimaMasakan(s, { resep: 'nasgor', bintang: typeof masak === 'function' ? masak(s.resep.nasgor?.kali || 0) : masak }); tiap?.(s, n); s.kabar.length = 0; } return { s, hari, jumlah, detik: n / 60 }; }

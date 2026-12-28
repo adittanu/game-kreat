@@ -5,7 +5,7 @@ export const PETAK = { n: 4, jarak: 0.98 };
 export const LETAK_PETAK = Array.from({ length: PETAK.n ** 2 }, (_, k) => letak(HALAMAN.sawah, ((k % PETAK.n) - 1.5) * PETAK.jarak, (Math.floor(k / PETAK.n) - 1.5) * PETAK.jarak));
 // [jenis, halaman, x, z, { putar, skala, r: jari-jari yang tidak bisa dilewati, isi: pilihan bentuk }]
 export const BENDA = [
-  ['joglo', 'rumah', 0, 0, { putar: 0.45, skala: 1.02, r: 1.22 }], ['sumur', 'rumah', 1.85, 0.2, { putar: 0.3, skala: 0.86, r: 0.42 }], ['pisang', 'rumah', -1.9, 0.4, { skala: 1.1, r: 0.16 }], ['pisang', 'rumah', -1.6, 1.4, { putar: 2, skala: 0.9, r: 0.16 }], ['kelapa', 'rumah', 0.3, -1.95, { isi: [2.7, -1], r: 0.16 }], ['mangga', 'rumah', 2.2, -1.5, { skala: 0.95, r: 0.2 }],
+  ['joglo', 'rumah', 0, 0, { putar: 0.45, skala: 1.02, r: 1.22 }], ['sumur', 'rumah', 1.85, 0.2, { putar: 0.3, skala: 0.86, r: 0.42 }], ['pisang', 'rumah', -1.9, 0.4, { skala: 1.1, r: 0.16 }], ['pawon', 'rumah', -1.62, 1.72, { putar: 0.5, skala: 0.92, r: 0.62 }], ['pisang', 'rumah', -2.75, 1.5, { putar: 2, skala: 0.9, r: 0.16 }], ['kelapa', 'rumah', 0.3, -1.95, { isi: [2.7, -1], r: 0.16 }], ['mangga', 'rumah', 2.2, -1.5, { skala: 0.95, r: 0.2 }],
   ['gunung', 'gunung', 0, 0, { r: 2.45 }], ['mangga', 'gunung', -2.9, 0.9, { skala: 0.8, r: 0.18 }], ['mangga', 'gunung', 2.9, 0.4, { skala: 0.9, putar: 2, r: 0.18 }], ['semak', 'gunung', 2.2, 1.9, { r: 0 }],
   ['warung', 'warung', 0, 0, { putar: -0.25, r: 0.95 }], ['kelapa', 'warung', 1.6, -0.5, { isi: [2.3, 1], r: 0.16 }], ['semak', 'warung', 1.3, 0.75, { isi: ['#5fb848', '#ffd23e'], r: 0 }],
   ['kandang', 'kandang', -0.4, -0.2, { putar: 0.3, skala: 1.05, r: 0.55 }], ['pisang', 'kandang', -1.3, 0.75, { skala: 0.85, r: 0.15 }], ['semak', 'kandang', -1.5, -0.9, { r: 0 }],
@@ -22,6 +22,10 @@ export const JEMURAN3 = [
 export const AIR = { kolam: { n: HALAMAN.kolam, r: 1.12 }, danau: { n: HALAMAN.danau, r: 2.05 } };
 export const MULAI = { orang: letak(HALAMAN.rumah, 0.9, 1.75), awan: letak(HALAMAN.sawah, -3.2, 0.9) };
 export const PINTU = letak(HALAMAN.rumah, 0.62, 1.32);
+/** Tempat berdiri waktu memasak, di depan pawon. */
+export const DAPUR = letak(HALAMAN.rumah, -1.14, 2.62);
+/** Yang bisa dikasih masakan: tiga pemilik jemuran, lalu penjaga pos ronda. */
+export const TETANGGA = [...JEMURAN3.map((j) => j.orang), HALAMAN.ronda];
 /** Lingkaran yang tidak bisa dilewati: { n, r }. Tiang jemuran dan pemiliknya ikut. */
 export const HALANGAN = [
   ...BENDA.filter((b) => b[4].r).map(([, h, x, z, o]) => ({ n: letak(HALAMAN[h], x, z), r: o.r })), ...Object.values(AIR).map(({ n, r }) => ({ n, r, air: true })),

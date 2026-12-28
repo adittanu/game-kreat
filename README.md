@@ -13,7 +13,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
 | `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
-| `planet-warisan/` | merawat planet kecil: giring awan hujan dan tanam padi | prototipe sedang dibuat, belum dipasang |
+| `planet-warisan/` | merawat planet kecil tanpa akhir: giring awan, tanam padi, dan masak dari dekat | tahap 1 dari 5 selesai, belum dipasang |
 
 ## Perintah
 
@@ -496,54 +496,94 @@ Ceritanya, barang yang sering hilang di rumah dicuri monster kolong. Pemain mend
 
 ## Planet Warisan
 
-Yang diminta pemilik proyek: gabungan game planet kecil bergaya chibi dan Harvest Moon, dengan unsur Indonesia yang kuat. Gaya gambar dan aturannya disetujui pada 27 Desember 2026. Contoh yang disetujui ada di `planet-warisan/gambar/contoh-planet.jpg`.
+Yang diminta pemilik proyek:
 
-Prototipenya sedang dibuat sejak 27 Desember 2026 dan belum selesai. Belum ada izin untuk memasangnya di game.kreat.id. Tampilan sementaranya ada di `planet-warisan/gambar/prototipe.jpg`.
+- gabungan game planet kecil bergaya chibi dan Harvest Moon, dengan unsur Indonesia yang kuat
+- fiturnya sangat lengkap, misalnya memancing, memasak, dan pindah planet
+- kegiatannya dilihat dari dekat dan dikerjakan dengan jari, misalnya memasukkan bumbu, memutar kenop kompor, dan mengaduk wajan
+- tidak ada tamatnya, jadi pemain terus merawat planetnya
+
+Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg` dan `memasak.jpg`, folder yang sama. Belum ada izin untuk memasangnya di game.kreat.id.
 
 Ceritanya, pemain mewarisi planet kecil yang gersang, lalu menghijaukannya sampai bisa mengadakan pesta panen.
 
-### Urutan pengerjaan yang disetujui
+### Tahap yang disetujui
 
-1. Prototipe: berjalan keliling planet, menggiring awan hujan, dan menanam padi. Tujuannya mencari tahu apakah menggiring awan itu seru. Sedang dikerjakan.
-2. Versi pertama yang lengkap, disimpan lewat tautan pribadi.
-3. Teman bisa berkunjung.
-4. Naik bajaj ke planet kopi, garam, dan rempah.
+1. Fondasi: kamera dekat, gerakan jari, tas bahan, simpanan, dan nasi goreng sebagai contoh. Selesai pada 27 Desember 2026, menunggu dicoba pemilik di HP.
+2. Enam kegiatan, dikerjakan enam subagent: memancing, bakar ikan, tumbuk padi, kopi tubruk, warung dan pesanan, serta kebun dan ternak.
+3. Pindah planet, dikerjakan empat subagent: naik bajaj, planet Garam (awannya diusir), planet Kopi (petik yang merah), dan planet Rempah (perahu antarpulau).
+4. Pelengkap, dikerjakan empat subagent: batik, layangan, kerbau, serta rumah dan buku koleksi.
+5. Penyatuan: tetangga, musim, pesta panen, dan keseimbangan harga.
 
-### Aturan prototipe
+Tiap subagent bekerja di salinan proyeknya sendiri. Di akhir tiap tahap hasilnya digabung, dites, dan gayanya disamakan. Tahap 2 baru dimulai setelah pemilik mencoba nasi gorengnya.
 
-- Lima hari, tiap hari paling lama tiga menit. Matahari mengelilingi planet, jadi selalu ada sisi siang dan sisi malam.
+### Aturan di planet
+
+- Satu hari paling lama tiga menit, dan harinya tidak ada batasnya. Matahari mengelilingi planet, jadi selalu ada sisi siang dan sisi malam.
 - Awan diikat dengan tali, lalu ditarik sambil berjalan. Awan yang penuh lebih berat dan menetes sepanjang jalan.
 - Awannya minum sendiri di atas air. Kolam surut setelah satu kali isi penuh, sedangkan danau di balik gunung tidak pernah habis.
 - Padi yang cukup air tumbuh setiap pagi dan matang setelah empat hari. Yang kurang air hanya layu, tidak pernah mati.
 - Padi kuning dipetik dengan melewatinya. Menanam cukup dengan menahan tombol sambil berjalan.
 - Kalau jemuran tetangga kehujanan, pemiliknya melempar sandal ke awan dan sebagian airnya tumpah.
 - Tidur di depan rumah langsung membawa pemain ke pagi berikutnya.
+- Tiga padi bisa dimasak jadi nasi goreng di dapur samping rumah. Masakannya dibawa ke tetangga, dan tetangga yang marah jadi reda.
 
-Yang dipilih Claude dan belum dikonfirmasi: semua angkanya, serta batas bintang di 10, 15, dan 19 padi.
+### Memasak nasi goreng
 
-### Keadaannya
+- Urutannya: masukkan bumbu, ulek, nyalakan kompor, tuang minyak, tumis, pecahkan telur dan masukkan nasi, beri kecap, aduk, cetak di piring, lalu hias.
+- Isi wajannya butiran yang punya berat, jadi mengaduk dan menyentil gagang wajan benar-benar memindahkannya. Bintangnya dihitung dari rata tidaknya kecap, matangnya nasi, yang gosong, dan yang tumpah.
+- Kenop bisa diputar jari kedua sambil mengaduk. Sesekali angin dari jendela membesarkan apinya.
+- Selama memasak, planetnya berhenti. Berhenti di tengah jalan tidak menghabiskan bahan, sedangkan yang hangus menghabiskannya.
+- Jari hantu menunjukkan gerakannya sampai pemain pernah melakukannya dua kali, atau kalau pemain lama diam.
 
-- Sudah ada: aturan, planet 3D, kendali sentuh dan papan ketik, layar judul, jeda, tidur, hasil, suara, dan simpanan di HP.
-- Belum diperiksa: layar jeda dan hasil, layar miring, sentuhan jari, satu permainan penuh di browser, dan keras suaranya.
-- Belum pernah dicoba: HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan orang.
+### Yang dipilih Claude dan belum dikonfirmasi
+
+- Semua angkanya, letak dapur, urutan memasak, dan ucapan tetangga.
+- Hati tetangga sudah dihitung, tapi belum berguna untuk apa-apa.
+- Sawahnya masih gampang. Orang tiruan yang ceroboh pun panennya sama dengan yang rapi. Ini diatur di tahap 5.
+
+### Yang belum pernah dicoba
+
+HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan orang.
 
 ### Batasan
 
 - Jangan memakai nama atau tokoh Harvest Moon.
-- `situs/tools/bangun.mjs` belum memuat game ini, jadi `pasang.sh` tidak ikut memasangnya.
+- `situs/tools/bangun.mjs` sengaja belum memuat game ini, supaya `pasang.sh` tidak ikut memasangnya. Waktu ditambahkan nanti, ikutkan juga folder di dalam `src/`.
 
-### Kode yang sudah ada
+### Kode di planet
 
 - `src/angka.js`, `src/peta.js`, dan `src/ruang.js`: angka permainan, isi planet, dan hitungan di permukaan bola.
-- `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON.
+- `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON. Bahan disimpan di `tas`, piring yang dibawa di `masakan`, dan catatan masakan di `resep`. `lengkapi()` memperbarui simpanan lama, jadi setiap menambah isi keadaan, nilai awalnya cukup ditulis di `mulai()`.
 - `src/adegan.js`: gambar 3D dan kamera. Isinya dibantu `planet.js`, `langit.js`, `efek.js`, `benda.js`, `tokoh.js`, dan `bentuk.js`.
-- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, dan `?masak` langsung membuka dapur.
 - `src/kata.js`, `src/rasa.js`, dan `src/suara.js`: kalimat, getar dan guncangan, serta suara yang dibuat dari kode.
 - `contoh/`: halaman pembuat gambar konsep, dengan salinan bentuknya sendiri.
 
+### Menambah kegiatan dari dekat
+
+`src/dekat/` dipakai semua kegiatan dan tidak perlu diubah: `bingkai.js` (layar, jari, petunjuk, jeda, hasil), `panggung.js` (kamera dan cahaya), `tangan.js`, `efek.js` (percik, uap, api, aliran), dan `jari.js` (memutar dan menyentil).
+
+Tiap kegiatan punya folder sendiri. Contohnya `src/masak/`:
+
+1. `aturan.js`: `URUT`, `mulai(benih)`, `maju(k, masukan)`, `hasil(k)`, dan `saran(k)`. Tanpa gambar, supaya bisa dites tanpa browser.
+2. `isi.js`: bentuk bendanya, dan bentuk hasil akhirnya untuk tombol.
+3. `dapur.js`: gambar, `BIDIK` atau bidikan kamera tiap langkah, dan `petunjuk` untuk jari hantu. `jari` mengubah sentuhan jadi masukan aturan.
+4. `kata.js` dan `suara.js`: kalimat, bunyi, dan `SASARAN` keras tiap bunyi.
+5. `masak.js`: menyambungkan semuanya. Berkas inilah yang dibuka `bingkai.js`.
+
+Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pada `main.js` dan `tools/tes-suara.mjs`, lalu buat orang tiruannya seperti `tools/koki.js`.
+
+- Benda bulat dibuat dengan `putar()`, karena permukaan yang terbalik jadi gelap.
+- Pegas dihitung lewat `ayunkan()` di `ruang.js`. Tanpa itu, bendanya bisa membesar tanpa batas waktu gambarnya tersendat.
+- Tangan masuk dari sudut bawah layar, jadi jangan menaruh yang penting di jalurnya.
+
 ### Tes dan alat
 
-- Aturan: `node planet-warisan/tools/tes-aturan.mjs`, beberapa detik.
+- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Keduanya beberapa detik.
 - Setelah mengubah angka: `node planet-warisan/tools/timbang.mjs 4 [rapi|cukup|ceroboh|gugup|pemula]`, dengan orang tiruan dari `tools/pilot.js`.
-- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]`. `DAFTAR=ya` menampilkan namanya.
-- Suara: `node planet-warisan/tools/tes-suara.mjs`. Belum pernah dijalankan, dan penyetel kerasnya masih kosong.
+- Planet di browser: `FOTO=tidak node planet-warisan/tools/coba.mjs <folder hasil> [hari|sentuh] [lebar] [tinggi]`. `hari` memainkan lima hari penuh dengan orang tiruan, dan `sentuh` memeriksa jari, tidur, jeda, simpanan, dan layar diputar.
+- Memasak di browser: `FOTO=tidak node planet-warisan/tools/coba-masak.mjs <folder hasil> [masak|sela] [lebar] [tinggi]`. `masak` memasak satu piring dengan sentuhan jari lalu mengantarnya, dan `sela` memeriksa jeda, dua jari, serta layar diputar.
+- Tiap bagian `coba` selesai dalam semenit, dan tiga bagian boleh bersamaan. Tanpa `FOTO=tidak`, tiap langkahnya ikut dipotret.
+- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet, dan `potret-masak.mjs` untuk dapur. `DAFTAR=ya` menampilkan namanya. Di dapur, `MALAM=ya` memotret malam harinya.
+- Suara: `node planet-warisan/tools/tes-suara.mjs`, beberapa detik. Tambahkan `setel` untuk menulis ulang penyetel kerasnya.

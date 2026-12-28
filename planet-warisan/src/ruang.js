@@ -31,3 +31,5 @@ export const putar = (v, n, a) => tambah(tambah(kali(v, cos(a)), silang(n, v), s
 export const sudut = (a, b, n) => Math.atan2(titik(silang(a, b), n), titik(a, b));
 export const dekat = (a, b, laju, dt) => a + jepit(b - a, -laju * dt, laju * dt);
 export { abs, max, min };
+/** Pegas dan sejenisnya dihitung sedikit demi sedikit, supaya tidak meledak waktu gambarnya tersendat. fn(h): satu langkah kecil. */
+export function ayunkan(dt, fn) { const n = Math.max(1, Math.ceil(dt * 90)); for (let i = 0; i < n; i++) fn(dt / n); }
