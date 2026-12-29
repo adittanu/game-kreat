@@ -1,8 +1,9 @@
 // Semua kalimat di dalam game.
+import * as Ternak from './ternak/kata.js';
 export const PETUNJUK = {
   petik: 'Padi kuning tinggal dilewati, nanti terpetik sendiri.', tanam: 'Tahan Tanam sambil berjalan di petak kosong.', awan: 'Dekati awannya, lalu ketuk Giring.', siram: 'Tarik awannya ke atas sawah, lalu tahan Hujan.',
   kolam: 'Awannya haus. Bawa ke kolam, dia minum sendiri.', danau: 'Kolamnya sudah surut. Masih ada danau di balik gunung.', lepas: 'Semua padi sudah beres. Ketuk Lepas.', tidur: 'Semua beres. Pulang, lalu tahan Tidur di depan rumah.', tunggu: 'Semua beres. Sebentar lagi hujannya reda, tunggu pelanginya.', santai: 'Semua beres. Jalan-jalan dulu, atau hias planetnya.',
-  masak: 'Padinya cukup buat nasi goreng. Ke dapur di samping rumah.', kasih: 'Mumpung hangat. Antar ke tetangga, lalu ketuk Kasih.',
+  masak: 'Padinya cukup buat nasi goreng. Ke dapur di samping rumah.', goreng: 'Ada daging di tas. Goreng di dapur, yuk.', kasih: 'Mumpung hangat. Antar ke tetangga, lalu ketuk Kasih.',
   bakar: 'Ikannya enak dibakar. Panggangannya di tepi danau, dekat dermaga.',
   warung: 'Pembeli sudah menunggu di warung Kakek.',
   lahan: 'Tahan Cangkul di rumput mana saja buat bikin lahan.', cangkul: 'Ada petak yang mengeras. Tahan Cangkul di atasnya.', bibit: 'Tanahnya sudah gembur. Ketuk Bibit untuk memilih.', gembor: 'Tanamannya haus. Tahan Siram di atas petaknya.',
@@ -15,14 +16,15 @@ export const PETUNJUK = {
   mancing: 'Sawahnya beres. Coba mancing di dermaga, di danau balik gunung.',
   banjir: 'Sawahnya kebanjiran. Dekati awannya, lalu ketuk Giring.', sedot: 'Lewatkan awannya di atas petak yang tergenang.', buang: 'Awannya kenyang. Tahan Hujan di luar sawah.',
   layang: 'Ada layangan putus. Kejar sebelum hilang.', pelangi: 'Ada pelangi! Ikuti panahnya ke ujungnya.', bola: 'Dorong bola saljunya sambil berjalan, biar membesar.', temukan: 'Dorong bola yang satu sampai kena bola satunya.',
+  ...Ternak.PETUNJUK,
 };
 /** Dipakai waktu HP-nya dipegang tegak, karena alat dan tasnya jadi satu tombol. */
 export const PETUNJUK_JEMPOL = { ambilCangkul: 'Bikin lahan baru, yuk. Ketuk tasmu, lalu pilih Cangkul.', ambilKapak: 'Kakek punya kapak. Ketuk tasmu, lalu pilih Kapak.', ambilBeliung: 'Batu di lembah bisa dipecah. Ketuk tasmu, lalu pilih Beliung.', hias: 'Kakek menitipkan bibit dan hiasan. Ketuk tasmu dua kali, lalu pilih Hias planet.', foto: 'Kakek minta satu foto planetnya. Ketuk tasmu dua kali, lalu pilih Foto.' };
 /** Pelajaran kendalinya, muncul sampai pemain pernah melakukannya. */
 export const JEMPOL = { jalan: 'Geser jempolmu di mana saja buat jalan.', geserKerja: 'Sambil menahan, geser jempolmu buat jalan.', kipas: 'Lebih cepat: tahan tasnya, geser ke alatnya, lalu lepas.' };
 /** Dipakai kalau setelan "Tombol cukup diketuk" menyala. */
-export const PETUNJUK_KETUK = { tebang: 'Ikuti panahnya ke hutan. Dekati pohon, lalu ketuk Tebang.', pecah: 'Ikuti panahnya. Dekati batunya, lalu ketuk Pecah.', lahan: 'Ketuk Cangkul di rumput mana saja buat bikin lahan.', cangkul: 'Ada petak yang mengeras. Ketuk Cangkul di atasnya.', gembor: 'Tanamannya haus. Ketuk Siram di atas petaknya.', cabut: 'Ada rumput liar. Ketuk Cabut di atasnya.', usir: 'Ada ulat di tanamanmu. Ketuk Usir di dekatnya.', tanam: 'Ketuk Tanam, lalu berjalan di petak kosong.', siram: 'Tarik awannya ke atas sawah, lalu ketuk Hujan.', buang: 'Awannya kenyang. Ketuk Hujan di luar sawah.', tidur: 'Semua beres. Pulang, lalu ketuk Tidur di depan rumah.' };
-export const TOMBOL = { giring: 'Giring', hujan: 'Hujan', kosong: 'Kosong', tanam: 'Tanam', tidur: 'Tidur', masak: 'Masak', kasih: 'Kasih', kembang: 'Kasih', mancing: 'Mancing', bakar: 'Bakar', warung: 'Warung', cangkul: 'Cangkul', gembor: 'Siram', cabut: 'Cabut', usir: 'Usir', bibit: 'Bibit', petak: 'Petak', lepas: 'Lepas', kirim: 'Kirim', ngobrol: 'Ngobrol', baju: 'Baju', masuk: 'Masuk', tebang: 'Tebang', pecah: 'Pecah', bongkar: 'Bongkar', stop: 'Stop' };
+export const PETUNJUK_KETUK = { tebang: 'Ikuti panahnya ke hutan. Dekati pohon, lalu ketuk Tebang.', pecah: 'Ikuti panahnya. Dekati batunya, lalu ketuk Pecah.', lahan: 'Ketuk Cangkul di rumput mana saja buat bikin lahan.', cangkul: 'Ada petak yang mengeras. Ketuk Cangkul di atasnya.', gembor: 'Tanamannya haus. Ketuk Siram di atas petaknya.', cabut: 'Ada rumput liar. Ketuk Cabut di atasnya.', usir: 'Ada ulat di tanamanmu. Ketuk Usir di dekatnya.', tanam: 'Ketuk Tanam, lalu berjalan di petak kosong.', siram: 'Tarik awannya ke atas sawah, lalu ketuk Hujan.', buang: 'Awannya kenyang. Ketuk Hujan di luar sawah.', tidur: 'Semua beres. Pulang, lalu ketuk Tidur di depan rumah.', ...Ternak.PETUNJUK_KETUK };
+export const TOMBOL = { giring: 'Giring', hujan: 'Hujan', kosong: 'Kosong', tanam: 'Tanam', tidur: 'Tidur', masak: 'Masak', kasih: 'Kasih', kembang: 'Kasih', mancing: 'Mancing', bakar: 'Bakar', warung: 'Warung', cangkul: 'Cangkul', gembor: 'Siram', cabut: 'Cabut', usir: 'Usir', bibit: 'Bibit', petak: 'Petak', lepas: 'Lepas', kirim: 'Kirim', ngobrol: 'Ngobrol', baju: 'Baju', masuk: 'Masuk', tebang: 'Tebang', pecah: 'Pecah', bongkar: 'Bongkar', ...Ternak.TOMBOL, stop: 'Stop' };
 export const IBU = {
   awas: ['Awas, jemuran saya jangan kehujanan!', 'Eh, awannya jangan ke sini. Lagi jemur.', 'Mau hujan di mana itu? Jangan di sini, ya.'],
   basah: ['Aduh, jemuran saya!', 'Baru juga kering!', 'Sandal mana, sandal!'],
@@ -32,11 +34,15 @@ export const DIKASIH = {
   IBU: ['Wah, repot-repot. Dimakan, ya.', 'Enak ini! Anak-anak pasti rebutan.', 'Aduh, rasanya persis buatan kakekmu!'],
   RONDA: ['Lumayan, buat ganjal perut.', 'Mantap! Ronda jadi semangat.', 'Ini baru nasi goreng! Kakekmu pasti bangga.'],
   IKAN_IBU: ['Ikannya matang. Bumbunya boleh ditambah, ya.', 'Wangi sekali! Nasi, mana nasi.', 'Kulitnya mengilap begini! Resepnya apa?'],
+  GORENG_IBU: ['Sudah matang, kan? Ya, enak kok.', 'Garing! Bunyinya sampai ke tulang.', 'Aduh, saya minta resepnya, ya. Jangan pelit.'],
+  GORENG_RONDA: ['Alot sedikit, tapi gigi saya kuat.', 'Mantap! Sambalnya ada lagi?', 'Garing luarnya, empuk dalamnya. Nambah!'],
   IKAN_RONDA: ['Lumayan, tinggal cari sambalnya.', 'Wah, dari jauh sudah kecium wanginya.', 'Ini baru ikan bakar! Tulangnya saja saya sayang.'],
 };
 /** Tambahan ucapan kalau masakannya berisi hasil kebun. */
 export const ISINYA = (nama) => [`${nama}nya dari kebunmu? Enak!`, `Wah, ada ${nama.toLowerCase()}nya. Tambah lahap ini.`];
 export const REDA = 'Ya sudah, jemurannya saya maafkan.';
+/** Memilih masakan di dapur, kalau yang bisa dimasak lebih dari satu. */
+export const DAPUR = { judul: 'Masak apa?', nasgor: 'Nasi goreng', padi: (n) => `Pakai ${n} padi`, kurang: (n) => `Kurang ${n} padi lagi`, daging: (n) => `Dagingnya ada ${n}`, tutup: 'Tutup' };
 export const kurangPadi = (n) => `Kurang ${n} padi lagi buat masak`;
 export const RONDA = ['Sini, ngopi dulu.', 'Danaunya di balik gunung, ikuti jalan saja.', 'Awan kalau kenyang suka netes. Hati-hati lewat jemuran.', 'Capek? Tidur saja, padinya tetap tumbuh.'];
 export const KEJADIAN = { penuh: 'Awannya kenyang', kolamSurut: 'Kolamnya surut sampai besok', habis: 'Airnya habis', angin: 'Angin kencang. Pegang talinya.', kenaSandal: 'Kena sandal, airnya tumpah', kurangIkan: 'Belum ada ikan. Mancing dulu di dermaga.', tanganPenuh: 'Tanganmu penuh. Antar dulu masakannya' };

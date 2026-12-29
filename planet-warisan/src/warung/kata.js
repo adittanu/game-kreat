@@ -2,7 +2,7 @@
 import { NAMA as IKAN } from '../mancing/kata.js'; import { ditimbang, isiNampan, pembeli } from './aturan.js'; import { ribuan, rupiah } from '../angka.js';
 export { ribuan, rupiah };
 /** Nama barang di papan harga. */
-export const BARANG = { ...IKAN, beras: 'Beras', nasgor: 'Nasi goreng', ikanBakar: 'Ikan bakar', kerupuk: 'Kerupuk' };
+export const BARANG = { ...IKAN, beras: 'Beras', nasgor: 'Nasi goreng', ikanBakar: 'Ikan bakar', gorengAyam: 'Ayam goreng', gorengKambing: 'Kambing goreng', gorengSapi: 'Empal', kerupuk: 'Kerupuk' };
 /** Pembelinya, urutannya sama dengan PEMBELI di isi.js: empat tetangga, lalu tamu dari tempat lain. */
 export const NAMA = ['Bu Tuti', 'Bu Nining', 'Bu Ratmi', 'Pak Ujang', 'Mas Robi', 'Mbak Asih', 'Bang Kapu', 'Ucup'], ASAL = ['', '', '', '', 'Planet Kopi', 'Planet Garam', 'Planet Rempah', 'Bulan'];
 export const PETUNJUK = {

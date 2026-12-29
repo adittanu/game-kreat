@@ -30,8 +30,8 @@ export const MUSIM = {
 
 /* Warung. Semua uang dalam rupiah dan kelipatan seribu. Yang membatasi penghasilan sehari adalah banyaknya pembeli, bukan banyaknya barang. */
 export const WARUNG = { raih: 0.8, mulai: 2, pembeli: 3, bungaBon: 1000 };   // mulai: hari pertama pemain diberi tahu soal warung. bungaBon: tambahan waktu bonnya dilunasi
-/** Harga satuan. nasgor dan bakar menurut bintangnya, dan bakar ditambahkan ke harga ikan mentahnya. */
-export const HARGA = { beras: 3000, mujair: 6000, nila: 8000, lele: 9000, mas: 12000, gabus: 14000, gurame: 16000, nasgor: [0, 10000, 13000, 16000], bakar: [0, 4000, 8000, 12000], kerupuk: 2000 };
+/** Harga satuan. nasgor dan bakar menurut bintangnya. bakar dan goreng ditambahkan ke harga ikan atau daging mentahnya. */
+export const HARGA = { beras: 3000, mujair: 6000, nila: 8000, lele: 9000, mas: 12000, gabus: 14000, gurame: 16000, nasgor: [0, 10000, 13000, 16000], bakar: [0, 4000, 8000, 12000], goreng: [0, 5000, 9000, 13000], kerupuk: 2000 };
 /** Yang bisa dibenahi di warung Kakek. pembeli: tambahan pembeli tiap hari. */
 export const BENAHI = [{ id: 'cat', harga: 25000 }, { id: 'bangku', harga: 45000, pembeli: 1 }, { id: 'kerupuk', harga: 70000 }, { id: 'lampu', harga: 110000, pembeli: 1 }, { id: 'papan', harga: 160000, pembeli: 1 }];
 /** 12000 jadi 12.000. */
@@ -57,18 +57,48 @@ export const TANAMAN = {
 export const ALAT = { ayun: 0.44, kena: 0.2, raih: 0.45, pelan: 0.15, simpan: 45, tepi: 0.62, mulai: { tebang: 8, pecah: 9 } };
 /* Pohon dan batu yang bisa diambil. pohon: banyaknya pukulan, kayu yang didapat, dan hari sampai tumbuh lagi. batu: [paling besar, pukulan, hasil]. akik: peluang ada batu akik di dalamnya. batas dan sehari: banyaknya batu di planet, dan yang baru tiap pagi. besar: jari-jari batu baru. halang: batu sebesar ini tidak bisa dilewati. */
 export const ALAM = { pohon: { pisang: { pukul: 3, kayu: 1, hari: 3 }, bambu: { pukul: 3, kayu: 2, hari: 3 }, kelapa: { pukul: 4, kayu: 2, hari: 4 }, mangga: { pukul: 5, kayu: 3, hari: 5 }, flamboyan: { pukul: 5, kayu: 3, hari: 5 } }, batu: [[0.255, 2, 1], [0.335, 3, 2], [9, 4, 3]], akik: 0.14, batas: 16, sehari: 2, besar: [0.2, 0.42], halang: 0.255 };
-/** Bahan di tas, di luar hasil kebun. jual: harga di pasar, kosong kalau hanya untuk membangun. */
-export const BAHAN = { kayu: {}, batu: {}, akik: { jual: 8000 } };
+/** Bahan di tas, di luar hasil kebun. jual: harga di pasar, kosong kalau hanya untuk membangun atau dimakan ternak. sisa: yang tidak ikut terkirim kalau pemainnya tidak mengubah isiannya. */
+export const DAGING = ['dagingAyam', 'dagingKambing', 'dagingSapi'];
+export const BAHAN = { kayu: {}, batu: {}, akik: { jual: 8000 }, pakan: {}, telur: { jual: 1000, sisa: 3 }, susu: { jual: 3000 }, dagingAyam: { jual: 8000, sisa: 99 }, dagingKambing: { jual: 9000, sisa: 99 }, dagingSapi: { jual: 11000, sisa: 99 } };
+
+/* Ternak. mulai: hari pertama pemain diajak menengok kandangnya. batas: paling banyak hewan di planet, supaya tetap ringan di HP. tetas: malam sampai telurnya menetas, dan eram: paling banyak telur yang dierami bersamaan. sarang: paling banyak telur yang menunggu dipungut.
+   raih: jarak dari badan pemain ke badan hewannya. ajak: jarak hewan lapar yang memunculkan tombol Pakan, dan sebar: jarak hewan yang ikut makan dari satu taburan. petik: jarak dari sarang sampai telurnya terpungut. pakan: bekal dari Kakek, isi satu karung, dan harganya. jerami dan gulma: pakan dari satu petak padi dan satu petak rumput liar. perah: detik sampai selesai.
+   hati: rasa sayang yang dibutuhkan untuk tiap hati. elus dan kenyang: tambahannya sehari. jodoh: hati yang dibutuhkan sebelum dijodohkan. jeda: malam istirahat sesudah melahirkan. mutasi: peluang anaknya tidak mirip bapak ibunya. palung: jarak palung ke kandang yang diisinya. main: sejauh apa hewan yang belum punya kandang berjalan. pintu: jarak dari depan pintu kandang, dan bangun: jarak ke bangunan yang belum jadi. */
+export const TERNAK = { mulai: 4, batas: 30, tetas: 2, eram: 4, sarang: 12, raih: 0.42, ajak: 1.5, sebar: 3.6, petik: 0.62, pakan: { awal: 10, karung: 10, harga: 5000 }, jerami: 1, gulma: 1, perah: 1.5, hati: [2, 6, 12, 20, 30], elus: 2, kenyang: 1, jodoh: 2, jeda: 2, mutasi: 0.16, palung: 4.2, main: 2.4, pintu: 0.55, bangun: 0.72 };
+/* Hewannya. pakan: yang dimakan sehari. remaja dan dewasa: umurnya dalam hari kenyang. harga: anaknya di pasar hewan, dan jual: yang sudah dewasa. daging: [bahan, banyaknya]. bunting: malam sampai lahir, dan kembar: peluangnya. susu: hasil perahan sehari. laju: kecepatan jalannya. jari: besar badan dewasanya. */
+export const HEWAN = {
+  ayam: { pakan: 1, remaja: 2, dewasa: 4, harga: 6000, jual: 10000, daging: ['dagingAyam', 1], laju: 1.0, jari: 0.17 },
+  kambing: { pakan: 2, remaja: 2, dewasa: 4, harga: 25000, jual: 38000, daging: ['dagingKambing', 3], bunting: 3, kembar: 0.35, susu: 1, laju: 0.95, jari: 0.27 },
+  sapi: { pakan: 3, remaja: 3, dewasa: 6, harga: 70000, jual: 95000, daging: ['dagingSapi', 6], bunting: 4, kembar: 0, susu: 2, laju: 0.7, jari: 0.38 },
+};
+/* Denah tiap kandang, dalam letak setempat: [kanan, depan] dari tengah halamannya. w dan d: setengah lebar dan setengah panjang pagarnya. rumah: [kiri, kanan, belakang, depan] lantai bangunannya, dan lantai: tingginya. kaki: ujung bawah tangganya, atau tempat masuknya. buka: [tengah pintu pagar, setengah lebarnya]. tidur: tempat tiap ekor waktu malam. sarang dan eram: tempat telur dipungut dan tempat induknya mengerami. minum: tempat minum atau rak daunnya, isi: yang di halaman tidak bisa dilewati, ditulis [kanan, depan, jari-jari], dan lampu: [kanan, atas, depan]. */
+export const DENAH = {
+  ayam: { w: 1.2, d: 1, rumah: [-1.06, 0.14, -0.86, -0.2], lantai: 0.3, kaki: [-0.46, 0.36], buka: [0.62, 0.34], tidur: [[-0.61, -0.68], [-0.32, -0.68], [-0.9, -0.68], [-0.03, -0.68], [-0.61, -0.38], [-0.32, -0.38], [-0.9, -0.38], [-0.03, -0.38]], sarang: [0.78, -0.5], eram: [0.72, 0.1], minum: [-0.9, 0.6], isi: [[-0.9, 0.6, 0.13], [0.78, -0.5, 0.17]], lampu: [0.04, 0.86, -0.12] },
+  kambing: { w: 1.5, d: 1.25, rumah: [-1.32, 0.42, -1.12, -0.18], lantai: 0.3, kaki: [-0.45, 0.46], buka: [0.94, 0.38], tidur: [[-0.45, -0.72], [-1.02, -0.78], [0.12, -0.78], [-0.74, -0.42], [-0.16, -0.42]], minum: [0.98, -0.72], isi: [[0.86, -0.72, 0.15], [1.1, -0.72, 0.15]], lampu: [0.3, 1.02, -0.1] },
+  sapi: { w: 1.9, d: 1.55, rumah: [-1.62, 1.02, -1.38, -0.3], lantai: 0.06, kaki: [-0.3, 0], buka: [1.28, 0.44], tidur: [[-0.62, -0.72], [0.02, -0.72], [-1.24, -0.72], [0.64, -0.72]], minum: [-0.8, 0.98], isi: [[-1.16, 0.98, 0.17], [-0.8, 0.98, 0.17], [-0.44, 0.98, 0.17]], lampu: [0.86, 1.34, -0.12] },
+};
+/** Corak tiap hewan. sering: seberapa sering muncul, kali: kelipatan harganya, susu: tambahan hasil perahan. */
+export const CORAK = {
+  ayam: { kampung: { sering: 5, kali: 1 }, putih: { sering: 3, kali: 1.2 }, blorok: { sering: 2, kali: 1.6 }, cemani: { sering: 0.6, kali: 3 } },
+  kambing: { kacang: { sering: 5, kali: 1 }, marica: { sering: 3, kali: 1.2 }, etawa: { sering: 1.5, kali: 1.6, susu: 1 }, gembrong: { sering: 0.6, kali: 2.4 } },
+  sapi: { bali: { sering: 5, kali: 1 }, madura: { sering: 3, kali: 1.15 }, ongole: { sering: 2, kali: 1.4 }, perah: { sering: 0.8, kali: 1.8, susu: 1 } },
+};
 
 /* Menghias planet. mulai: hari pertama pemain diberi tahu. batas: paling banyak barang yang terpasang, supaya tetap ringan di HP. puji: berapa macam barang yang menambah hati tiap tetangga. */
 export const HIAS = { mulai: 4, batas: 150, puji: 6, lihat: 3.4, gudang: { sepatu: 3, melati: 2, pisang: 1, obor: 1, batu: 8 } };
 /* Barang hiasan, urut seperti di lacinya. luas: jari-jari tempat yang dipakainya. r: jari-jari yang tidak bisa dilewati, kosong kalau bisa diinjak. jejak dan halang: sama, untuk barang yang bentuknya bukan bulat, ditulis [x, z, jari-jari].
-   tumbuh: hari sampai besar. jeda: jarak antarpotong, untuk barang yang dipasang dengan menggeser jari. datar: boleh menutupi jalan dan depan pintu. nyala: [tinggi, warna, terang, besar pendarnya] waktu malam. bahan: kayu dan batu yang bisa dipakai sebagai ganti uangnya. */
+   tumbuh: hari sampai besar. jeda: jarak antarpotong, untuk barang yang dipasang dengan menggeser jari. datar: boleh menutupi jalan dan depan pintu. nyala: [tinggi, warna, terang, besar pendarnya, kanan, depan] waktu malam, dan dua yang terakhir boleh kosong. bahan: kayu dan batu yang bisa dipakai sebagai ganti uangnya. ternak: jenis hewan yang tinggal di situ, tempat: berapa ekor yang muat, dan pukul: ketukan palu sampai kandangnya jadi. isi: yang tidak bisa dilewati, tapi baru ada sesudah kandangnya jadi. */
+/** Lingkaran-lingkaran yang menutupi seluruh halaman kandang, dan yang menutupi bangunannya saja. */
+const petak = ({ w, d }, x, z) => Array.from({ length: x * z }, (_, i) => [w * ((2 * (i % x) + 1) / x - 1), d * ((2 * Math.floor(i / x) + 1) / z - 1), Math.hypot(w / x, d / z)]), deret = ({ rumah: [x0, x1, z0, z1] }, n) => Array.from({ length: n }, (_, i) => { const r = (z1 - z0) / 2; return [x0 + r + (i / (n - 1)) * (x1 - x0 - 2 * r), (z0 + z1) / 2, r + 0.04]; });
 export const BARANG = {
+  kandangAyam: { kel: 'kandang', harga: 30000, bahan: { kayu: 10, batu: 2 }, jejak: petak(DENAH.ayam, 2, 2), halang: deret(DENAH.ayam, 3), isi: DENAH.ayam.isi, ternak: 'ayam', tempat: 8, pukul: 8, nyala: [0.78, '#ffb14a', 7, 1.7, 0.04, -0.1] },
+  kandangKambing: { kel: 'kandang', harga: 55000, bahan: { kayu: 18, batu: 4 }, jejak: petak(DENAH.kambing, 3, 3), halang: deret(DENAH.kambing, 3), isi: DENAH.kambing.isi, ternak: 'kambing', tempat: 5, pukul: 11, nyala: [0.94, '#ffb14a', 7, 1.8, 0.3, -0.08] },
+  kandangSapi: { kel: 'kandang', harga: 90000, bahan: { kayu: 28, batu: 10 }, jejak: petak(DENAH.sapi, 3, 3), halang: deret(DENAH.sapi, 4), isi: DENAH.sapi.isi, ternak: 'sapi', tempat: 4, pukul: 14, nyala: [1.24, '#ffb14a', 8, 2, 0.86, -0.1] },
   melati: { kel: 'tanaman', harga: 2000, luas: 0.27, tumbuh: 2 }, sepatu: { kel: 'tanaman', harga: 3000, luas: 0.27, tumbuh: 2 }, bugenvil: { kel: 'tanaman', harga: 6000, luas: 0.32, r: 0.16, tumbuh: 3 }, pisang: { kel: 'tanaman', harga: 8000, luas: 0.36, r: 0.15, tumbuh: 3 },
   bambu: { kel: 'tanaman', harga: 10000, luas: 0.42, r: 0.34, tumbuh: 3 }, kelapa: { kel: 'tanaman', harga: 14000, luas: 0.4, r: 0.16, tumbuh: 4 }, mangga: { kel: 'tanaman', harga: 18000, luas: 0.55, r: 0.2, tumbuh: 5 },
   gentong: { kel: 'hiasan', harga: 5000, bahan: { batu: 3 }, luas: 0.24, r: 0.2 }, obor: { kel: 'hiasan', harga: 8000, bahan: { kayu: 3, batu: 1 }, luas: 0.18, r: 0.07, nyala: [0.98, '#ffa040', 9, 2.0] }, umbul: { kel: 'hiasan', harga: 9000, bahan: { kayu: 4 }, luas: 0.2, r: 0.07 }, bangku: { kel: 'hiasan', harga: 12000, bahan: { kayu: 6 }, jejak: [[-0.26, 0, 0.24], [0.26, 0, 0.24]], halang: [[-0.28, 0, 0.17], [0.28, 0, 0.17]] },
   kincir: { kel: 'hiasan', harga: 18000, bahan: { kayu: 8 }, luas: 0.34, r: 0.12 }, sangkar: { kel: 'hiasan', harga: 22000, bahan: { kayu: 9 }, luas: 0.24, r: 0.07 }, ayunan: { kel: 'hiasan', harga: 30000, bahan: { kayu: 12 }, jejak: [[-0.55, 0, 0.26], [0, 0, 0.3], [0.55, 0, 0.26]], halang: [[-0.6, 0, 0.16], [0, 0, 0.2], [0.6, 0, 0.16]] }, becak: { kel: 'hiasan', harga: 45000, jejak: [[0, -0.34, 0.34], [0, 0.32, 0.42]], halang: [[0, -0.34, 0.24], [0, 0.32, 0.36]] },
+  palung: { kel: 'kandang', harga: 15000, bahan: { kayu: 6 }, jejak: [[-0.2, 0, 0.2], [0.2, 0, 0.2]], halang: [[-0.2, 0, 0.14], [0.2, 0, 0.14]] },
   saung: { kel: 'hiasan', harga: 60000, bahan: { kayu: 24, batu: 6 }, luas: 0.98, r: 0.78, nyala: [1.02, '#ffb14a', 8, 2.0] }, gapura: { kel: 'hiasan', harga: 80000, bahan: { batu: 24, kayu: 8 }, jejak: [[-0.95, 0, 0.3], [0.95, 0, 0.3]], halang: [[-0.95, 0, 0.2], [0.95, 0, 0.2]], nyala: [1.62, '#ffb14a', 8, 2.2] },
   batu: { kel: 'jalan', harga: 1000, bahan: { batu: 1 }, luas: 0.17, jeda: 0.44, datar: true }, pagar: { kel: 'jalan', harga: 1000, bahan: { kayu: 1 }, jeda: 0.5, jejak: [[-0.14, 0, 0.1], [0.14, 0, 0.1]], halang: [[-0.16, 0, 0.11], [0.16, 0, 0.11]] }, tehtehan: { kel: 'jalan', harga: 2000, jeda: 0.42, luas: 0.19, r: 0.17, tumbuh: 2 },
 };

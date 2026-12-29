@@ -1,5 +1,5 @@
 // Bentuk tanaman kebun, hasilnya, dan alat-alatnya. Titik nol di tanah, menghadap +z. Tinggi tanamannya sekitar 0,3 sampai 1,1, lalu dikecilkan waktu ditaruh di planet.
-import * as THREE from 'three'; import { nada, putar } from '../bentuk.js'; import { TANAMAN } from '../angka.js'; import * as B from '../benda.js'; import { akik } from '../alat/isi.js';
+import * as THREE from 'three'; import { nada, putar } from '../bentuk.js'; import { TANAMAN } from '../angka.js'; import * as B from '../benda.js'; import { akik } from '../alat/isi.js'; import { HASILNYA as TERNAK, IKON as IKON_TERNAK } from '../ternak/isi.js';
 const { sin, cos, PI, abs, floor, min } = Math, TAU = PI * 2, SISI = [-1, 1], warna = new THREE.Color(), kering = new THREE.Color('#c4a055');
 let W = (c) => c; const LAYU = (c) => `#${warna.set(c).lerp(kering, 0.6).getHexString()}`;
 
@@ -63,12 +63,12 @@ const letakkan = (m, j) => LETAK_BUAH[j].forEach((T, i) => m.di(T, () => BUAH[j]
 export function hasilnya(m, j) {
   const buah = { tomat: [0, 0.23, 0], cabai: [-0.14, 0.05, 0, 0, 0, 1.35], terong: [-0.21, 0.1, 0, 0, 0, 1.45], stroberi: [0, 0.2, 0] }[j]; if (buah) { m.di(buah, () => BUAH[j](m)); return; }
   if (j === 'padi') { m.di([0, 0.02, 0, 0, 0, 0, 0.78], () => { for (const [x, z, a] of [[0, 0, 0], [0.05, 0.03, 0.12], [-0.05, 0.02, -0.12]]) m.di([x, 0, z, 0, x * 20, a], () => B.padi(m, 2)); m.tabung(0.085, 0.085, 0.05, 8, '#e2452f', [0, 0.2, 0]); }); return; }
-  if (j === 'akik') { akik(m); return; } if (j === 'jagung') m.di([-0.17, 0.09, 0, 0, 0, -1.4], () => jagung(m)); else if (j === 'semangka') semangka(m); else if (j === 'kol') kol(m); else if (j === 'kangkung') { m.di([-0.3, 0.1, 0, 0, 0, -1.5, [0.62, 1.05, 0.62]], () => LEPAS.kangkung(m)); m.tabung(0.098, 0.098, 0.05, 8, '#e2452f', [-0.1, 0.115, 0, 0, 0, 1.57]); }
+  if (j === 'akik') { akik(m); return; } if (TERNAK[j]) { TERNAK[j](m); return; } if (j === 'jagung') m.di([-0.17, 0.09, 0, 0, 0, -1.4], () => jagung(m)); else if (j === 'semangka') semangka(m); else if (j === 'kol') kol(m); else if (j === 'kangkung') { m.di([-0.3, 0.1, 0, 0, 0, -1.5, [0.62, 1.05, 0.62]], () => LEPAS.kangkung(m)); m.tabung(0.098, 0.098, 0.05, 8, '#e2452f', [-0.1, 0.115, 0, 0, 0, 1.57]); }
   else if (j === 'kacang') for (const [x, y, z, a] of [[-0.12, 0.06, 0.04, 0.4], [0.1, 0.06, 0.09, 1.9], [0.02, 0.06, -0.1, 2.8], [-0.02, 0.15, 0.02, 1.1], [0.17, 0.06, -0.08, 0.2]]) m.di([x, y, z, 0, a, 1.5], () => { for (const s of SISI) bulat(m, 0.062, (t, n) => nada('#e6bb74', 0.94 + n.y * 0.08), [0, s * 0.048, 0], { beda: 0.1 }); });
   else m.di({ bawang: [0, 0.16, 0], wortel: [-0.02, 0.09, 0, 0, 0, 1.45], singkong: [0, 0.13, 0] }[j], () => { if (j === 'singkong') { for (let i = 0; i < 3; i++) m.di([0, i === 2 ? 0.12 : 0, i === 2 ? 0 : i * 0.17 - 0.08, 0, 0, 0], () => putar(m, [[0.001, 0.26], [0.045, 0.22], [0.085, 0.05], [0.075, -0.12], [0.02, -0.25]], 8, (t, n, r) => (t.y > 0.2 || t.y < -0.2 ? '#fff3dc' : nada('#a9764e', 0.88 + r() * 0.16)), [0, -0.05, 0, 0, 0, 1.57])); } else LEPAS[j](m); });
 }
 /** Letak kamera untuk memotret ikon hasilnya: [tinggi tengah, jauh, putar]. */
-export const IKON = { akik: [0.1, 0.85, 0.3], padi: [0.3, 1.5, 0.3], kangkung: [0.1, 1.35, 0.5], bawang: [0.22, 1.35, 0.5], tomat: [0.12, 0.78, 0.4], jagung: [0.1, 1.05, 0.5], cabai: [0.05, 0.72, 0.6], semangka: [0.22, 1.25, 0.5], singkong: [0.1, 1.25, 0.6], kacang: [0.08, 0.85, 0.3], terong: [0.09, 1.0, 0.5], wortel: [0.1, 1.45, 0.5], kol: [0.18, 1.15, 0.4], stroberi: [0.1, 0.62, 0.4] };
+export const IKON = { ...IKON_TERNAK, akik: [0.1, 0.85, 0.3], padi: [0.3, 1.5, 0.3], kangkung: [0.1, 1.35, 0.5], bawang: [0.22, 1.35, 0.5], tomat: [0.12, 0.78, 0.4], jagung: [0.1, 1.05, 0.5], cabai: [0.05, 0.72, 0.6], semangka: [0.22, 1.25, 0.5], singkong: [0.1, 1.25, 0.6], kacang: [0.08, 0.85, 0.3], terong: [0.09, 1.0, 0.5], wortel: [0.1, 1.45, 0.5], kol: [0.18, 1.15, 0.4], stroberi: [0.1, 0.62, 0.4] };
 
 /* Lahan dan alatnya */
 /** Rumput liar. Akarnya ikut tercabut. */

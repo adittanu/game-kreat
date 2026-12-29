@@ -1,7 +1,7 @@
 // Semua kalimat untuk alat, bahan, dan tas.
 import { rupiah } from '../angka.js';
 export const NAMA = { '': 'Simpan', cangkul: 'Cangkul', kapak: 'Kapak', beliung: 'Beliung', palu: 'Palu', joran: 'Joran' };
-export const GUNA = { cangkul: 'Membuat lahan di rumput mana saja.', kapak: 'Menebang pohon untuk kayunya.', beliung: 'Memecah batu di lembah.', palu: 'Membongkar lahan, hiasan, dan tunggul.', joran: 'Memancing di tepi danau.' };
+export const GUNA = { cangkul: 'Membuat lahan di rumput mana saja.', kapak: 'Menebang pohon untuk kayunya.', beliung: 'Memecah batu di lembah.', palu: 'Membongkar lahan, hiasan, kandang kosong, dan tunggul.', joran: 'Memancing di tepi danau.' };
 /** Muncul dua kali pertama tiap alat diambil. */
 export const AJAR = { cangkul: 'Tahan Cangkul di rumput mana saja.', kapak: 'Dekati pohon, lalu ketuk Tebang.', beliung: 'Dekati batu, lalu ketuk Pecah.', palu: 'Dekati lahan atau hiasan, lalu ketuk Bongkar.', joran: 'Ke tepi danau, lalu ketuk Mancing.' };
 export const AJAR_KETUK = { ...AJAR, cangkul: 'Ketuk Cangkul di rumput mana saja.' };

@@ -80,7 +80,7 @@ export const tinggiLayang = (l) => { const L = MUSIM.layang; return l.t > L.jatu
 
 /* Bola salju. Yang tersentuh orang ikut terdorong dan membesar, dan pelan-pelan bergeser ke depan langkahnya supaya gampang diarahkan. Bola yang menyentuh bola lain ikut mendorongnya, jadi tidak pernah saling mengunci. Yang tersangkut di antara dua bangunan terkikis sampai muat lewat, dan yang sudah sekecil-kecilnya tapi masih tersangkut menggelinding ke tempat kosong terdekat. */
 /** Benda yang keras untuk satu bola: bangunan, air, hiasan, dan boneka salju. Lahan boleh dilewati, dan tanamannya tidak apa-apa. */
-const keras = (s, b) => [...HALANGAN, ...Alam.dekatnya(s, b.n), ...Hias.dekatnya(s, b.n), ...padat(s)], terjepit = (s, b) => keras(s, b).filter((h) => jarak(b.n, h.n) < h.r + b.r * 0.9 + 0.02).length > 1;
+const keras = (s, b) => [...HALANGAN, ...Alam.dekatnya(s, b.n), ...Hias.dekatnya(s, b.n), ...Hias.berpagar(s, b.n), ...padat(s)], terjepit = (s, b) => keras(s, b).filter((h) => jarak(b.n, h.n) < h.r + b.r * 0.9 + 0.02).length > 1;
 function lurus(s, b) { for (let ulang = 0; ulang < 2; ulang++) { for (const h of keras(s, b)) { const d = jarak(b.n, h.n), r = h.r + b.r * 0.9; if (d < r && d > 1e-6) b.n = geser(h.n, menuju(h.n, b.n), r); }} }
 function dorong(s, m, dt, kabar) {
   const B = MUSIM.bola, o = s.orang; if (!m.bola.length) return; if (s.hujan) for (const b of m.bola) if (jarak(b.n, s.awan.n) < AWAN.jejak) b.r = min(B.paling, b.r + B.hujan * dt);

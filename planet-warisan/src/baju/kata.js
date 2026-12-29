@@ -20,7 +20,7 @@ export const tertutup = (nama) => `Sudah dipakai, tapi ketutupan ${nama.toLowerC
 export const STATUS = { dipakai: 'Dipakai', punya: 'Punyamu', hadiah: 'Hadiah', baru: 'Baru' }, TOMBOL = { beli: 'Beli', lepas: 'Lepas' }, terbeli = (nama) => `${nama} masuk lemarimu.`, kurang = (jumlah) => `Kurang ${jumlah}`;
 /** Hadiah dari isi musim: [apa yang dikerjakan, di musim apa]. */
 const MUSIM = { kembang: (n) => `Petik ${n} kembang liar di musim kembang.`, layang: (n) => `Kejar ${n} layangan putus di musim kemarau.`, pelangi: (n) => `Datangi ${n} ujung pelangi di musim hujan.`, boneka: (n) => (n > 1 ? `Buat ${n} boneka salju di musim salju.` : 'Buat satu boneka salju di musim salju.') };
-const ORANG = ['Bu Tuti', 'Bu Nining', 'Bu Ratmi', 'Pak Ujang'], RESEP = { nasgor: 'nasi goreng', ikanBakar: 'ikan bakar' };
+const ORANG = ['Bu Tuti', 'Bu Nining', 'Bu Ratmi', 'Pak Ujang'], RESEP = { nasgor: 'nasi goreng', ikanBakar: 'ikan bakar', goreng: 'ayam goreng' };
 /** Cara mendapat hadiahnya. h: isian hadiah di angka.js, kini: sudah sampai mana. */
 export function syarat(h, kini) {
   if (h.hati) return `Hadiah ${ORANG[h.hati[0]]} kalau sudah akrab. Baru ${kini} dari ${h.hati[1]} hati.`; if (h.ikan) return `Dapatkan ${h.ikan} jenis ikan. Baru ${kini} jenis.`; if (h.sandal) return 'Mancing terus. Kadang yang terkail bukan ikan.'; if (h.masak) return `Buat ${RESEP[h.masak]} yang dapat tiga bintang.`; const [apa, n] = h.musim; return MUSIM[apa](n) + (n > 1 ? ` Baru ${kini}.` : '');

@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id), { min, max, hypot, PI, abs } = Ma
 
 /** s(): keadaan planet. bunyi, rasa, ingat (sudah berapa kali petunjuknya dilihat), simpan, dan selesai(jauh) dari main.js. */
 export function buatHias({ A, ikon, ikonBahan, s, bunyi, rasa, tahu, simpan, selesai, tenang }) {
-  let buka = false, K = null, kel = 'tanaman', pegangan = null, gores = null, mode = null, luncur = null, tKata = 0, sebab = null, terbang = false; const jari = new Map(), tombol = new Set();
+  let buka = false, K = null, kel = 'tanaman', pegangan = null, gores = null, mode = null, luncur = null, tKata = 0, sebab = null, terbang = false, langsung = ''; const jari = new Map(), tombol = new Set();
   const el = $('hias'), kata = (teks, detik = 0) => { if ($('hiasKata').textContent !== teks) $('hiasKata').textContent = teks; $('hiasKata').classList.toggle('pudar', !teks); tKata = detik; };
   const diLayar = (n, y = 0) => A.kePiksel(n, y), uang = () => { $('hiasUang').textContent = rupiah(s().uang); };
   /** Bagian layar yang tidak tertutup laci: { kiri, atas, kanan, bawah }. Kamera memusatkan planetnya di sini. */
@@ -41,14 +41,14 @@ export function buatHias({ A, ikon, ikonBahan, s, bunyi, rasa, tahu, simpan, sel
   }
   function taruhkan() { pegangan = null; terbang = false; K.angkat = null; A.hiasan.pegang(null); aksi(); kata(''); }
   function pasang() {
-    if (!pegangan) return false; const { j, n, a, t } = pegangan, p = s(); if (sebab) { bunyi('salah'); return false; } let jadi = t; if (t) H.pindah(p, t, n, a); else { const x = H.pasang(p, j, n, a); if (!x) { bunyi('salah'); return false; } jadi = x.t; } taruhkan(); A.kejadian({ jenis: 'pasang', t: jadi }, p); bunyi(BARANG[j].tumbuh ? 'tanamBarang' : 'pasang'); rasa('pasang'); if (!t) tahu.hias = (tahu.hias || 0) + 1; simpan();
+    if (!pegangan) return false; const { j, n, a, t } = pegangan, p = s(); if (sebab) { bunyi('salah'); return false; } let jadi = t; if (t) H.pindah(p, t, n, a); else { const x = H.pasang(p, j, n, a); if (!x) { bunyi('salah'); return false; } jadi = x.t; } taruhkan(); A.kejadian({ jenis: 'pasang', t: jadi }, p); bunyi(BARANG[j].tumbuh ? 'tanamBarang' : 'pasang'); rasa('pasang'); if (!t) tahu.hias = (tahu.hias || 0) + 1; simpan(); if (jadi.bangun !== undefined && !t) { if (langsung === j) setTimeout(() => { if (buka && !pegangan) tutup(); }, 650); else kata(Kata.bangun, 7); return true; }
     kata(BARANG[j].tumbuh && !tahu.tanaman ? Kata.TANAMAN : tahu.hias === 1 ? Kata.lama : '', 5); if (BARANG[j].tumbuh) tahu.tanaman = 1; return true;
   }
   $('hiasOk').addEventListener('click', () => { if (gores) urungkan(); else pasang(); });
   $('hiasPutar').addEventListener('click', () => putarBarang());
   const putarBarang = () => { if (!pegangan) return; pegangan.a = (pegangan.a + PI / 4) % (2 * PI); bunyi('putar'); rasa('putar'); nilai(); };
   $('hiasKiri').addEventListener('click', () => kiri());
-  function kiri() { if (gores) { bunyi('ketuk'); gores = null; aksi(); kata(''); simpan(); return; } if (!pegangan) return; const { t, j } = pegangan; taruhkan(); if (t) { H.masukGudang(s(), t); bunyi('simpan'); rasa('angkat'); perbarui(); kata(Kata.tersimpan(Kata.NAMA[j]), 4); simpan(); } else bunyi('ketuk'); }
+  function kiri() { if (gores) { bunyi('ketuk'); gores = null; aksi(); kata(''); simpan(); return; } if (!pegangan) return; const { t, j } = pegangan; if (t && H.berisi(s(), t)) { bunyi('salah'); kata(Kata.berisi, 5); return; } taruhkan(); if (t) { H.masukGudang(s(), t); bunyi('simpan'); rasa('angkat'); perbarui(); kata(Kata.tersimpan(Kata.NAMA[j]), 4); simpan(); } else bunyi('ketuk'); }
   function urungkan() { const c = gores.coretan.pop(); if (!c) return; for (const x of c.reverse()) H.urung(s(), x); bunyi('simpan'); aksi(); uang(); simpan(); }
   /** Menyambung goresan sampai ke bawah jari. */
   function sambungkan(ke, paling = 3) { const r = H.sambung(s(), gores.j, mode.titik, ke, paling); mode.titik = r.titik; for (const x of r.jadi) { if (!mode.coret) gores.coretan.push(mode.coret = []); mode.coret.push(x); A.kejadian({ jenis: 'pasang', t: x.t, kecil: true }, s()); bunyi('potong', mode.coret.length - 1); rasa('potong'); } if (r.jadi.length) { uang(); aksi(); } if (r.berhenti && !mode.habis) { mode.habis = true; bunyi('salah'); kata(r.berhenti === 'uang' ? Kata.habis : Kata.penuh, 4); } }
@@ -101,7 +101,7 @@ export function buatHias({ A, ikon, ikonBahan, s, bunyi, rasa, tahu, simpan, sel
 
   return { maju, get buka() { return buka; }, get kamera() { return K; }, get pegangan() { return pegangan; }, get gores() { return gores; }, get sebab() { return sebab; }, get mode() { return mode; }, ambil, pasang, angkat, dekatJari,
     /** pilih: barang di tas yang langsung dipegang. */
-    mulai(pilih = '') { const p = s(); if (pilih) kel = BARANG[pilih].kel; buka = true; jari.clear(); tombol.clear(); mode = luncur = pegangan = gores = null; K = { n: p.orang.n, kam: p.kam, zoom: 1, geser: [0, 0], angkat: null }; $('hias').hidden = false; laci(); aksi(); pusatkan(0); K.geser[1] *= 0.4; A.menghias(K); kata((tahu.hias || 0) < 3 ? Kata.awal : '', 9); $('hiasSelesai').focus({ preventScroll: true }); if (pilih) ambil(pilih); },
+    mulai(pilih = '') { const p = s(); langsung = pilih; if (pilih) kel = BARANG[pilih].kel; buka = true; jari.clear(); tombol.clear(); mode = luncur = pegangan = gores = null; K = { n: p.orang.n, kam: p.kam, zoom: 1, geser: [0, 0], angkat: null }; $('hias').hidden = false; laci(); aksi(); pusatkan(0); K.geser[1] *= 0.4; A.menghias(K); kata((tahu.hias || 0) < 3 ? Kata.awal : '', 9); $('hiasSelesai').focus({ preventScroll: true }); if (pilih) ambil(pilih); },
     /** Tombol kembali: membatalkan yang sedang dipegang dulu, baru menutup modenya. */
     mundur() { if (pegangan) { taruhkan(); bunyi('ketuk'); } else if (gores) kiri(); else tutup(); }, tutup };
   function tutup() { if (!buka) return; if (pegangan) { if (!sebab && pegangan.t) pasang(); else taruhkan(); } gores = null; aksi(); buka = false; jari.clear(); tombol.clear(); mode = luncur = null; const jauh = U.jarak(K.n, s().orang.n) > 5; $('hias').hidden = true; simpan(); selesai(jauh); }

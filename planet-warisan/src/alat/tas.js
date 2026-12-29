@@ -1,13 +1,15 @@
 // Deretan alat di sebelah tombol Alat, dan lembar Tas. Isinya hanya membaca keadaan planet; yang mengubahnya aturan.js.
-import * as Kata from './kata.js'; import * as KataHias from '../hias/kata.js'; import { NAMA as NAMA_KEBUN } from '../kebun/kata.js'; import { NAMA as NAMA_IKAN } from '../mancing/kata.js'; import { TANAMAN } from '../angka.js'; import * as Kebun from '../kebun/aturan.js'; import { JENIS } from './aturan.js'; import { sudutKipas, tunjukKipas } from '../jempol.js';
+import * as Kata from './kata.js'; import * as KataHias from '../hias/kata.js'; import { NAMA as NAMA_KEBUN } from '../kebun/kata.js'; import { NAMA as NAMA_IKAN } from '../mancing/kata.js'; import { NAMA as NAMA_GORENG } from '../goreng/kata.js'; import { DAGING, TANAMAN } from '../angka.js'; import { GUNA as GUNA_TERNAK } from '../ternak/kata.js'; import * as Kebun from '../kebun/aturan.js'; import { JENIS } from './aturan.js'; import { sudutKipas, tunjukKipas } from '../jempol.js';
 const $ = (id) => document.getElementById(id);
 /** Isi tas untuk ditampilkan: [{ k: kuncinya, j, nama, n, ket, gambar: dari mana ikonnya, hias: bisa langsung dipasang }]. */
 export function isiTas(s) {
   const h = [], T = Kata.TAS, ada = (j) => s.tas[j] > 0, masuk = (j, nama, n, ket, gambar, lebih) => h.push({ k: `${gambar}-${j}`, j, nama, n, ket, gambar, ...lebih });
   for (const j of ['kayu', 'batu', 'akik']) if (ada(j)) masuk(j, Kata.BAHAN[j], s.tas[j], j === 'akik' ? T.akik(Kebun.harga(j, s.hari)) : T[j], 'bahan');
   for (const j of Object.keys(TANAMAN)) if (ada(j)) masuk(j, NAMA_KEBUN[j], s.tas[j], j === 'padi' ? T.padi : T.sayur(Kebun.harga(j, s.hari), !!TANAMAN[j].masak), 'kebun');
+  for (const j of ['pakan', 'telur', 'susu', ...DAGING]) if (ada(j)) { const g = GUNA_TERNAK[j] || GUNA_TERNAK.daging; masuk(j, NAMA_KEBUN[j], s.tas[j], typeof g === 'string' ? g : g(Kebun.harga(j, s.hari)), 'kebun'); }
   for (const j in NAMA_IKAN) if (ada(j)) masuk(j, NAMA_IKAN[j], s.tas[j], j === 'sandal' ? T.sandal : T.ikan, 'ikan');
   for (const [r, nama] of [['nasgor', 'Nasi goreng'], ['ikanBakar', 'Ikan bakar']]) { const n = s.masakan.filter((p) => p.resep === r).length; if (n) masuk(r, nama, n, T.masakan, 'masakan'); }
+  for (const j of DAGING) { const n = s.masakan.filter((p) => p.resep === 'goreng' && p.daging === j).length; if (n) masuk(j, NAMA_GORENG[j], n, T.masakan, 'masakan'); }
   if (ada('kembang')) masuk('kembang', 'Kembang', s.tas.kembang, T.kembang, 'kembang');
   for (const [j, n] of Object.entries(s.hias.gudang)) if (n > 0) masuk(j, KataHias.NAMA[j], n, T.siapPasang, 'hias', { hias: true });
   return h;

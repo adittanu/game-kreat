@@ -11,10 +11,14 @@ const BIDIK = {
   cetak: { ke: [PIRING.x, 0.42, 0], l: 2.7, t: 2.5, miring: 0.72 }, hias: { ke: [PIRING.x, 0.15, 0.4], l: 2.95, t: 3.1, miring: 1.0 }, jadi: { ke: [PIRING.x, 0.26, 0], l: 2.6, t: 1.9, miring: 0.66 }, hangus: { ke: [0.35, 0.7, -0.45], l: 3.1, t: 3.0, miring: 0.72 },
 };
 
+/** Ruangan dapurnya, kompor, dan kenopnya. Dipakai juga waktu menggoreng. wadah(letak, ...bentuk): grup di letak itu. */
+export function ruangan(P) {
+  const benda = P.benda, wadah = (letak, ...isi) => { const g = P.grup(); g.position.copy(letak); isi.forEach((fn) => benda(fn, { induk: g })); return g; };
+  benda(I.ruang, { benih: 11, bayang: false }); wadah(V(-4.4, 1.3, -2.45), I.rak); wadah(V(4.4, 1.3, -2.45), I.rak); wadah(V(-0.35, 0.62, -2.6), I.bingkaiJendela); wadah(V(1.55, 1.0, -2.5), I.gantungan); benda((m) => I.pemandangan(m, P.terang), { induk: wadah(V(-0.35, 0.62, -2.62)), musim: JENIS.hijau, bahan: new THREE.MeshBasicMaterial({ vertexColors: true }), bayang: false }); wadah(V(2.75, 0, -1.5), I.melon); benda(I.kompor);
+  const alas = wadah(KN, I.alasKenop); alas.rotation.x = -I.KENOP.miring; const kenop = P.grup(); kenop.position.copy(KN); kenop.rotation.order = 'XYZ'; benda(I.kenop, { induk: kenop }); return { wadah, kenop };
+}
 export function buatDapur(P) {
-  const { S } = P, benda = P.benda, wadah = (letak, ...isi) => { const g = P.grup(); g.position.copy(letak); isi.forEach((fn) => benda(fn, { induk: g })); return g; };
-  benda(I.ruang, { benih: 11, bayang: false }); wadah(V(-4.4, 1.3, -2.45), I.rak); wadah(V(4.4, 1.3, -2.45), I.rak); wadah(V(-0.35, 0.62, -2.6), I.bingkaiJendela); wadah(V(1.55, 1.0, -2.5), I.gantungan); benda((m) => I.pemandangan(m, P.terang), { induk: wadah(V(-0.35, 0.62, -2.62)), musim: JENIS.hijau, bahan: new THREE.MeshBasicMaterial({ vertexColors: true }), bayang: false }); wadah(V(2.75, 0, -1.5), I.melon); benda(I.kompor); wadah(V(COBEK.x + 0.1, 0, -1.35), I.talenan);
-  const alas = wadah(KN, I.alasKenop); alas.rotation.x = -I.KENOP.miring; const kenop = P.grup(); kenop.position.copy(KN); kenop.rotation.order = 'XYZ'; benda(I.kenop, { induk: kenop });
+  const { S } = P, benda = P.benda, { wadah, kenop } = ruangan(P); wadah(V(COBEK.x + 0.1, 0, -1.35), I.talenan);
 
   /* Cobek */
   const cobek = wadah(COBEK, I.cobek), sambal = benda(I.sambal, { induk: cobek, benih: 8 }); sambal.visible = false; const ulekan = P.grup(); benda(I.ulekan, { induk: ulekan }); ulekan.position.copy(COBEK).add(V(0.75, 0.42, 0.3));

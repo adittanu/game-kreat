@@ -14,6 +14,7 @@ function tesAturan() {
     const T = TANAMAN[j], jual = [T.jual].flat(); cek(`${j}: harganya kelipatan seribu`, [T.bibit, T.masak || 0, ...jual].every((h) => h >= 0 && h % 1000 === 0) && Math.min(...jual) > 0); cek(`${j}: yang berbuah lagi punya jarak dan banyaknya`, !T.lagi === !T.kali && (!T.lagi || (T.lagi < T.hari + 1 && T.kali > 1))); cek(`${j}: sempat dipanen di musimnya sendiri kalau ditanam hari pertama`, T.hari <= 4);
     const untung = Math.min(...jual) * T.buah * (T.kali || 1) - T.bibit; cek(`${j}: selalu untung`, untung > 0, untung); cek(`${j}: ada namanya`, typeof Kata.NAMA[j] === 'string'); cek(`${j}: keterangan bibitnya muat`, Kata.BIBIT.isi(j, 40000).length <= 40, Kata.BIBIT.isi(j, 40000));
   }
+  for (const j of L.PASAR) cek(`${j}: punya nama di lembar kirim`, typeof Kata.NAMA[j] === 'string' && Kata.KIRIM.tambah(Kata.NAMA[j]).length < 40);
   for (const m of MUSIM) { const d = L.dijual(baru(m)), sayur = d.filter((j) => j !== 'padi'); cek(`${m}: tiga bibit miliknya dijual`, sayur.length === 3 && sayur.every((j) => TANAMAN[j].musim === m), d.join()); cek(`${m}: padi dijual kecuali tanahnya beku`, d.includes('padi') === (m !== 'salju')); cek(`${m}: ada sayur yang murah`, Math.min(...sayur.map((j) => TANAMAN[j].bibit)) <= 2000); cek(`${m}: ada yang bisa masuk nasi goreng`, sayur.some((j) => TANAMAN[j].masak)); }
 
   /* Letak petak di permukaan bola */

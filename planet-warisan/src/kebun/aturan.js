@@ -67,7 +67,7 @@ const WARISAN = [...SAWAH_KAKEK, ...KEBUN_KAKEK], warisan = (n, r) => WARISAN.fi
 /** Petak q boleh dibuat di situ: bukan air, jalan setapak, depan pintu, atau tempat yang sudah ada isinya. */
 export function bolehLahan(s, q) {
   for (const p of s.petak) if (Petak.bertumpuk(p, q)) return false; if (!luar(s.musim.boneka, q) || (!warisan(q.n, 0.05) && (!luar(Object.values(AIR), q, 0.16) || !luar(Hias.TERPAKAI, q) || !luar(Alam.tempati(s), q) || !luar(Hias.LEWAT, q, -0.08) || Petak.diJalan(q)))) return false;
-  for (const t of s.hias.taruh) if (Petak.kena(q, t.n, 1.4) && !luar(Hias.lingkaran(t.j, t.n, t.a), q, -0.03)) return false; return true;
+  for (const t of s.hias.taruh) if (Petak.kena(q, t.n, Hias.lebar(t.j)) && !luar(Hias.lingkaran(t.j, t.n, t.a), q, -0.03)) return false; return true;
 }
 let ingat = {};
 /** Petak baru yang akan jadi kalau pemain mencangkul di tempatnya berdiri, atau null. Di dekat petak lain letaknya merapat ke barisannya. */
@@ -122,15 +122,16 @@ export function maju(s, m, A, dt, kabar) {
 /** Isi tas yang laku di pasar, dan nilainya kalau dikirim semua hari ini. */
 export const diTas = (s) => PASAR.filter((j) => (s.tas[j] || 0) > 0), nilaiKirim = (s, isi) => Object.entries(isi).reduce((n, [j, q]) => n + q * harga(j, s.hari), 0), bisaKirim = (s) => !s.kurir.tahap && diTas(s).length > 0;
 /** Isian awal lembar kirim: semua sayur dan buah, disisakan satu untuk yang enak dicampur ke nasi goreng. Padinya tidak ikut, karena dipakai memasak dan lebih mahal di warung. */
-export const usulKirim = (s) => Object.fromEntries(diTas(s).map((j) => [j, j === 'padi' ? 0 : TANAMAN[j]?.masak ? s.tas[j] - 1 : s.tas[j]]));
+export const usulKirim = (s) => Object.fromEntries(diTas(s).map((j) => [j, j === 'padi' ? 0 : max(0, s.tas[j] - (BAHAN[j]?.sisa ?? (TANAMAN[j]?.masak ? 1 : 0)))]));
 /** Memindahkan pilihan pemain dari tas ke peti, lalu memanggil kurirnya. Harganya dikunci saat itu. Mengembalikan rupiahnya, atau 0 kalau tidak ada yang dikirim. */
 export function kirim(s, isi) {
   if (s.kurir.tahap) return 0; const benar = Object.fromEntries(Object.entries(isi).map(([j, n]) => [j, min(bulat(n, 0, 9999), PASAR.includes(j) ? s.tas[j] || 0 : 0)]).filter(([, n]) => n > 0)), nilai = nilaiKirim(s, benar); if (!nilai) return 0;
   for (const j in benar) { s.tas[j] -= benar[j]; s.kebun.peti[j] = (s.kebun.peti[j] || 0) + benar[j]; } s.kurir = { tahap: 'datang', t: KURIR.datang, nilai }; s.kebun.kirim++; s.kebun.hariKirim = s.hari; s.catatan.kebun++; return nilai;
 }
 function bayar(s, kabar) { const { nilai } = s.kurir; s.uang += nilai; s.kebun.total += nilai; s.kebun.peti = {}; s.kurir.nilai = 0; kabar('kurirBayar', { jumlah: nilai }); }
-export function majuKurir(s, dt, kabar) {
-  const k = s.kurir; if (!k.tahap) return; k.t -= dt; if (k.t > 0) return; if (k.tahap === 'datang') { k.tahap = 'muat'; k.t = KURIR.muat; kabar('kurirTiba'); } else if (k.tahap === 'muat') { bayar(s, kabar); k.tahap = 'pulang'; k.t = KURIR.pulang; } else s.kurir = kurirAwal();
+/** selesai(): dipanggil waktu muatannya sudah naik atau turun, untuk kurir yang mengantar atau menjemput hewan. */
+export function majuKurir(s, dt, kabar, selesai = () => {}) {
+  const k = s.kurir; if (!k.tahap) return; k.t -= dt; if (k.t > 0) return; if (k.tahap === 'datang') { k.tahap = 'muat'; k.t = KURIR.muat; kabar('kurirTiba'); } else if (k.tahap === 'muat') { selesai(); if (k.nilai) bayar(s, kabar); k.tahap = 'pulang'; k.t = KURIR.pulang; } else s.kurir = kurirAwal();
 }
 
 /* Yang masih menunggu */
