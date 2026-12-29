@@ -1,5 +1,5 @@
 // Semua kalimat soal ternak: nama, corak, lembar kandang, lembar hewan, dan pasar hewan.
-import { HEWAN, TERNAK, rupiah } from '../angka.js';
+import { HEWAN, TERNAK, rupiah } from '../angka.js'; import { caraPakai } from '../masakan/kata.js';
 export const JENIS = { ayam: 'Ayam', kambing: 'Kambing', sapi: 'Sapi' };
 export const CORAK = {
   ayam: { kampung: 'Ayam kampung', putih: 'Ayam putih', blorok: 'Ayam blorok', cemani: 'Ayam cemani' }, kambing: { kacang: 'Kambing kacang', marica: 'Kambing marica', etawa: 'Kambing etawa', gembrong: 'Kambing gembrong' }, sapi: { bali: 'Sapi bali', madura: 'Sapi madura', ongole: 'Sapi ongole', perah: 'Sapi perah' },
@@ -48,7 +48,7 @@ export const HASIL = { telur: 'Telur', susu: 'Susu', pakan: 'Pakan', dagingAyam:
 /** Ucapan Kang Asep waktu membawa hewan. */
 export const KURIR = { antar: ['Sepanjang jalan dia minta duduk di depan.', 'Ini dia. Helm saya tadi hampir dimakan.', 'Sudah sampai! Turunnya pelan-pelan, ya.'], jemput: ['Ayo naik. Pegangan yang kencang, ya.', 'Tenang, saya bawanya pelan-pelan.', 'Duduk manis di belakang, ya.'] };
 /** Guna tiap barangnya di lembar Tas. */
-export const GUNA = { telur: (h) => `Bisa ditetaskan dari kandang, atau dijual ${rupiah(h)} di pasar.`, susu: (h) => `Laku ${rupiah(h)} di pasar.`, pakan: 'Buat makan ternak. Didapat dari jerami, rumput liar, atau beli di kandang.', daging: (h) => `Bisa digoreng di dapur, atau dijual ${rupiah(h)} di pasar.` };
+export const GUNA = { telur: (h) => `Bisa ditetaskan dari kandang, atau dijual ${rupiah(h)} di pasar.`, susu: (h) => `${caraPakai('susu')}Laku ${rupiah(h)} di pasar.`, pakan: 'Buat makan ternak. Didapat dari jerami, rumput liar, atau beli di kandang.', daging: (h) => `Bisa digoreng di dapur, dibuat sate, atau dijual ${rupiah(h)} di pasar.` };
 /** Tulisan singkat waktu ada kejadian. */
 export const KEJADIAN = {
   kandangJadi: { ayam: 'Kandang ayamnya jadi!', kambing: 'Kandang kambingnya jadi!', sapi: 'Kandang sapinya jadi!' }, kandangLagi: 'Kambing dan sapi butuh kandangnya sendiri.', pakan: (n) => (n === 1 ? 'Satu ekor kenyang' : `${n} ekor kenyang`), pakanHabis: 'Pakannya habis. Beli lagi di kandang.', telur: (n) => `+${n} telur`, susu: (n) => `+${n} susu`, tetaskan: 'Telurnya mulai dierami', jodoh: (a, b) => `${a} dan ${b} berjodoh`, dijual: (nama, n) => `${nama} dibeli orang, ${rupiah(n)}`, potong: (nama, n) => `+${n} ${nama.toLowerCase()}`, tiba: (nama) => `${nama} sampai di kandang`, antar: 'Kang Asep sedang mengantarnya', jemput: (nama) => `Kang Asep sedang menjemput ${nama}`, pamit: (nama) => `${nama} ikut Kang Asep ke pasar`, pindah: (nama) => `${nama} pindah kandang`, corak: (nama) => `Corak baru di buku ternak: ${nama.toLowerCase()}`, hati: (nama, n) => `${nama} makin sayang. Hatinya ${n}`, nama: (nama) => `Sekarang namanya ${nama}`,

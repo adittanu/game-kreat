@@ -1,15 +1,17 @@
 // Bentuk untuk cerita pembuka: kamar kos, paket nyasar, kunci, ruang kemudi bajaj, bulan, dan buku catatan Kakek. Dipakai adegan.js di folder ini dan gambar konsep di contoh/pembuka.html.
-import { V, nada, putar } from '../bentuk.js'; import { W, orang } from '../tokoh.js';
+import { V, nada, putar } from '../bentuk.js'; import { W, orang } from '../tokoh.js'; import * as Tamu from '../gaya/tamu.js'; import { KOMIK } from '../gaya/mutu.js';
 const P2 = Math.PI / 2, TAU = Math.PI * 2, SISI = [-1, 1], { sin, cos, floor, abs } = Math;
 
 /* Kakek: rambut dan kumisnya putih, badannya sehat, dan dia belum meninggal. gaya: 'rumah' memakai kaus dan sarung, 'jalan' memakai kemeja pantai dan kacamata hitam. */
-export function kakek(m, { gaya = 'rumah', ...o } = {}) {
+function kakekLama(m, { gaya = 'rumah', ...o } = {}) {
   const jalan = gaya === 'jalan', kotak = (t, n, r) => ['#2f6f8c', '#3a82a3', '#25596f', '#f0e2c0'][floor(r() * 4)], pantai = (t, n, r) => ['#ff8a4a', '#ff9d5e', '#ffd048', '#fff6e4'][floor(r() * 4)];
   orang(m, { kulit: W.kulit, baju: jalan ? pantai : '#fbf6ea', lengan: jalan ? '#ff8a4a' : W.kulit, ...(jalan ? { celana: '#c9b48a' } : { rok: kotak }), sandal: '#2f7fd0', raut: { mata: jalan ? 'merem' : 'bulat', mulut: 'senyum', kumis: '#fbf8f0', alis: '#fbf8f0' }, ...o,
     badan(m) { if (!jalan) m.tabung(0.45, 0.47, 0.13, 9, '#f0e2c0', [0, 0.55, 0], { buka: true }); },
     atas(m) { const u = '#f4f1ea'; m.batu(0.6, (t) => (t.y > 0.3 || t.y < -0.24 || t.z > 0.06 ? null : u), [0, 0.02, -0.03, 0, 0.3, 0, [1.08, 0.98, 1.02]], { rinci: 2, beda: 0.04 }); for (const s of SISI) m.batu(0.13, u, [s * 0.57, 0.1, 0.06], { rinci: 0 });
       if (jalan) { for (const s of SISI) m.batu(0.17, '#241c30', [s * 0.21, 0.02, 0.545, 0, s * 0.34, 0, [1.1, 0.85, 0.3]], { beda: 0 }); m.kotak(0.12, 0.035, 0.03, '#241c30', [0, 0.05, 0.6], { beda: 0 }); m.tabung(0.98, 1.0, 0.05, 12, '#f0d79a', [0, 0.33, -0.06, -0.16, 0, 0]); m.tabung(0.42, 0.58, 0.34, 10, '#f5e0aa', [0, 0.5, -0.09, -0.16, 0, 0]); m.tabung(0.575, 0.6, 0.1, 10, W.merah, [0, 0.4, -0.075, -0.16, 0, 0], { buka: true }); } } });
 }
+
+export const kakek = KOMIK ? Tamu.kakek : kakekLama;
 
 /* Kamar kos */
 export const KAMAR = { belakang: -2.5, jendela: [0.62, 3.2] };
@@ -98,7 +100,8 @@ export function bulan(m) {
 export function anteh(m) { rumahAnteh(m); m.di([...NINI.p, 0, NINI.putar, 0, NINI.skala], () => niniAnteh(m)); }
 /** Tempat duduk Nini Anteh di dalam rumahnya. */
 export const NINI = { p: [0.06, 0.08, 0], putar: 0.35, skala: 0.29 };
-export const niniAnteh = (m, o) => orang(m, { kulit: W.langsat, baju: '#b8447a', rok: '#5a3f98', tangan: [[[-0.5, 0.8, 0.3], [-0.3, 0.8, 0.62]], [[0.5, 0.8, 0.3], [0.3, 0.8, 0.62]]], raut: { mulut: 'senyum', mata: 'merem' }, atas(m) { m.batu(0.61, (t) => (t.z > 0.12 && t.y < 0.26 ? null : '#e9e6f2'), [0, 0.05, -0.05], { rinci: 2 }); m.batu(0.26, '#e9e6f2', [0, 0.52, -0.3]); m.ruas([-0.3, 0.6, -0.3], [0.3, 0.66, -0.3], 0.03, 0.03, W.emas, 4); }, ...o });
+const niniLama = (m, o) => orang(m, { kulit: W.langsat, baju: '#b8447a', rok: '#5a3f98', tangan: [[[-0.5, 0.8, 0.3], [-0.3, 0.8, 0.62]], [[0.5, 0.8, 0.3], [0.3, 0.8, 0.62]]], raut: { mulut: 'senyum', mata: 'merem' }, atas(m) { m.batu(0.61, (t) => (t.z > 0.12 && t.y < 0.26 ? null : '#e9e6f2'), [0, 0.05, -0.05], { rinci: 2 }); m.batu(0.26, '#e9e6f2', [0, 0.52, -0.3]); m.ruas([-0.3, 0.6, -0.3], [0.3, 0.66, -0.3], 0.03, 0.03, W.emas, 4); }, ...o });
+export const niniAnteh = KOMIK ? Tamu.niniAnteh : niniLama;
 export function rumahAnteh(m) { // titik nol di tanah bulan, tinggi rumahnya sekitar 1
   m.kotak(1.1, 0.08, 0.8, '#a9683a', [0, 0.04, 0]); for (const x of SISI) for (const z of SISI) m.ruas([x * 0.48, 0.05, z * 0.32], [x * 0.48, 0.8, z * 0.32], 0.035, 0.035, '#8a5230', 5); m.tabung(0.16, 0.92, 0.42, 4, '#6a4fa8', [0, 1.0, 0, 0, P2 / 2, 0]); m.tabung(0, 0.17, 0.12, 4, '#8a6fd0', [0, 1.26, 0, 0, P2 / 2, 0]);
   m.di([-0.62, 0.02, 0.5, 0, 0.6, 0, 0.62], () => { m.batu(0.2, '#2a2436', [0, 0.2, 0, 0, 0, 0, [0.85, 1, 0.9]], { rinci: 1 }); m.batu(0.16, '#2a2436', [0, 0.46, 0.06], { rinci: 1 }); for (const s of SISI) { m.tabung(0, 0.06, 0.1, 4, '#2a2436', [s * 0.09, 0.62, 0.05]); m.batu(0.028, '#fff3a0', [s * 0.06, 0.48, 0.2], { beda: 0, terang: 1.4 }); } });

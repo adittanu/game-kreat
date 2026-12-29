@@ -17,8 +17,6 @@ export const PETAK = {
 /** Lembar kirim ke pasar. Kurirnya Kang Asep. */
 export const KIRIM = { judul: 'Kirim ke pasar', isi: 'Kang Asep menjemputnya naik motor terbang.', satuan: (harga, punya) => `${rupiah(harga)}, punya ${punya}`, tambah: (nama) => `Tambah ${nama.toLowerCase()}`, kurangi: (nama) => `Kurangi ${nama.toLowerCase()}`, semua: 'Semua', kosongkan: 'Kosongkan', panggil: (n) => `Panggil kurir, ${rupiah(n)}`, pilih: 'Pilih dulu barangnya' };
 export const KURIR = { nama: 'Kang Asep', tiba: ['Paket!', 'Paket! Eh, saya yang ambil, ya?', 'Pasar lagi ramai, mari!', 'Awas, kipasnya masih muter.', 'Angin dari timur. Rambut saya jangan ditanya.'], pamit: (n) => `Laku ${rupiah(n)} di pasar` };
-/** Lembar isi nasi goreng, sebelum masuk dapur. */
-export const TAMBAH = { judul: 'Tambah campuran?', isi: (n) => `Pilih paling banyak ${n} macam. Nasi gorengnya jadi lebih mahal.`, harga: (n) => `+${rupiah(n)}`, punya: (n) => `Punya ${n}`, masak: 'Masak', polos: 'Masak tanpa tambahan' };
 /** Tulisan singkat waktu ada kejadian. */
 export const KEJADIAN = { panggil: 'Kang Asep sedang ke sini', petakPertama: 'Lahan baru! Sekarang pilih bibitnya.', penuh: `Lahannya sudah ${LAHAN.batas} petak. Ratakan satu dulu.`, ratakan: 'Petaknya jadi rumput lagi', cabut: (j) => `${NAMA[j]} dicabut`, pilih: (j) => `Pegang bibit ${NAMA[j].toLowerCase()}`, bibitHabis: 'Uangnya habis buat bibit ini. Padi selalu gratis.', bibitHabisSalju: 'Uangnya habis buat bibit ini.' };
 /** Yang melayang di atas petak yang baru dipanen. */

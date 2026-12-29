@@ -23,7 +23,7 @@ const muka = (fn, benih) => { const m = new Model(benih, 0); fn(m); const isi = 
 
 /** Satu potong yang warnanya mengikuti aturan. */
 export function buatPotong(P, daging, i, induk) {
-  const g = P.grup(induk), [isi, tulang] = POTONGAN[daging][i], { m, isi: F } = muka(isi, 4 + i), bahan = new THREE.MeshPhongMaterial({ vertexColors: true, specular: '#000000', shininess: 50 }), o = m.jadi(bahan), a = o.geometry.attributes.color, w = C('#fff'); g.add(o); if (tulang) P.benda(tulang, { induk: g, benih: 4 + i }); let lalu = '';
+  const g = P.grup(induk), [isi, tulang] = POTONGAN[daging][i], { m, isi: F } = muka(isi, 4 + i), bahan = new THREE.MeshPhongMaterial({ vertexColors: true, specular: '#000000', shininess: 50 }), o = m.jadi(bahan), a = o.geometry.attributes.color, w = C('#fff'); o.geometry.userData.kaku = true; g.add(o); if (tulang) P.benda(tulang, { induk: g, benih: 4 + i }); let lalu = '';
   return { g, gambar(q, ungkep) { const [s0, s1] = q.sisi, kunci = [q.bumbu, s0.matang, s1.matang, s0.gosong, s1.gosong].map((v) => floor(v * 40)).join() + (ungkep ? 1 : 0); if (kunci === lalu) return; lalu = kunci; F.forEach((f, n) => { const h = f.atas; warnaDaging(w, daging, { bumbu: q.bumbu, ungkep, m: s1.matang * h + s0.matang * (1 - h), g: s1.gosong * h + s0.gosong * (1 - h), acak: f.acak }); for (let j = 0; j < 3; j++) w.toArray(a.array, n * 9 + j * 3); }); a.needsUpdate = true; bahan.specular.setScalar(ungkep ? 0.1 + 0.12 * min(1, (s0.matang + s1.matang) / 2) : 0.05 * q.bumbu); } };
 }
 /** Potongan yang sudah matang, sekali cetak. Dipakai untuk tombol, warung, dan yang dibawa pemain. */

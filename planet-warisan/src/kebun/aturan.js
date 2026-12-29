@@ -1,7 +1,7 @@
 // Aturan lahan dan tanaman, terpisah dari tampilan. Lahannya dicangkul di rumput mana pun, lalu ditanami bibit apa saja: padi, sayur, atau buah. Yang memanggilnya aturan.js planet.
 // s.petak = [{ n, a: letak dan putarannya (lihat petak.js), j: tanaman atau '', umur: hari, basah: 0-1, layu, banjir: 0-1, gulma, ulat: banyaknya, kali: sudah berapa kali dipanen, rawat: belum pernah telantar, gembur: 0-1 }].
 // s.kebun = { benih, pilih: bibit yang sedang dipegang, gratis: sisa bibit dari Kakek, hasil: { tanaman: banyaknya yang pernah dipanen }, hari: hari terakhir kebunnya ditinggalkan, peti: { tanaman: banyaknya yang menunggu kurir }, tanam, kirim: berapa kali, hariKirim: hari terakhir mengirim, total: rupiah }. s.kurir = { tahap: '', 'datang', 'muat', atau 'pulang', t: sisa detiknya, nilai: rupiah }.
-import { BAHAN, CAMPUR, HASIL, KEBUN, KURIR, LAHAN, PADI, TANAMAN } from '../angka.js'; import { diHari } from '../musim/aturan.js'; import * as Hias from '../hias/aturan.js'; import { BASAH, HALAMAN, PETI } from '../peta.js'; import { geser, jarak, kali, panjang, rangka, satukan, tambah } from '../ruang.js'; import * as Petak from '../petak.js'; import * as Alam from '../alam/aturan.js';
+import { BAHAN, CAMPUR, HASIL, KEBUN, KURIR, LAHAN, PADI, TANAMAN } from '../angka.js'; import { diHari } from '../musim/aturan.js'; import * as Hias from '../hias/aturan.js'; import { BASAH, HALAMAN, PETI } from '../peta.js'; import { geser, jarak, kali, panjang, rangka, satukan, tambah } from '../ruang.js'; import * as Petak from '../petak.js'; import * as Alam from '../alam/aturan.js'; import { semangat } from '../masakan/aturan.js';
 const { min, max, floor, round } = Math, { SISI, SAWAH_KAKEK, KEBUN_KAKEK, terdekat } = Petak, angka = Number.isFinite, bulat = (x, a, b) => max(a, min(b, floor(angka(x) ? x : 0)));
 /** Letak empat tanaman di satu petak, dan rumput liar di sela-selanya. Dihitung dari tengah petaknya. */
 export const LUBANG = [[-0.22, -0.21], [0.22, -0.21], [-0.22, 0.23], [0.22, 0.23]], LETAK_GULMA = [[0.01, 0.02], [-0.33, 0.03], [0.34, 0.05], [-0.01, -0.33], [0.03, 0.36]];
@@ -107,7 +107,7 @@ export function cangkul(o, banyak) { const lama = floor(o.gembur * KEBUN.ayun + 
 
 /** Satu langkah di lahan: memanen dengan melewatinya, dan selebihnya dengan menahan tombol sambil berjalan. A: isi tombol besar sebelum orangnya bergeser. Satu tahanan membereskan satu macam pekerjaan di semua petak yang dilewati, lalu berganti ke pekerjaan berikutnya. Menanam dan membuka lahan baru selalu butuh tekanan baru. */
 export function maju(s, m, A, dt, kabar) {
-  const o = s.orang, i = Petak.petakDi(s.petak, o.n), p = s.petak[i]; s.sedang = '';
+  const o = s.orang, i = Petak.petakDi(s.petak, o.n), p = s.petak[i]; s.sedang = ''; dt *= semangat(s);
   { const [k, d] = terdekat(s.petak, o.n, siap); if (d < KEBUN.petik) { const q = s.petak[k], h = panen(s, q); if (h.j === 'padi') { s.catatan.petik++; kabar('petik', { i: k, n: q.n }); } else { s.catatan.kebun++; s.urus = 1; if (!s.catatan.bibit && kenal(s)) s.kebun.pilih = ''; kabar('panenKebun', { i: k, letak: q.n, ...h }); } } }
   s.jedaTanam = max(0, s.jedaTanam - dt); if (!m.tahan || s.giring) { s.garap = ''; s.garapan = null; s.nganggur = 0; return; }
   if ((!s.garap || (s.garap === 'usai' && A !== 'tanam')) && DITAHAN.includes(A) && (A !== 'cangkul' || p || m.tekan)) { if (A === 'cangkul' && !p && penuh(s)) { if (m.tekan) kabar('lahanPenuh'); } else s.garap = A; } const g = s.garap; if (!g || g === 'usai') return;
@@ -128,7 +128,7 @@ export function maju(s, m, A, dt, kabar) {
 /** Isi tas yang laku di pasar, dan nilainya kalau dikirim semua hari ini. */
 export const diTas = (s) => PASAR.filter((j) => (s.tas[j] || 0) > 0), nilaiKirim = (s, isi) => Object.entries(isi).reduce((n, [j, q]) => n + q * harga(j, s.hari), 0), bisaKirim = (s) => !s.kurir.tahap && diTas(s).length > 0;
 /** Isian awal lembar kirim: semua sayur dan buah, disisakan satu untuk yang enak dicampur ke nasi goreng. Padinya tidak ikut, karena dipakai memasak dan lebih mahal di warung. */
-export const usulKirim = (s) => Object.fromEntries(diTas(s).map((j) => [j, j === 'padi' ? 0 : max(0, s.tas[j] - (BAHAN[j]?.sisa ?? (CAMPUR[j] ? 1 : 0)))]));
+export const usulKirim = (s) => Object.fromEntries(diTas(s).map((j) => [j, j === 'padi' ? 0 : max(0, s.tas[j] - ((BAHAN[j] || TANAMAN[j]).sisa ?? (CAMPUR[j] ? 1 : 0)))]));
 /** Memindahkan pilihan pemain dari tas ke peti, lalu memanggil kurirnya. Harganya dikunci saat itu. Mengembalikan rupiahnya, atau 0 kalau tidak ada yang dikirim. */
 export function kirim(s, isi) {
   if (s.kurir.tahap) return 0; const benar = Object.fromEntries(Object.entries(isi).map(([j, n]) => [j, min(bulat(n, 0, 9999), PASAR.includes(j) ? s.tas[j] || 0 : 0)]).filter(([, n]) => n > 0)), nilai = nilaiKirim(s, benar); if (!nilai) return 0;

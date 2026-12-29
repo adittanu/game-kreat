@@ -16,7 +16,7 @@ function rakitPlanet() {
 
 /** r: penggambar planetnya. Kembaliannya: atur(kotak) letak tombolnya di layar, kejut() waktu diketuk atau harinya berganti, gambar(dt, keadaan). */
 export function buatBola(r) {
-  const S = new THREE.Scene(), kam = new THREE.PerspectiveCamera(24, 1, 1, 20); kam.position.z = BIDANG / Math.tan(12 * PI / 180);
+  const S = new THREE.Scene(), kam = new THREE.PerspectiveCamera(24, 1, 1, 20); S.userData.gaya = { kali: 0 }; kam.position.z = BIDANG / Math.tan(12 * PI / 180);
   const surya = new THREE.DirectionalLight('#fff0cf', 3), rembulan = new THREE.DirectionalLight('#9aa6ff', 1.2), sekitar = new THREE.AmbientLight('#b9c6ff', 1.7); S.add(surya, rembulan, sekitar);
   /* Langit di belakangnya, lengkap dengan cincin tepinya. */
   const W = (h) => ({ value: new THREE.Color(h) }), u = { a1: W(LANGIT.siang[0]), a2: W(LANGIT.siang[1]), b1: W(LANGIT.malam[0]), b2: W(LANGIT.malam[1]), c1: W(LANGIT.senja[0]), c2: W(LANGIT.senja[1]), krim: W('#fff6dc'), siang: { value: 1 }, senja: { value: 0 }, mendung: { value: 0 }, t: { value: 0 } };

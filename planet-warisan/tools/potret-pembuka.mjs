@@ -1,6 +1,6 @@
 // Memotret cerita pembuka: node planet-warisan/tools/potret-pembuka.mjs <awalan berkas> [lebar] [tinggi] [saring]
 // Jarinya digantikan bantu() dari aturannya. DAFTAR=ya menampilkan nama keadaannya, dan POLOS=ya menyembunyikan jari hantu serta tulisan serunya.
-import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tmp/pembuka-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
+import { open, sajikan } from './buka.mjs'; const [awalan = '/tmp/pembuka-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
 // Tiap keadaan: [nama, syarat(k), detik tambahan]. Urutannya harus sama dengan jalan ceritanya.
 export const KEADAAN = [
   ['paket', (k) => k.langkah === 'paket', 0.5, true], ['lakban', (k) => k.kupas > 0.55, 0], ['terbuka', (k) => k.terbuka, 0.5], ['suratNaik', (k) => k.langkah === 'surat', 0.5], ['surat', (k) => k.langkah === 'surat' && k.t > 1.9, 1, true], ['ambil', (k) => k.diambil, 0.4],

@@ -12,7 +12,7 @@ export const resep = (b) => Object.entries(b).map(([j, n]) => `${n} ${BAHAN[j].t
 
 export const TAS = {
   judul: 'Tas', alat: 'Alat', barang: 'Barang', kosong: 'Tasnya masih kosong.', hias: 'Hias planet', foto: 'Foto', tutup: 'Kembali', pasang: 'Pasang di planet', dipegang: 'Dipakai', pakai: (j) => `Pakai ${NAMA[j].toLowerCase()}`, simpan: 'Simpan lagi', pilih: 'Ketuk satu untuk melihat gunanya.',
-  padi: 'Buat nasi goreng, dijual di warung, atau dikirim ke pasar.', sayur: (harga, masak) => `${masak ? 'Bisa dicampur ke nasi goreng. ' : ''}Laku ${rupiah(harga)} di pasar.`, ikan: 'Bisa dibakar di tepi danau, atau dijual di warung.', sandal: 'Sandal siapa ini? Mungkin ada yang mencarinya.', masakan: 'Antar ke tetangga, atau jual di warung.', kembang: 'Kasih ke tetangga mana saja.',
+  padi: 'Buat nasi goreng, dijual di warung, atau dikirim ke pasar.', sayur: (harga, cara) => `${cara}Laku ${rupiah(harga)} di pasar.`, ikan: 'Bisa dibakar di tepi danau, atau dijual di warung.', sandal: 'Sandal siapa ini? Mungkin ada yang mencarinya.', masakan: 'Antar ke tetangga, atau jual di warung.', kembang: 'Kasih ke tetangga mana saja.',
   kayu: 'Buat bangku, pagar, sampai saung. Pakai lewat Hias planet.', batu: 'Buat batu pijak, kandang, sampai gapura. Pakai lewat Hias planet.', akik: (harga) => `Laku ${rupiah(harga)} di pasar. Kirim lewat peti di kebun.`, siapPasang: 'Siap dipasang, tidak perlu bayar lagi.',
 };
 export const KEJADIAN = {

@@ -1,12 +1,17 @@
 // Bentuk semua benda di danau dari dekat: ikan, umpan, alat pancing, dermaga, kucing, dan tepi danaunya.
 // Kepala ikan menghadap +z dan panjang badannya 1, jadi besarnya tinggal dikalikan. Badan dan ekornya terpisah supaya bisa berkibas.
-import { TorusGeometry as Cincin } from 'three'; import { V, putar } from '../bentuk.js'; import { W } from '../tokoh.js'; import { bambu, kelapa, lampuMinyak, semak } from '../benda.js';
+import { TorusGeometry as Cincin } from 'three'; import { V, putar } from '../bentuk.js'; import { W } from '../tokoh.js'; import { bambu, kelapa, lampuMinyak, semak } from '../benda.js'; import * as Hewan from '../gaya/hewan.js'; import { KOMIK } from '../gaya/mutu.js'; import { jala } from '../gaya/rakit.js';
 const { sin, cos, PI, abs, floor, min, max } = Math, TAU = PI * 2, P2 = PI / 2, SISI = [-1, 1];
 
 /* Badan dari cincin-cincin lonjong. Tiap cincin: [z, setengah lebar, setengah tinggi, y]. */
 function badan(m, cincin, warna, n = 10) {
   const P = ([z, l, t, y = 0], i) => { const a = (i / n) * TAU; return [cos(a) * l, y + sin(a) * t, z]; };
   for (let j = 0; j < cincin.length - 1; j++) for (let i = 0; i < n; i++) { const A = cincin[j], B = cincin[j + 1], q = [P(A, i), P(A, i + 1), P(B, i + 1), P(B, i)], t = V(...q[0]).add(V(...q[2])).multiplyScalar(0.5), y = (A[3] || 0) / 2 + (B[3] || 0) / 2, a = V(...q[0]), b = V(...q[1]).sub(a), c = V(...q[2]).sub(a), luar = b.cross(c); if (luar.x * t.x + luar.y * (t.y - y) < 0) q.reverse(); m.bidang(q, warna(t, (t.y - y) / max(0.01, (A[2] + B[2]) / 2), j, i), 0.05); }
+}
+/* Versi komiknya: cincin yang sama disambung melengkung. dari dan ke: bagian yang digambar, supaya badan dan ekornya tetap menyatu di sambungannya. Coraknya mengikuti kotak-kotak aslinya. */
+function badanBulat(m, cincin, dari, ke, warna, n = 10) {
+  const K = 4, N = 22, P = (x) => { const i = min(cincin.length - 2, floor(x)), t = x - i, [a, b, c, d] = [-1, 0, 1, 2].map((k) => cincin[max(0, min(cincin.length - 1, i + k))]); return [0, 1, 2, 3].map((q) => { const [A, B, C, D] = [a, b, c, d].map((z) => z[q] || 0), h = B + 0.5 * t * (C - A + t * (2 * A - 5 * B + 4 * C - D + t * (3 * (B - C) + D - A))); return q === 1 || q === 2 ? max(0.004, h) : h; }); }, titik = (x, a) => { const [z, l, t, y] = P(x); return [cos(a) * l, y + sin(a) * t, z]; }, jajar = (k) => Array.from({ length: k + 1 }, (_, i) => i / k), J = (ke - dari) * K;
+  jala(m, (u, v) => titik(dari + v * (ke - dari), u * TAU), jajar(N), jajar(J), undefined, { petak: (i, j) => { const x = dari + (j + 0.5) / K, a = ((i + 0.5) / N) * TAU; return warna(V(...titik(x, a)), sin(a), floor(x) - dari, floor((a / TAU) * n)); } });
 }
 const sirip = (m, titik, w, beda = 0.06) => m.bidang(titik, w, beda), mata = (m, x, y, z, r = 0.042) => { for (const s of SISI) { m.batu(r, '#ffffff', [s * x, y, z], { rinci: 1, beda: 0 }); m.batu(r * 0.62, '#1d1a2e', [s * (x + r * 0.58), y + r * 0.1, z + r * 0.22], { rinci: 1, beda: 0 }); } };
 const perut = (atas, tengah, bawah) => (t, u) => (u > 0.45 ? atas : u > -0.4 ? tengah : bawah);
@@ -27,8 +32,8 @@ export const RUPA = {
 };
 /** Letak sambungan ekornya. */
 export const SAMBUNG = (j) => (RUPA[j] ? RUPA[j].cincin[RUPA[j].potong][0] : 0);
-export function ikanDepan(m, j) { if (j === 'sandal') return sandal(m); const r = RUPA[j]; badan(m, r.cincin.slice(0, r.potong + 1), r.warna); r.depan(m); }
-export function ikanEkor(m, j) { if (j === 'sandal') return; const r = RUPA[j]; m.di([0, 0, -SAMBUNG(j)], () => { badan(m, r.cincin.slice(r.potong), r.warna); r.ekor(m); }); }
+export function ikanDepan(m, j) { if (j === 'sandal') return sandal(m); const r = RUPA[j]; if (KOMIK) badanBulat(m, r.cincin, 0, r.potong, r.warna); else badan(m, r.cincin.slice(0, r.potong + 1), r.warna); r.depan(m); }
+export function ikanEkor(m, j) { if (j === 'sandal') return; const r = RUPA[j]; m.di([0, 0, -SAMBUNG(j)], () => { if (KOMIK) badanBulat(m, r.cincin, r.potong, r.cincin.length - 1, r.warna); else badan(m, r.cincin.slice(r.potong), r.warna); r.ekor(m); }); }
 /** Ikan utuh, untuk ikon dan layar hasil. */
 export function ikanUtuh(m, j = 'mujair') { ikanDepan(m, j); m.di([0, 0, SAMBUNG(j)], () => ikanEkor(m, j)); }
 export function sandal(m) {
@@ -37,14 +42,15 @@ export function sandal(m) {
 }
 
 /* Umpan dan wadahnya */
-export function cacing(m, k = 1) { let p = [-0.15 * k, 0.03, 0]; for (let i = 1; i <= 8; i++) { const q = [(-0.15 + i * 0.038) * k, 0.03 + 0.035 * k * abs(sin(i * 0.9)), sin(i * 1.15) * 0.05 * k]; m.ruas(p, q, 0.026 * k, 0.026 * k, i === 3 ? '#f7a8a0' : '#e0776e', 6); m.batu(0.027 * k, '#e0776e', q, { rinci: 0 }); p = q; } }
-export function lumut(m, k = 1) { m.batu(0.12 * k, (t, n, r) => ['#4c9a3c', '#62b548', '#3b8232'][floor(r() * 3)], [0, 0.08 * k, 0, 0, 0, 0, [1.2, 0.8, 1]], { rinci: 2, kocok: 0.4 }); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.1 * k; m.ruas([cos(a) * r, 0.07 * k, sin(a) * r], [cos(a) * r * 1.8, 0.03 * k, sin(a) * r * 1.8], 0.012 * k, 0.004, '#7fcc58', 3); } }
-export function jangkrik(m, k = 1) {
+function cacingLama(m, k = 1) { let p = [-0.15 * k, 0.03, 0]; for (let i = 1; i <= 8; i++) { const q = [(-0.15 + i * 0.038) * k, 0.03 + 0.035 * k * abs(sin(i * 0.9)), sin(i * 1.15) * 0.05 * k]; m.ruas(p, q, 0.026 * k, 0.026 * k, i === 3 ? '#f7a8a0' : '#e0776e', 6); m.batu(0.027 * k, '#e0776e', q, { rinci: 0 }); p = q; } }
+function lumutLama(m, k = 1) { m.batu(0.12 * k, (t, n, r) => ['#4c9a3c', '#62b548', '#3b8232'][floor(r() * 3)], [0, 0.08 * k, 0, 0, 0, 0, [1.2, 0.8, 1]], { rinci: 2, kocok: 0.4 }); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.1 * k; m.ruas([cos(a) * r, 0.07 * k, sin(a) * r], [cos(a) * r * 1.8, 0.03 * k, sin(a) * r * 1.8], 0.012 * k, 0.004, '#7fcc58', 3); } }
+function jangkrikLama(m, k = 1) {
   m.di([0, 0, 0, 0, 0, 0, k], () => { m.batu(0.075, '#8a5a2c', [0, 0.085, -0.02, 0, 0, 0, [0.85, 0.75, 1.7]], { rinci: 1 }); m.batu(0.062, '#6b4320', [0, 0.1, 0.12], { rinci: 1 }); for (const s of SISI) { m.batu(0.02, '#1d1a2e', [s * 0.045, 0.115, 0.155], { rinci: 0 }); m.ruas([s * 0.05, 0.08, -0.03], [s * 0.13, 0.19, -0.1], 0.02, 0.013, '#a8743c', 5); m.ruas([s * 0.13, 0.19, -0.1], [s * 0.14, 0, -0.19], 0.012, 0.008, '#8a5a2c', 4); for (const z of [0.03, 0.09]) m.ruas([s * 0.05, 0.07, z], [s * 0.13, 0, z + 0.03], 0.011, 0.007, '#8a5a2c', 4); m.ruas([s * 0.02, 0.14, 0.16], [s * 0.09, 0.22, 0.3], 0.006, 0.003, '#4a2e16', 3); m.bidang([[s * 0.012, 0.145, 0.05], [s * 0.06, 0.115, 0.04], [s * 0.05, 0.12, -0.15], [s * 0.01, 0.135, -0.15]], '#c98f4a'); } });
 }
+export const cacing = KOMIK ? Hewan.cacing : cacingLama, lumut = KOMIK ? Hewan.lumut : lumutLama, jangkrik = KOMIK ? Hewan.jangkrik : jangkrikLama;
 export const BENTUK_UMPAN = [cacing, lumut, jangkrik];
 const kaleng = (m) => { putar(m, [[0.001, 0.02], [0.27, 0.02], [0.28, 0.3], [0.255, 0.3], [0.25, 0.22], [0.001, 0.22]], 16, (t) => (t.y > 0.29 ? '#e6ebf0' : t.y > 0.19 && Math.hypot(t.x, t.z) < 0.26 ? '#5a3a26' : t.y > 0.08 && t.y < 0.26 ? '#e2452f' : '#c9d2dc'), [0, 0, 0], { beda: 0.04 }); for (const [x, z, a] of [[-0.1, 0.05, 0.4], [0.09, -0.06, 2.2], [0.04, 0.12, 4]]) m.di([x, 0.22, z, 0, a, 0.5, 0.8], () => cacing(m)); };
-const daun = (m) => { for (let i = 0; i < 6; i++) { const a = -0.42 + i * 0.14; m.bidang([[a, 0.03 + abs(i - 3) * 0.012, -0.24], [a, 0.03 + abs(i - 3) * 0.012, 0.24], [a + 0.14, 0.03 + abs(i - 2) * 0.012, 0.24], [a + 0.14, 0.03 + abs(i - 2) * 0.012, -0.24]], i % 2 ? '#58b04a' : '#66c054'); } m.ruas([-0.46, 0.03, 0], [0.5, 0.045, 0], 0.016, 0.01, '#b8dc7a', 4); m.di([0, 0.03, 0, 0, 0, 0, 1.35], () => lumut(m)); };
+const daun = KOMIK ? Hewan.daunAlas : (m) => { for (let i = 0; i < 6; i++) { const a = -0.42 + i * 0.14; m.bidang([[a, 0.03 + abs(i - 3) * 0.012, -0.24], [a, 0.03 + abs(i - 3) * 0.012, 0.24], [a + 0.14, 0.03 + abs(i - 2) * 0.012, 0.24], [a + 0.14, 0.03 + abs(i - 2) * 0.012, -0.24]], i % 2 ? '#58b04a' : '#66c054'); } m.ruas([-0.46, 0.03, 0], [0.5, 0.045, 0], 0.016, 0.01, '#b8dc7a', 4); m.di([0, 0.03, 0, 0, 0, 0, 1.35], () => lumut(m)); };
 const kurungan = (m) => { m.tabung(0.27, 0.29, 0.05, 14, '#c98f52', [0, 0.025, 0]); for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU; if (i > 0 && i < 5) continue; m.ruas([cos(a) * 0.26, 0.04, sin(a) * 0.26], [cos(a) * 0.24, 0.42, sin(a) * 0.24], 0.013, 0.013, W.bambu, 4); } for (const [y, r] of [[0.22, 0.255], [0.42, 0.245]]) m.tambah(new Cincin(r, 0.016), '#c99a48', [0, y, 0, P2, 0, 0]); m.di([0, 0.05, 0.02, 0, 0.5, 0, 1.1], () => jangkrik(m)); };
 export const WADAH = [kaleng, daun, kurungan];
 
@@ -65,12 +71,13 @@ export function dermaga(m) {
 export function ember(m) { putar(m, [[0.001, 0.02], [0.22, 0.02], [0.3, 0.42], [0.325, 0.44], [0.29, 0.44], [0.27, 0.34], [0.001, 0.34]], 16, (t) => (t.y > 0.33 && Math.hypot(t.x, t.z) < 0.28 ? '#5fc4e2' : t.y > 0.4 ? '#7fe0b0' : '#3fb98a'), [0, 0, 0], { beda: 0.03 }); m.tambah(new Cincin(0.3, 0.014, 5, 14, PI), '#e6ebf0', [0, 0.42, 0, 0.9, 0, 0]); }
 /** Kucing duduk menghadap +z. Kepala dan ekornya terpisah. */
 const BULU = '#f5a04a', PUTIH = '#fff6e4';
-export function kucingBadan(m) { m.batu(0.2, (t, n) => (n.z > 0.45 && t.y < 0.12 ? PUTIH : BULU), [0, 0.2, 0, 0, 0, 0, [0.95, 1.05, 0.95]], { rinci: 2, beda: 0.03 }); m.batu(0.15, (t, n) => (n.z > 0.35 ? PUTIH : BULU), [0, 0.36, 0.05, 0, 0, 0, [0.95, 1.1, 0.9]], { rinci: 2, beda: 0.03 }); for (const s of SISI) { m.ruas([s * 0.075, 0.3, 0.13], [s * 0.075, 0.03, 0.18], 0.05, 0.045, BULU, 7); m.batu(0.055, PUTIH, [s * 0.075, 0.035, 0.2, 0, 0, 0, [1, 0.7, 1.25]], { rinci: 1 }); m.batu(0.095, BULU, [s * 0.15, 0.09, 0.02, 0, 0, 0, [0.8, 0.85, 1.3]], { rinci: 1 }); } for (const y of [0.18, 0.28, 0.38]) m.kotak(0.2, 0.028, 0.05, '#d97a2a', [0, y, -0.175 + (y - 0.18) * 0.32, 0.25, 0, 0]); }
-export function kucingKepala(m) {
+function kucingBadanLama(m) { m.batu(0.2, (t, n) => (n.z > 0.45 && t.y < 0.12 ? PUTIH : BULU), [0, 0.2, 0, 0, 0, 0, [0.95, 1.05, 0.95]], { rinci: 2, beda: 0.03 }); m.batu(0.15, (t, n) => (n.z > 0.35 ? PUTIH : BULU), [0, 0.36, 0.05, 0, 0, 0, [0.95, 1.1, 0.9]], { rinci: 2, beda: 0.03 }); for (const s of SISI) { m.ruas([s * 0.075, 0.3, 0.13], [s * 0.075, 0.03, 0.18], 0.05, 0.045, BULU, 7); m.batu(0.055, PUTIH, [s * 0.075, 0.035, 0.2, 0, 0, 0, [1, 0.7, 1.25]], { rinci: 1 }); m.batu(0.095, BULU, [s * 0.15, 0.09, 0.02, 0, 0, 0, [0.8, 0.85, 1.3]], { rinci: 1 }); } for (const y of [0.18, 0.28, 0.38]) m.kotak(0.2, 0.028, 0.05, '#d97a2a', [0, y, -0.175 + (y - 0.18) * 0.32, 0.25, 0, 0]); }
+function kucingKepalaLama(m) {
   m.batu(0.2, (t, n) => (n.z > 0.5 && t.y < -0.01 ? PUTIH : BULU), [0, 0.1, 0, 0, 0, 0, [1.12, 0.95, 0.95]], { rinci: 2, beda: 0.03 }); for (const s of SISI) { m.tabung(0, 0.085, 0.16, 4, BULU, [s * 0.13, 0.29, -0.01, 0, 0.78, -s * 0.25]); m.tabung(0, 0.05, 0.1, 4, '#f7a8a0', [s * 0.127, 0.275, 0.03, 0, 0.78, -s * 0.25]); m.batu(0.036, '#1d1a2e', [s * 0.085, 0.12, 0.175, 0, 0, 0, [0.9, 1.25, 0.6]], { rinci: 1, beda: 0 }); m.batu(0.012, '#ffffff', [s * 0.078, 0.14, 0.198], { rinci: 0, beda: 0 }); for (const y of [0, 1]) m.ruas([s * 0.09, 0.055 - y * 0.02, 0.18], [s * 0.26, 0.075 - y * 0.05, 0.16], 0.005, 0.003, '#fff6e4', 3); }
   m.batu(0.022, '#e8685e', [0, 0.075, 0.2, 0, 0, 0, [1.2, 0.8, 0.8]], { rinci: 0 }); for (const x of [-0.06, 0, 0.06]) m.kotak(0.026, 0.03, 0.12, '#d97a2a', [x, 0.29 - abs(x) * 0.3, 0.03, -0.25, 0, 0]);
 }
-export function kucingEkor(m) { let p = [0, 0, 0]; for (let i = 1; i <= 6; i++) { const a = i / 6, q = [sin(a * 2.2) * 0.2, a * a * 0.34, -0.06 - a * 0.16]; m.ruas(p, q, 0.05, 0.047, i % 2 ? BULU : '#d97a2a', 7); p = q; } m.batu(0.05, PUTIH, p, { rinci: 1 }); }
+function kucingEkorLama(m) { let p = [0, 0, 0]; for (let i = 1; i <= 6; i++) { const a = i / 6, q = [sin(a * 2.2) * 0.2, a * a * 0.34, -0.06 - a * 0.16]; m.ruas(p, q, 0.05, 0.047, i % 2 ? BULU : '#d97a2a', 7); p = q; } m.batu(0.05, PUTIH, p, { rinci: 1 }); }
+export const kucingBadan = KOMIK ? Hewan.kucingBadan : kucingBadanLama, kucingKepala = KOMIK ? Hewan.kucingKepala : kucingKepalaLama, kucingEkor = KOMIK ? Hewan.kucingEkor : kucingEkorLama;
 
 /* Danau: dasar, tanaman air, dan tepi seberangnya */
 export function dasar(m) {
@@ -84,7 +91,7 @@ export function gelagah(m, n = 7) { for (let i = 0; i < n; i++) { const a = i * 
 export function seberang(m) {
   for (let i = 0; i < 26; i++) { const x = -13 + i, z = -10.4 + sin(i * 0.9) * 0.35; m.batu(0.95, i % 2 ? '#ecd59a' : '#e2c888', [x, -0.35, z, 0, i, 0, [1, 0.5, 1]], { rinci: 1 }); m.batu(1.2, ['#7cc64e', '#70ba48', '#67ae42'][i % 3], [x, -0.1, z - 1.2, 0, i, 0, [1, 0.6, 1]], { rinci: 1 }); m.batu(1.5, ['#6cb848', '#5fae42'][i % 2], [x, 0.1, z - 2.9, 0, i, 0, [1, 0.7, 1]], { rinci: 1 }); }
   for (const [x, z, s, b] of [[-5.6, -11.2, 1.25, 1], [-2.2, -11.8, 1.45, -1], [2.7, -11.5, 1.3, 1], [6.2, -11.6, 1.4, -1]]) m.di([x, 0.3, z, 0, x, 0, s], () => kelapa(m, 2.3, b)); for (const [x, w] of [[-3.7, '#ff8ab0'], [0.6, '#ffd23e'], [4.5, '#ff6a7e'], [-7.4, '#ffd23e']]) m.di([x, 0.3, -11, 0, x, 0, 1.6], () => semak(m, '#5fb848', w)); m.di([7.8, 0.2, -11.4, 0, 1, 0, 1.2], () => bambu(m)); m.di([-8.2, 0.2, -11.4, 0, 2, 0, 1.2], () => bambu(m));
-  for (const [x, z, r, t, w] of [[-9, -19, 5, 4.4, '#8fc47e'], [-2, -21, 5.5, 5.4, '#a3cf9a'], [5.5, -19.5, 5, 3.9, '#86bd78'], [12, -20, 5, 4.6, '#98c98c']]) m.tabung(0.5, r, t, 9, w, [x, t / 2 - 0.4, z, 0, x, 0], { beda: 0.05 });
+  for (const [x, z, r, t, w] of [[-9, -19, 5, 4.4, '#8fc47e'], [-2, -21, 5.5, 5.4, '#a3cf9a'], [5.5, -19.5, 5, 3.9, '#86bd78'], [12, -20, 5, 4.6, '#98c98c']]) if (KOMIK) m.batu(r, w, [x, -0.6, z, 0, x, 0, [1.15, (t * 0.9) / r, 1]], { rinci: 3, kocok: 0, beda: 0 }); else m.tabung(0.5, r, t, 9, w, [x, t / 2 - 0.4, z, 0, x, 0], { beda: 0.05 });
 }
 /** Tepi kiri dan kanan yang tampak di layar lebar. */
 export function tepi(m) { for (const s of SISI) for (let i = 0; i < 12; i++) { const z = 3.2 - i * 1.15, x = s * (5.4 + 0.35 * sin(i * 1.4 + s)); m.batu(0.85, i % 2 ? '#ecd59a' : '#e2c888', [x, -0.32, z, 0, i, 0, [1, 0.5, 1.1]], { rinci: 1 }); m.batu(1.15, ['#7cc64e', '#70ba48', '#67ae42'][i % 3], [x + s * 1.15, -0.05, z, 0, i, 0, [1, 0.6, 1.1]], { rinci: 1 }); m.batu(1.3, '#5fae42', [x + s * 2.6, 0.15, z, 0, i, 0, [1, 0.7, 1.1]], { rinci: 1 }); if (i % 4 === 1) m.di([x + s * 1.3, 0.4, z, 0, i, 0, 1.5], () => semak(m, '#5fb848', ['#ffd23e', '#ff8ab0', '#ff6a7e'][i % 3])); } }

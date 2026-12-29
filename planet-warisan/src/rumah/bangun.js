@@ -1,6 +1,6 @@
 // Badan rumahnya: dinding, lantai, jendela, pintu, dan halaman di sekelilingnya. Sudut belakang kiri ada di titik nol, x ke kanan sepanjang dinding belakang, dan z ke depan sepanjang dinding kiri.
 // Tiap corak digambar sebagai bidang tipis yang dipotong lubang jendela dan pintunya, jadi corak baru cukup ditambahkan di DINDING atau LANTAI.
-import { nada } from '../bentuk.js'; import * as B from '../benda.js'; import { RUMAH } from '../angka.js'; import { JENDELA, PINTU } from './aturan.js';
+import { nada } from '../bentuk.js'; import * as B from '../benda.js'; import { RUMAH } from '../angka.js'; import { JENDELA, PINTU } from './aturan.js'; import { RUPA } from '../gaya/halus.js'; import { KOMIK } from '../gaya/mutu.js';
 const { sin, cos, PI, floor, min, max, abs } = Math, P2 = PI / 2, SISI = [-1, 1], K = RUMAH.kotak / 2, KAYU = '#96603a', TUA = '#6f4428', MUDA = '#c08a55';
 export const TINGGI = RUMAH.tinggi * K, LUBANG = [JENDELA, PINTU].map((q) => ({ w: q.w, u0: q.u * K, v0: q.v * K, u1: (q.u + q.l) * K, v1: (q.v + q.t) * K })), BINGKAI = LUBANG[0], AMBANG = LUBANG[1];
 /** Sisa satu petak [u0, v0, u1, v1] sesudah lubangnya diambil. */
@@ -47,7 +47,7 @@ export function lantai(m, l, d, gaya) {
 export function daunJendela(m, s) { const l = (BINGKAI.u1 - BINGKAI.u0) / 2 - 0.006, t = BINGKAI.v1 - BINGKAI.v0 - 0.01, w = '#3f9a86'; for (const x of [0.035, l - 0.035]) m.kotak(0.07, t, 0.035, w, [-s * x, t / 2, 0]); for (const y of [0.04, t / 2, t - 0.04]) m.kotak(l, 0.08, 0.035, w, [-s * l / 2, y, 0]); for (let i = 0; i < 10; i++) m.kotak(l - 0.12, 0.05, 0.014, nada('#6cc4ac', 0.92 + (i % 2) * 0.1), [-s * l / 2, 0.1 + i * 0.0885, 0, 0.5, 0, 0]); m.batu(0.022, '#e0b040', [-s * (l - 0.035), t / 2, 0.03], { rinci: 0 }); }
 /** Tanah di luar rumah, atau pohonnya saja. Dipisah karena pohonnya ikut berbunga di musim kembang. */
 export function halaman(m, l, d, R, pohon = false) {
-  const tanah = (t) => ['#8bcf58', '#7cc34e', '#97d862'][floor(abs(sin(t.x * 9 + t.z * 5)) * 3)]; if (!pohon) m.batu(R, (t) => (t.y < R * 0.45 ? null : tanah(t)), [l / 2, -R - 0.27, d / 2, 0, 0.2, 0], { rinci: 24, beda: 0.03 });
+  const tanah = (t) => ['#8bcf58', '#7cc34e', '#97d862'][floor(abs(sin(t.x * 9 + t.z * 5)) * 3)]; if (!pohon) m.rupa(RUPA.tanah, () => m.batu(R, (t) => (t.y < R * 0.45 ? null : KOMIK ? '#8bcf58' : tanah(t)), [l / 2, -R - 0.27, d / 2, 0, 0.2, 0], { rinci: 24, beda: KOMIK ? 0 : 0.03 }));
   const di = (x, z, fn, a = 0, s = 1) => { const r2 = (x - l / 2) ** 2 + (z - d / 2) ** 2; m.di([x, -0.29 - r2 / (2 * R), z, 0, a, 0, s], fn); };
   if (pohon) { di(-1.9, -1.5, () => B.mangga(m), 0.4, 0.95); return; } di(3.4, -2.6, () => B.pisang(m), 1.2, 0.85); di(-2.6, 1.0, () => B.kelapa(m, 2.6), 2.2, 0.8); for (const [x, z, w, b] of [[1.0, -0.75, '#5fb848', '#ff6a7e'], [2.7, -0.8, '#6cc04e', '#ffd048'], [-0.8, 0.9, '#5fb848', '#ffffff'], [-0.75, 3.8, '#6cc04e', '#ff6a7e'], [l + 0.9, d - 0.6, '#5fb848', '#ffd048'], [l - 0.8, d + 0.85, '#6cc04e', '#ff8ab0'], [0.7, d + 0.8, '#5fb848', '#ffffff']]) di(x, z, () => B.semak(m, w, b), x * 3, 0.62);
   // Batu pijak dari pintu.

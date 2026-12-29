@@ -1,5 +1,5 @@
 // Kang Asep, kurir pasar yang terbang naik motor bebek tua. Sayapnya dua kipas sate, dan hasil panennya masuk bronjong di kiri dan kanan. Bentuk dan gerakannya di sini, sedangkan kapan dia datang dan membayar diatur aturan.js.
-import * as THREE from 'three'; import { Model, V, nada, putar } from '../bentuk.js'; import * as T from '../tokoh.js'; import { R, ayunkan } from '../ruang.js'; import { KURIR } from '../angka.js'; import { HALAMAN, PETI } from '../peta.js'; import { taruh } from '../planet.js'; import * as I from './isi.js';
+import * as THREE from 'three'; import { Model, V, nada, putar } from '../bentuk.js'; import * as T from '../tokoh.js'; import { R, ayunkan } from '../ruang.js'; import { KURIR } from '../angka.js'; import { HALAMAN, PETI } from '../peta.js'; import { taruh } from '../planet.js'; import * as I from './isi.js'; import * as Tamu from '../gaya/tamu.js'; import { KOMIK } from '../gaya/mutu.js';
 const { sin, cos, PI, min, max, abs, floor } = Math, SISI = [-1, 1], P2 = PI / 2, rakit = (fn, benih = 5) => { const m = new Model(benih); fn(m); return m.jadi(); };
 /** Motornya, menghadap +z. Rodanya di tanah, dan joknya setinggi 0,86. */
 export function motor(m) {
@@ -16,11 +16,12 @@ export function bronjong(m) { m.ruas([-0.62, 0.84, -0.6], [0.62, 0.84, -0.6], 0.
 /** Satu sayap: kipas sate dari anyaman bambu. Pangkalnya di titik nol, melebar ke +x. */
 export function sayap(m) { m.ruas([0, 0, 0], [0.34, 0.03, 0], 0.035, 0.03, '#b98a3a', 5); for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const f = (a, b) => { const x = 0.3 + a * 0.15, z = (b - 2.5) * 0.17 * (1 + a * 0.05); return [x, 0.03 + 0.04 * sin(a), z]; }; m.bidang([f(i, j), f(i, j + 1), f(i + 1, j + 1), f(i + 1, j)], (i + j) % 2 ? '#f0d28a' : '#d9ae5a'); } for (const z of SISI) m.ruas([0.3, 0.03, z * 0.42], [1.2, 0.05, z * 0.56], 0.022, 0.022, '#e2452f', 4); m.ruas([1.2, 0.05, -0.56], [1.2, 0.05, 0.56], 0.022, 0.022, '#e2452f', 4); }
 /** Kang Asep: jaket jin, helm cakil bergaris, dan kacamata terbang. */
-export function asep(m, o = {}) {
+function asepLama(m, o = {}) {
   T.orang(m, { kulit: T.W.sawo, baju: '#4a6f9c', lengan: '#4a6f9c', hasta: '#4a6f9c', celana: '#5a4a3c', sandal: '#d98a2e', raut: { mulut: 'senyum', alis: null, kumis: '#2a1a1c' }, ...o,
     badan(m) { m.kotak(0.16, 0.5, 0.06, '#fff3dc', [0, 0.78, 0.34, -0.12, 0, 0]); for (const s of SISI) m.kotak(0.13, 0.12, 0.05, nada('#4a6f9c', 0.82), [s * 0.2, 0.86, 0.33, 0, s * 0.4, 0]); m.tabung(0.35, 0.3, 0.14, 9, '#e2452f', [0, 1.08, 0]); m.di([0, 1.04, -0.3, -0.6, 0, 0.2], () => m.kotak(0.18, 0.05, 0.5, '#e2452f', [0, 0, -0.2])); },
     atas(m) { const h = '#e2452f'; m.batu(0.68, (t) => (t.y < 0.02 && t.z > -0.1 ? null : t.y < -0.3 ? null : abs(t.x) < 0.13 && t.y > 0.1 ? '#fff6e4' : h), [0, 0.04, -0.02], { rinci: 3, beda: 0.03 }); m.di([0, 0.2, 0.56, -0.12, 0, 0], () => { for (const s of SISI) { m.tabung(0.155, 0.155, 0.08, 10, '#6b4a2c', [s * 0.17, 0.03, 0.02, P2, 0, 0]); m.tabung(0.115, 0.115, 0.09, 10, '#9fd8ee', [s * 0.17, 0.03, 0.03, P2, 0, 0], { terang: 1.1 }); } m.kotak(0.1, 0.05, 0.05, '#6b4a2c', [0, 0.03, 0.03]); }); } });
 }
+export const asep = KOMIK ? Tamu.asep : asepLama;
 export const semburan = (m) => { m.tabung(0, 0.1, 0.62, 7, '#ff9a2e', [0, 0.5, -1.72, -P2, 0, 0], { beda: 0.05 }); m.tabung(0, 0.06, 0.4, 6, '#fff0a0', [0, 0.5, -1.6, -P2, 0, 0], { beda: 0 }); };
 
 export function buatKurir(S) {

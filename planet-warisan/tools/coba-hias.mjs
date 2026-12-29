@@ -2,7 +2,7 @@
 // pasang: membuka laci, mengetuk dan menarik barang, menggeser, memutar, memasang, ditolak di sawah, mengangkat lagi, menyimpan ke gudang, menggores pagar, lalu memuat ulang halamannya.
 // sela: memutar planet, dua jari, layar diputar, papan ketik, uang kurang, planet penuh, selesai di tempat yang jauh, pujian tetangga, dan memori gambar.
 // FOTO=tidak supaya cepat.
-import fs from 'node:fs'; import { open, sajikan } from '../../situs/tools/alat.mjs'; const [folder = '/tmp/coba-hias', bagian = 'pasang', lebar = 390, tinggi = 844] = process.argv.slice(2); fs.mkdirSync(folder, { recursive: true });
+import fs from 'node:fs'; import { open, sajikan } from './buka.mjs'; const [folder = '/tmp/coba-hias', bagian = 'pasang', lebar = 390, tinggi = 844] = process.argv.slice(2); fs.mkdirSync(folder, { recursive: true });
 const ALAMAT = process.env.ALAMAT, srv = ALAMAT ? { url: '', tutup() {} } : await sajikan(), { browser, page, errors } = await open({ width: +lebar, height: +tinggi, deviceScaleFactor: 1, hasTouch: true, isMobile: true }, `${ALAMAT || `${srv.url}/planet-warisan/`}?benih=7&lewati`); setTimeout(() => { console.log('Lewat batas waktu', errors.slice(0, 4)); browser.process()?.kill('SIGKILL'); process.exit(2); }, 85000).unref();
 let benar = 0, salah = 0; const cek = (nama, ok, isi = '') => { ok ? benar++ : salah++; if (!ok) console.log('SALAH:', nama, isi); }, tidur = (ms) => new Promise((ok) => setTimeout(ok, ms)), T = page.touchscreen, sampai = (fn, ms = 6000, ...a) => page.waitForFunction(fn, { timeout: ms }, ...a).then(() => true, () => false),
 // Browser tes menggambar tanpa kartu grafis, jadi gambarnya hanya dinyalakan waktu memotret. Aturan dan jarinya tetap berjalan penuh.

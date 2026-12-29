@@ -1,6 +1,6 @@
 // Memotret keadaan waktu ganti baju: node planet-warisan/tools/potret-baju.mjs <awalan berkas> [lebar] [tinggi] [saring]
 // DAFTAR=ya menampilkan namanya. Yang berawalan main- dilihat dari permainan biasa. Setiap menambah tombol atau kejadian, tambahkan keadaannya di sini.
-import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tmp/baju-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
+import { open, sajikan } from './buka.mjs'; const [awalan = '/tmp/baju-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
 // U: ruang.js, P: peta.js, B: baju/aturan.js, pakai({ tempat: pakaian }): langsung dikenakan walau belum dimiliki. Yang dikembalikan: berapa detik dibiarkan berjalan sebelum dipotret.
 const KEADAAN = {
   buka: () => 1.2, badan: () => { planet.baju.keLaci('badan'); return 1; }, kepala: () => { planet.baju.keLaci('kepala'); return 1; }, bawah: (U, P, B, pakai) => { pakai({ bawah: 'sarung', kepala: 'peci', badan: '' }); planet.baju.keLaci('bawah'); return 1; }, kaki: () => { planet.baju.keLaci('kaki'); return 1; }, tambah: () => { planet.baju.keLaci('tambah'); return 1; },

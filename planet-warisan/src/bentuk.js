@@ -6,10 +6,12 @@ export const BAHAN = new THREE.MeshLambertMaterial({ vertexColors: true, side: T
 /** Terang atau gelapkan warna. k di bawah 1 berarti lebih gelap. */
 export const nada = (w, k) => '#' + new THREE.Color(w).multiplyScalar(k).getHexString();
 
-const susun = ([x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1] = []) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), Array.isArray(s) ? V(...s) : V(s, s, s));
+export const susun = ([x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, s = 1] = []) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), Array.isArray(s) ? V(...s) : V(s, s, s));
 
 export class Model {
-  constructor(benih = 7, beda = 0.07) { this.r = acak(benih); this.beda = beda; this.p = []; this.n = []; this.c = []; this.m = new THREE.Matrix4(); }
+  constructor(benih = 7, beda = 0.07) { this.r = acak(benih); this.beda = beda; this.p = []; this.n = []; this.c = []; this.q = []; this.m = new THREE.Matrix4(); }
+  /** Rupa semua muka yang ditambahkan di dalam fn, lihat RUPA di gaya/halus.js. */
+  rupa(jenis, fn) { const dari = this.p.length / 9; fn(this); for (let i = dari; i < this.p.length / 9; i++) this.q[i] ??= jenis; return this; }
   antara(a, b) { return a + (b - a) * this.r(); }
   pilih(daftar) { return daftar[Math.floor(this.r() * daftar.length)]; }
   // Semua yang ditambahkan di dalam fn ikut letak T = [x, y, z, putar x, putar y, putar z, skala].
@@ -54,6 +56,7 @@ export class Model {
   }
   jadi(bahan = BAHAN) {
     const g = new THREE.BufferGeometry(); for (const [k, a] of [['position', this.p], ['normal', this.n], ['color', this.c]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, 3));
+    if (this.q.length) g.userData.rupa = Uint8Array.from({ length: this.p.length / 9 }, (_, i) => this.q[i] || 0);
     const o = new THREE.Mesh(g, bahan); o.castShadow = o.receiveShadow = true; return o;
   }
 }

@@ -1,6 +1,6 @@
 // Bentuk ternaknya: ayam, kambing, dan sapi, tiap corak, jantan, betina, dan anaknya. Semuanya menghadap +z dan berdiri di tanah.
 // Satu ekor satu bentuk utuh. Kepala, kaki, ekor, sayap, dan matanya diberi tanda sendi, lalu digerakkan kartu grafis, jadi tiga puluh ekor tetap ringan digambar.
-import * as THREE from 'three'; import { BAHAN, Model, nada } from '../bentuk.js';
+import * as THREE from 'three'; import { BAHAN, Model, nada } from '../bentuk.js'; import { ternak } from '../gaya/hewan.js'; import { KOMIK } from '../gaya/mutu.js';
 const { sin, cos, PI, abs, floor } = Math, P2 = PI / 2, SISI = [-1, 1], HITAM = '#2b2026', EMAS = '#f2a83a', PIPI = '#f0958c';
 /** Besar modelnya di planet, dan tinggi kakinya, yang dilipat waktu duduk. */
 export const UKUR = { ayam: 0.56, kambing: 0.62, sapi: 0.62 }, KAKI = { ayam: 0.17, kambing: 0.32, sapi: 0.4 }, TINGGI = { ayam: 0.62, kambing: 0.86, sapi: 1.08 };
@@ -75,7 +75,7 @@ function sapi(m, v, k, anak) {
 }
 const BADAN = { ayam, kambing, sapi };
 /** Satu ekor. o: { j, v, k, anak }. */
-export const hewan = (m, o) => BADAN[o.j](m, o.v, o.k, !!o.anak);
+export const hewan = (m, o) => (KOMIK ? ternak(m, o, bagian) : BADAN[o.j](m, o.v, o.k, !!o.anak));
 
 /* Sendinya digerakkan di kartu grafis. pose: ayunan kaki, angguk kepala, toleh kepala, dan ekor atau sayap. merem: 0 melek, 1 terpejam. */
 const ARAH = `

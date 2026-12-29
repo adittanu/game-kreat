@@ -3,7 +3,8 @@ import * as Ternak from './ternak/kata.js'; import { PETUNJUK as JELAJAH } from 
 export const PETUNJUK = {
   petik: 'Padi kuning tinggal dilewati, nanti terpetik sendiri.', tanam: 'Tahan Tanam sambil berjalan di petak kosong.', awan: 'Dekati awannya, lalu ketuk Giring.', siram: 'Tarik awannya ke atas sawah, lalu tahan Hujan.',
   kolam: 'Awannya haus. Bawa ke kolam, dia minum sendiri.', danau: 'Kolamnya sudah surut. Masih ada danau di balik gunung.', lepas: 'Semua padi sudah beres. Ketuk Lepas.', tidur: 'Semua beres. Pulang, lalu tahan Tidur di depan rumah.', tunggu: 'Semua beres. Sebentar lagi hujannya reda, tunggu pelanginya.', santai: 'Semua beres. Jalan-jalan dulu, atau hias planetnya.',
-  masak: 'Padinya cukup buat nasi goreng. Ke dapur di samping rumah.', goreng: 'Ada daging di tas. Goreng di dapur, yuk.', kasih: 'Mumpung hangat. Antar ke tetangga, lalu ketuk Kasih.',
+  masak: 'Padinya cukup buat nasi goreng. Ke dapur di samping rumah.', goreng: 'Ada daging di tas. Goreng di dapur, yuk.', kasih: 'Mumpung hangat. Antar ke tetangga, lalu ketuk Kasih.', ngobrol: 'Ada tetangga yang mau cerita. Datangi, lalu ketuk Ngobrol.',
+  sambal: 'Cabainya cukup buat sambal. Ulek di dapur, yuk.', kopi: 'Ada biji kopi di tas. Bikin kopi tubruk di dapur, yuk.', jagung: 'Jagungnya enak dibakar. Panggangannya di tepi danau, dekat dermaga.', sate: 'Dagingnya bisa jadi sate. Bakar di tepi danau, dekat dermaga.',
   bakar: 'Ikannya enak dibakar. Panggangannya di tepi danau, dekat dermaga.',
   warung: 'Pembeli sudah menunggu di warung Kakek.',
   lahan: 'Tahan Cangkul di rumput mana saja buat bikin lahan.', cangkul: 'Ada petak yang mengeras. Tahan Cangkul di atasnya.', bibit: 'Tanahnya sudah gembur. Ketuk Bibit untuk memilih.', gembor: 'Tanamannya haus. Tahan Siram di atas petaknya.',
@@ -29,23 +30,27 @@ export const IBU = {
   awas: ['Awas, jemuran saya jangan kehujanan!', 'Eh, awannya jangan ke sini. Lagi jemur.', 'Mau hujan di mana itu? Jangan di sini, ya.'],
   basah: ['Aduh, jemuran saya!', 'Baru juga kering!', 'Sandal mana, sandal!'],
 };
-/** Ucapan waktu dikasih masakan, dari yang satu bintang sampai tiga. Yang berawalan IKAN khusus ikan bakar. */
+/** Ucapan waktu dikasih masakan, dari yang satu bintang sampai tiga. Yang berawalan khusus untuk masakan itu. */
 export const DIKASIH = {
   IBU: ['Wah, repot-repot. Dimakan, ya.', 'Enak ini! Anak-anak pasti rebutan.', 'Aduh, rasanya persis buatan kakekmu!'],
   RONDA: ['Lumayan, buat ganjal perut.', 'Mantap! Ronda jadi semangat.', 'Ini baru nasi goreng! Kakekmu pasti bangga.'],
   IKAN_IBU: ['Ikannya matang. Bumbunya boleh ditambah, ya.', 'Wangi sekali! Nasi, mana nasi.', 'Kulitnya mengilap begini! Resepnya apa?'],
   GORENG_IBU: ['Sudah matang, kan? Ya, enak kok.', 'Garing! Bunyinya sampai ke tulang.', 'Aduh, saya minta resepnya, ya. Jangan pelit.'],
   GORENG_RONDA: ['Alot sedikit, tapi gigi saya kuat.', 'Mantap! Sambalnya ada lagi?', 'Garing luarnya, empuk dalamnya. Nambah!'],
+  SATE_IBU: ['Satenya masih hangat. Tusuknya saya simpan, ya.', 'Wah, asapnya sampai ke jemuran saya. Untung enak!', 'Empuk begini! Kamu buka warung sate saja.'],
+  SATE_RONDA: ['Lumayan. Nambah dua tusuk boleh?', 'Mantap! Dimakan sambil jaga, jadi tidak ngantuk.', 'Ini sate paling enak seplanet! Iya, planetnya memang kecil.'],
+  JAGUNG_IBU: ['Manis jagungnya. Nyangkut di gigi, tapi manis.', 'Enak dimakan hangat begini!', 'Bumbunya rata sampai ujung! Rajin sekali kamu.'],
+  JAGUNG_RONDA: ['Pas buat ganjal sebelum subuh.', 'Wah, teman ronda yang pas ini.', 'Bonggolnya saja masih saya isap!'],
+  KOPI_IBU: ['Saya minumnya sedikit saja, nanti tidak bisa tidur.', 'Harum! Saya jadi mau bikin pisang goreng.', 'Kopinya harum sekali! Kakekmu dulu juga begini.'],
+  KOPI_RONDA: ['Ngopi! Biar pahit, yang penting melek.', 'Nah, ini yang saya tunggu dari kemarin.', 'Kopi begini bisa bikin saya ronda sampai besok lusa!'],
   IKAN_RONDA: ['Lumayan, tinggal cari sambalnya.', 'Wah, dari jauh sudah kecium wanginya.', 'Ini baru ikan bakar! Tulangnya saja saya sayang.'],
 };
 /** Tambahan ucapan kalau masakannya berisi hasil kebun. */
 export const ISINYA = (nama) => [`${nama}nya dari kebunmu? Enak!`, `Wah, ada ${nama.toLowerCase()}nya. Tambah lahap ini.`];
 export const REDA = 'Ya sudah, jemurannya saya maafkan.';
-/** Memilih masakan di dapur, kalau yang bisa dimasak lebih dari satu. */
-export const DAPUR = { judul: 'Masak apa?', nasgor: 'Nasi goreng', padi: (n) => `Pakai ${n} padi`, kurang: (n) => `Kurang ${n} padi lagi`, daging: (n) => `Dagingnya ada ${n}`, tutup: 'Tutup' };
 export const kurangPadi = (n) => `Kurang ${n} padi lagi buat masak`;
 export const RONDA = ['Sini, ngopi dulu.', 'Danaunya di balik gunung, ikuti jalan saja.', 'Awan kalau kenyang suka netes. Hati-hati lewat jemuran.', 'Capek? Tidur saja, padinya tetap tumbuh.'];
-export const KEJADIAN = { penuh: 'Awannya kenyang', kolamSurut: 'Kolamnya surut sampai besok', habis: 'Airnya habis', angin: 'Angin kencang. Pegang talinya.', kenaSandal: 'Kena sandal, airnya tumpah', kurangIkan: 'Belum ada ikan. Mancing dulu di dermaga.', tanganPenuh: 'Tanganmu penuh. Antar dulu masakannya' };
+export const KEJADIAN = { penuh: 'Awannya kenyang', kolamSurut: 'Kolamnya surut sampai besok', habis: 'Airnya habis', angin: 'Angin kencang. Pegang talinya.', kenaSandal: 'Kena sandal, airnya tumpah', kurangIkan: 'Belum ada ikan, jagung, atau daging buat dibakar.', tanganPenuh: 'Tanganmu penuh. Antar dulu masakannya' };
 export const GAGAL_MUAT = 'Pintunya macet. Periksa sinyalmu, lalu coba lagi.';
 /** Tulisan soal simpanan, di layar judul dan jeda. */
 export const SIMPAN = {

@@ -1,25 +1,26 @@
 // Bentuk semua pakaian, gaya rambut, dan orang yang memakainya. Ukurannya mengikuti kerangka di tokoh.js: telapak di y = 0, kepala berpusat di y = 1,52.
-import { nada } from '../bentuk.js'; import * as T from '../tokoh.js';
+import { nada } from '../bentuk.js'; import * as T from '../tokoh.js'; import * as G from '../gaya/baju.js'; import { denganRinci } from '../gaya/rakit.js'; import { KOMIK } from '../gaya/mutu.js';
 const { sin, cos, PI, floor, abs, hypot } = Math, TAU = PI * 2, SISI = [-1, 1];
 
 /** Kain yang melingkari badan, dari y0 dengan jari-jari r0 sampai y1 dengan r1. warna: kode warna, atau fungsi (kolom, baris, tingginya). Kolom 0 ada di depan. */
-function kain(m, warna, { y0 = 0.46, y1 = 1.06, r0 = 0.43, r1 = 0.31, n = 12, baris = 5, dari = 0, lebar = TAU, beda = 0.05, lekuk = 0 } = {}) {
+function kainLama(m, warna, { y0 = 0.46, y1 = 1.06, r0 = 0.43, r1 = 0.31, n = 12, baris = 5, dari = 0, lebar = TAU, beda = 0.05, lekuk = 0 } = {}) {
   const P = (i, j) => { const a = dari + (i / n) * lebar - (lebar === TAU ? PI / n : 0), k = j / baris, r = (r0 + (r1 - r0) * k) * (1 + (i % 2 ? -1 : 1) * lekuk * (1 - k)); return [sin(a) * r, y0 + (y1 - y0) * k, cos(a) * r]; };
   for (let i = 0; i < n; i++) for (let j = 0; j < baris; j++) { const w = typeof warna === 'function' ? warna(i, j, y0 + ((y1 - y0) * (j + 0.5)) / baris) : warna; if (w) m.bidang([P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)], w, beda); }
 }
 /** Titik di permukaan badan, a: 0 di depan. */
 const pada = (a, y, luar = 0) => { const r = 0.43 - (y - 0.46) * 0.2 + luar; return [sin(a) * r, y, cos(a) * r]; };
-const kancing = (m, w, ys, luar = 0.012) => { for (const y of ys) m.batu(0.026, w, pada(0, y, luar), { rinci: 0, beda: 0 }); };
+const kancingLama = (m, w, ys, luar = 0.012) => { for (const y of ys) m.batu(0.026, w, pada(0, y, luar), { rinci: 0, beda: 0 }); };
 /** Bunga kecil yang menempel di kain. */
-const kembang = (m, daftar, w, tengah, luar = 0.012, besar = 1) => { for (const [a, y, l = 0] of daftar) { const [x, , z] = pada(a, y, luar + l); m.di([x, y, z, 0, a, 0, besar], () => { for (let i = 0; i < 4; i++) { const b = (i / 4) * TAU + 0.4; m.kotak(0.05, 0.05, 0.018, w, [cos(b) * 0.038, sin(b) * 0.038, 0, 0, 0, b], { beda: 0.03 }); } m.kotak(0.036, 0.036, 0.03, tengah, [0, 0, 0.004], { beda: 0 }); }); } };
+const kembangLama = (m, daftar, w, tengah, luar = 0.012, besar = 1) => { for (const [a, y, l = 0] of daftar) { const [x, , z] = pada(a, y, luar + l); m.di([x, y, z, 0, a, 0, besar], () => { for (let i = 0; i < 4; i++) { const b = (i / 4) * TAU + 0.4; m.kotak(0.05, 0.05, 0.018, w, [cos(b) * 0.038, sin(b) * 0.038, 0, 0, 0, b], { beda: 0.03 }); } m.kotak(0.036, 0.036, 0.03, tengah, [0, 0, 0.004], { beda: 0 }); }); } };
 /** Motif parang: garis miring yang patah-patah. */
 const parang = ([a, b, c]) => (i, j) => { const k = (i + j) % 6; return k === 0 ? c : k === 3 ? b : a; };
-const cincin = (m, r, t, w, y, o = {}) => m.tabung(r, r + 0.012, t, 12, w, [0, y, 0], { buka: true, ...o });
+const cincinLama = (m, r, t, w, y, o = {}) => m.tabung(r, r + 0.012, t, 12, w, [0, y, 0], { buka: true, ...o });
+const kain = KOMIK ? G.kain : kainLama, kancing = KOMIK ? G.kancing : kancingLama, kembang = KOMIK ? G.kembang : kembangLama, cincin = KOMIK ? G.gelang : cincinLama;
 
 /* Rambut. Titik nolnya di tengah kepala. b: yang lebih tinggi dari ini dibuang, supaya tidak menembus topi. p: poninya ikut, kosong kalau dahinya tertutup topi. */
 const kulitKepala = (m, h, batas, muka = 0.2, bawah = -0.24, rinci = 2) => m.batu(0.605, (t) => ((t.z > 0.12 && t.y < muka) || t.y < bawah || t.y > batas ? null : h), [0, 0.05, -0.05, 0, 0.3, 0, [1.06, 0.98, 1]], { rinci, beda: 0.05 });
 const { poni } = T;
-export const RAMBUT = {
+export const RAMBUT = KOMIK ? G.RAMBUT : {
   pendek: (m, h, b, p) => T.rambut(m, h, b, p), gundul: () => {},
   belah: (m, h, b, p) => { kulitKepala(m, h, b, 0.2, -0.34, 3); for (const s of SISI) { if (p) m.batu(0.31, h, [s * 0.3, 0.26, 0.3, 0.1, s * 0.3, s * -0.62, [1.2, 0.5, 0.72]], { rinci: 1, beda: 0.05 }); m.batu(0.21, h, [s * 0.555, -0.02, 0.1, 0, 0, 0, [0.6, 1.6, 1.05]], { rinci: 1, beda: 0.05 }); } },
   ikal: (m, h, b) => { kulitKepala(m, h, b); if (b < 1) { for (let i = 0; i < 9; i++) { const a = 1.3 + (i / 8) * (TAU - 2.6); m.batu(0.2, h, [sin(a) * 0.62, 0.02 + (i % 2) * 0.12, cos(a) * 0.58 - 0.04, i, i, 0], { rinci: 1, beda: 0.07 }); } return; } for (let i = 0; i < 38; i++) { const y = 1 - (i / 37) * 1.28, r = Math.sqrt(1 - y * y), a = i * 2.4, x = sin(a) * r, z = cos(a) * r; if (z > 0.35 && y < 0.35) continue; m.batu(0.24, h, [x * 0.66, 0.14 + y * 0.6, z * 0.62 - 0.08, i, i * 2, 0], { rinci: 1, beda: 0.07 }); } },
@@ -30,7 +31,7 @@ export const RAMBUT = {
 };
 
 /* Penutup kepala. TOPI: [batas tinggi rambutnya, poninya masih kelihatan]. Yang tidak ada di sini tidak menutupi rambut. */
-export const TOPI = { caping: [0.34, true], peci: [0.34, true], panci: [0.3, true], bandana: [0.24, false], udeng: [0.24, false], helm: [0.1, false], blangkon: [0.12, false], pancing: [0.3, true], koki: [0.4, true], kupluk: [0.24, true] };
+export const TOPI = { caping: [KOMIK ? 9 : 0.34, true], peci: [0.34, true], panci: [0.3, true], bandana: [0.24, false], udeng: [0.24, false], helm: [0.1, false], blangkon: [0.12, false], pancing: [0.3, true], koki: [0.4, true], kupluk: [0.24, true] };
 export const KEPALA = {
   caping: (m, w) => m.di([0, 0.42, -0.188, -0.34, 0, 0, 0.84], () => T.caping(m, w)),
   peci: (m, [a, b, c]) => m.di([0, 0.46, -0.05, -0.1, 0, 0], () => { m.tabung(0.49, 0.6, 0.38, 12, a, [0, 0, 0]); cincin(m, 0.595, 0.05, b, -0.15); m.kotak(0.5, 0.012, 0.03, b, [0, 0.194, 0]); m.kotak(0.06, 0.09, 0.03, c, [0.3, -0.08, 0.485, 0, 0.55, 0]); }),
@@ -73,7 +74,7 @@ export const BAWAHAN = {
   jarik: { langkah: 0.32, kaki: (m, w, kulit) => betis(m, kulit), badan: (m, w) => { lingkaranKain(m, parang(w), { y0: 0.1, y1: 0.56, r0: 0.42, r1: 0.34, n: 24, baris: 8 }, nada(w[0], 0.6)); for (let i = 0; i < 4; i++) m.kotak(0.06, 0.4, 0.03, i % 2 ? w[0] : w[2], [-0.06 + i * 0.052, 0.3, 0.4 + i * 0.012, -0.16, 0.1, 0.02]); } },
   rok: { langkah: 0.6, kaki: (m, w, kulit) => betis(m, kulit), badan: (m, [a, b]) => { lingkaranKain(m, (i) => (i % 2 ? a : b), { y0: 0.24, y1: 0.56, r0: 0.6, r1: 0.3, n: 20, baris: 2, lekuk: 0.06 }, nada(b, 0.6)); } },
 };
-const TELANJANG = { langkah: 0.6, kaki: (m, w, kulit) => betis(m, kulit) };
+const TELANJANG = { langkah: 0.6, kaki: (m, w, kulit) => (KOMIK ? G.betis(m, kulit) : betis(m, kulit)) };
 
 /* Alas kaki, satu fungsi untuk tiap kaki. s: -1 kiri, 1 kanan. */
 const telapak = (m, kulit, y = -0.4) => m.kotak(0.21, 0.1, 0.36, kulit, [0, y, 0.05], { atas: 0.9 }), jepitan = (m, w, y) => { for (const s of SISI) m.ruas([0, y + 0.035, 0.17], [s * 0.115, y, -0.01], 0.022, 0.024, w, 4); };
@@ -101,6 +102,9 @@ export const TAMBAHAN = {
   ayam: { badan: (m, [a, b]) => { m.di([0.02, 0.36, 0.5, -0.12, 0.35, 0, 0.62], () => T.ayam(m, a)); const P = [[-0.3, 1.0, 0.2], [-0.38, 0.72, 0.42], [-0.16, 0.5, 0.66], [0.16, 0.5, 0.68], [0.4, 0.72, 0.4], [0.32, 0.98, 0.18]]; for (let i = 0; i < 5; i++) m.ruas(P[i], P[i + 1], i === 2 ? 0.13 : 0.075, i === 1 ? 0.13 : i === 2 ? 0.13 : 0.075, b, 6); m.batu(0.17, b, [0, 0.47, 0.6, 0, 0, 0, [1.9, 0.7, 1.1]], { rinci: 1 }); m.ruas([-0.3, 1.0, 0.2], [0.3, 0.86, -0.42], 0.06, 0.06, b, 5); m.ruas([0.32, 0.98, 0.18], [0.3, 0.86, -0.42], 0.06, 0.06, b, 5); } },
 };
 
+/* Yang punya bentuk sendiri di gaya komik. Selebihnya memakai bentuk di atas, dengan kain yang lebih halus. */
+if (KOMIK) for (const [A, B] of [[KEPALA, G.KEPALA], [ATASAN, G.ATASAN], [BAWAHAN, G.BAWAHAN], [KAKI, G.KAKI], [TAMBAHAN, G.TAMBAHAN]]) for (const j in B) A[j] = typeof B[j] === 'function' ? B[j] : { ...A[j], ...B[j] };
+
 /** Lengan menurut bajunya: [warna lengan atas, warna lengan bawah]. */
 const lenganNya = (P) => { const A = ATASAN[P.atas[0]], [w] = A.kain(P.atas[1]); return A.lengan === 'buntung' ? [P.kulit, P.kulit] : [w, A.lengan === 'panjang' ? w : P.kulit]; };
 /** Lengan pemain dari dekat, dipakai dekat/tangan.js: { kulit, kain, tepi, lengan }. */
@@ -109,17 +113,17 @@ export const lenganDekat = (P) => { const A = ATASAN[P.atas[0]], [kain, tepi] = 
 export const mengembang = (P) => !!ATASAN[P.atas[0]].panjang || P.bawah[0] === 'rok', lebarLangkah = (P) => (ATASAN[P.atas[0]].panjang ? TELANJANG : BAWAHAN[P.bawah[0]]).langkah;
 /** Orang dengan pakaian P, hasil tampilan() di aturan.js. Dipakai lewat rakitOrang() di tokoh.js. */
 export function orangBaju(m, { P, ...o }) {
-  const A = ATASAN[P.atas[0]], B = A.panjang ? TELANJANG : BAWAHAN[P.bawah[0]], w = P.bawah[1], [lengan, hasta] = lenganNya(P), luas = 1 + (A.luas || 0), tambah = [P.muka, P.badan, P.bawa].filter(Boolean).map(([j, c]) => [TAMBAHAN[j], c]);
-  T.orang(m, { kulit: P.kulit, lengan, hasta, raut: { mulut: 'mangap' }, ...o,
-    tungkai(m, s) { B.kaki(m, w, P.kulit, s); if (P.kaki) KAKI[P.kaki[0]](m, P.kaki[1], P.kulit, s); else telapak(m, P.kulit, -0.45); },
-    tubuh(m) { B.badan?.(m, w); A.badan(m, P.atas[1], P.kulit); for (const [t, c] of tambah) if (t.badan) m.di([0, 0, 0, 0, 0, 0, [luas, 1, luas]], () => t.badan(m, c)); },
-    atas(m) { const topi = P.kepala?.[0], [batas, berponi] = TOPI[topi] || [9, true]; if (topi !== 'kerudung') RAMBUT[P.rambut[0]](m, P.rambut[1], batas, berponi); if (topi) KEPALA[topi](m, P.kepala[1]); for (const [t, c] of tambah) t.kepala?.(m, c); } });
+  const A = ATASAN[P.atas[0]], B = A.panjang ? TELANJANG : BAWAHAN[P.bawah[0]], w = P.bawah[1], [lengan, hasta] = lenganNya(P), luas = 1 + (A.luas || 0), [, manset] = A.kain(P.atas[1]), tambah = [P.muka, P.badan, P.bawa].filter(Boolean).map(([j, c]) => [TAMBAHAN[j], c]);
+  denganRinci(1, () => T.orang(m, { kulit: P.kulit, lengan, hasta, manset, raut: { mulut: 'mangap' }, ...o,
+    tungkai(m, s) { B.kaki(m, w, P.kulit, s); if (P.kaki) KAKI[P.kaki[0]](m, P.kaki[1], P.kulit, s); else if (KOMIK) G.telapak(m, P.kulit, s, -0.06); else telapak(m, P.kulit, -0.45); },
+    tubuh(m) { B.badan?.(m, w); B.poros?.(m, w); A.badan(m, P.atas[1], P.kulit); for (const [t, c] of tambah) if (t.badan) m.di([0, 0, 0, 0, 0, 0, [luas, 1, luas]], () => t.badan(m, c)); },
+    atas(m) { const topi = P.kepala?.[0], [batas, berponi] = TOPI[topi] || [9, true]; if (topi !== 'kerudung') RAMBUT[P.rambut[0]](m, P.rambut[1], batas, berponi); if (topi) KEPALA[topi](m, P.kepala[1]); for (const [t, c] of tambah) t.kepala?.(m, c); } }));
 }
 /** Yang harus dibangun lagi kalau salah satu pakaiannya berganti. Kuncinya sama berarti bentuknya sama. */
 export const kunciBagian = (P) => { const badan = JSON.stringify([P.kulit, P.atas, P.bawah, P.badan, P.bawa]), kaki = JSON.stringify([P.kulit, P.atas[0], P.bawah, P.kaki]), tangan = JSON.stringify([P.kulit, P.atas]); return { badan, kaki0: kaki, kaki1: kaki, tangan0: tangan, tangan1: tangan, kepala: JSON.stringify([P.kulit, P.rambut, P.kepala, P.muka]) }; };
 
 /* Gambar kecil di laci: bendanya saja, tanpa orangnya. IKON: [tinggi tengahnya, jarak kamera, putaran, kemiringan]. */
-const kepalaPolos = (m, kulit) => { m.batu(0.56, kulit, [0, 0, 0, 0, 0.3, 0, [1.08, 0.94, 1]], { beda: 0.03, rinci: 2 }); for (const s of SISI) m.batu(0.1, nada(kulit, 0.92), [s * 0.6, -0.06, 0, 0, 0, 0, [0.6, 1.1, 0.8]], { rinci: 0 }); };
+const kepalaPolos = (m, kulit) => { if (KOMIK) return G.kepala(m, kulit); m.batu(0.56, kulit, [0, 0, 0, 0, 0.3, 0, [1.08, 0.94, 1]], { beda: 0.03, rinci: 2 }); for (const s of SISI) m.batu(0.1, nada(kulit, 0.92), [s * 0.6, -0.06, 0, 0, 0, 0, [0.6, 1.1, 0.8]], { rinci: 0 }); };
 const TENGAH = { bunga: [-0.56, -0.24], kumis: [0, -0.5], kacamata: [0, -0.3], tas: [0, 0.35], layangan: [-0.04, 0.5], ayam: [0, -0.35], celemek: [0, -0.35], payung: [0, 0] };
 export function gambarSatu(m, j, di, w, kulit, rambut) { const [x, z] = TENGAH[j] || [0, 0]; m.di([x, 0, z], () => satuan(m, j, di, w, kulit, rambut)); }
 function satuan(m, j, di, w, kulit = '#d9955c', rambut = '#33211e') {

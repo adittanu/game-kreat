@@ -1,6 +1,6 @@
 // Memotret keadaan waktu berfoto: node planet-warisan/tools/potret-foto.mjs <awalan berkas> [lebar] [tinggi] [saring]
 // DAFTAR=ya menampilkan namanya. Yang berawalan main- dilihat dari permainan biasa. Setiap menambah tombol atau tahap, tambahkan keadaannya di sini.
-import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tmp/foto-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
+import { open, sajikan } from './buka.mjs'; const [awalan = '/tmp/foto-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
 // f: planet.foto, s: planet.s, tab(nama): membuka tab di laci, cetak(): menjepret sampai kertasnya siap dihias. Yang dikembalikan: berapa detik dibiarkan berjalan sebelum dipotret.
 const KEADAAN = {
   buka: () => 1.4, pose: (f) => { f.ganti('gaya', 'silat'); f.ganti('muka', 'galak'); return 1.2; }, ikan: (f) => { f.ganti('gaya', 'ikan'); f.ganti('cahaya', 'senja'); return 1.6; }, goreng: (f, s) => { s.masakan = [{ resep: 'goreng', bintang: 3, daging: 'dagingAyam' }]; f.ganti('gaya', 'masakan'); return 1.6; }, muka: (f, s, tab) => { tab('muka'); f.ganti('muka', 'melet'); return 1.2; }, malam: (f, s, tab) => { tab('cahaya'); f.ganti('cahaya', 'malam'); return 1.6; },

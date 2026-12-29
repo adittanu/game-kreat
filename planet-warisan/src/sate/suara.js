@@ -1,0 +1,14 @@
+// Suara membakar sate, dibuat dari kode. Susunannya sama dengan masak/suara.js. Bunyi bara dan kucingnya dipinjam dari ikan bakar.
+import * as B from '../bakar/suara.js'; const PINJAM = ['kepak', 'retih', 'mendarat', 'siap', 'belumMatang', 'hangus', 'meong'], ambil = (o) => Object.fromEntries(PINJAM.map((n) => [n, o[n]]));
+export const efek = (alat) => { const { nada, desis, kalimba, naik } = alat; return {
+  ...ambil(B.efek(alat)),
+  jleb: (t, j = 0) => { desis(t, 0.05, { f: 1500 + j * 260, ke: 700, q: 0.9, kuat: 0.9 }); nada(240 + j * 40, t, 0.08, { jenis: 'triangle', kuat: 0.5, ke: 130 }); kalimba(naik(j, 1), t + 0.03, 0.22); }, meleset: (t) => { nada(300, t, 0.09, { jenis: 'triangle', kuat: 0.4, ke: 210 }); desis(t, 0.06, { f: 800, ke: 500, q: 0.9, kuat: 0.5 }); },
+  setusuk: (t, n = 1) => { desis(t, 0.07, { f: 1900, ke: 900, q: 1, kuat: 0.6 }); [0, 2, 4].forEach((q, i) => kalimba(naik(q + n, 1), t + 0.04 + i * 0.065, 0.24)); }, gulir: (t) => { desis(t, 0.09, { f: 2400, ke: 3600, q: 1, kuat: 0.6, serang: 0.02 }); nada(420 + Math.random() * 80, t, 0.06, { jenis: 'triangle', kuat: 0.3, ke: 300 }); desis(t + 0.08, 0.16, { f: 5200, ke: 3600, q: 0.6, kuat: 0.5 }); },
+  dicelup: (t) => { nada(300, t, 0.2, { jenis: 'triangle', kuat: 0.3, ke: 620, serang: 0.04 }); for (let i = 0; i < 4; i++) { const f = 260 + i * 70; nada(f, t + 0.55 + i * 0.07, 0.08, { kuat: 0.45, ke: f * 1.8 }); } desis(t + 0.55, 0.3, { f: 900, ke: 1600, q: 0.8, kuat: 0.5, serang: 0.04 }); [3, 5].forEach((q, i) => kalimba(naik(q, 1), t + 0.6 + i * 0.08, 0.22)); },
+  angkatSate: (t) => { nada(300, t, 0.2, { jenis: 'triangle', kuat: 0.35, ke: 760, serang: 0.04 }); [3, 5, 7, 9].forEach((q, i) => kalimba(naik(q, 1), t + 0.12 + i * 0.075, 0.24)); for (let i = 0; i < 4; i++) desis(t + 0.6 + i * 0.07, 0.05, { f: 900, ke: 500, q: 0.8, kuat: 0.7 }); }, menuang: (t) => { nada(190, t, 0.16, { jenis: 'triangle', kuat: 0.35, ke: 320, serang: 0.03 }); desis(t, 0.16, { f: 700, ke: 1200, q: 0.8, kuat: 0.5, serang: 0.03 }); }, tersiram: (t) => { [2, 4, 6, 9].forEach((q, i) => kalimba(naik(q, 1), t + i * 0.065, 0.25)); },
+}; };
+export const SASARAN = { ...ambil(B.SASARAN), jleb: -23, meleset: -24, setusuk: -21, gulir: -24, dicelup: -21, angkatSate: -20, menuang: -25, tersiram: -20 };
+export const KERAS = { siap: 1.24, mendarat: 0.78, tersiram: 0.64, angkatSate: 0.71, hangus: 0.95, dicelup: 0.46, setusuk: 0.61, meong: 1.21, belumMatang: 1.69, jleb: 0.92, gulir: 1.05, meleset: 4.35, menuang: 2.41, kepak: 1.18, retih: 4.23 };
+/** bara: arang yang membara. panggang: daging yang mendesis. tuang: bumbu yang mengalir. */
+export const TERUS = { bara: B.TERUS.bara, panggang: B.TERUS.panggang, tuang: { f: 620, q: 0.9, jenis: 'bandpass', keras: 0.2 } };
+export const SASARAN_TERUS = { bara: B.SASARAN_TERUS.bara, panggang: B.SASARAN_TERUS.panggang, tuang: -30 };

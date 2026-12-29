@@ -3,7 +3,7 @@ import * as THREE from 'three'; import { BAHAN, Model, V } from '../bentuk.js'; 
 const { sin, cos, tan, PI, min, max } = Math, halus = (k) => k * k * (3 - 2 * k), campur = (a, b, k) => a + (b - a) * k;
 
 export function buatPanggung(r, { terang = 1, tenang = false, latar = '#8a5f3c' } = {}) {
-  const S = new THREE.Scene(), kam = new THREE.PerspectiveCamera(32, 1, 0.1, 60); S.background = new THREE.Color(latar);
+  const S = new THREE.Scene(), kam = new THREE.PerspectiveCamera(32, 1, 0.1, 60); S.background = new THREE.Color(latar); S.userData.gaya = { terang, rinci: 2.4 };
   /* Cahaya siang dari jendela. Malamnya redup dan kebiruan, dengan lampu minyak yang hangat. */
   const surya = new THREE.DirectionalLight('#fff1d2', campur(1.1, 3.1, terang)), sekitar = new THREE.HemisphereLight(terang > 0.5 ? '#dfe9ff' : '#8f98ff', '#c98f5c', campur(1.35, 1.75, terang)), lampu = new THREE.PointLight('#ffb35a', campur(26, 0, terang), 14, 1.5), arah = { surya: V(-3.8, 8, 2.6), lampu: V(1.7, 3.2, -0.6) };
   surya.castShadow = true; surya.shadow.mapSize.set(1024, 1024); Object.assign(surya.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4, near: 1, far: 20 }); surya.shadow.normalBias = 0.02; surya.shadow.bias = -0.0008; S.add(surya, surya.target, sekitar, lampu);

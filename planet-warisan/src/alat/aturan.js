@@ -1,7 +1,7 @@
 // Aturan alat yang disimpan di tas, terpisah dari tampilan. Pemain memilih sendiri kapan alatnya dipegang, dan alat yang lama menganggur masuk tas lagi. Yang memanggilnya aturan.js planet.
 // s.alat = { pegang: alat di tangan atau '', nganggur: detiknya, t: detik ayunan yang sedang berjalan, 0 kalau diam, ke: pukulan yang sudah kena, kunci: sasarannya, sesi: jenis sasaran selama tombolnya ditahan, antre: tombolnya ditekan lagi sebelum ayunannya selesai, pinjam: sisa detik palunya masih di tangan sesudah membangun }. Hanya pegang yang berarti setelah gamenya ditutup.
 // Membangun kandang tidak perlu memilih palu dulu. Palunya keluar sendiri waktu ada bangunan yang belum jadi, seperti gembor.
-import * as U from '../ruang.js'; import { ALAM, ALAT, BARANG, JALAN } from '../angka.js'; import { AIR, diDermaga } from '../peta.js'; import * as Alam from '../alam/aturan.js'; import * as Hias from '../hias/aturan.js'; import * as Denah from '../ternak/kandang.js'; import * as Kebun from '../kebun/aturan.js'; import * as Ternak from '../ternak/aturan.js';
+import * as U from '../ruang.js'; import { ALAM, ALAT, BARANG, JALAN } from '../angka.js'; import { AIR, diDermaga } from '../peta.js'; import * as Alam from '../alam/aturan.js'; import * as Hias from '../hias/aturan.js'; import * as Denah from '../ternak/kandang.js'; import * as Kebun from '../kebun/aturan.js'; import * as Ternak from '../ternak/aturan.js'; import { semangat } from '../masakan/aturan.js';
 const { jarak, titik, menuju } = U, { max } = Math;
 /** Urut seperti di layar. Gembor tidak ada di sini, karena keluar sendiri waktu ada tanaman yang haus. */
 export const JENIS = ['cangkul', 'kapak', 'beliung', 'palu', 'joran'];
@@ -47,7 +47,7 @@ export function maju(s, m, A, dt, kabar) {
   const a = s.alat; if (typeof m.alat === 'string') pegang(s, m.alat, kabar); if (membangun(s, m, A, dt, kabar) || !a.pegang) return; const kerja = KERJA[a.pegang]; if (!m.tahan) a.sesi = '';
   if (!kerja) { a.nganggur = (a.pegang === 'cangkul' && s.garap) || (a.pegang === 'joran' && diTepi(s)) ? 0 : a.nganggur + dt; if (a.nganggur > ALAT.simpan) pegang(s, '', kabar, true); return; }
   if (s.giring) { diam(a); a.nganggur += dt; return; }
-  if (a.t > 0) { if (!m.x && !m.y) menoleh(s, dt); s.sedang = kerja; const dulu = a.t; a.t += dt; a.nganggur = 0; if (m.tekan) a.antre = true; if (dulu < ALAT.kena && a.t >= ALAT.kena) kena(s, kabar); if (a.t < ALAT.ayun) return; a.t = 0; }
+  if (a.t > 0) { if (!m.x && !m.y) menoleh(s, dt); s.sedang = kerja; const dulu = a.t; a.t += dt * semangat(s); a.nganggur = 0; if (m.tekan) a.antre = true; if (dulu < ALAT.kena && a.t >= ALAT.kena) kena(s, kabar); if (a.t < ALAT.ayun) return; a.t = 0; }
   if (s.garap && s.garap !== 'usai') return; const tekan = (m.tekan && A === kerja) || a.antre, q = tekan || (m.tahan && a.sesi) ? sasaran(s) : null; a.antre = false;
   if (q && (tekan || q.sesi === a.sesi)) { if (q.muda) { if (tekan) kabar('masihKecil', { sisa: q.muda, j: q.j, n: q.n }); a.sesi = ''; return; } if (a.kunci !== q.kunci) { a.kunci = q.kunci; a.ke = 0; } a.sesi = q.sesi; a.t = 1e-6; s.sedang = kerja; kabar('ayun', { alat: a.pegang, n: q.n }); }
   else if ((a.nganggur += dt) > ALAT.simpan) pegang(s, '', kabar, true);
@@ -55,7 +55,7 @@ export function maju(s, m, A, dt, kabar) {
 /** Mendirikan kandang. Selama tombolnya ditahan, ketukannya berulang sampai jadi, lalu berhenti. Sesudahnya tombolnya harus ditekan lagi, supaya tidak langsung membuka yang lain. */
 function membangun(s, m, A, dt, kabar) {
   const a = s.alat, sendiri = a.sesi === 'bangun'; a.pinjam = max(0, a.pinjam - dt); if (a.sesi && !sendiri) return false; if (sendiri && s.giring) { diam(a); return false; }
-  if (sendiri && a.t > 0) { if (!m.x && !m.y) menoleh(s, dt); s.sedang = 'bangun'; const dulu = a.t; a.t += dt; a.nganggur = 0; a.pinjam = 1.2; if (m.tekan) a.antre = true; if (dulu < ALAT.kena && a.t >= ALAT.kena) { const q = Ternak.bangunanDekat(s); if (q) { const { t, n } = q, r = Ternak.ketok(s, t); kabar('ketok', { n, j: t.j, t, ...r }); if (r.jadi) { a.kunci = 'usai'; kabar('kandangJadi', { n: t.n, j: t.j, t }); } } } if (a.t < ALAT.ayun) return true; a.t = 0; }
+  if (sendiri && a.t > 0) { if (!m.x && !m.y) menoleh(s, dt); s.sedang = 'bangun'; const dulu = a.t; a.t += dt * semangat(s); a.nganggur = 0; a.pinjam = 1.2; if (m.tekan) a.antre = true; if (dulu < ALAT.kena && a.t >= ALAT.kena) { const q = Ternak.bangunanDekat(s); if (q) { const { t, n } = q, r = Ternak.ketok(s, t); kabar('ketok', { n, j: t.j, t, ...r }); if (r.jadi) { a.kunci = 'usai'; kabar('kandangJadi', { n: t.n, j: t.j, t }); } } } if (a.t < ALAT.ayun) return true; a.t = 0; }
   const tekan = (m.tekan && A === 'bangun') || (sendiri && a.antre), q = a.kunci !== 'usai' && (tekan || (sendiri && m.tahan)) ? Ternak.bangunanDekat(s) : null; if (sendiri || q) a.antre = false; if (!q) { if (sendiri && !(m.tahan && a.kunci === 'usai')) diam(a); return sendiri; }
   Object.assign(a, { sesi: 'bangun', kunci: '', t: 1e-6, pinjam: 1.2 }); s.sedang = 'bangun'; kabar('ayun', { alat: 'palu', n: q.n }); return true;
 }

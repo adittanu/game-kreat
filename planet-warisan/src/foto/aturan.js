@@ -1,6 +1,6 @@
 // Aturan foto: isi yang terlihat di dalam bingkai, titipan Kakek, dan kartu pos balasannya. Tanpa gambar, supaya bisa dites tanpa browser.
 // Kakek menitip satu foto sekali waktu. Foto yang cocok dikirim ke Kakek, lalu paginya datang kartu pos berisi hadiah dan titipan berikutnya. Setelah dua belas titipan, sisanya diacak dan tidak ada habisnya.
-import * as U from '../ruang.js'; import { FOTO } from '../angka.js'; import { AIR, GUNUNG, HALAMAN as H, KERBAU } from '../peta.js';
+import * as U from '../ruang.js'; import { FOTO } from '../angka.js'; import { AIR, GUNUNG, HALAMAN as H, KERBAU } from '../peta.js'; import { terakhir } from '../masakan/aturan.js';
 
 /** Ukuran foto: [lebar, tinggi] dalam piksel. */
 export const UKURAN = { cerita: [1080, 1920], pos: [1080, 1350], kotak: [1080, 1080], lebar: [1600, 900] };
@@ -30,11 +30,11 @@ export function rapikan(f) { const teks = (v) => typeof v === 'string', sah = (i
 /** Tetangga mau diajak berfoto kalau sudah kenal sedikit, dan Oyen kalau sudah tinggal di rumah. */
 export const bolehAjak = (s, i) => (i === 'oyen' ? !!s.rumah.kucing : (s.suka[i] || 0) >= FOTO.hati);
 /** Pose pamer butuh barangnya: pernah masak, atau pernah dapat ikan. */
-export const bisaGaya = (s, g) => (g === 'masakan' ? s.masakan.length > 0 || Object.keys(s.resep).length > 0 : g === 'ikan' ? !!ikanTerbaik(s) : true);
+export const bisaGaya = (s, g) => (g === 'masakan' ? s.masakan.length > 0 || !!terakhir(s) : g === 'ikan' ? !!ikanTerbaik(s) : true);
 /** Ikan terpanjang yang pernah didapat: { jenis, cm }, atau null. */
 export const ikanTerbaik = (s) => Object.entries(s.ikan).filter(([j]) => j !== 'sandal').map(([jenis, r]) => ({ jenis, cm: r.cm })).sort((a, b) => b.cm - a.cm)[0] || null;
-/** Masakan yang dipamerkan: yang sedang dibawa, atau yang terakhir dimasak. */
-export const piringnya = (s) => s.masakan[0]?.resep || Object.entries(s.resep).sort((a, b) => b[1].hari - a[1].hari)[0]?.[0] || 'nasgor';
+/** Piring yang dipamerkan: yang sedang dibawa, atau masakan yang terakhir dibuat. */
+export const piringnya = (s) => s.masakan[0] || { resep: terakhir(s) || 'nasgor' };
 export const terbuka = (s, daftar, j) => !daftar[j].dari || s.foto.sudah.includes(daftar[j].dari);
 
 /* Isi foto. kamera: { p: letaknya, lihat(v): { x, y, d } } dengan x dan y 0 sampai 1 di dalam bingkai, dan besar(d): tinggi satu satuan di jarak itu dibanding tinggi bingkai. */

@@ -1,5 +1,5 @@
 // Semua kalimat untuk alam liar: nama tempatnya, catatan Kakek, dan hasil yang bisa dipungut.
-import { CAMPUR, HASIL as H, rupiah } from '../angka.js'; import { TITIK } from '../peta.js';
+import { HASIL as H, rupiah } from '../angka.js'; import { caraPakai } from '../masakan/kata.js'; import { TITIK } from '../peta.js';
 export const HASIL = { jamur: 'Jamur', madu: 'Madu', kopi: 'Kopi', limau: 'Jeruk limau', jahe: 'Jahe', rebung: 'Rebung', kelapa: 'Kelapa', kerang: 'Kerang', liat: 'Tanah liat', teh: 'Pucuk teh', teratai: 'Bunga teratai' };
 /** Tempat yang sudah dikenal sejak awal ikut di petanya, supaya pemain selalu bisa pulang. */
 export const TEMPAT = {
@@ -27,4 +27,4 @@ export const SEGAR = 'Badanmu segar. Jalanmu lebih cepat sampai besok.';
 export const GESER = (n) => `Planetnya tambah ramai. ${n} barangmu digeser sedikit.`;
 /** Tempat tumbuhnya, untuk lembar Tas. */
 export const DI = Object.fromEntries(Object.keys(HASIL).map((j) => [j, TEMPAT[TITIK.find((t) => t.j === j).h] || 'tepi sungai']));
-export const GUNA = (j, harga) => (j === 'liat' ? `Buat gentong, lewat Hias planet. Ada di ${DI[j]}.` : `${CAMPUR[j] ? 'Bisa dicampur ke nasi goreng. ' : ''}Laku ${rupiah(harga)} di pasar. Ada di ${DI[j]}.`);
+export const GUNA = (j, harga) => (j === 'liat' ? `Buat gentong, lewat Hias planet. Ada di ${DI[j]}.` : `${caraPakai(j)}Laku ${rupiah(harga)} di pasar. Ada di ${DI[j]}.`);

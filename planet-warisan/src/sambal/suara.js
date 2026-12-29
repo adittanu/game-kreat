@@ -1,0 +1,16 @@
+// Suara membuat sambal, dibuat dari kode. Susunannya sama dengan masak/suara.js. Bunyi mengulek dan kucingnya dipinjam dari kegiatan lain.
+import * as B from '../bakar/suara.js'; import * as M from '../masak/suara.js'; const { random } = Math;
+export const efek = (alat) => { const { nada, desis, kalimba, angklung, naik } = alat; return {
+  meong: B.efek(alat).meong, remuk: M.efek(alat).remuk,
+  copot: (t, n = 1) => { nada(420 + n * 45, t, 0.06, { jenis: 'triangle', kuat: 0.6, ke: 900 + n * 70 }); desis(t, 0.025, { f: 2600, q: 1.2, kuat: 0.8 }); kalimba(naik(n, 1), t + 0.05, 0.24); }, melompat: (t) => { for (let i = 0; i < 5; i++) { nada(330 + i * 30, t + 0.25 + i * 0.07, 0.07, { jenis: 'triangle', kuat: 0.35, ke: 190 }); desis(t + 0.25 + i * 0.07, 0.03, { f: 1300, q: 0.9, kuat: 0.5 }); } },
+  lumat: (t) => { desis(t, 0.08, { f: 700 + random() * 300, ke: 420, q: 1, kuat: 0.8 }); nada(210 + random() * 50, t, 0.06, { jenis: 'triangle', kuat: 0.3, ke: 130 }); }, muncrat: (t) => { desis(t, 0.24, { f: 2400, ke: 900, q: 0.7, kuat: 1 }); nada(880, t, 0.2, { jenis: 'triangle', kuat: 0.4, ke: 380 }); nada(660, t + 0.24, 0.16, { jenis: 'triangle', kuat: 0.3, ke: 330 }); }, lembut: (t) => { [2, 4, 6, 9].forEach((q, i) => kalimba(naik(q, 1), t + i * 0.065, 0.25)); },
+  menabur: (t, i = 0) => { nada([1400, 520, 700][i], t, 0.05, { jenis: 'triangle', kuat: 0.35, ke: [1900, 380, 1050][i] }); desis(t, 0.05, { f: [4200, 1500, 1900][i], q: 1, kuat: 0.6 }); }, menyendok: (t) => { nada(2100, t + 0.2, 0.07, { jenis: 'triangle', kuat: 0.3 }); nada(3150, t + 0.2, 0.05, { kuat: 0.15 }); desis(t + 0.24, 0.12, { f: 900, ke: 600, q: 0.9, kuat: 0.6 }); },
+  /** Mulut yang mencicip: "hap", lalu nada yang menggantung kalau belum pas. lebih: rasanya kelebihan. */
+  cicip: (t, lebih = false) => { desis(t, 0.06, { f: 620, ke: 1100, q: 1.4, kuat: 0.9, serang: 0.02 }); if (lebih) { nada(494, t + 0.12, 0.16, { jenis: 'triangle', kuat: 0.4, ke: 440 }); nada(392, t + 0.28, 0.24, { jenis: 'triangle', kuat: 0.4, ke: 340 }); } else { nada(440, t + 0.12, 0.13, { jenis: 'triangle', kuat: 0.4 }); nada(554, t + 0.26, 0.2, { jenis: 'triangle', kuat: 0.36, ke: 580 }); } },
+  pas: (t) => { desis(t, 0.06, { f: 620, ke: 1100, q: 1.4, kuat: 0.9, serang: 0.02 }); [659, 784, 988, 1319].forEach((f, i) => angklung(f, t + 0.12 + i * 0.08, 0.2, undefined, 4)); }, mantap: (t) => { desis(t, 0.35, { f: 1500, ke: 700, q: 0.8, kuat: 0.8, serang: 0.05 }); desis(t + 0.38, 0.4, { f: 900, ke: 1900, q: 0.8, kuat: 0.7, serang: 0.05 }); [4, 6, 9].forEach((q, i) => kalimba(naik(q, 1), t + 0.2 + i * 0.09, 0.24)); },
+}; };
+export const SASARAN = { meong: B.SASARAN.meong, remuk: M.SASARAN.remuk, copot: -22, melompat: -23, lumat: -27, muncrat: -20, lembut: -20, menabur: -27, menyendok: -26, cicip: -22, pas: -19, mantap: -21 };
+export const KERAS = { pas: 1.14, lembut: 0.64, muncrat: 1.12, mantap: 0.62, meong: 1.21, cicip: 0.65, copot: 0.87, melompat: 0.87, remuk: 3.76, menyendok: 0.74, menabur: 2.69, lumat: 4.3 };
+/** gerus: ulekan yang bergesek. tabur: garam dan gula yang jatuh. peras: jeruk limau yang diperas. */
+export const TERUS = { gerus: M.TERUS.gerus, tabur: { f: 5200, q: 0.7, jenis: 'bandpass', keras: 0.11 }, peras: { f: 1300, q: 1.6, jenis: 'bandpass', keras: 0.2 } };
+export const SASARAN_TERUS = { gerus: M.SASARAN_TERUS.gerus, tabur: -31, peras: -31 };

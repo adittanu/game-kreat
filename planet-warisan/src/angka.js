@@ -18,6 +18,8 @@ export const TIDUR = { raih: 1.75, depan: 1.0, tahan: 0.7, mulai: 30 };   // tep
 export const MASAK = { padi: 3, raih: 1.05, bawa: 3, tambah: 3 };   // padi untuk satu piring, paling banyak piring yang dibawa, dan paling banyak macam sayur di satu piring
 export const MANCING = { raih: 0.75, mulai: 2 };              // jarak dari ujung dermaga. Mulai hari kedua pemain diberi tahu ada dermaga
 export const BAKAR = { raih: 0.8 };                           // jarak dari depan panggangan di tepi danau
+/* Sambal, kopi, sate, dan jagung bakar. mulai: hari pertama dicontohkan. cabai: untuk satu cobek. sambal dan kopi: tambahan yang boleh dan yang ditambahkannya ke harga, untuk sambal menambah isinya. kacang dan pedas: tambahan harga bumbu kacang dan sambal. ngopi: tetangga yang paling suka kopi. semangat: kali kecepatan bekerja sesudah minum kopi, menurut bintangnya. */
+export const SAJIAN = { mulai: 3, cabai: 2, tambah: 3, sambal: { tomat: 1, bawang: 1, limau: 1, kacang: 1 }, kopi: { madu: 5000, susu: 4000, jahe: 2000, kelapa: 2000 }, kacang: 3000, pedas: 3000, ngopi: 3, semangat: [1, 1.15, 1.25, 1.35] };
 export const KASIH = { raih: 1.15, ronda: 1.75 };             // pos ronda lebih lebar, jadi jaraknya lebih jauh
 /* Musim. hari: lamanya satu musim. pindah: bagian hari pertama yang dipakai untuk berganti suasana. */
 export const MUSIM = {
@@ -30,8 +32,8 @@ export const MUSIM = {
 
 /* Warung. Semua uang dalam rupiah dan kelipatan seribu. Yang membatasi penghasilan sehari adalah banyaknya pembeli, bukan banyaknya barang. */
 export const WARUNG = { raih: 0.8, mulai: 2, pembeli: 3, bungaBon: 1000 };   // mulai: hari pertama pemain diberi tahu soal warung. bungaBon: tambahan waktu bonnya dilunasi
-/** Harga satuan. nasgor dan bakar menurut bintangnya. bakar dan goreng ditambahkan ke harga ikan atau daging mentahnya. */
-export const HARGA = { beras: 3000, mujair: 6000, nila: 8000, lele: 9000, mas: 12000, gabus: 14000, gurame: 16000, nasgor: [0, 10000, 13000, 16000], bakar: [0, 4000, 8000, 12000], goreng: [0, 5000, 9000, 13000], kerupuk: 2000 };
+/** Harga satuan. Yang berupa daftar menurut bintangnya. bakar, goreng, dan sate ditambahkan ke harga ikan atau daging mentahnya. */
+export const HARGA = { beras: 3000, mujair: 6000, nila: 8000, lele: 9000, mas: 12000, gabus: 14000, gurame: 16000, nasgor: [0, 10000, 13000, 16000], bakar: [0, 4000, 8000, 12000], goreng: [0, 5000, 9000, 13000], sate: [0, 6000, 10000, 14000], jagungBakar: [0, 7000, 10000, 13000], kopi: [0, 6000, 9000, 12000], sambal: 5000, kerupuk: 2000 };
 /** Yang bisa dibenahi di warung Kakek. pembeli: tambahan pembeli tiap hari. */
 export const BENAHI = [{ id: 'cat', harga: 25000 }, { id: 'bangku', harga: 45000, pembeli: 1 }, { id: 'kerupuk', harga: 70000 }, { id: 'lampu', harga: 110000, pembeli: 1 }, { id: 'papan', harga: 160000, pembeli: 1 }];
 /** 12000 jadi 12.000. */
@@ -48,7 +50,7 @@ export const KURIR = { datang: 3.4, muat: 1.7, pulang: 3.2 };
 export const TANAMAN = {
   padi: { musim: '', bibit: 0, hari: 4, buah: 1, jual: 2000 },
   kangkung: { musim: 'kembang', bibit: 1000, hari: 2, lagi: 2, kali: 3, buah: 2, jual: 1000, masak: 2000 }, bawang: { musim: 'kembang', bibit: 2000, hari: 3, buah: 2, jual: 2000, masak: 3000 }, tomat: { musim: 'kembang', bibit: 3000, hari: 3, lagi: 1, kali: 4, buah: 2, jual: 1000, masak: 2000 },
-  jagung: { musim: 'kemarau', bibit: 2000, hari: 3, buah: 2, jual: 2000, masak: 3000 }, cabai: { musim: 'kemarau', bibit: 4000, hari: 3, lagi: 2, kali: 2, buah: 3, jual: [1000, 2000, 1000, 3000, 1000], masak: 3000 }, semangka: { musim: 'kemarau', bibit: 4000, hari: 4, buah: 2, jual: 3000 },
+  jagung: { musim: 'kemarau', bibit: 2000, hari: 3, buah: 2, jual: 2000, masak: 3000 }, cabai: { musim: 'kemarau', bibit: 4000, hari: 3, lagi: 2, kali: 2, buah: 3, jual: [1000, 2000, 1000, 3000, 1000], masak: 3000, sisa: 2 }, semangka: { musim: 'kemarau', bibit: 4000, hari: 4, buah: 2, jual: 3000 },
   singkong: { musim: 'hujan', bibit: 1000, hari: 4, buah: 3, jual: 1000, tahan: true }, kacang: { musim: 'hujan', bibit: 2000, hari: 3, buah: 2, jual: 2000, masak: 3000 }, terong: { musim: 'hujan', bibit: 3000, hari: 3, lagi: 2, kali: 4, buah: 2, jual: 1000, masak: 2000 },
   wortel: { musim: 'salju', bibit: 1000, hari: 2, buah: 2, jual: 1000, masak: 2000 }, kol: { musim: 'salju', bibit: 2000, hari: 3, buah: 1, jual: 3000, masak: 4000 }, stroberi: { musim: 'salju', bibit: 5000, hari: 3, lagi: 2, kali: 3, buah: 2, jual: 2000 },
 };
@@ -59,7 +61,7 @@ export const ALAT = { ayun: 0.44, kena: 0.2, raih: 0.45, pelan: 0.15, simpan: 45
 export const ALAM = { pohon: { pisang: { pukul: 3, kayu: 1, hari: 3 }, bambu: { pukul: 3, kayu: 2, hari: 3 }, kelapa: { pukul: 4, kayu: 2, hari: 4 }, mangga: { pukul: 5, kayu: 3, hari: 5 }, flamboyan: { pukul: 5, kayu: 3, hari: 5 }, pinus: { pukul: 4, kayu: 3, hari: 5 }, kamboja: { pukul: 4, kayu: 1, hari: 5 } }, batu: [[0.255, 2, 1], [0.335, 3, 2], [9, 4, 3]], akik: 0.14, batas: 16, sehari: 2, besar: [0.2, 0.42], halang: 0.255 };
 /** Bahan di tas, di luar hasil kebun. jual: harga di pasar, kosong kalau hanya untuk membangun atau dimakan ternak. sisa: yang tidak ikut terkirim kalau pemainnya tidak mengubah isiannya. */
 export const DAGING = ['dagingAyam', 'dagingKambing', 'dagingSapi'];
-export const BAHAN = { kayu: {}, batu: {}, akik: { jual: 8000 }, pakan: {}, jamur: { jual: 1000, masak: 2000 }, madu: { jual: 4000 }, kopi: { jual: 1000 }, limau: { jual: 1000 }, jahe: { jual: 1000 }, rebung: { jual: 1000, masak: 3000 }, kelapa: { jual: 1000 }, kerang: { jual: 1000 }, liat: {}, teh: { jual: 1000 }, teratai: { jual: 2000 }, telur: { jual: 1000, sisa: 3 }, susu: { jual: 3000 }, dagingAyam: { jual: 8000, sisa: 99 }, dagingKambing: { jual: 9000, sisa: 99 }, dagingSapi: { jual: 11000, sisa: 99 } };
+export const BAHAN = { kayu: {}, batu: {}, akik: { jual: 8000 }, pakan: {}, jamur: { jual: 1000, masak: 2000 }, madu: { jual: 4000 }, kopi: { jual: 1000, sisa: 1 }, limau: { jual: 1000, sisa: 1 }, jahe: { jual: 1000, sisa: 1 }, rebung: { jual: 1000, masak: 3000 }, kelapa: { jual: 1000, sisa: 1 }, kerang: { jual: 1000 }, liat: {}, teh: { jual: 1000 }, teratai: { jual: 2000 }, telur: { jual: 1000, sisa: 3 }, susu: { jual: 3000 }, dagingAyam: { jual: 8000, sisa: 99 }, dagingKambing: { jual: 9000, sisa: 99 }, dagingSapi: { jual: 11000, sisa: 99 }, sambal: {} };
 
 /** Yang enak dicampur ke nasi goreng, dan tambahan harganya. */
 export const CAMPUR = Object.fromEntries(Object.entries({ ...TANAMAN, ...BAHAN }).filter(([, v]) => v.masak).map(([j, v]) => [j, v.masak]));

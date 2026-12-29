@@ -1,6 +1,6 @@
 // Memotret keadaan yang jarang muncul: node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]
 // DAFTAR=ya hanya menampilkan namanya. DPR=2 untuk gambar yang lebih tajam.
-import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tmp/p-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
+import { open, sajikan } from './buka.mjs'; const [awalan = '/tmp/p-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
 // Tiap keadaan: nama dan siapkan(U, P, taruh). U = ruang.js, P = peta.js, dan Musim = musim/aturan.js. Mengembalikan berapa detik permainan yang diputar sebelum dipotret.
 export const KEADAAN = {
   judul: () => { planet.A.sudutJudul = 0.05; }, 'judul-lain': () => { planet.A.sudutJudul = 2.6; },

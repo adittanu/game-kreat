@@ -13,6 +13,8 @@ export function cukup(s, i, y = {}) {
 }
 /** Cerita yang belum pernah didengar dari satu tetangga, atau null. Satu tetangga paling banyak satu cerita sehari, supaya selalu ada yang ditunggu besok. */
 export const ceritaBaru = (s, i) => (s.obrolan.hari[i] === s.hari || s.jemuran[i]?.marah ? null : CERITA.find((c) => c.siapa === i && !s.obrolan.selesai[c.id] && cukup(s, i, c.syarat)) || null);
+/** Tetangga yang sebaiknya didatangi hari ini, atau -1. Hanya yang menyimpan cerita berisi bahan masakan (`bekal`), atau yang belum kenalan sebelum itu. Paling banyak satu sehari. */
+export function ajakan(s) { if (s.hari < 3 || s.obrolan.hari.includes(s.hari)) return -1; for (const b of CERITA) if (b.bekal && !s.obrolan.selesai[b.id]) { const c = ceritaBaru(s, b.siapa); if (c && (c === b || c.id === b.syarat.setelah)) return b.siapa; } return -1; }
 export function mulai(s, cerita) { const awal = cerita.awal.find(([, y]) => cukup(s, cerita.siapa, y))[0]; return { cerita, kini: awal, akibat: cerita.simpul[awal].akibat ? [cerita.simpul[awal].akibat] : [] }; }
 export const simpul = (k) => k.cerita.simpul[k.kini];
 /** Memilih jawaban ke-n, atau lanjut kalau tidak ada pilihannya. Mengembalikan false kalau obrolannya sudah habis. */

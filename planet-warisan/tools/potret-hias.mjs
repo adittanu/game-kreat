@@ -1,6 +1,6 @@
 // Memotret keadaan waktu menghias: node planet-warisan/tools/potret-hias.mjs <awalan berkas> [lebar] [tinggi] [saring]
 // DAFTAR=ya menampilkan namanya. Yang berawalan main- dilihat dari permainan biasa. Setiap menambah tombol atau kejadian, tambahkan keadaannya di sini.
-import { open, sajikan } from '../../situs/tools/alat.mjs'; const [awalan = '/tmp/hias-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
+import { open, sajikan } from './buka.mjs'; const [awalan = '/tmp/hias-', lebar = 390, tinggi = 844, saring = ''] = process.argv.slice(2);
 // U: ruang.js, P: peta.js, H: hias/aturan.js, isi(): planet yang sudah dihias, lihat(halaman, x, z): kamera diarahkan ke situ. Yang dikembalikan: berapa detik dibiarkan berjalan sebelum dipotret.
 const KEADAAN = {
   buka: () => 0.7, 'laci-hiasan': () => { document.querySelector('[data-kel=hiasan]').click(); return 0.7; }, 'laci-jalan': () => { document.querySelector('[data-kel=jalan]').click(); return 0.7; }, 'laci-miskin': () => { planet.s.uang = 7000; planet.s.hias.gudang = { melati: 2 }; planet.hias.tutup(); planet.bukaHias(); document.querySelector('[data-kel=tanaman]').click(); return 0.7; },
