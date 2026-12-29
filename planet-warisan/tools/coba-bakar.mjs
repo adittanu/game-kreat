@@ -29,7 +29,7 @@ async function membakar(awalan = '', henti = '') {
     else await tidur(80);
   } jejak.dioles = dioles; return jejak;
 }
-const siapkan = (z, ikan) => page.evaluate(async (z, ikan) => { const U = await import('./src/ruang.js'), P = await import('./src/peta.js'), s = planet.s; planet.k = 1; s.orang.n = U.letak(P.HALAMAN.danau, -1.25, z); s.orang.v = [0, 0, 0]; s.kam = U.kali(U.rangka(s.orang.n).bawah, -1); s.giring = false; s.awan.n = U.kali(s.orang.n, -1); s.t = 40; s.petak.forEach((p) => { p.umur = 0; p.basah = 1; }); for (const jenis of ikan) planet.Aturan.terimaIkan(s, { jenis, cm: 30, bintang: 2 }); s.kabar.length = 0; planet.s = s; }, z, ikan);
+const siapkan = (z, ikan) => page.evaluate(async (z, ikan) => { const U = await import('./src/ruang.js'), P = await import('./src/peta.js'), s = planet.s; planet.k = 1; s.orang.n = U.letak(P.HALAMAN.danau, -1.25, z); s.orang.v = [0, 0, 0]; s.kam = U.kali(U.rangka(s.orang.n).bawah, -1); s.giring = false; s.awan.n = U.kali(s.orang.n, -1); s.t = 40; s.petak.forEach((p) => { Object.assign(p, { j: 'padi', umur: 0, basah: 1, gulma: 0 }); }); for (const jenis of ikan) planet.Aturan.terimaIkan(s, { jenis, cm: 30, bintang: 2 }); s.kabar.length = 0; planet.s = s; }, z, ikan);
 try {
   await page.waitForFunction(() => window.siap, { timeout: 60000 }); await page.evaluate(() => { localStorage.clear(); const r = planet.A.renderer; r.asli = r.render; r.render = () => {}; }); await tidur(500); await ketuk('#mulai'); cek('masuk permainan', await sampai(() => planet.layar === 'main'));
   if (bagian === 'bakar') {

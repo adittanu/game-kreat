@@ -1,5 +1,5 @@
 // Gambar cerita pembuka dan cara jari menggerakkannya. Hanya membaca keadaan dari pembuka/aturan.js, tidak pernah mengubahnya. Tiap tempat dibuat waktu didatangi, di balik layar yang sedang tertutup.
-import * as THREE from 'three'; import { BAHAN, Model, V, acak } from '../bentuk.js'; import * as B from '../benda.js'; import * as T from '../tokoh.js'; import * as I from './isi.js'; import * as Kata from './kata.js'; import { ANGKA, BINTANG, CANGKIR } from './aturan.js'; import { genangan, taruh } from '../planet.js'; import { aturMusim } from '../musim/bahan.js'; import { buatLangit, pendar, tekstur } from '../langit.js'; import { AIR, HALAMAN as H } from '../peta.js'; import { R, ayunkan } from '../ruang.js'; import { putaran } from '../dekat/jari.js';
+import * as THREE from 'three'; import { BAHAN, Model, V, acak } from '../bentuk.js'; import * as B from '../benda.js'; import * as T from '../tokoh.js'; import * as I from './isi.js'; import * as Kata from './kata.js'; import { ANGKA, BINTANG, CANGKIR } from './aturan.js'; import { genangan, letakPetak, taruh } from '../planet.js'; import { JENIS, aturMusim, rakitMusim } from '../musim/bahan.js'; import { SAWAH_KAKEK } from '../petak.js'; import { sawah } from '../kebun/isi.js'; import { buatLangit, pendar, tekstur } from '../langit.js'; import { AIR, HALAMAN as H } from '../peta.js'; import { R, ayunkan } from '../ruang.js'; import { putaran } from '../dekat/jari.js';
 const { sin, cos, PI, min, max, abs, floor, atan2, hypot } = Math, P2 = PI / 2, jepit = (x, a = 0, b = 1) => max(a, min(b, x)), campur = (a, b, k) => a + (b - a) * k, halus = (k) => { k = jepit(k); return k * k * (3 - 2 * k); }, lompat = (k) => { k = jepit(k) - 1; return 1 + 2.4 * k * k * k + 1.4 * k * k; };
 const CAHAYA = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }), rakit = (fn, benih = 5, bahan) => { const m = new Model(benih); fn(m); return m.jadi(bahan); };
 /* Kertas atau tempelan bertulisan. gambar(x, lebar, tinggi) melukis di kanvasnya. terang: tidak kena gelapnya ruangan. */
@@ -11,6 +11,8 @@ const SURAT = V(0, 4.4, 0.55), MIRING = 1.13, GANG = V(0, -1.15, -1.6), Z = 3.9;
 export function buatPembuka(P, { renderer, planet, kembalikanPlanet }) {
   // Air kolamnya bukan bagian planet, jadi di sini dibawa sendiri.
   const mKolam = new Model(5); mKolam.pada(taruh(AIR.kolam.n), () => genangan(mKolam, AIR.kolam.r, 14, ['#3f9fc8', '#4fadd0', '#66c1dc'])); const kolam = mKolam.jadi(); planet.add(kolam);
+  // Begitu juga sawah Kakek yang sudah kosong, karena lahannya milik keadaan permainan.
+  const kosong = rakitMusim((m) => { for (const p of SAWAH_KAKEK) m.pada(letakPetak(p), () => sawah(m)); }, 11, JENIS.hijau); planet.add(kosong); planet.tutupi(SAWAH_KAKEK); planet.alam?.awal();
   aturMusim({ kembang: 1, kemarau: 0, hujan: 0, salju: 0 }); // ceritanya selalu di musim kembang, juga waktu ditonton lagi di musim lain
   const { S } = P, tegak = () => P.ukuran.T > P.ukuran.L, layar = () => min(P.ukuran.L, P.ukuran.T); P.kam.far = 400;
   const BIDIK = {
@@ -165,5 +167,5 @@ export function buatPembuka(P, { renderer, planet, kembalikanPlanet }) {
     if (e.jenis === 'tempel') debu([0.77, 0.34, -0.7], { n: 10, warna: ['#fffdf6', '#e8d6ac'], naik: 0.8, kuat: 1.5, besar: 0.03, lama: 0.5, lebar: 0.5, lantai: 0.3 });
   }
   tempat = BUAT.paket();
-  return { BIDIK, jari: J, masukan, petunjuk, kejadian, pindah, ucapan, mulai() { mulai = true; }, gambar(dt, k) { waktu += dt; tempat.gambar(dt, k); }, bersih() { tempat.sesudah?.(); for (const t of kertas) t.dispose(); planet.remove(kolam); kolam.geometry.dispose(); kembalikanPlanet(); }, get tempat() { return tempat; } };
+  return { BIDIK, jari: J, masukan, petunjuk, kejadian, pindah, ucapan, mulai() { mulai = true; }, gambar(dt, k) { waktu += dt; tempat.gambar(dt, k); }, bersih() { tempat.sesudah?.(); for (const t of kertas) t.dispose(); planet.remove(kolam, kosong); kolam.geometry.dispose(); kosong.geometry.dispose(); kembalikanPlanet(); }, get tempat() { return tempat; } };
 }

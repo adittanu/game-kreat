@@ -1,5 +1,5 @@
 // Orang-orang yang berfoto: pemain, tetangga yang diajak, dan Oyen. Terpisah dari yang di planet, karena posenya dan raut mukanya lain. Yang asli disembunyikan adegan.js selama ikut berfoto.
-import * as THREE from 'three'; import { BAHAN, Model, V } from '../bentuk.js'; import * as U from '../ruang.js'; import * as T from '../tokoh.js'; import { orangBaju } from '../baju/isi.js'; import { PEMBELI } from '../warung/isi.js'; import { ikanUtuh, kucingBadan, kucingEkor, kucingKepala } from '../mancing/isi.js'; import { piringJadi } from '../masak/isi.js'; import { ikanBakarJadi } from '../bakar/isi.js'; import * as Hias from '../hias/aturan.js'; import { AIR, CERMIN, DERMAGA, HALAMAN, HALANGAN, KERBAU, LETAK_PETAK, diDermaga } from '../peta.js'; import { GERAK, POSE, RAUT } from './gaya.js';
+import * as THREE from 'three'; import { BAHAN, Model, V } from '../bentuk.js'; import * as U from '../ruang.js'; import * as T from '../tokoh.js'; import { orangBaju } from '../baju/isi.js'; import { PEMBELI } from '../warung/isi.js'; import { ikanUtuh, kucingBadan, kucingEkor, kucingKepala } from '../mancing/isi.js'; import { piringJadi } from '../masak/isi.js'; import { ikanBakarJadi } from '../bakar/isi.js'; import * as Hias from '../hias/aturan.js'; import * as Alam from '../alam/aturan.js'; import { AIR, CERMIN, DERMAGA, HALAMAN, HALANGAN, KERBAU, diDermaga } from '../peta.js'; import { petakDi } from '../petak.js'; import { GERAK, POSE, RAUT } from './gaya.js';
 const { sin, cos, abs, min, max, PI, hypot } = Math, JARAK = 0.68, BESAR = 0.5, jadi = (fn, benih = 5) => { const m = new Model(benih); fn(m); return m.jadi(); };
 /** Teman tidak ikut memamerkan barang atau rebahan, supaya pemainnya tetap jadi pusatnya. */
 const TEMANI = { masakan: 'lambai', ikan: 'lambai', rebahan: 'dua', super: 'lompat' };
@@ -17,17 +17,17 @@ export function gerakkan(g, gaya, t) { const b = g.bagian, k = GERAK(gaya, t, !b
 export function oyen() { const g = new THREE.Group(), kepala = new THREE.Group(), ekor = new THREE.Group(); g.add(jadi(kucingBadan), kepala, ekor); kepala.add(jadi(kucingKepala)); ekor.add(jadi(kucingEkor)); kepala.position.set(0, 0.46, 0.07); ekor.position.set(0.02, 0.07, -0.17); return Object.assign(g, { kepala, ekor }); }
 /** Yang bisa menutupi orangnya waktu difoto. Kerbau dan daun pintu lemari tidak menghalangi jalan, tapi menghalangi pandangan. */
 const TETAP = [...HALANGAN.filter((h) => !h.air), { n: U.letak(HALAMAN.sawah, ...KERBAU), r: 0.72 }, { n: CERMIN.lemari, r: 0.82 }];
-export const penutup = (s) => [...TETAP, ...Hias.dekatnya(s, s.orang.n)];
-/** Rumpun padi yang sudah tinggi. Orangnya boleh berdiri di dalamnya, tapi kameranya perlu sedikit naik. */
-export const rimbun = (s) => LETAK_PETAK.filter((_, i) => s.petak[i].umur >= 2).map((n) => ({ n, r: 0.4 }));
+export const penutup = (s) => [...TETAP, ...Alam.dekatnya(s, s.orang.n), ...Hias.dekatnya(s, s.orang.n)];
+/** Tanaman yang sudah tinggi. Orangnya boleh berdiri di dalamnya, tapi kameranya perlu sedikit naik. */
+export const rimbun = (s) => s.petak.filter((p) => p.j && p.umur >= 2).map((p) => ({ n: p.n, r: 0.4 }));
 /** Seberapa lega pandangan dari kamera ke orangnya. d: arah menuju kamera, setengah: separuh lebar barisannya, benda: yang diperiksa, jauh: jarak kameranya. Di bawah 0 berarti ada yang menutupi. */
 export function lega(s, d, setengah = 0.5, benda = penutup(s), jauh = 4.2) { const n = s.orang.n, kanan = U.silang(n, d); let sisa = 9; for (const h of benda) { if (U.titik(h.n, n) < 0.8) continue; const v = U.kali(U.tambah(h.n, n, -1), U.R), maju = U.titik(v, d); if (maju < 0.2 || maju > jauh + h.r) continue; sisa = min(sisa, abs(U.titik(v, kanan)) - h.r - setengah * max(0, 1 - maju / jauh)); } return sisa; }
 const buang = (g) => { g.removeFromParent(); g.traverse((o) => { o.geometry?.dispose(); if (o.material && o.material !== BAHAN) o.material.dispose(); }); };
 
 /** Regu yang berdiri di planet. S: adegannya. */
 export function buatRegu(S) {
-  const regu = new Map(); let t = 0, hadap0 = null, kunci = '', slot = { kunci: '', x: new Map(), dari: 0, ke: 0 }, penutupKini = TETAP;
-  const tinggiTanah = (n) => (LETAK_PETAK.some((q) => U.jarak(q, n) < 0.62) ? 0.11 : diDermaga(n) ? DERMAGA.tinggi + 0.01 : Object.values(AIR).some((a) => U.jarak(a.n, n) < a.r - 0.05) ? -0.2 : 0.03), kosong = (n) => Object.values(AIR).every((a) => U.jarak(a.n, n) > a.r) && penutupKini.every((h) => U.jarak(h.n, n) > h.r + 0.2);
+  const regu = new Map(); let t = 0, hadap0 = null, kunci = '', slot = { kunci: '', x: new Map(), dari: 0, ke: 0 }, penutupKini = TETAP, petakKini = [];
+  const tinggiTanah = (n) => (petakDi(petakKini, n) >= 0 ? 0.11 : diDermaga(n) ? DERMAGA.tinggi + 0.01 : Object.values(AIR).some((a) => U.jarak(a.n, n) < a.r - 0.05) ? -0.2 : 0.03), kosong = (n) => Object.values(AIR).every((a) => U.jarak(a.n, n) > a.r) && penutupKini.every((h) => U.jarak(h.n, n) > h.r + 0.2);
   const letakSlot = (n, kanan, d, x) => U.geser(U.geser(n, kanan, x), d, -abs(x) * 0.1);
   /** Teman berdiri di kiri dan kanan pemain. Tempat yang tertutup benda atau air dilewati, jadi barisannya boleh berat sebelah. Pemainnya sendiri tidak pernah bergeser. */
   function aturSlot(n, kanan, d, tetangga) { const k = `${tetangga.join()}|${n.map((v) => v.toFixed(3))}|${d.map((v) => v.toFixed(1))}`; if (slot.kunci === k) return; slot = { kunci: k, x: new Map(), dari: 0, ke: 0 }; const ada = [1, -1, 2, -2, 3, -3, 4, -4].map((q) => q * JARAK), urut = [...ada.filter((x) => kosong(letakSlot(n, kanan, d, x))), ...ada.filter((x) => !kosong(letakSlot(n, kanan, d, x)))]; tetangga.forEach((i, q) => { const x = urut[q]; slot.x.set(i, x); slot.dari = min(slot.dari, x); slot.ke = max(slot.ke, x); }); }
@@ -52,5 +52,5 @@ export function buatRegu(S) {
     },
     /** Titik di kepala tiap orang, untuk memeriksa siapa yang masuk bingkai. */
     kepala: () => [...regu].map(([i, q]) => ({ i, p: q.gaya === 'rebahan' && i === 'aku' ? U.tambah(U.kali(q.n, U.R + 0.4), U.silang(q.n, q.h), -0.5) : U.kali(q.n, U.R + (i === 'oyen' ? 0.35 : 0.72)) })),
-    /** Mencatat hiasan di sekitar pemain, supaya temannya tidak berdiri di dalamnya. */ sekitar(s) { penutupKini = penutup(s); }, bersih() { for (const q of regu.values()) buang(q.g); regu.clear(); hadap0 = null; kunci = slot.kunci = ''; slot.dari = slot.ke = 0; } };
+    /** Mencatat hiasan di sekitar pemain, supaya temannya tidak berdiri di dalamnya. */ sekitar(s) { penutupKini = penutup(s); petakKini = s.petak; }, bersih() { for (const q of regu.values()) buang(q.g); regu.clear(); hadap0 = null; kunci = slot.kunci = ''; slot.dari = slot.ke = 0; } };
 }

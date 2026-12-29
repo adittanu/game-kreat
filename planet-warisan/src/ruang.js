@@ -35,3 +35,14 @@ export const dekat = (a, b, laju, dt) => a + jepit(b - a, -laju * dt, laju * dt)
 export { abs, max, min };
 /** Pegas dan sejenisnya dihitung sedikit demi sedikit, supaya tidak meledak waktu gambarnya tersendat. fn(h): satu langkah kecil. */
 export function ayunkan(dt, fn) { const n = Math.max(1, Math.ceil(dt * 90)); for (let i = 0; i < n; i++) fn(dt / n); }
+/* Garis lengkung yang melewati semua titik, sama dengan CatmullRomCurve3 bawaan three.js (centripetal). Ditulis sendiri supaya aturan tahu letak jalan setapaknya tanpa pustaka gambar. */
+function ruasLengkung(p0, p1, p2, p3) {
+  const d = (a, b) => panjang(tambah(a, b, -1)) ** 0.5; let a = d(p0, p1), b = d(p1, p2), c = d(p2, p3); if (b < 1e-4) b = 1; if (a < 1e-4) a = b; if (c < 1e-4) c = b;
+  const K = [0, 1, 2].map((i) => { const [x0, x1, x2, x3] = [p0[i], p1[i], p2[i], p3[i]], t1 = ((x1 - x0) / a - (x2 - x0) / (a + b) + (x2 - x1) / b) * b, t2 = ((x2 - x1) / b - (x3 - x1) / (b + c) + (x3 - x2) / c) * b; return [x1, t1, -3 * x1 + 3 * x2 - 2 * t1 - t2, 2 * x1 - 2 * x2 + t1 + t2]; });
+  return (t) => K.map(([q, w, e, r]) => q + t * (w + t * (e + t * r)));
+}
+/** Titik-titik di sepanjang garis lengkung yang melewati daftar letak, kira-kira tiap langkah satuan. */
+export function lengkung(daftar, langkah = 0.3) {
+  const P = daftar.map((n) => kali(n, R)), awal = tambah(kali(P[0], 2), P[1], -1), akhir = tambah(kali(P.at(-1), 2), P.at(-2), -1), Q = [awal, ...P, akhir], hasil = [];
+  for (let i = 0; i < P.length - 1; i++) { const f = ruasLengkung(Q[i], Q[i + 1], Q[i + 2], Q[i + 3]), n = Math.max(1, Math.ceil(jarak(daftar[i], daftar[i + 1]) / langkah)); for (let k = 0; k < n; k++) hasil.push(satukan(f(k / n))); } hasil.push(satukan(P.at(-1))); return hasil;
+}

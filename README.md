@@ -13,7 +13,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
 | `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
-| `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, tanam padi, menghias planetnya, mengisi rumah, ganti baju, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, dua dari lima tahapnya selesai, belum dipasang |
+| `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, membuat lahan dan bertani, menebang pohon dan memecah batu, menghias planetnya, mengisi rumah, ganti baju, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, tas, alat, dan kendali satu jempol selesai pada 29 Desember 2026, belum dipasang |
 
 ## Perintah
 
@@ -501,14 +501,18 @@ Yang diminta pemilik proyek:
 
 - gabungan game planet kecil bergaya chibi dan Harvest Moon, dengan unsur Indonesia yang kuat
 - fiturnya sangat lengkap, misalnya memancing, memasak, dan pindah planet
-- kegiatannya dilihat dari dekat dan dikerjakan dengan jari, misalnya memasukkan bumbu, memutar kenop kompor, dan mengaduk wajan
+- masak dan mancing dilihat dari dekat dan dikerjakan dengan jari, misalnya memasukkan bumbu, memutar kenop kompor, dan mengaduk wajan
+- bertani tetap dikerjakan langsung di planet seperti menanam padi, hanya ditambah mencangkul dan seterusnya. Kebun yang dilihat dari dekat sudah dicoba pada 28 Desember 2026 dan tidak disukai pemilik
+- lahannya bisa dibuat di mana saja, padi maupun sayur, dan hasilnya untuk dimasak atau dijual ke pasar lewat kurir terbang
+- cangkul dan alat lain disimpan di tas, tidak dibawa terus: kapak untuk pohon, alat pemecah batu, joran, dan alat untuk menghancurkan apa pun yang dibangun pemain. Tasnya juga tempat menyimpan barang
+- layarnya bersih, dan tombolnya baru muncul waktu dibutuhkan. Kalau HP-nya dipegang tegak, semuanya cukup dengan jempol kanan. Di layar miring dan komputer, susunan tombolnya boleh seperti semula
 - tidak ada tamatnya, jadi pemain terus merawat planetnya
 - ada cerita di awal, lalu pemain membentuk planetnya sesuka hati: membangun rumah, mengisi dalamnya, ganti baju, dan beternak
 - bisa terbang ke planet orang lain, memamerkan planet ke media sosial, dan bermain bersama: mancing, mengobrol, dan menambang di bulan
 
-Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `musim.jpg`, `menghias.jpg`, `ganti-baju.jpg`, `isi-rumah.jpg`, dan `foto-pamer.jpg`, folder yang sama. Belum ada izin untuk memasangnya di game.kreat.id.
+Gaya gambarnya disetujui pada 27 Desember 2026, contohnya `planet-warisan/gambar/contoh-planet.jpg`. Tampilan sekarang ada di `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `musim.jpg`, `menghias.jpg`, `ganti-baju.jpg`, `isi-rumah.jpg`, `foto-pamer.jpg`, `kebun.jpg`, `alat.jpg`, dan `satu-jempol.jpg`, folder yang sama. Tombol di planetnya yang terbaru hanya ada di `satu-jempol.jpg`, sedangkan gambar lain masih memuat susunan lama. Belum ada izin untuk memasangnya di game.kreat.id.
 
-Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, `?rumah`, `?foto`, `?musim=salju`, atau `?pembuka` untuk langsung membuka bagiannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
+Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, `?rumah`, `?foto`, `?kebun`, `?alat`, `?musim=salju`, atau `?pembuka` untuk langsung membuka bagiannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
 
 ### Konsep yang disepakati
 
@@ -534,15 +538,18 @@ Cerita pembukanya disetujui pada hari yang sama, dan sekarang sudah bisa dimaink
 
 ### Tahap yang disetujui
 
-Fondasi, nasi goreng, memancing, bakar ikan, cerita awal, warung, menghias planet, ganti baju, isi rumah, foto untuk dipamerkan, dan musim sudah selesai. Berikutnya simpanan di server dan kunjungan ke planet teman. Urutannya:
+Urutannya disusun ulang pada 28 Desember 2026, setelah pemilik ingin gamenya lebih mirip Harvest Moon, dan disetujui pada hari yang sama. Fondasi, nasi goreng, memancing, bakar ikan, cerita awal, warung, menghias planet, ganti baju, isi rumah, foto, dan musim sudah selesai sebelumnya.
 
-1. Selesai: cerita awal, warung untuk mendapat uang, menghias planet, dan ganti baju.
-2. Selesai: isi rumah, dan foto untuk dipamerkan.
-3. Simpanan di server, dan kunjungan lewat tautan. Pemilik planetnya tidak perlu sedang online.
-4. Bulan dan menambang bahan bangunan.
-5. Mancing dan mengobrol bareng.
+1. Selesai: bertani, dengan lahan yang bisa dibuat di mana saja.
+2. Selesai: tas dan alat. Diminta pemilik pada 29 Desember 2026, setelah tombol Cangkul yang selalu muncul terasa mengganggu.
+3. Berikutnya: ternak, yaitu ayam, kambing, dan sapi. Hewannya diberi nama dan disayang, lalu memberi telur dan susu.
+4. Resep baru: sambal, sate, jagung bakar, dan kopi tubruk.
+5. Tetangga: jadwal harian, hadiah kesukaan, ulang tahun, dan titipan. Boleh tidaknya pacaran dan menikah belum dijawab pemilik.
+6. Alat yang bisa ditingkatkan, dan tambang di bulan.
+7. Perayaan di tiap musim.
+8. Online: simpanan di server, main ke planet teman lewat tautan tanpa pemiliknya harus online, lalu mancing dan mengobrol bareng.
 
-Yang diselipkan satu per satu di antaranya: tumbuk padi, kopi tubruk, kebun dan ternak, batik, layangan, kerbau, planet Garam, Kopi, dan Rempah, pesta panen, serta keseimbangan harga. Subagent hanya dipakai kalau pemilik setuju.
+Yang belum dapat giliran: tumbuk padi, batik, planet Garam, Kopi, dan Rempah, serta keseimbangan harga. Subagent hanya dipakai kalau pemilik setuju.
 
 ### Ukuran planet dan rasa pusing
 
@@ -557,15 +564,58 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 - Satu hari paling lama tiga menit, dan harinya tidak ada batasnya. Matahari mengelilingi planet, jadi selalu ada sisi siang dan sisi malam.
 - Awan diikat dengan tali, lalu ditarik sambil berjalan. Awan yang penuh lebih berat dan menetes sepanjang jalan.
 - Awannya minum sendiri di atas air. Kolam surut setelah satu kali isi penuh, sedangkan danau di balik gunung tidak pernah habis.
-- Padi yang cukup air tumbuh setiap pagi dan matang setelah empat hari. Yang kurang air hanya layu, tidak pernah mati.
-- Padi kuning dipetik dengan melewatinya. Menanam cukup dengan menahan tombol sambil berjalan.
+- Padi yang cukup air tumbuh setiap pagi dan matang setelah empat hari.
 - Kalau jemuran tetangga kehujanan, pemiliknya melempar sandal ke awan dan sebagian airnya tumpah.
 - Tidur di depan rumah langsung membawa pemain ke pagi berikutnya.
-- Tiga padi bisa dimasak jadi nasi goreng di dapur samping rumah. Masakannya dibawa ke tetangga, dan tetangga yang marah jadi reda.
-- Di ujung dermaga danau, tombolnya menjadi Mancing. Mulai hari kedua pemain diberi tahu soal dermaga ini.
+- Tiga padi bisa dimasak jadi nasi goreng di dapur samping rumah, dicampur paling banyak tiga macam sayur dari kebun. Masakannya dibawa ke tetangga, dan tetangga yang marah jadi reda.
+- Di ujung dermaga danau, tombolnya menjadi Mancing. Sambil memegang joran, pemain bisa memancing dari tepi mana saja. Mulai hari kedua pemain diberi tahu soal dermaga ini.
 - Panggangan ikannya di tepi danau, di sebelah dermaga. Satu ikan dari tas jadi satu ikan bakar, yang dibawa ke tetangga seperti nasi goreng.
 
 - Warung Kakek ada di antara kebun dan pos ronda. Mulai hari kedua petunjuknya mengajak mancing sekali kalau dagangannya masih sedikit, lalu ke warung.
+
+### Bertani di planet
+
+Pada 28 Desember 2026 pemilik meminta lahannya bisa dibuat di mana saja, termasuk untuk padi, lalu ditanami sesuai bibitnya. Hasilnya untuk bahan masak atau dijual ke pasar lewat kurir terbang.
+
+- Lahannya dibuat sendiri. Ambil cangkul dari tas, berdiri di rumput mana pun, tahan Cangkul, dan empat ayunan membuat satu petak. Sambil menahan, pemain boleh berjalan supaya petak sebelahnya ikut jadi. Petak yang berdekatan merapat ke barisannya.
+- Bayangan petak di tanah menunjukkan tempat yang akan dicangkul. Yang tidak bisa hanya air, jalan setapak, depan pintu, dan tempat yang sudah ada isinya.
+- Paling banyak 64 petak. Petak bisa dijadikan rumput lagi, dan tanaman yang salah bisa dicabut, lewat palu, tombol kecil Petak, atau lembar bibit.
+- Semua petak sama, jadi padi hanyalah salah satu bibit. Kakek meninggalkan 16 petak sawah dan dua petak singkong yang siap dicabut. Petak yang ditanami padi berubah jadi sawah berair.
+- Urutannya: tahan Cangkul, ketuk Bibit untuk memilih, tahan Tanam, lalu tahan Siram. Semuanya dikerjakan di planet dengan tombol besar yang isinya berganti menurut petak yang diinjak.
+- Sayur disiram dengan gembor atau dihujani awan, sedangkan padi hanya lewat awan. Yang tidak disiram hanya layu dan terlambat tumbuh, tidak pernah mati.
+- Panennya cukup dilewati. Tanahnya tetap gembur, jadi bisa langsung ditanami lagi.
+- Kadang tumbuh rumput liar atau datang ulat, tapi tidak di padi. Tahan Cabut atau Usir. Petak sayur yang tidak pernah telantar panennya lebih banyak dan disebut lebat. Rumput liar di petak kosong membuat tanahnya keras lagi.
+- Satu tahanan membereskan beberapa pekerjaan berturut-turut. Hanya menanam yang selalu butuh tekanan baru, karena bibitnya dibayar.
+- Ada padi dan 12 sayur atau buah, tiga tiap musim. Kembang: kangkung, bawang merah, dan tomat. Kemarau: jagung, cabai, dan semangka. Hujan: singkong, kacang tanah, dan terong. Salju: wortel, kol, dan stroberi.
+- Bibit padi gratis dan ada di semua musim kecuali salju. Bibit lain hanya dijual di musimnya, seribu sampai 5 ribu rupiah sepetak, dan enam yang pertama gratis dari Kakek. Yang sudah tertanam tetap tumbuh di musim berikutnya, kecuali di musim salju, waktu tanaman musim lain tidur.
+- Kangkung, tomat, cabai, terong, dan stroberi berbuah beberapa kali. Singkong tidak perlu disiram. Harga cabai berubah tiap hari.
+- Mulai hari ketiga petunjuknya mengajarkan bertani satu per satu: panen, pilih bibit, tanam, buat lahan baru, siram, lalu kirim. Yang membuat lahan lebih dulu juga boleh.
+- Dengan papan ketik: tahan Spasi untuk bekerja, dan E untuk mengganti bibit atau membuka lembar petaknya.
+
+### Tas dan alat
+
+- Tangan pemain kosong sejak awal. Alatnya lima: Cangkul, Kapak, Beliung, Palu, dan Joran. Yang dipilih dibawa di tangan, dan gambarnya tampil di tombolnya.
+- Di HP yang dipegang tegak hanya ada satu tombol tas. Cara memakainya ada di bagian Kendali.
+- Di layar miring dan komputer, tombol Alat membuka deretan alatnya dan tombol Tas membuka lembarnya. Memilih alat tidak menghentikan permainan.
+- Menanam, menyiram, mencabut rumput liar, dan memanen tidak perlu alat. Gembor keluar sendiri.
+- Alat yang tidak dipakai 45 detik masuk tas sendiri.
+- Kapak menebang pohon: tiga sampai lima ayunan, lalu pohonnya roboh dan jadi satu sampai tiga kayu. Tunggulnya tumbuh jadi pohon lagi setelah tiga sampai lima hari. Pohon yang ditanam pemain sama saja.
+- Beliung memecah batu jadi batu bangunan, kadang berisi batu akik yang laku 8 ribu rupiah di pasar. Tiap pagi muncul dua batu baru, paling banyak 16.
+- Hutannya di sisi bawah planet, dan lembah batunya di sebelahnya. Pohon di halaman lain juga bisa ditebang.
+- Palu membongkar yang dibuat pemain: lahan, hiasan, boneka salju, dan tunggul. Tanamannya tercabut dulu, baru lahannya jadi rumput. Hiasan masuk tas utuh dan bisa dipasang lagi. Tunggul yang dibongkar jadi satu kayu, dan pohonnya tidak tumbuh lagi di situ.
+- Bangunan Kakek tidak bisa dirusak alat apa pun.
+- Yang akan kena ditandai lingkaran di tanah, merah kalau memegang palu. Satu ketukan satu ayunan, dan ditahan berarti mengayun terus sampai selesai.
+- Lembar Tas berisi alat, hasil kebun, ikan, masakan, kayu, batu, dan hiasan. Satu ketukan menjelaskan gunanya, lalu tombol di bawahnya memakai alatnya atau memasang barangnya. Hias planet dan Foto juga dibuka dari sini.
+- Sebelas hiasan bisa dibeli dengan kayu dan batu sebagai ganti uang, misalnya bangku 6 kayu dan saung 24 kayu 6 batu. Kalau bahannya cukup, bahan yang dipakai lebih dulu.
+- Mulai hari kedelapan pemain diajak mengambil kapak sekali, dan mulai hari kesembilan mengambil beliung.
+- Dengan papan ketik: 1 sampai 5 mengambil alat, 0 menyimpannya, dan T membuka Tas.
+
+### Menjual ke pasar
+
+- Peti kirimannya ada di sebelah kebun Kakek. Tombol Kirim membuka lembarnya, lalu pemain memilih apa saja dan berapa yang dijual. Isian awalnya menyisakan padi dan satu dari tiap sayur yang bisa dimasak.
+- Kurirnya Kang Asep, naik motor terbang berkeranjang bambu. Dia mendarat di sebelah peti, barangnya melompat ke keranjang, dan uangnya langsung dibayar. Sekitar delapan detik dari dipanggil sampai pulang.
+- Selama itu pemain bebas berjalan. Kalau ditinggal tidur atau gamenya ditutup, uangnya tetap sampai.
+- Kurirnya bisa dipanggil berkali-kali sehari.
 
 ### Cerita pembuka
 
@@ -581,14 +631,16 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 - Ada empat musim: kembang, kemarau, hujan, lalu salju. Masing-masing empat hari, dan planet baru mulai di musim kembang.
 - Musim kembang: pohonnya berbunga, dan tiap pagi tumbuh beberapa kembang liar. Dipetik dengan melewatinya, lalu dikasih ke tetangga dengan tombol Kasih. Tiap tetangga mau menerima satu sehari, dan hatinya bertambah. Tanaman hiasan yang sudah besar menambah kembangnya.
 - Musim kemarau: tanahnya tetap hijau, tapi kolamnya lebih cepat surut dan jemuran lebih tahan air. Sekali sehari ada layangan putus. Kalau terkejar, dapat 4 ribu rupiah.
-- Musim hujan: tiap pagi hujan turun sekitar 20 detik dan menyiram semua sawah. Sesudahnya sebagian petak kebanjiran dan airnya disedot pakai awan. Petak yang dibiarkan hanya terlambat tumbuh. Ujung pelanginya berisi 5 ribu rupiah.
-- Musim salju: tanah dan atap memutih, kolamnya beku, dan padinya tidur. Danau tetap cair. Masakan hangat laku 3 ribu lebih mahal di warung. Dua bola salju yang sudah besar jadi boneka salju kalau dipertemukan, paling banyak tiga, dan meleleh waktu musimnya habis.
-- Nama musimnya muncul di layar pagi waktu baru berganti. Tandanya ada di sebelah jam, dan sisa harinya di menu jeda.
+- Musim hujan: tiap pagi hujan turun sekitar 20 detik dan menyiram semua petak. Sesudahnya sebagian petak padi kebanjiran dan airnya disedot pakai awan. Petak yang dibiarkan hanya terlambat tumbuh. Ujung pelanginya berisi 5 ribu rupiah.
+- Musim salju: tanah dan atap memutih, kolamnya beku, dan padinya tidur. Danau tetap cair. Masakan hangat laku 3 ribu lebih mahal di warung. Dua bola salju yang sudah besar jadi boneka salju kalau dipertemukan, paling banyak tiga, dan meleleh waktu musimnya habis. Bola yang tersangkut di antara dua bangunan mengecil sampai lolos.
+- Nama musimnya muncul di layar pagi waktu baru berganti. Bola di pojok atas ikut berganti musim, dan sisa harinya ditulis di menu jeda.
 - Langit, cahaya, ucapan tetangga, dan bunyinya ikut berganti. Begitu juga pemandangan di luar warung, dermaga, panggangan, dapur, dan rumah.
 
 ### Memasak nasi goreng
 
 - Urutannya: masukkan bumbu, ulek, nyalakan kompor, tuang minyak, tumis, pecahkan telur dan masukkan nasi, beri kecap, aduk, cetak di piring, lalu hias.
+- Kalau di tas ada sayur kebun, lembar "Tambah hasil kebun?" muncul dulu. Paling banyak tiga macam, dan sembilan tanaman yang bisa: kangkung, bawang merah, tomat, jagung, cabai, kacang tanah, terong, wortel, dan kol. Potongannya dituang ke wajan sesudah bumbunya harum, lalu kelihatan di piring dan di piring yang dibawa di planet.
+- Tiap sayur menaikkan harga jualnya 2 sampai 4 ribu rupiah. Dengan dua macam atau lebih, tetangga yang diberi lebih senang.
 - Isi wajannya butiran yang punya berat, jadi mengaduk dan menyentil gagang wajan benar-benar memindahkannya. Bintangnya dihitung dari rata tidaknya kecap, matangnya nasi, yang gosong, dan yang tumpah.
 - Kenop bisa diputar jari kedua sambil mengaduk. Sesekali angin dari jendela membesarkan apinya.
 - Selama memasak, planetnya berhenti. Berhenti di tengah jalan tidak menghabiskan bahan, sedangkan yang hangus menghabiskannya.
@@ -629,13 +681,13 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 
 ### Menghias planet
 
-- Tombol Hias selalu ada di layar. Mulai hari ketiga pemain diajak memakainya sekali, karena Kakek meninggalkan bibit dan sebuah obor di gudang.
+- Dibuka lewat Tas, lalu Hias planet. Mulai hari keempat pemain diajak memakainya sekali, karena Kakek menitipkan bibit dan sebuah obor di tas.
 - Ada 20 barang dalam tiga kelompok: tanaman, hiasan, dan jalan. Harganya dari seribu sampai 80 ribu rupiah.
 - Barangnya diketuk atau ditarik dari laci, digeser ke tempatnya, diputar, lalu dipasang. Baru dibayar waktu Pasang ditekan.
 - Batu pijak, pagar bambu, dan teh-tehan dipasang dengan menggeser jari di tanah. Satu goresan bisa diurungkan sekaligus, dan uangnya kembali.
 - Menggeser tanah memutar planetnya, dan dua jari memperbesar. Selama menghias, planetnya berhenti.
-- Barang tidak bisa ditaruh di air, di sawah, di jalan masuk, atau menumpuk barang lain. Alasannya ditulis di layar.
-- Barang yang sudah terpasang diketuk untuk dipindahkan. Yang disimpan masuk gudang dan bisa dipasang lagi tanpa membayar.
+- Barang tidak bisa ditaruh di air, di atas petak, di jalan masuk, atau menumpuk barang lain. Alasannya ditulis di layar.
+- Barang yang sudah terpasang diketuk untuk dipindahkan. Yang disimpan masuk tas dan bisa dipasang lagi tanpa membayar.
 - Tanaman mulai dari kecil dan besar setelah dua sampai lima hari. Yang sudah besar menambah kembang liar di musim kembang.
 - Obor, saung, dan gapura menyala di malam hari.
 - Tetangga memuji barang baru di dekat tempatnya, paling banyak sekali sehari. Enam pujian pertama tiap tetangga menambah hatinya.
@@ -643,7 +695,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 
 ### Ganti baju
 
-- Lemari Kakek ada di halaman depan rumah, karena tidak muat lewat pintu. Mulai hari keempat pemain diajak ke sana sekali.
+- Lemari Kakek ada di halaman depan rumah, karena tidak muat lewat pintu. Mulai hari kelima pemain diajak ke sana sekali.
 - Di depan lemari, orangnya terlihat dari dekat dan bisa diputar dengan jari. Mengetuk bagian badannya membuka laci yang cocok.
 - Pakaiannya diketuk atau ditarik ke badan. Semua yang dimiliki bisa diganti warnanya tanpa membayar.
 - Ada 44 pakaian, 8 gaya rambut, 7 warna rambut, dan 5 warna kulit. Rambut, kulit, dan sepuluh pakaian gratis sejak awal, termasuk batik, sarung, dan peci Kakek.
@@ -656,7 +708,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 
 ### Isi rumah
 
-- Tombol Masuk muncul di depan pintu rumah Kakek. Malam hari tombol besarnya tetap Tidur, dan Masuk menjadi tombol kecil di sebelahnya. Mulai hari kelima pemain diajak masuk sekali.
+- Tombol Masuk muncul di depan pintu rumah Kakek. Malam hari tombol besarnya tetap Tidur, dan Masuk menjadi tombol kecil di sebelahnya. Mulai hari keenam pemain diajak masuk sekali.
 - Rumahnya sebelas tahun tidak dibuka. Urutannya: geser daun jendela, usap sarang laba-laba, sapu lantainya, lalu buka kardus Kakek yang berisi radio dan kaleng biskuit.
 - Sesudah bersih, ketuk lantai untuk berjalan dan ketuk barang untuk memakainya: duduk, berbaring, menyalakan lampu atau radio, memukul gong, dan seterusnya. Tiap barang punya bunyi dan cerita sendiri.
 - Berbaring di dipan malam hari lalu mengetuk Tidur membawa pemain ke pagi berikutnya, tetap di dalam rumah.
@@ -675,7 +727,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 
 ### Foto untuk dipamerkan
 
-- Tombol Foto selalu ada di atas tombol Hias. Mulai hari keenam pemain diajak memakainya sekali. Selama memotret, planetnya berhenti.
+- Dibuka lewat Tas, lalu Foto. Mulai hari ketujuh pemain diajak memakainya sekali. Selama memotret, planetnya berhenti.
 - Pemain berpose di tempatnya berdiri. Menggeser layar mengelilinginya, dan dua jari memperbesar. Tombol Jauh memotret seluruh planet dari angkasa.
 - Ada 15 pose dan 9 raut muka. Pose pamer masakan dan pamer ikan baru terbuka setelah pemain pernah memasak dan memancing.
 - Tetangga yang hatinya minimal satu mau diajak, begitu juga Oyen kalau sudah tinggal di rumah. Mereka berdiri di kiri dan kanan pemain, melewati tempat yang tertutup benda atau air.
@@ -699,7 +751,7 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 ### Simpanan pemain
 
 - Planetnya disimpan di browser tiap lima detik, dan tiap pagi dibuat satu cadangan. Kalau simpanannya rusak, cadangan itu yang dipakai dan pemainnya diberi tahu.
-- `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, `?rumah`, `?foto`, `?musim`, dan `?pembuka` tidak menyentuh planet yang tersimpan. Sebelum 28 Desember 2026 siang, dua yang pertama menimpanya.
+- `?masak`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, `?rumah`, `?foto`, `?kebun`, `?alat`, `?musim`, dan `?pembuka` tidak menyentuh planet yang tersimpan. Sebelum 28 Desember 2026 siang, dua yang pertama menimpanya.
 - Kalau planetnya dibuka di dua tab, yang terakhir dimainkan yang berhak menyimpan.
 - Kalau HP-nya menolak menyimpan, pemain diberi tahu supaya tidak menutup halamannya dulu.
 - Menambah isi keadaan cukup menulis nilai awalnya di `mulai()`. Kalau arti isinya berubah, naikkan `VERSI`, tambahkan satu langkah di `NAIK` pada `aturan.js`, dan simpan satu contoh versi lamanya di `tools/simpanan/`.
@@ -708,26 +760,49 @@ Pada 28 Desember 2026 pemilik merasa planetnya terlalu kecil dan pusing waktu be
 
 ### Kendali
 
-- Hujan, Tanam, dan Tidur ditahan. Setelan "Tombol cukup diketuk" di menu jeda mengubahnya jadi ketuk, supaya bisa dimainkan satu tangan.
+Disusun ulang pada 29 Desember 2026, karena pemilik merasa layarnya terlalu ramai dan ingin bermain dengan jempol kanan saja.
+
+HP yang dipegang tegak:
+
+- Di atas hanya ada bola musim, planet kecil yang berputar. Matahari dan bulannya mengikuti waktu di tempat pemain berdiri, dan isinya ikut hujan, salju, kelopak, atau daun kering. Mengetuknya membuka menu jeda, yang memuat hari, musim, uang, dan setelan.
+- Berjalan: geser jempol di mana saja, termasuk mulai dari atas tombol besar. Tuasnya baru kelihatan waktu digeser.
+- Bekerja: tahan tombol besar. Sambil menahan, geser jempolnya untuk bekerja sambil berjalan. Tombolnya hanya ada kalau ada yang bisa dikerjakan.
+- Alat: tahan tombol tas, geser ke alatnya, lalu lepas. Kalau hanya diketuk, kipas alatnya tetap terbuka untuk dipilih. Alat yang sedang dipegang dipilih lagi untuk menyimpannya.
+- Ketuk tombol tas dua kali untuk membuka lembar Tas. Dari situ juga ke Hias planet dan Foto.
+- Petunjuknya muncul di sebelah bola sekitar enam detik, lalu sembunyi selama pemain berjalan dan kembali waktu dia diam.
+- Semua lembar naik dari bawah, dan mengetuk di luarnya menutupnya.
+- Pemain baru hanya melihat jari yang menggeser sampai dia berjalan sebentar. Tombol lainnya datang sesudah itu.
+- Memakai dua tangan tetap bisa.
+
+Layar miring dan komputer: susunan lama dengan tuas di kiri, tombol di kanan, serta hari, padi, dan jeda di atas. Hanya jamnya yang diganti bola musim.
+
+Di semua layar:
+
+- Hujan, Tidur, dan semua pekerjaan bertani ditahan. Menebang, memecah, dan membongkar bisa diketuk satu-satu atau ditahan. Setelan "Tombol cukup diketuk" di menu jeda mengubahnya jadi ketuk, supaya bisa dimainkan satu tangan.
 - Ketukan yang sangat singkat atau sedikit terlalu cepat tetap dihitung.
-- Nama tombol papan ketik (Spasi dan E) hanya muncul waktu papan ketiknya dipakai.
+- Nama tombol papan ketik (Spasi, E, T, dan angka alat) hanya muncul waktu papan ketiknya dipakai.
 
 ### Yang dipilih Claude dan belum dikonfirmasi
 
+- Kendali satu jempol: bola yang sekaligus tombol jeda, kipas alat, lamanya petunjuk tampil, dan pelajaran pertamanya. Banyaknya padi, masakan, dan ikan tidak lagi tertulis di layar tegak, jadi dilihat di lembar Tas.
 - Nama keempat tetangga (Bu Tuti, Bu Nining, Bu Ratmi, dan Pak Ujang) serta 14 ceritanya. Di dalamnya sudah disinggung bajaj ke planet lain dan pesta panen, yang belum dibuat.
 - Urutan dan lama musimnya, isi tiap musim, dan hadiahnya. Sebelas bintang di jalan waktu terbang hanya berbunyi, tanpa hadiah.
 - Semua angkanya, letak dapur, dermaga, dan panggangan, urutan memasak, memancing, membakar, dan jaga warung, jenis ikan, serta ucapan tetangga dan pembeli.
-- Harga jual dan harga membenahi warung. Orang tiruan yang hanya mengikuti petunjuk mendapat sekitar 18 sampai 20 ribu rupiah sehari. Dia membenahi yang pertama di hari keempat, lalu satu lagi tiap dua sampai empat hari.
+- Bertaninya: ke-12 tanaman beserta harga dan umurnya, bibit padi yang gratis, membuat lahan tanpa membayar, batas 64 petak supaya gambarnya tetap ringan, padi yang hanya bisa disiram awan, dan bergesernya semua ajakan lain satu hari.
+- Semua angka tas dan alat: banyaknya ayunan, kayu, dan batu, lamanya pohon tumbuh lagi, batu akik, 45 detik sebelum alatnya masuk tas sendiri, serta ajakan di hari kedelapan dan kesembilan. Kayu dan batu belum bisa dijual, dan isi tas tidak ada batasnya.
+- Kang Asep dan motornya, kiriman tanpa batas sehari, serta paling banyak tiga sayur di satu nasi goreng beserta tambahan harganya. Hasil kebun belum bisa dijual di warung.
+- Harga jual dan harga membenahi warung. Orang tiruan yang hanya mengikuti petunjuk mendapat sekitar 17 sampai 20 ribu rupiah sehari dari warung, ditambah 6 sampai 10 ribu dari pasar dengan 19 petak, atau sampai 24 ribu dengan 30 sampai 45 petak. Dia membenahi yang pertama di hari ketiga, dan warungnya selesai dibenahi sekitar hari ke-18 sampai ke-20.
+- Menurut orang tiruan, 30 petak masih bisa diurus dalam sehari bersama kegiatan lain, dan dia sempat tidur di 16 dari 18 hari.
 - Uangnya hanya ditulis di lembar warung, di menu jeda, dan waktu baru didapat, supaya papan atasnya tidak penuh di HP yang sempit.
 - Memancing dan membakar belum dibatasi per hari. Yang membatasi uangnya adalah banyaknya pembeli.
-- Daftar barang hiasan beserta harganya, isi gudang Kakek, dan ajakan menghias di hari ketiga. Dengan penghasilan orang tiruan tadi, saung setara tiga hari jaga warung dan gapura empat hari.
+- Daftar barang hiasan beserta harganya, isi titipan Kakek, dan ajakan menghias di hari keempat. Dengan penghasilan orang tiruan tadi, saung dan gapura setara sekitar dua hari kerja.
 - Paling banyak 150 barang terpasang, supaya gambarnya tetap ringan di HP.
 - Hiasan yang bukan tanaman belum ada gunanya selain dipandang dan dipuji tetangga.
-- Daftar pakaian, harganya (2 sampai 18 ribu rupiah), syarat hadiahnya, letak lemari, dan ajakan di hari keempat. Pakaian belum ada gunanya selain dipandang dan dikomentari.
+- Daftar pakaian, harganya (2 sampai 18 ribu rupiah), syarat hadiahnya, letak lemari, dan ajakan di hari kelima. Pakaian belum ada gunanya selain dipandang dan dikomentari.
 - Kerbaunya pindah ke tepi depan sawah, karena di tempat lama dia menutupi pemain yang sedang ganti baju. Pohon dan bangunan juga tidak bisa ditaruh tepat di depan lemari.
-- Daftar isi rumah beserta harganya, syarat hadiahnya, urutan bersih-bersih, ajakan di hari kelima, kucing, dan tamunya. Isi rumah belum ada gunanya selain dipakai, dipandang, dan dipuji tamu.
-- Orang tiruan yang membenahi warung dulu baru mengisi rumah sampai di tingkat Betah pada hari ke-24 dan Rumah idaman pada hari ke-39. Dia belum pernah memperluas rumahnya, karena barang selalu lebih murah.
-- Isi dan syarat bagian foto: pose, bingkai, stiker, 12 titipan Kakek dengan urutannya, upah 10 ribu, ajakan di hari keenam, dan tulisan bercandanya. Belum ada cap alamat di fotonya.
+- Daftar isi rumah beserta harganya, syarat hadiahnya, urutan bersih-bersih, ajakan di hari keenam, kucing, dan tamunya. Isi rumah belum ada gunanya selain dipakai, dipandang, dan dipuji tamu.
+- Orang tiruan yang membenahi warung dulu baru mengisi rumah sampai di tingkat Betah pada sekitar hari ke-20 dan Rumah idaman pada sekitar hari ke-35. Ini diatur waktu harganya diseimbangkan.
+- Isi dan syarat bagian foto: pose, bingkai, stiker, 12 titipan Kakek dengan urutannya, upah 10 ribu, ajakan di hari ketujuh, dan tulisan bercandanya. Belum ada cap alamat di fotonya.
 - Caping digantung di tiang dekat pintu selama di dalam rumah, karena dari atas dia menutupi seluruh orangnya.
 - Menurut orang tiruan, satu pembeli dilayani sekitar 10 sampai 17 detik.
 - Menurut orang tiruan, sekali memancing sekitar 20 detik dan hampir selalu dapat ikan. Yang terus menggulung waktu ikannya lari putus senarnya di 7 dari 10 kali.
@@ -750,8 +825,15 @@ HP sungguhan, Safari di iPhone, enak tidaknya suara, dan seru tidaknya dimainkan
 - `src/aturan.js`: aturan, terpisah dari tampilan. Berjalan 60 langkah sedetik, dan keadaannya bisa disimpan sebagai JSON. Bahan disimpan di `tas`, piring yang dibawa di `masakan`, catatan masakan di `resep`, catatan ikan di `ikan`, serta uang di `uang` dan `warung`. `lengkapi()` memperbarui simpanan lama, jadi setiap menambah isi keadaan, nilai awalnya cukup ditulis di `mulai()`.
 - `src/musim/`: musimnya. `aturan.js` (musim hari ini, kembang, layangan, hujan dan banjir, bola salju) dan `kata.js` dites tanpa browser. `isi.js` bentuk bendanya, `gambar.js` cuaca dan kejadiannya. Keadaannya di `musim`, dan angkanya di `MUSIM` pada `angka.js`.
 - `src/musim/bahan.js`: warna tanah, pohon, dan atap ikut musim lewat kartu grafis, jadi bentuknya tidak dihitung ulang. Benda baru di luar ruangan dibuat dengan `rakitMusim()`, dan di kegiatan dari dekat dengan `benda(fn, { musim: JENIS.hijau })`.
+- `src/alat/`: tas dan alat. `aturan.js` (memegang, mencari sasaran, mengayun, membongkar) dan `kata.js` dites tanpa browser. `isi.js` bentuk alat, kayu, batu, dan tunggulnya, dan `tas.js` deretan alat serta lembar Tas. Keadaannya di `alat`, dan angkanya di `ALAT` pada `angka.js`.
+- `src/alam/`: pohon dan batu yang bisa ditebang dan dipecah. `aturan.js` dites tanpa browser, dan `gambar.js` menggambar semuanya sekaligus tiap jenis, termasuk pohon yang roboh. Letak awalnya `POHON` dan `BATU` di `peta.js`, keadaannya di `alam`, dan angkanya di `ALAM`. Bentuk alat dan tunggul dari dekat: `tools/lihat-alat.html?lihat=ikon` atau `tunggul`.
+- `src/jempol.js`: aturan satu jempol dan arah kipas alat, tanpa layar. `main.js` menyambungkannya ke layar, dan `body.jempol` di `index.html` memuat semua gaya layar tegaknya.
+- `src/bola.js`: bola musim. Digambar di kanvas yang sama sesudah planetnya, tepat di letak tombol `#bola`. Bentuknya dari dekat di semua musim dan waktu: `tools/lihat-bola.html`.
+- `src/petak.js`: bentuk dan letak petak di permukaan bola, yaitu merapatkan petak baru, mencari petak yang diinjak, dan memeriksa yang bertumpuk.
+- `src/kebun/`: bertaninya. `aturan.js` (membuat dan meratakan lahan, bibit, menyiram, gulma dan ulat, panen, peti, kurir) dan `kata.js` dites tanpa browser. `isi.js` bentuk tanaman, tanah, dan alatnya, `gambar.js` menggambar semua petaknya sekaligus tiap jenis, dan `kurir.js` Kang Asep beserta motornya. Petaknya di `petak`, kurirnya di `kurir`, dan selebihnya di `kebun`. Angkanya di `LAHAN`, `KEBUN`, `TANAMAN`, dan `KURIR` pada `angka.js`.
+- Menambah tanaman: satu isian di `TANAMAN`, bentuk dan `IKON`-nya di `isi.js`, dan namanya di `kata.js`. Kalau bisa dimasak, isi juga `masak` dan bentuk potongannya di `POTONG` pada `src/masak/isi.js`. Periksa di `tools/lihat-kebun.html?lihat=<nama>`, `hasil`, `benda`, atau `potong`.
 - `src/adegan.js`: gambar 3D dan kamera. Isinya dibantu `planet.js`, `langit.js`, `efek.js`, `benda.js`, `tokoh.js`, dan `bentuk.js`.
-- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, `?masak` langsung membuka dapur, `?mancing` langsung ke dermaga, `?bakar` langsung ke panggangan, `?warung` langsung ke warung, `?hias` membuka mode menghias dengan uang yang banyak, `?baju` membuka lemari dengan sebagian hadiahnya, `?rumah` masuk ke rumah Kakek yang masih berdebu dengan uang yang banyak, `?foto` membuka kameranya dengan semua tetangga sudah kenal, `?musim=salju` memindahkan harinya ke musim itu (juga `kembang`, `kemarau`, dan `hujan`), dan `?pembuka` memutar ceritanya. `?lewati` menghilangkan cerita pembuka, dipakai tes.
+- `index.html` dan `src/main.js`: alur gamenya. `?benih=7` mengulang susunan yang sama, `?masak` langsung ke dapur (`?masak=jagung,tomat` sekalian memilih campurannya, dan `?masak=polos` tanpa campuran), `?mancing` langsung ke dermaga, `?bakar` langsung ke panggangan, `?warung` langsung ke warung, `?hias` membuka mode menghias dengan uang yang banyak, `?baju` membuka lemari dengan sebagian hadiahnya, `?rumah` masuk ke rumah Kakek yang masih berdebu dengan uang yang banyak, `?foto` membuka kameranya dengan semua tetangga sudah kenal, `?kebun` menaruh pemain di kebun yang sudah ada isinya (juga `?kebun=kemarau`, `hujan`, dan `salju`), `?alat` menaruh pemain di antara hutan dan lembah batu dengan tas yang terisi (`?alat=kapak` sekalian memegangnya), `?musim=salju` memindahkan harinya ke musim itu (juga `kembang`, `kemarau`, dan `hujan`), dan `?pembuka` memutar ceritanya. `?lewati` menghilangkan cerita pembuka dan pelajaran jempol, dipakai tes.
 - `src/pembuka/`: cerita pembuka, dengan susunan yang sama seperti kegiatan dari dekat. `adegan.js` meminjam planet yang asli, lalu mengembalikannya lewat `kembalikanPlanet()`.
 - `src/kata.js`, `src/rasa.js`, dan `src/suara.js`: kalimat, getar dan guncangan, serta suara yang dibuat dari kode.
 - `src/simpanan.js`: menyimpan, memulihkan, dan menjaga dua tab. `src/obrolan/aturan.js` menjalankan obrolan, dan isinya di `src/obrolan/kata.js`.
@@ -789,14 +871,17 @@ Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pad
 
 ### Tes dan alat
 
-- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Aturan memancing: `node planet-warisan/tools/tes-mancing.mjs`. Aturan membakar: `node planet-warisan/tools/tes-bakar.mjs`. Aturan jaga warung: `node planet-warisan/tools/tes-warung.mjs`. Aturan pembuka: `node planet-warisan/tools/tes-pembuka.mjs`. Aturan musim: `node planet-warisan/tools/tes-musim.mjs`. Aturan menghias: `node planet-warisan/tools/tes-hias.mjs`. Aturan ganti baju: `node planet-warisan/tools/tes-baju.mjs`. Aturan isi rumah: `node planet-warisan/tools/tes-rumah.mjs`. Aturan foto: `node planet-warisan/tools/tes-foto.mjs`, dan awali dengan `BACA=ya` untuk mencetak kartu posnya. Semuanya beberapa detik.
+- Aturan planet: `node planet-warisan/tools/tes-aturan.mjs`. Aturan memasak dan gerakan jari: `node planet-warisan/tools/tes-masak.mjs`. Aturan memancing: `node planet-warisan/tools/tes-mancing.mjs`. Aturan membakar: `node planet-warisan/tools/tes-bakar.mjs`. Aturan jaga warung: `node planet-warisan/tools/tes-warung.mjs`. Aturan pembuka: `node planet-warisan/tools/tes-pembuka.mjs`. Aturan musim: `node planet-warisan/tools/tes-musim.mjs`. Aturan kebun: `node planet-warisan/tools/tes-kebun.mjs`. Aturan alat, pohon, dan batu: `node planet-warisan/tools/tes-alam.mjs`. Aturan satu jempol: `node planet-warisan/tools/tes-jempol.mjs`. Aturan menghias: `node planet-warisan/tools/tes-hias.mjs`. Aturan ganti baju: `node planet-warisan/tools/tes-baju.mjs`. Aturan isi rumah: `node planet-warisan/tools/tes-rumah.mjs`. Aturan foto: `node planet-warisan/tools/tes-foto.mjs`, dan awali dengan `BACA=ya` untuk mencetak kartu posnya. Semuanya beberapa detik.
 - Simpanan: `node planet-warisan/tools/tes-simpanan.mjs`. Obrolan: `node planet-warisan/tools/tes-obrolan.mjs`, dan awali dengan `BACA=ya` untuk mencetak semua kalimatnya. Jalankan setiap menambah cerita, karena yang dicari jalan buntu dan kalimat yang tidak muat.
 - Setelah mengubah angka: `node planet-warisan/tools/timbang.mjs 4 [rapi|cukup|ceroboh|gugup|pemula]`, dengan orang tiruan dari `tools/pilot.js`.
-- Planet di browser: `FOTO=tidak node planet-warisan/tools/coba.mjs <folder hasil> [hari|lanjut|sentuh|obrol|simpanan] [lebar] [tinggi]`. `hari` memainkan tiga hari pertama dengan orang tiruan, `lanjut` memainkan tiga hari di planet yang sudah berumur sebelas hari, `sentuh` memeriksa jari, tidur, jeda, dan layar diputar, `obrol` memeriksa obrolan dan setelan ketuk, dan `simpanan` memeriksa simpanan rusak, HP penuh, dan dua tab.
+- Planet di browser: `FOTO=tidak node planet-warisan/tools/coba.mjs <folder hasil> [hari|lanjut|sentuh|obrol|simpanan] [lebar] [tinggi]`. `hari` memainkan tiga hari pertama dengan orang tiruan, `lanjut` memainkan tiga hari di planet yang sudah berumur sebelas hari, `sentuh` memeriksa jari, tidur, jeda, dan layar diputar, `obrol` memeriksa obrolan dan setelan ketuk, dan `simpanan` memeriksa simpanan rusak, HP penuh, dan dua tab. Kalau komputernya sedang sibuk, awali `hari` dan `lanjut` dengan `LAMA=88`.
+- Satu jempol di browser: `FOTO=tidak node planet-warisan/tools/coba-jempol.mjs <folder hasil> [jalan|tas|layar|bola] [lebar] [tinggi]`. `jalan` memeriksa pelajaran pertama, berjalan dari mana saja, dan bekerja sambil berjalan. `tas` memeriksa kipas alat dan lembar Tas. `layar` memeriksa susunan tombol di delapan ukuran, tegak dan miring. `bola` memeriksa bola musim, layar yang diputar, dan komputer tanpa layar sentuh. Jalankan setiap mengubah tombol di planet.
 - Memasak di browser: `FOTO=tidak node planet-warisan/tools/coba-masak.mjs <folder hasil> [masak|sela] [lebar] [tinggi]`. `masak` memasak satu piring dengan sentuhan jari lalu mengantarnya, dan `sela` memeriksa jeda, dua jari, serta layar diputar.
 - Memancing di browser: `FOTO=tidak node planet-warisan/tools/coba-mancing.mjs <folder hasil> [mancing|sela] [lebar] [tinggi]`. `mancing` berjalan ke dermaga lalu memancing dua kali, dan `sela` memeriksa jeda, dua jari, senar putus, serta layar diputar.
 - Membakar di browser: `FOTO=tidak node planet-warisan/tools/coba-bakar.mjs <folder hasil> [bakar|sela] [lebar] [tinggi]`. `bakar` berjalan ke panggangan, membakar satu ikan dengan sentuhan jari, lalu mengantarnya. `sela` memeriksa tas tanpa ikan, jeda, dua jari, ikan mentah dan hangus, serta layar diputar.
 - Jaga warung di browser: `FOTO=tidak node planet-warisan/tools/coba-warung.mjs <folder hasil> [jual|sela] [lebar] [tinggi]`. `jual` berjalan ke warung, melayani semua pembeli dengan sentuhan jari, lalu membenahi warungnya. `sela` memeriksa tanpa dagangan, salah ambil, beras dan uang yang kebanyakan, bon, jeda, layar diputar, dan tutup di tengah jalan.
+- Berkebun di browser: `FOTO=tidak node planet-warisan/tools/coba-kebun.mjs <folder hasil> [tani|pasar|sela] [lebar] [tinggi]`. `tani` membuat dua petak di rumput kosong dalam satu tahanan, memilih bibit, menanam sayur dan padi, menyiram, dan memanen dengan jari, lalu memuat ulang halamannya. `pasar` memilih isi kiriman, memanggil kurirnya sampai dibayar, meninggalkannya tidur, lalu memasak hasil kebun dan membagikannya. `sela` memeriksa rumput liar dan ulat, uang kurang, mencabut dan meratakan petak, lahan penuh, setelan ketuk, papan ketik, jeda, layar diputar, dan memori gambar.
+- Alat dan tas di browser: `FOTO=tidak node planet-warisan/tools/coba-alat.mjs <folder hasil> [pakai|bongkar|tas|sela] [lebar] [tinggi]`. `pakai` memilih alat, menebang, memecah batu, dan memancing dari tepi danau. `bongkar` memalu lahan, hiasan, tunggul, dan boneka salju. `tas` memeriksa guna tiap barang, memasang langsung dari tas, dan membeli dengan kayu. `sela` memeriksa papan ketik, setelan ketuk, pohon kecil, jeda, layar diputar, dan memori gambar.
 - Menghias di browser: `FOTO=tidak node planet-warisan/tools/coba-hias.mjs <folder hasil> [pasang|sela] [lebar] [tinggi]`. `pasang` mengetuk dan menarik barang dari laci, memutar, memasang, menyimpan, dan menggores pagar dengan jari, lalu memuat ulang halamannya. `sela` memeriksa memutar planet, dua jari, layar diputar, papan ketik, uang kurang, planet penuh, dan pujian tetangga.
 - Ganti baju di browser: `FOTO=tidak node planet-warisan/tools/coba-baju.mjs <folder hasil> [ganti|sela] [lebar] [tinggi]`. `ganti` berjalan ke lemari, mengganti baju dan warnanya, memutar orangnya, menarik topi ke badan, membeli, melepas, lalu memuat ulang halamannya. `sela` memeriksa uang kurang, hadiah yang terkunci, mencoba tanpa membeli, acak, layar diputar, papan ketik, dan komentar tetangga.
 - Isi rumah di browser: `FOTO=tidak node planet-warisan/tools/coba-rumah.mjs <folder hasil> [tata|sela] [lebar] [tinggi]`. `tata` membersihkan rumahnya dengan jari, memasang, menarik, memutar, dan menyimpan barang, ganti dinding, duduk, tidur sampai pagi, lalu memuat ulang halamannya. `sela` memeriksa uang kurang, tempat tertutup, memperluas, layar diputar, dua jari, papan ketik, kucing, tamu, dan memori gambar. Tiap bagian sekitar semenit.
@@ -804,6 +889,6 @@ Setelah itu tambahkan aksinya di `aturan.js` planet, daftarkan di `KEGIATAN` pad
 - Musim di browser: `FOTO=tidak node planet-warisan/tools/coba-musim.mjs <folder hasil> [cerah|basah|jari|ganti|dekat] [lebar] [tinggi]`. `cerah` dan `basah` menjalani sehari di tiap musim dengan orang tiruan. `jari` memeriksa memetik dan memberi kembang, `ganti` keempat pergantian musim waktu tidur, dan `dekat` membuka tiap kegiatan di musim salju dan musim kembang.
 - Cerita pembuka di browser: `FOTO=tidak node planet-warisan/tools/coba-pembuka.mjs <folder hasil> [cerita|sela] [lebar] [tinggi]`. `cerita` menjalani semua adegan dengan sentuhan jari sampai Hari 1. `sela` memeriksa Lewati, jeda, layar diputar, papan ketik, menonton lagi, dan mulai dari awal.
 - Tiap bagian `coba` selesai dalam semenit, dan dua bagian boleh bersamaan. Tanpa `FOTO=tidak`, tiap langkahnya ikut dipotret. Untuk membakar dan jaga warung, tiap langkahnya baru dipotret dengan `FOTO=semua`.
-- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet, `potret-masak.mjs` untuk dapur, `potret-mancing.mjs` untuk danau, `potret-bakar.mjs` untuk panggangan, `potret-warung.mjs` untuk warung, `potret-hias.mjs` untuk menghias, `potret-baju.mjs` untuk ganti baju, `potret-rumah.mjs` untuk isi rumah, `potret-foto.mjs` untuk memotret, dan `potret-pembuka.mjs` untuk cerita pembuka. `BAJU=kebaya` di depan `potret-masak.mjs` mengganti baju kokinya. `DAFTAR=ya` menampilkan namanya. Untuk dapur, danau, panggangan, dan warung, `MALAM=ya` memotret malam harinya. Bentuk ikan dan alatnya dari dekat: buka `tools/lihat-mancing.html?lihat=ikan` atau `benda`, dan `tools/lihat-bakar.html` dengan isian yang sama.
+- Memotret keadaan: `node planet-warisan/tools/potret-keadaan.mjs <awalan berkas> [lebar] [tinggi] [saring]` untuk planet (kebunnya dengan saringan `'kebun-.*'`, alat dan tasnya dengan `'alat-.*'`), `potret-masak.mjs` untuk dapur, `potret-mancing.mjs` untuk danau, `potret-bakar.mjs` untuk panggangan, `potret-warung.mjs` untuk warung, `potret-hias.mjs` untuk menghias, `potret-baju.mjs` untuk ganti baju, `potret-rumah.mjs` untuk isi rumah, `potret-foto.mjs` untuk memotret, dan `potret-pembuka.mjs` untuk cerita pembuka. `BAJU=kebaya` di depan `potret-masak.mjs` mengganti baju kokinya. `DAFTAR=ya` menampilkan namanya. Untuk dapur, danau, panggangan, dan warung, `MALAM=ya` memotret malam harinya. Bentuk ikan dan alatnya dari dekat: buka `tools/lihat-mancing.html?lihat=ikan` atau `benda`, dan `tools/lihat-bakar.html` dengan isian yang sama.
 - Ruang rumahnya dari dekat, tanpa menjalankan game: `tools/lihat-ruang.html?isi=penuh`. Pilihan lainnya ditulis di awal berkasnya.
 - Suara: `node planet-warisan/tools/tes-suara.mjs`. Tambahkan nama kegiatannya, atau `planet`, untuk mengukur satu bagian saja. `setel bakar` menulis ulang penyetel keras satu kegiatan, dan `setel` saja untuk semuanya.

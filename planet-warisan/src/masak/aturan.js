@@ -8,7 +8,7 @@ export const BUMBU = ['cabai', 'bawangMerah', 'bawangPutih', 'terasi', 'garam'],
 
 /* Semua angka memasak. Setelah mengubahnya: node tools/tes-masak.mjs */
 export const WAJAN = { r: 1, dalam: 0.36, butir: 0.075 }; export const LENGKUNG = (WAJAN.r ** 2 + WAJAN.dalam ** 2) / (2 * WAJAN.dalam);
-export const ISI = { nasi: 84, telur: 10, bumbu: 12 };
+export const ISI = { nasi: 84, telur: 10, bumbu: 12, sayur: 7 };       // sayur: potongan untuk tiap macam hasil kebun
 export const API = { nyala: 0.14, pas: [0.52, 0.86], asap: 1.0, ikut: 0.42, sampai: 1.32 };        // suhu wajan mengikuti api pelan-pelan. pas: rentang suhu yang aman
 export const MINYAK = { alir: 0.36, pas: [0.6, 0.86], jeda: 0.35 };
 export const ULEK = { raih: 0.36, hancur: 0.5, kuat: 0.62 };
@@ -22,10 +22,11 @@ const acak = (k) => { k.benih = (k.benih * 16807) % 2147483647; return (k.benih 
 const kabar = (k, jenis, isi = {}) => { k.kabar.push({ jenis, ...isi }); };
 const ke = (k, langkah) => { k.langkah = langkah; k.lama = 0; k.beres = 0; kabar(k, 'langkah', { langkah }); };
 
-export function mulai(benih = 7) {
+/** bekal.tambah: hasil kebun yang ikut dimasak, paling banyak tiga macam. */
+export function mulai(benih = 7, { tambah = [] } = {}) {
   const k = { benih: (benih * 7919) % 2147483646 + 1, langkah: 'bumbu', lama: 0, beres: 0, t: 0, selesai: false, kabar: [],
     masuk: BUMBU.map(() => false), bumbu: [], ulekan: { x: 0.5, z: 0.45, tekan: false, laju: 0 }, halus: 0,
-    kenop: 0, nyala: false, suhu: 0, embus: 0, embusLagi: 0, minyak: 0, harum: 0, retak: 0, nasiMasuk: false, kecap: 0, kecapDi: null,
+    kenop: 0, nyala: false, suhu: 0, embus: 0, embusLagi: 0, minyak: 0, harum: 0, retak: 0, nasiMasuk: false, tambah: tambah.slice(0, 3), sayurMasuk: false, kecap: 0, kecapDi: null,
     sutil: { x: 0.45, z: 0.35, vx: 0, vz: 0, tekan: false }, wajan: { x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, t: 9, kuat: 0 }, goyang: 0, jedaGoyang: 0, butir: [], tumpah: 0,
     siap: false, siapT: 0, bintang: 0, hangus: false, angkat: 0, hias: HIASAN.map(() => null), catatan: { goyang: 0, aduk: 0, asap: 0, lama: 0 } };
   return k;
@@ -72,7 +73,7 @@ function panaskan(k, dt) {
 /* Yang diukur dari isi wajan. rata: 1 berarti kecapnya sama di semua nasi. */
 export function ukur(k) {
   const nasi = jenisnya(k, 'nasi'), n = nasi.length || 1; let jumlah = 0, matang = 0, gosong = 0; for (const q of nasi) { jumlah += q.kecap; matang += min(1, q.matang); gosong += q.gosong > q.tahan; } const tengah = jumlah / n; let beda = 0; for (const q of nasi) beda += (q.kecap - tengah) ** 2;
-  return { kecap: tengah, rata: tengah > 0.05 ? jepit(1 - sqrt(beda / n) / max(0.3, tengah) / 0.75, 0, 1) : 0, matang: matang / n, gosong: gosong / n, tumpah: k.tumpah / (ISI.nasi + ISI.telur + ISI.bumbu) };
+  return { kecap: tengah, rata: tengah > 0.05 ? jepit(1 - sqrt(beda / n) / max(0.3, tengah) / 0.75, 0, 1) : 0, matang: matang / n, gosong: gosong / n, tumpah: k.tumpah / (ISI.nasi + ISI.telur + ISI.bumbu + ISI.sayur * k.tambah.length) };
 }
 const nilaiMinyak = (k) => (k.minyak < MINYAK.pas[0] ? 0.5 : jepit(1 - (k.minyak - MINYAK.pas[1]) * 4, 0, 1));
 /** Hasil akhirnya. bintang 0 berarti hangus. kata: yang bagus dan yang bisa diperbaiki. */
@@ -81,14 +82,16 @@ export function hasil(k) {
   if (u.gosong > 0.45 || k.hangus) kata.push('hangus'); else { if (u.gosong > 0.07) kata.push('gosong'); if (u.rata < 0.72) kata.push('belang'); if (u.matang < 0.75) kata.push('mentah'); if (u.tumpah > 0.05) kata.push('tumpah'); if (minyak < 0.6) kata.push('berminyak'); if (!kata.length) kata.push(k.catatan.goyang > 2 ? 'wajan' : 'pas'); } return { bintang, nilai, kata, ...u };
 }
 
+/** Sayurnya masih di mangkuk. */
+const kurangSayur = (k) => k.tambah.length > 0 && !k.sayurMasuk;
 /** Yang perlu dikatakan ke pemain sekarang. Dipakai untuk petunjuk di layar dan oleh koki tiruan. */
 export function saran(k) {
-  const l = k.langkah; if (l === 'api') return k.nyala ? 'apiPas' : 'apiNyala'; if (l === 'isi') return k.retak < 2 ? 'telur' : 'nasi'; if (l !== 'aduk') return l;
+  const l = k.langkah; if (l === 'api') return k.nyala ? 'apiPas' : 'apiNyala'; if (l === 'isi') return k.retak < 2 ? 'telur' : kurangSayur(k) ? 'sayur' : 'nasi'; if (l !== 'aduk') return l;
   if (k.siap && k.suhu <= API.asap) return k.bintang < 3 && k.t - k.siapT < 6 ? 'matang' : 'mati'; if (k.siap) return 'mati'; if (!k.nyala) return 'apiMati'; if (k.suhu > 0.96) return 'kecilkan'; if (k.suhu < 0.44 && k.lama > 2 && k.kenop < 0.36) return 'besarkan'; return k.catatan.goyang < 1 && k.lama > 4 ? 'goyang' : 'aduk';
 }
 
 /* Satu langkah. m: hanya isi yang perlu.
-   ketuk: nama benda yang diketuk ('cabai', 'telur', 'nasi', ...). ulek: { x, z } di cobek. kenop: 0 sampai 1. tuang: botol minyak sedang ditahan.
+   ketuk: nama benda yang diketuk ('cabai', 'telur', 'sayur', 'nasi', ...). ulek: { x, z } di cobek. kenop: 0 sampai 1. tuang: botol minyak sedang ditahan.
    sutil: { x, z } di wajan. geser: { x, z } wajan yang sedang dipegang. goyang: kuatnya sentilan. kecap: { x, z } di wajan. angkat: 0 sampai 1. taruh: { i, x, z } hiasan di piring. cukup: tombol selesai. */
 export function maju(k, m = {}, dt = LANGKAH) {
   if (k.selesai) return; k.t += dt; k.lama += dt; k.catatan.lama += dt; const l = k.langkah, dulu = k.kenop;
@@ -118,7 +121,8 @@ export function maju(k, m = {}, dt = LANGKAH) {
   if (l === 'tumis') { const v = hypot(S.vx, S.vz) + (w.t < 0.3 ? 3 : 0); k.harum = min(1, k.harum + (k.suhu > 0.25 ? 0.05 + min(3, v) * 0.21 : 0.01) * dt); if (k.harum >= 1) { if (!k.beres) kabar(k, 'harum'); if ((k.beres += dt) > 0.5) ke(k, 'isi'); } }
   if (l === 'isi') {
     if (m.ketuk === 'telur' && k.retak < 2) { k.retak++; kabar(k, k.retak < 2 ? 'retak' : 'telurMasuk'); if (k.retak === 2) { tuang(k, 'telur', ISI.telur, 0.2, 0.28); k.suhu *= 0.93; } } if (m.ketuk === 'nasi' && !k.nasiMasuk) { k.nasiMasuk = true; tuang(k, 'nasi', ISI.nasi, 0.42, 0.5); k.suhu *= 0.76; kabar(k, 'nasiMasuk'); }
-    if (k.nasiMasuk && k.retak >= 2 && (k.beres += dt) > 0.7) ke(k, 'kecap');
+    if (m.ketuk === 'sayur' && kurangSayur(k)) { k.sayurMasuk = true; for (let i = 0; i < ISI.sayur; i++) for (const j of k.tambah) tuang(k, j, 1, 0.34, 0.34 + i * 0.05); k.suhu *= 0.94; kabar(k, 'sayurMasuk'); }
+    if (k.nasiMasuk && k.retak >= 2 && !kurangSayur(k) && (k.beres += dt) > 0.7) ke(k, 'kecap');
   }
   if (l === 'kecap') { k.kecapDi = m.kecap && k.lama > 0.2 ? { x: m.kecap.x, z: m.kecap.z } : null; if (k.kecapDi) { let kena = jenisnya(k, 'nasi').filter((q) => hypot(q.x - k.kecapDi.x, q.z - k.kecapDi.z) < KECAP.raih); if (kena.length) { const b = min(ISI.nasi - k.kecap, KECAP.alir * dt); k.kecap += b; for (const q of kena) q.kecap += b / kena.length; } } if (k.kecap >= ISI.nasi - 1e-6) { k.kecapDi = null; if (!k.beres) kabar(k, 'kecapHabis'); if ((k.beres += dt) > 0.3) { k.embusLagi = antara(k, ...EMBUS.jeda); ke(k, 'aduk'); } } }
   if (l === 'aduk') {

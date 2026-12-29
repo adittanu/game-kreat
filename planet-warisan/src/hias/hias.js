@@ -1,24 +1,25 @@
 // Mode menghias: laci barang di bawah, dan planetnya dipegang langsung dengan jari. Aturannya di aturan.js, bentuknya di isi.js, dan gambarnya di gambar.js.
 // Menggeser barang yang dipegang memindahkannya, menggeser tanah memutar planet, dan dua jari menggeser sekaligus memperbesar. Barang deret seperti pagar dipasang dengan menggores tanah.
-import * as U from '../ruang.js'; import * as H from './aturan.js'; import * as Kata from './kata.js'; import { BARANG, rupiah } from '../angka.js'; import { IKON, utuh } from './isi.js';
+import * as U from '../ruang.js'; import * as H from './aturan.js'; import * as Kata from './kata.js'; import { resep } from '../alat/kata.js'; import { BARANG, rupiah } from '../angka.js'; import { IKON } from './isi.js';
 const $ = (id) => document.getElementById(id), { min, max, hypot, PI, abs } = Math, ZOOM = [0.72, 1.7], LAJU = 3.2, TEPI = 54, ARAH = { KeyW: [0, 1], ArrowUp: [0, 1], KeyS: [0, -1], ArrowDown: [0, -1], KeyA: [-1, 0], ArrowLeft: [-1, 0], KeyD: [1, 0], ArrowRight: [1, 0] };
 
 /** s(): keadaan planet. bunyi, rasa, ingat (sudah berapa kali petunjuknya dilihat), simpan, dan selesai(jauh) dari main.js. */
-export function buatHias({ A, s, bunyi, rasa, tahu, simpan, selesai, tenang }) {
-  let buka = false, K = null, kel = 'tanaman', pegangan = null, gores = null, mode = null, luncur = null, tKata = 0, sebab = null, terbang = false; const jari = new Map(), gambar = {}, tombol = new Set();
+export function buatHias({ A, ikon, ikonBahan, s, bunyi, rasa, tahu, simpan, selesai, tenang }) {
+  let buka = false, K = null, kel = 'tanaman', pegangan = null, gores = null, mode = null, luncur = null, tKata = 0, sebab = null, terbang = false; const jari = new Map(), tombol = new Set();
   const el = $('hias'), kata = (teks, detik = 0) => { if ($('hiasKata').textContent !== teks) $('hiasKata').textContent = teks; $('hiasKata').classList.toggle('pudar', !teks); tKata = detik; };
-  const ikon = (j) => gambar[j] ??= A.ikon((m) => utuh(m, j), { y: IKON[j][0], jauh: IKON[j][1], putar: IKON[j][2] ?? 0.45, miring: 0.3 }), diLayar = (n, y = 0) => A.kePiksel(n, y), uang = () => { $('hiasUang').textContent = rupiah(s().uang); };
+  const diLayar = (n, y = 0) => A.kePiksel(n, y), uang = () => { $('hiasUang').textContent = rupiah(s().uang); };
   /** Bagian layar yang tidak tertutup laci: { kiri, atas, kanan, bawah }. Kamera memusatkan planetnya di sini. */
   const miring = () => innerWidth > innerHeight && innerHeight <= 520, lapang = () => { const l = $('laci').getBoundingClientRect(); return miring() ? { kiri: 0, atas: 0, kanan: innerWidth - (pegangan || gores ? 0 : l.width), bawah: innerHeight - (pegangan || gores ? 70 : 0) } : { kiri: 0, atas: 0, kanan: innerWidth, bawah: innerHeight - (pegangan || gores ? 96 : l.height) }; };
   const pusatkan = (dt) => { const l = lapang(), x = (innerWidth - l.kanan) / 2, y = (innerHeight - l.bawah) / 2 - (miring() ? 0 : 22), k = dt ? min(1, dt * 7) : 1; K.geser[0] += (x - K.geser[0]) * k; K.geser[1] += (y - K.geser[1]) * k; };
 
   /* Laci */
-  const harga = (j) => { const n = H.punya(s(), j); return n ? Kata.punya(n) : rupiah(BARANG[j].harga); };
+  // Yang dipakai duluan isi tas, lalu kayu dan batu, baru uang.
+  const bayarnya = (j) => { const cara = H.pakai(s(), j); return cara === 'bahan' ? resep(BARANG[j].bahan) : rupiah(BARANG[j].harga); }, harga = (j) => { const n = H.punya(s(), j); return n ? Kata.punya(n) : bayarnya(j); };
   function laci() {
     $('laciTab').replaceChildren(...H.KELOMPOK.map((k) => { const b = document.createElement('button'); b.textContent = Kata.KELOMPOK[k]; b.dataset.kel = k; b.setAttribute('aria-pressed', k === kel); b.addEventListener('click', () => { if (kel === k) return; kel = k; bunyi('ketuk'); laci(); $('laciIsi').scrollTo(0, 0); $('laciTab').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }); return b; }));
     $('laciIsi').replaceChildren(...H.isiKelompok(kel).map((j) => { const b = document.createElement('button'), g = new Image(), n = document.createElement('span'), h = document.createElement('b'); g.src = ikon(j); g.alt = ''; g.draggable = false; n.textContent = Kata.NAMA[j]; b.append(g, n, h); b.dataset.j = j; b.className = 'barang'; b.addEventListener('click', () => { if (b.lewat) { b.lewat = false; return; } ambil(j); }); return b; })); perbarui();
   }
-  function perbarui() { uang(); for (const b of $('laciIsi').children) { const j = b.dataset.j, n = H.punya(s(), j); b.lastChild.textContent = harga(j); b.classList.toggle('ada', n > 0); b.classList.toggle('kurang', !H.bisaBayar(s(), j)); } }
+  function perbarui() { uang(); for (const b of $('laciIsi').children) { const j = b.dataset.j, n = H.punya(s(), j); const bahan = !n && H.pakai(s(), j) === 'bahan'; b.lastChild.replaceChildren(...(bahan ? Object.entries(BARANG[j].bahan).flatMap(([m, k]) => [Object.assign(new Image(), { src: ikonBahan(m), alt: m }), String(k)]) : [harga(j)])); b.classList.toggle('ada', n > 0); b.classList.toggle('bahan', bahan); b.classList.toggle('kurang', !H.bisaBayar(s(), j)); } }
   // Barang bisa ditarik langsung dari laci ke planet. Geseran yang searah lacinya tetap menggulung laci.
   let tarik = null; $('laciIsi').addEventListener('pointerdown', (e) => { const b = e.target.closest('.barang'); tarik = b && { id: e.pointerId, x: e.clientX, y: e.clientY, b }; });
   $('laciIsi').addEventListener('pointermove', (e) => { if (!tarik || tarik.id !== e.pointerId) return; const dx = e.clientX - tarik.x, dy = e.clientY - tarik.y, keluar = miring() ? -dx : -dy, sejajar = miring() ? abs(dy) : abs(dx); if (keluar < 14 || keluar < sejajar) return; const j = tarik.b.dataset.j; tarik.b.lewat = true; setTimeout(((b) => () => { b.lewat = false; })(tarik.b), 400); tarik = null; if (!ambil(j, A.keTanah(e.clientX, e.clientY - 40).n) || !pegangan) return; try { el.setPointerCapture(e.pointerId); } catch { /* jarinya sudah diangkat */ } jari.set(e.pointerId, titik(e)); mode = { apa: 'geser', id: e.pointerId, dx: 0, dy: -46 }; });
@@ -26,7 +27,7 @@ export function buatHias({ A, s, bunyi, rasa, tahu, simpan, selesai, tenang }) {
 
   /** Mengambil barang dari laci. Barang deret tidak dipegang, tapi digoreskan. */
   function ambil(j, di = null) {
-    const p = s(); if (H.penuh(p)) { bunyi('salah'); kata(Kata.penuh, 4); return false; } if (!H.bisaBayar(p, j)) { bunyi('salah'); kata(Kata.kurang(rupiah(BARANG[j].harga - p.uang)), 4); return false; } bunyi('angkat'); rasa('angkat'); luncur = null;
+    const p = s(); if (H.penuh(p)) { bunyi('salah'); kata(Kata.penuh, 4); return false; } if (!H.bisaBayar(p, j)) { bunyi('salah'); kata(Kata.kurang(rupiah(BARANG[j].harga - p.uang), BARANG[j].bahan && resep(BARANG[j].bahan)), 5); return false; } bunyi('angkat'); rasa('angkat'); luncur = null;
     if (BARANG[j].jeda) { gores = { j, coretan: [], titik: null }; aksi(); kata(Kata.gores(Kata.NAMA[j])); return true; }
     const a0 = (n) => H.hadapkan(n, U.kali(K.kam, -1)), n = di || H.cariTempat(p, j, K.n, a0(K.n)); pegangan = { j, n, a: a0(n), t: null }; sebab = null; aksi(); nilai(); if (!sebab) kata(Kata.pegang(Kata.NAMA[j])); if (!di) terbang = true; return true;
   }
@@ -36,7 +37,7 @@ export function buatHias({ A, s, bunyi, rasa, tahu, simpan, selesai, tenang }) {
   /** Tombol di bawah berganti menurut yang sedang dikerjakan. */
   function aksi() {
     const kerja = pegangan || gores; el.classList.toggle('kerja', !!kerja); $('laci').inert = !!kerja; $('hiasAksi').inert = !kerja; if (!kerja) { perbarui(); return; } const j = kerja.j; $('hiasKiri').textContent = gores ? Kata.TOMBOL.kembali : pegangan.t ? Kata.TOMBOL.simpan : Kata.TOMBOL.batal; $('hiasPutar').hidden = !!gores; $('hiasOk').hidden = false; $('hiasOk').classList.toggle('urung', !!gores);
-    $('hiasOk').replaceChildren(gores ? Kata.TOMBOL.urung : Kata.TOMBOL.pasang, ...(gores || pegangan.t ? [] : [Object.assign(document.createElement('small'), { textContent: H.punya(s(), j) ? Kata.gudang : rupiah(BARANG[j].harga) })])); if (gores) $('hiasOk').disabled = !gores.coretan.length;
+    $('hiasOk').replaceChildren(gores ? Kata.TOMBOL.urung : Kata.TOMBOL.pasang, ...(gores || pegangan.t ? [] : [Object.assign(document.createElement('small'), { textContent: H.punya(s(), j) ? Kata.gudang : bayarnya(j) })])); if (gores) $('hiasOk').disabled = !gores.coretan.length;
   }
   function taruhkan() { pegangan = null; terbang = false; K.angkat = null; A.hiasan.pegang(null); aksi(); kata(''); }
   function pasang() {
@@ -99,7 +100,8 @@ export function buatHias({ A, s, bunyi, rasa, tahu, simpan, selesai, tenang }) {
   }
 
   return { maju, get buka() { return buka; }, get kamera() { return K; }, get pegangan() { return pegangan; }, get gores() { return gores; }, get sebab() { return sebab; }, get mode() { return mode; }, ambil, pasang, angkat, dekatJari,
-    mulai() { const p = s(); buka = true; jari.clear(); tombol.clear(); mode = luncur = pegangan = gores = null; K = { n: p.orang.n, kam: p.kam, zoom: 1, geser: [0, 0], angkat: null }; $('hias').hidden = false; laci(); aksi(); pusatkan(0); K.geser[1] *= 0.4; A.menghias(K); kata((tahu.hias || 0) < 3 ? Kata.awal : '', 9); $('hiasSelesai').focus({ preventScroll: true }); },
+    /** pilih: barang di tas yang langsung dipegang. */
+    mulai(pilih = '') { const p = s(); if (pilih) kel = BARANG[pilih].kel; buka = true; jari.clear(); tombol.clear(); mode = luncur = pegangan = gores = null; K = { n: p.orang.n, kam: p.kam, zoom: 1, geser: [0, 0], angkat: null }; $('hias').hidden = false; laci(); aksi(); pusatkan(0); K.geser[1] *= 0.4; A.menghias(K); kata((tahu.hias || 0) < 3 ? Kata.awal : '', 9); $('hiasSelesai').focus({ preventScroll: true }); if (pilih) ambil(pilih); },
     /** Tombol kembali: membatalkan yang sedang dipegang dulu, baru menutup modenya. */
     mundur() { if (pegangan) { taruhkan(); bunyi('ketuk'); } else if (gores) kiri(); else tutup(); }, tutup };
   function tutup() { if (!buka) return; if (pegangan) { if (!sebab && pegangan.t) pasang(); else taruhkan(); } gores = null; aksi(); buka = false; jari.clear(); tombol.clear(); mode = luncur = null; const jauh = U.jarak(K.n, s().orang.n) > 5; $('hias').hidden = true; simpan(); selesai(jauh); }

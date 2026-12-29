@@ -56,6 +56,21 @@ export function gumpalNasi(m) { for (const [x, y, z, a, b] of [[0, 0.02, 0, 0.3,
 export function gumpalTelur(m) { m.batu(0.088, '#ffffff', [0, 0, 0, 0.3, 0.2, 0, [1.25, 0.6, 1]], { rinci: 1, kocok: 0.25, beda: 0.06 }); m.batu(0.05, '#fff3c8', [0.05, 0.03, 0.03, 0, 1, 0, [1.2, 0.6, 1]], { rinci: 0 }); }
 export function gumpalBumbu(m) { m.batu(0.066, '#ffffff', [0, 0, 0, 0, 0, 0, [1.2, 0.55, 1]], { rinci: 1, kocok: 0.3, beda: 0.1 }); for (const [x, z] of [[0.04, 0.03], [-0.04, 0.02], [0.01, -0.05]]) m.kotak(0.024, 0.018, 0.024, '#ffe9a8', [x, 0.036, z, 0, x * 20, 0]); }
 
+/* Potongan hasil kebun, seukuran gumpalan nasi. Warnanya asli, jadi di wajan hanya digelapkan kalau gosong. */
+export const POTONG = {
+  kangkung(m) { m.ruas([-0.08, 0, 0.02], [0.05, 0.01, -0.01], 0.02, 0.018, '#8fcf5a', 5); m.batu(0.07, '#3f9a3a', [0.06, 0.02, 0, 0.2, 0.3, 0.1, [1.35, 0.2, 0.75]], { rinci: 1 }); m.batu(0.055, '#4fae45', [0.0, 0.03, 0.06, 0, 1.2, 0.3, [1.3, 0.2, 0.7]], { rinci: 1 }); },
+  bawang(m) { m.tabung(0.085, 0.085, 0.04, 9, '#c4568e', [0, 0, 0], { buka: true }); m.tabung(0.06, 0.06, 0.045, 9, '#f3cfe0', [0, 0.002, 0], { buka: true }); m.tabung(0.034, 0.034, 0.05, 7, '#d98ab2', [0, 0.004, 0]); },
+  tomat(m) { m.batu(0.095, (t) => (t.y > 0.012 ? '#ff7a5e' : '#e23a2a'), [0, 0, 0, 0, 0, 0, [1.05, 0.62, 0.8]], { rinci: 1 }); for (const x of [-0.035, 0.035]) m.batu(0.018, '#ffd98a', [x, 0.055, 0.0], { rinci: 0, beda: 0 }); },
+  jagung(m) { for (const [x, y, z] of [[0, 0, 0], [0.065, 0.01, 0.02], [-0.06, 0, 0.03], [0.01, 0.01, -0.06], [0.02, 0.045, 0.02]]) m.batu(0.04, '#ffcf2e', [x, y, z, x * 9, z * 9, 0, [1, 0.9, 1.05]], { rinci: 0, beda: 0.06 }); },
+  cabai(m) { for (const [x, z, a] of [[-0.05, 0.02, 0.4], [0.045, -0.03, 1.3], [0.02, 0.06, 2.2]]) { m.tabung(0.042, 0.042, 0.035, 7, '#ee3524', [x, 0.01, z, 0.3, a, 0.2], { buka: true }); m.tabung(0.02, 0.02, 0.03, 5, '#ffe08a', [x, 0.01, z, 0.3, a, 0.2]); } },
+  kacang(m) { for (const [x, z, a] of [[-0.045, 0.02, 0.4], [0.05, -0.02, 1.5], [0.0, 0.06, 2.4]]) m.batu(0.045, '#d9974e', [x, 0.01, z, 0, a, 0, [1.35, 0.8, 0.85]], { rinci: 1 }); },
+  terong(m) { m.tabung(0.09, 0.09, 0.05, 9, '#6a3a8f', [0, 0, 0]); m.tabung(0.072, 0.072, 0.056, 9, '#efe3c4', [0, 0.001, 0]); for (const a of [0, 2.1, 4.2]) m.kotak(0.014, 0.06, 0.014, '#c9b98a', [cos(a) * 0.036, 0.001, sin(a) * 0.036]); },
+  wortel(m) { m.tabung(0.088, 0.088, 0.045, 9, '#ff8a22', [0, 0, 0]); m.tabung(0.036, 0.036, 0.052, 6, '#ffc062', [0, 0.001, 0]); },
+  kol(m) { for (const [x, z, a, w] of [[0, 0, 0.2, '#d6efa8'], [0.03, 0.04, 1.3, '#a9d873'], [-0.04, 0.02, 2.3, '#eef8d2']]) m.kotak(0.17, 0.016, 0.04, w, [x, 0.01 + a * 0.01, z, 0.2, a, 0.1]); },
+};
+/** Mangkuk berisi potongan hasil kebun yang menunggu dituang. */
+export function mangkukSayur(m, tambah) { let n = 0; for (let l = 0; l < 3; l++) for (let i = 0; i < 9 - l * 3; i++) { const a = i * (TAU / (9 - l * 3)) + l, r = 0.32 - l * 0.12; m.di([cos(a) * r, 0.36 + l * 0.055, sin(a) * r, 0.25 * sin(a), a * 1.7, 0.2 * cos(a), 1.12], () => POTONG[tambah[n++ % tambah.length]](m)); } }
+
 /* Cobek dan bumbu. Cobeknya berjari-jari 1, dan dasarnya di titik nol. */
 export function cobek(m) { putar(m, [[0.001, 0.13], [0.4, 0.15], [0.72, 0.24], [0.9, 0.4], [1.0, 0.46], [1.09, 0.42], [1.08, 0.28], [0.86, 0.08], [0.7, 0], [0.001, 0]], 20, (t) => (t.y > 0.34 ? '#7f7a86' : '#6b6673'), [0, 0, 0], { beda: 0.09 }); }
 export const dasarCobek = (r) => 0.13 + 0.2 * r * r;
@@ -88,4 +103,4 @@ export function kerupuk(m) { m.di([0, 0.18, 0, -0.9, 0.3, 0.1], () => { const n 
 export function bawangGoreng(m) { for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.03 + (i % 7) * 0.035; m.di([cos(a) * r, 0.03 + (0.25 - r) * 0.28, sin(a) * r, a * 0.6, a, a], () => { m.kotak(0.1, 0.018, 0.035, ['#b8692e', '#d08a3c', '#9c5424', '#e0a552'][i % 4], [0, 0, 0]); }); } }
 export const BENTUK_HIASAN = [telurCeplok, timun, kerupuk, bawangGoreng];
 /** Piring yang sudah jadi, untuk tombol dan untuk dibawa pemain di planet. */
-export function piringJadi(m, { warna = ['#d99a52', '#c98544', '#e0a862'] } = {}) { piring(m); m.di([0, 0.06, 0], () => gunungNasi(m, 0.62, warna)); m.di([0.02, 0.47, 0.04, 0.18, 0, 0, 0.95], () => telurCeplok(m)); m.di([0.72, 0.1, 0.3, 0, 0.6, 0], () => timun(m)); m.di([-0.62, 0.14, -0.3], () => kerupuk(m)); }
+export function piringJadi(m, { warna = ['#d99a52', '#c98544', '#e0a862'], isi = [] } = {}) { piring(m); m.di([0, 0.06, 0], () => gunungNasi(m, 0.62, warna)); if (isi.length) for (let i = 0; i < 17; i++) { const a = i * 2.39996 + 0.5, k = 0.34 + 0.6 * (i / 16), y = cos(k * P2), r = sin(k * P2); m.di([cos(a) * r * 0.61, 0.06 + y * 0.45, sin(a) * r * 0.61, sin(a) * k * 1.1, a, -cos(a) * k * 1.1, 1.25], () => POTONG[isi[i % isi.length]](m)); } m.di([0.02, 0.47, 0.04, 0.18, 0, 0, 0.95], () => telurCeplok(m)); m.di([0.72, 0.1, 0.3, 0, 0.6, 0], () => timun(m)); m.di([-0.62, 0.14, -0.3], () => kerupuk(m)); }

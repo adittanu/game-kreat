@@ -1,0 +1,43 @@
+// Deretan alat di sebelah tombol Alat, dan lembar Tas. Isinya hanya membaca keadaan planet; yang mengubahnya aturan.js.
+import * as Kata from './kata.js'; import * as KataHias from '../hias/kata.js'; import { NAMA as NAMA_KEBUN } from '../kebun/kata.js'; import { NAMA as NAMA_IKAN } from '../mancing/kata.js'; import { TANAMAN } from '../angka.js'; import * as Kebun from '../kebun/aturan.js'; import { JENIS } from './aturan.js'; import { sudutKipas, tunjukKipas } from '../jempol.js';
+const $ = (id) => document.getElementById(id);
+/** Isi tas untuk ditampilkan: [{ k: kuncinya, j, nama, n, ket, gambar: dari mana ikonnya, hias: bisa langsung dipasang }]. */
+export function isiTas(s) {
+  const h = [], T = Kata.TAS, ada = (j) => s.tas[j] > 0, masuk = (j, nama, n, ket, gambar, lebih) => h.push({ k: `${gambar}-${j}`, j, nama, n, ket, gambar, ...lebih });
+  for (const j of ['kayu', 'batu', 'akik']) if (ada(j)) masuk(j, Kata.BAHAN[j], s.tas[j], j === 'akik' ? T.akik(Kebun.harga(j, s.hari)) : T[j], 'bahan');
+  for (const j of Object.keys(TANAMAN)) if (ada(j)) masuk(j, NAMA_KEBUN[j], s.tas[j], j === 'padi' ? T.padi : T.sayur(Kebun.harga(j, s.hari), !!TANAMAN[j].masak), 'kebun');
+  for (const j in NAMA_IKAN) if (ada(j)) masuk(j, NAMA_IKAN[j], s.tas[j], j === 'sandal' ? T.sandal : T.ikan, 'ikan');
+  for (const [r, nama] of [['nasgor', 'Nasi goreng'], ['ikanBakar', 'Ikan bakar']]) { const n = s.masakan.filter((p) => p.resep === r).length; if (n) masuk(r, nama, n, T.masakan, 'masakan'); }
+  if (ada('kembang')) masuk('kembang', 'Kembang', s.tas.kembang, T.kembang, 'kembang');
+  for (const [j, n] of Object.entries(s.hias.gudang)) if (n > 0) masuk(j, KataHias.NAMA[j], n, T.siapPasang, 'hias', { hias: true });
+  return h;
+}
+/** satuJempol(): HP-nya sedang dipegang tegak. bukaTas(): membuka lembarnya beserta suaranya. disarankan(): alat yang sedang disebut petunjuknya. geserAlat(pernah): alatnya dipilih dengan menggeser, atau masih dengan mengetuk.
+    s(): keadaan planet. ikon(barang) dan ikonAlat(j): alamat gambarnya. pilihAlat(j), bukaHias(j), dan bukaFoto(): yang dilakukan main.js. lembar: { buat, tombol, buka, tutup, uang }. */
+export function buatTas({ s, ikon, ikonAlat, pilihAlat, bukaHias, bukaFoto, lembar, bunyi, boleh, satuJempol, bukaTas: tasnya, disarankan, geserAlat }) {
+  const { buat, tombol } = lembar, sabuk = $('sabuk'); let buka = false;
+  const petak = (src, nama, kelas, data, fn) => { const b = buat('button', [buat('img', undefined, { src, alt: '' }), buat('span', nama)], { className: kelas }); Object.assign(b.dataset, data); b.setAttribute('aria-pressed', false); b.addEventListener('click', () => fn(b)); return b; };
+  /* Deretan alat. Permainannya tetap berjalan, dan sekali ketuk di luarnya menutupnya. Di HP yang dipegang tegak, bentuknya kipas di sekeliling tombol Tas. */
+  function bukaSabuk(ya = !buka) {
+    if (ya && !boleh()) return; if (ya === buka) return; const kipas = satuJempol(), dipegang = s().alat.pegang; if (!ya) { bunyi('letak'); tutupSabuk(); return; } buka = true; bunyi('angkat'); $(kipas ? 'tombolTas' : 'tombolAlat').setAttribute('aria-expanded', true); sabuk.className = kipas ? 'kipas' : '';
+    sabuk.replaceChildren(...(kipas ? JENIS : [...JENIS, '']).map((j, i) => { const simpan = kipas && j === dipegang, b = petak(ikonAlat(j), Kata.NAMA[simpan ? '' : j], '', { alat: j }, () => { tutupSabuk(); pilihAlat(simpan ? '' : j); if (kipas) geserAlat(false); }); b.setAttribute('aria-pressed', !!j && dipegang === j); b.disabled = !j && !dipegang; b.classList.toggle('panggil', !!j && j === disarankan()); if (kipas) { const a = sudutKipas(i); b.style.setProperty('--x', Math.cos(a).toFixed(3)); b.style.setProperty('--y', (-Math.sin(a)).toFixed(3)); b.style.setProperty('--i', i); } return b; })); sabuk.hidden = false; $('main').classList.toggle('memilih', kipas);
+  }
+  function tutupSabuk() { if (!buka) return; buka = false; sabuk.hidden = true; $('main').classList.remove('memilih'); $('tombolAlat').setAttribute('aria-expanded', false); $('tombolTas').removeAttribute('aria-expanded'); }
+  /* Satu jempol: sentuh tasnya dan kipasnya langsung terbuka. Digeser ke satu alat lalu dilepas berarti memilihnya. Dilepas di tempat berarti kipasnya tetap terbuka untuk diketuk, dan ketukan berikutnya membuka lembar Tas. */
+  let g = null; const T0 = $('tombolTas'), tandai = (i) => { if (g.i === i) return; g.i = i; [...sabuk.children].forEach((b, k) => b.classList.toggle('tunjuk', k === i)); if (i >= 0 && i !== null) bunyi('letak'); };
+  T0.addEventListener('pointerdown', (e) => { if (!satuJempol() || g || !boleh()) return; g = { id: e.pointerId, x: e.clientX, y: e.clientY, i: -1, sudah: buka }; try { T0.setPointerCapture(e.pointerId); } catch { /* jarinya sudah diangkat */ } if (!buka) bukaSabuk(true); });
+  T0.addEventListener('pointermove', (e) => { if (g?.id === e.pointerId && buka) tandai(tunjukKipas(e.clientX - g.x, e.clientY - g.y, JENIS.length)); });
+  for (const n of ['pointerup', 'pointercancel']) T0.addEventListener(n, (e) => { if (g?.id !== e.pointerId) return; const { i, sudah } = g; g = null; if (!buka) return; if (n === 'pointercancel' || i === null) { bukaSabuk(false); return; } if (i >= 0) { const j = JENIS[i]; tutupSabuk(); pilihAlat(j === s().alat.pegang ? '' : j); geserAlat(true); } else if (sudah) { tutupSabuk(); tasnya(); } });
+  T0.addEventListener('touchend', (e) => { if (satuJempol() && e.cancelable) e.preventDefault(); }, { passive: false });
+  /** Lembar Tas. sorot: tombol yang sedang disarankan petunjuknya, 'hias' atau 'foto'. */
+  function bukaTas(sorot = '') {
+    const T = Kata.TAS, isi = isiTas(s()), ket = buat('p', T.pilih, { className: 'ket' }), kerja = tombol('', () => lakukan(), 'kecilnya'); let lakukan = () => {}; kerja.hidden = true; ket.setAttribute('role', 'status');
+    /* Satu ketukan menjelaskan barangnya, lalu tombol di bawahnya yang mengerjakan. Alat dan barang sama caranya. */
+    const semua = [], pilih = (b, nama, isinya, teks, fn) => { bunyi('letak'); for (const o of semua) o.setAttribute('aria-pressed', o === b); ket.replaceChildren(buat('strong', `${nama}.`), ` ${isinya}`); kerja.textContent = teks; kerja.hidden = !fn; lakukan = () => { lembar.tutup(); fn(); }; };
+    const alat = JENIS.map((j) => { const dipakai = s().alat.pegang === j, b = petak(ikonAlat(j), Kata.NAMA[j], `petakTas${dipakai ? ' dipakai' : ''}`, { alat: j }, (b) => pilih(b, Kata.NAMA[j], Kata.GUNA[j], dipakai ? T.simpan : T.pakai(j), () => pilihAlat(dipakai ? '' : j))); if (dipakai) b.append(buat('small', T.dipegang)); return b; });
+    const barang = isi.map((x) => { const b = petak(ikon(x), x.nama, 'petakTas', { k: x.k }, (b) => pilih(b, x.nama, x.ket, T.pasang, x.hias && (() => bukaHias(x.j)))); b.append(buat('b', String(x.n))); return b; }); semua.push(...alat, ...barang);
+    const hias = tombol(T.hias, () => { lembar.tutup(); bukaHias(); }, sorot === 'hias' ? 'kedua panggil' : 'kedua'), foto = tombol(T.foto, () => { lembar.tutup(); bukaFoto(); }, sorot === 'foto' ? 'kedua panggil' : 'kedua'); hias.dataset.ke = 'hias'; foto.dataset.ke = 'foto';
+    lembar.buka([buat('div', [buat('h2', T.judul), lembar.uang()], { className: 'kepalaTas' }), buat('div', alat, { className: 'kisi alatnya' }), isi.length ? buat('div', barang, { className: 'kisi barangnya gulir' }) : buat('p', T.kosong, { className: 'kosongnya' }), buat('div', [ket, kerja], { className: 'ketTas' }), buat('div', [hias, foto], { className: 'berdua' }), tombol(T.tutup, lembar.tutup, 'kedua')], lembar.tutup, 'tas');
+  }
+  return { bukaSabuk, tutupSabuk, bukaTas, get buka() { return buka; } };
+}

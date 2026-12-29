@@ -1,6 +1,6 @@
 // Aturan foto: isi yang terlihat di dalam bingkai, titipan Kakek, dan kartu pos balasannya. Tanpa gambar, supaya bisa dites tanpa browser.
 // Kakek menitip satu foto sekali waktu. Foto yang cocok dikirim ke Kakek, lalu paginya datang kartu pos berisi hadiah dan titipan berikutnya. Setelah dua belas titipan, sisanya diacak dan tidak ada habisnya.
-import * as U from '../ruang.js'; import { FOTO } from '../angka.js'; import { AIR, GUNUNG, HALAMAN as H, KERBAU, LETAK_PETAK } from '../peta.js';
+import * as U from '../ruang.js'; import { FOTO } from '../angka.js'; import { AIR, GUNUNG, HALAMAN as H, KERBAU } from '../peta.js';
 
 /** Ukuran foto: [lebar, tinggi] dalam piksel. */
 export const UKURAN = { cerita: [1080, 1920], pos: [1080, 1350], kotak: [1080, 1080], lebar: [1600, 900] };
@@ -42,7 +42,7 @@ export function terhalang(p, q) { const d = U.tambah(q, p, -1), l = U.titik(d, d
 export function kelihatan({ n, y, r }, kamera, kecil = FOTO.kecil) { const q = U.kali(n, U.R + max(0.1, y)), v = kamera.lihat(q); return v.d > 0 && v.x > 0.06 && v.x < 0.94 && v.y > 0.04 && v.y < 0.96 && r * kamera.besar(v.d) >= kecil && !terhalang(kamera.p, q); }
 const { max, floor } = Math;
 /** Semua tempat yang kelihatan, dan banyaknya rumpun padi yang sudah tumbuh. */
-export function isi(s, kamera) { return { tempat: TEMPAT_ACAK.filter((j) => kelihatan(TEMPAT[j], kamera)), padi: LETAK_PETAK.filter((n, i) => s.petak[i].umur >= 1 && kelihatan({ n, y: 0.3, r: 0.4 }, kamera, FOTO.kecil * 0.4)).length }; }
+export function isi(s, kamera) { return { tempat: TEMPAT_ACAK.filter((j) => kelihatan(TEMPAT[j], kamera)), padi: s.petak.filter((p) => p.j === 'padi' && p.umur >= 1 && kelihatan({ n: p.n, y: 0.3, r: 0.4 }, kamera, FOTO.kecil * 0.4)).length }; }
 
 /* Titipan */
 export const cocok = (s, f) => { const t = s.foto; if (t.kirim) return false; if (t.kini !== 'acak') return !!cari[t.kini]?.cocok(f); const a = t.acak; return f.orang && f.tempat.includes(a.tempat) && f.gaya === a.gaya && (!a.cahaya || f.cahaya === a.cahaya); };

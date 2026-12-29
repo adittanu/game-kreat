@@ -4,7 +4,7 @@ const { min, max, hypot } = Math;
 export default {
   id: 'nasgor', judul: 'Nasi goreng', aturan: Aturan, buat: buatDapur, kata: Kata, suara: Suara, bentuk: piringJadi, latar: '#7a5034',
   /** Getar dan guncangan tiap kejadian: [tingkat, perubahan]. Tingkatnya ada di rasa.js. */
-  rasa: { cemplung: ['sentuh'], remuk: ['sentuh'], lembut: ['kecil'], cetek: ['sentuh'], nyala: ['kecil', { guncang: 0.16 }], retak: ['kecil'], telurMasuk: ['kecil', { getar: 24 }], nasiMasuk: ['kecil', { guncang: 0.2 }], goyang: ['sentuh'], mendarat: ['kecil', { guncang: 0.24 }], embus: ['kecil'], siap: ['kecil', { getar: [18, 30, 18] }], tok: ['sentuh'], tercetak: ['sedang'], hias: ['sentuh'], hangus: ['besar', { tahan: 0 }] },
+  rasa: { cemplung: ['sentuh'], remuk: ['sentuh'], lembut: ['kecil'], cetek: ['sentuh'], nyala: ['kecil', { guncang: 0.16 }], retak: ['kecil'], telurMasuk: ['kecil', { getar: 24 }], sayurMasuk: ['kecil'], nasiMasuk: ['kecil', { guncang: 0.2 }], goyang: ['sentuh'], mendarat: ['kecil', { guncang: 0.24 }], embus: ['kecil'], siap: ['kecil', { getar: [18, 30, 18] }], tok: ['sentuh'], tercetak: ['sedang'], hias: ['sentuh'], hangus: ['besar', { tahan: 0 }] },
   /** Isi pengukur di atas layar, atau null kalau langkah ini tidak memakainya. */
   pengukur(k) { if (!['tumis', 'isi', 'kecap', 'aduk'].includes(k.langkah)) return null; const [a, b] = Aturan.API.pas, s = Aturan.API.sampai; return { nilai: min(1, k.suhu / s), dari: a / s, ke: b / s, kata: Kata.SUHU[k.suhu < a ? 0 : k.suhu > b + 0.08 ? 2 : 1], bintang: k.langkah === 'aduk' ? k.bintang : null }; },
   /** Suara yang terus berbunyi, 0 sampai 1. */
