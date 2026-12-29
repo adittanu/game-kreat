@@ -12,7 +12,7 @@ export function buatPembuka(P, { renderer, planet, kembalikanPlanet }) {
   // Air kolamnya bukan bagian planet, jadi di sini dibawa sendiri.
   const mKolam = new Model(5); mKolam.pada(taruh(AIR.kolam.n), () => genangan(mKolam, AIR.kolam.r, 14, ['#3f9fc8', '#4fadd0', '#66c1dc'])); const kolam = mKolam.jadi(); planet.add(kolam);
   // Begitu juga sawah Kakek yang sudah kosong, karena lahannya milik keadaan permainan.
-  const kosong = rakitMusim((m) => { for (const p of SAWAH_KAKEK) m.pada(letakPetak(p), () => sawah(m)); }, 11, JENIS.hijau); planet.add(kosong); planet.tutupi(SAWAH_KAKEK); planet.alam?.awal();
+  const kosong = rakitMusim((m) => { for (const p of SAWAH_KAKEK) m.pada(letakPetak(p), () => sawah(m)); }, 11, JENIS.hijau); planet.add(kosong); planet.tutupi(SAWAH_KAKEK); planet.alam?.awal(); planet.jelajah?.awal();
   aturMusim({ kembang: 1, kemarau: 0, hujan: 0, salju: 0 }); // ceritanya selalu di musim kembang, juga waktu ditonton lagi di musim lain
   const { S } = P, tegak = () => P.ukuran.T > P.ukuran.L, layar = () => min(P.ukuran.L, P.ukuran.T); P.kam.far = 400;
   const BIDIK = {

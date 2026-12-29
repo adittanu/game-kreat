@@ -1,6 +1,6 @@
 // Menggambar pohon, tunggul, dan batu di planet. Tiap jenis digambar sekali jalan. Pohon yang dipukul bergoyang, dan yang ditebang roboh menjauhi orangnya. Semuanya menempel ke planet, jadi ikut terbawa ke cerita pembuka.
-import * as THREE from 'three'; import { V } from '../bentuk.js'; import * as B from '../benda.js'; import { taruh } from '../planet.js'; import { BAHAN_MUSIM, JENIS, rakitMusim } from '../musim/bahan.js'; import { ayunkan, R, titik } from '../ruang.js'; import { besarnya as besarHias } from '../hias/aturan.js'; import { batuTanah, jenisTunggul, tunggul } from '../alat/isi.js'; import * as Alam from './aturan.js';
-const { sin, min, max, abs, PI } = Math, BENTUK = { pisang: B.pisang, bambu: B.bambu, kelapa: (m) => B.kelapa(m, 2.3, 1), mangga: B.mangga, flamboyan: B.flamboyan }, WARNA = { mangga: JENIS.pohon, flamboyan: JENIS.flamboyan }, KECIL = 0.34, KEBUN = { bambu: 0.8, mangga: 0.9 };
+import * as THREE from 'three'; import { V } from '../bentuk.js'; import * as B from '../benda.js'; import { taruh } from '../planet.js'; import { BAHAN_MUSIM, JENIS, rakitMusim } from '../musim/bahan.js'; import { ayunkan, R, titik } from '../ruang.js'; import { besarnya as besarHias } from '../hias/aturan.js'; import { batuTanah, jenisTunggul, tunggul } from '../alat/isi.js'; import * as Alam from './aturan.js'; import { kamboja, pinus } from '../jelajah/isi.js';
+const { sin, min, max, abs, PI } = Math, BENTUK = { pisang: B.pisang, bambu: B.bambu, kelapa: (m) => B.kelapa(m, 2.3, 1), mangga: B.mangga, flamboyan: B.flamboyan, pinus, kamboja }, WARNA = { mangga: JENIS.pohon, flamboyan: JENIS.flamboyan }, KECIL = 0.34, KEBUN = { bambu: 0.8, mangga: 0.9 };
 /** Lamanya pohon roboh sampai menyentuh tanah, dan lamanya tergeletak. Bunyi robohnya di suara.js memakai angka yang sama. */
 export const ROBOH = { jatuh: 0.78, diam: 0.55, hilang: 0.3 };
 const T1 = new THREE.Matrix4(), T2 = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = V(), D = V(), N = V(), X = V();
@@ -13,14 +13,15 @@ export function buatAlam(planet, { jatuh = () => {} } = {}) {
   const lihat = (kunci, n, putar, tinggi) => { let c = catat.get(kunci); if (!c) catat.set(kunci, c = { x: 0, v: 0, arah: V(1, 0, 0), besar: -1, M: taruh(n, 0, 0, { putar, tinggi }), n }); c.ada = true; return c; };
   /** Memiringkan M sejauh a di sekitar kakinya, ke arah dunia d. */
   const miringkan = (M, n, d, a) => { N.set(...n); X.crossVectors(N, d).normalize(); P.setFromMatrixPosition(M); return M.premultiply(T2.makeTranslation(-P.x, -P.y, -P.z)).premultiply(T2.makeRotationAxis(X, a)).premultiply(T2.makeTranslation(P.x, P.y, P.z)); };
-  const taruhkan = (k, c, besar, dt, gepeng = 0) => {
-    if (abs(c.x) > 0.0005 || abs(c.v) > 0.005) ayunkan(dt, (h) => { c.v += (-c.x * 210 - c.v * 7) * h; c.x += c.v * h; }); else c.x = c.v = 0; if (c.besar < 0) c.besar = mulai ? besar : besar * 0.5; c.besar += (besar - c.besar) * min(1, dt * 4);
+  let tampak = null; const taruhkan = (k, c, besar, dt, gepeng = 0) => {
+    if (abs(c.x) > 0.0005 || abs(c.v) > 0.005) ayunkan(dt, (h) => { c.v += (-c.x * 210 - c.v * 7) * h; c.x += c.v * h; }); else c.x = c.v = 0; if (c.besar < 0) c.besar = mulai ? besar : besar * 0.5; c.besar += (besar - c.besar) * min(1, dt * 4); if (tampak && !tampak(c.n)) return;
     T1.copy(c.M); if (gepeng) { const g = c.x * gepeng; T1.scale(P.set(c.besar * (1 + abs(g)), c.besar * (1 - abs(g) * 1.4), c.besar * (1 + abs(g)))); } else T1.scale(P.setScalar(c.besar)); if (c.x) miringkan(T1, c.n, c.arah, c.x); kumpul[k].isi.push(T1.clone());
   };
   const arahDari = (dari, n) => { D.set(n[0] - dari[0], n[1] - dari[1], n[2] - dari[2]); N.set(...n); D.addScaledVector(N, -D.dot(N)); return (D.lengthSq() < 1e-9 ? D.set(n[1], n[2], -n[0]).cross(N) : D).normalize(); };
   const api = {
-    /** mata: tempat yang dilihat kamera, atau null kalau seluruh planetnya kelihatan. */
-    gambar(dt, s, mata = null) {
+    /** mata: tempat yang dilihat kamera, atau null kalau seluruh planetnya kelihatan. diLayar(n): apakah benda di n masuk layar, atau null kalau semuanya digambar. */
+    gambar(dt, s, mata = null, diLayar = null) {
+      tampak = diLayar;
       for (const k in kumpul) kumpul[k].isi.length = 0; for (const c of catat.values()) c.ada = false; const lewat = (n) => mata && titik(n, mata) < 0.1;
       for (const p of Alam.pohon(s)) { if (lewat(p.n)) continue; const b = Alam.besarnya(s, p); if (b > 0) taruhkan(p.j, lihat(p.id, p.n, p.putar, -0.02), p.skala * (b < 1 ? KECIL + (0.92 - KECIL) * b : 1), dt); else taruhkan(`t-${jenisTunggul(p.j)}`, lihat(`t${p.id}`, p.n, p.putar, -0.02), p.j === 'kelapa' ? 0.85 : 1, dt); }
       for (const t of s.hias.taruh) if (t.tebang && !besarHias(s, t) && !lewat(t.n)) taruhkan(`t-${jenisTunggul(t.j)}`, lihat(`t${t.n.join()}`, t.n, t.a, -0.02), 0.9, dt);

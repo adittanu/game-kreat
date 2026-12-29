@@ -3,7 +3,7 @@
 // Satu hewan = { id, j: jenis, v: corak, k: 'b' betina atau 'j' jantan, nama, umur: hari kenyang yang sudah dilewati, makan dan elus: hari terakhir diberi makan dan dielus, sayang, perah: susunya siap, bunting: sisa malam, janin: corak bapaknya, jeda: malam istirahat sesudah melahirkan, ibu: nomor induknya, r: letak kandangnya, n, hadap, gaya, t, ke }. Empat yang terakhir hanya untuk geraknya.
 // Tiap jenis punya kandangnya sendiri, yang harus dibangun dulu. Kandangnya barang di s.hias.taruh, dan denahnya di kandang.js. Siangnya hewan ada di dalam pagar, dan malamnya naik ke bangunannya.
 // Hewannya tidak pernah sakit atau mati. Yang tidak diberi makan hanya berhenti tumbuh, bertelur, dan memberi susu sampai kenyang lagi.
-import * as U from '../ruang.js'; import { BARANG, CORAK, DENAH, HEWAN, JALAN, KURIR, TERNAK } from '../angka.js'; import { HALANGAN, KANDANG_KAKEK } from '../peta.js'; import * as Hias from '../hias/aturan.js'; import * as D from './kandang.js'; import * as Alam from '../alam/aturan.js'; import { NAMA_AWAL, PANGGILAN } from './kata.js';
+import * as U from '../ruang.js'; import { BARANG, CORAK, DENAH, HEWAN, JALAN, KURIR, TERNAK } from '../angka.js'; import { HALANGAN, KANDANG_KAKEK, PANAS } from '../peta.js'; import * as Hias from '../hias/aturan.js'; import * as D from './kandang.js'; import * as Alam from '../alam/aturan.js'; import { NAMA_AWAL, PANGGILAN } from './kata.js';
 const { jarak, menuju, geser, satukan, rebahkan, sudut, putar, panjang, titik, kali, tambah } = U, { min, max, floor, round, exp, PI, sin, cos } = Math, angka = Number.isFinite, bulat = (x, a, b) => max(a, min(b, floor(angka(x) ? x : 0)));
 export const JENIS = Object.keys(HEWAN), KELAMIN = ['b', 'j'], BUKU = JENIS.flatMap((j) => Object.keys(CORAK[j]).map((v) => `${j}:${v}`));
 /** Bahan yang didapat dari ternak, urut seperti di tas. */
@@ -158,7 +158,7 @@ export function pagi(s) {
 /* Gerak hewannya. Hanya yang berada di sisi planet yang sama dengan pemain yang dihitung, supaya tetap ringan. */
 let ingat = new Map(), ingatT = -9;
 /** Yang tidak bisa dilewati hewan di sekitar satu tempat. Dihitung ulang tiap dua detik. */
-function rintangan(s, r) { if (Math.abs(s.t - ingatT) > 2) { ingat = new Map(); ingatT = s.t; } const k = r.join(); let L = ingat.get(k); if (!L) { L = [...HALANGAN, ...Hias.dekatnya(s, r), ...Alam.dekatnya(s, r), ...s.musim.boneka].filter((h) => jarak(h.n, r) < 6 + h.r); ingat.set(k, L); } return L; }
+function rintangan(s, r) { if (Math.abs(s.t - ingatT) > 2) { ingat = new Map(); ingatT = s.t; } const k = r.join(); let L = ingat.get(k); if (!L) { L = [...HALANGAN, PANAS, ...Hias.dekatnya(s, r), ...Alam.dekatnya(s, r), ...s.musim.boneka].filter((h) => jarak(h.n, r) < 6 + h.r); ingat.set(k, L); } return L; }
 /** Induk yang sedang bertugas mengerami di satu kandang. */
 export const pengeram = (s, r) => (s.ternak.eram.some((e) => sama(e.r, r)) ? induk(s).filter((h) => sama(h.r, r))[0] || null : null), mengerami = (s, h) => h.j === 'ayam' && h === pengeram(s, h.r);
 /** Tempat tidur ekor ke-i: di lantai kandangnya, atau berkumpul di tanah kalau belum punya. */

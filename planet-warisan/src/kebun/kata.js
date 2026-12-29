@@ -1,6 +1,6 @@
 // Semua kalimat soal lahan, bibit, dan pasar.
-import { LAHAN, TANAMAN, rupiah } from '../angka.js'; import { HASIL } from '../ternak/kata.js';
-export const NAMA = { padi: 'Padi', kangkung: 'Kangkung', bawang: 'Bawang merah', tomat: 'Tomat', jagung: 'Jagung', cabai: 'Cabai', semangka: 'Semangka', singkong: 'Singkong', kacang: 'Kacang tanah', terong: 'Terong', wortel: 'Wortel', kol: 'Kol', stroberi: 'Stroberi', akik: 'Batu akik', ...HASIL };
+import { LAHAN, TANAMAN, rupiah } from '../angka.js'; import { HASIL } from '../ternak/kata.js'; import { HASIL as ALAM } from '../jelajah/kata.js';
+export const NAMA = { padi: 'Padi', kangkung: 'Kangkung', bawang: 'Bawang merah', tomat: 'Tomat', jagung: 'Jagung', cabai: 'Cabai', semangka: 'Semangka', singkong: 'Singkong', kacang: 'Kacang tanah', terong: 'Terong', wortel: 'Wortel', kol: 'Kol', stroberi: 'Stroberi', akik: 'Batu akik', ...HASIL, ...ALAM };
 export const TUTUP = 'Kembali', UANG = 'Uangmu';
 /** Lembar bibit. laku: kira-kira hasil penjualan satu petak sampai habis dipanen. */
 export const BIBIT = {
@@ -18,7 +18,7 @@ export const PETAK = {
 export const KIRIM = { judul: 'Kirim ke pasar', isi: 'Kang Asep menjemputnya naik motor terbang.', satuan: (harga, punya) => `${rupiah(harga)}, punya ${punya}`, tambah: (nama) => `Tambah ${nama.toLowerCase()}`, kurangi: (nama) => `Kurangi ${nama.toLowerCase()}`, semua: 'Semua', kosongkan: 'Kosongkan', panggil: (n) => `Panggil kurir, ${rupiah(n)}`, pilih: 'Pilih dulu barangnya' };
 export const KURIR = { nama: 'Kang Asep', tiba: ['Paket!', 'Paket! Eh, saya yang ambil, ya?', 'Pasar lagi ramai, mari!', 'Awas, kipasnya masih muter.', 'Angin dari timur. Rambut saya jangan ditanya.'], pamit: (n) => `Laku ${rupiah(n)} di pasar` };
 /** Lembar isi nasi goreng, sebelum masuk dapur. */
-export const TAMBAH = { judul: 'Tambah hasil kebun?', isi: (n) => `Pilih paling banyak ${n} macam. Nasi gorengnya jadi lebih mahal.`, harga: (n) => `+${rupiah(n)}`, punya: (n) => `Punya ${n}`, masak: 'Masak', polos: 'Masak tanpa tambahan' };
+export const TAMBAH = { judul: 'Tambah campuran?', isi: (n) => `Pilih paling banyak ${n} macam. Nasi gorengnya jadi lebih mahal.`, harga: (n) => `+${rupiah(n)}`, punya: (n) => `Punya ${n}`, masak: 'Masak', polos: 'Masak tanpa tambahan' };
 /** Tulisan singkat waktu ada kejadian. */
 export const KEJADIAN = { panggil: 'Kang Asep sedang ke sini', petakPertama: 'Lahan baru! Sekarang pilih bibitnya.', penuh: `Lahannya sudah ${LAHAN.batas} petak. Ratakan satu dulu.`, ratakan: 'Petaknya jadi rumput lagi', cabut: (j) => `${NAMA[j]} dicabut`, pilih: (j) => `Pegang bibit ${NAMA[j].toLowerCase()}`, bibitHabis: 'Uangnya habis buat bibit ini. Padi selalu gratis.', bibitHabisSalju: 'Uangnya habis buat bibit ini.' };
 /** Yang melayang di atas petak yang baru dipanen. */

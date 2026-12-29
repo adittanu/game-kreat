@@ -1,5 +1,5 @@
 // Semua kalimat di dalam game.
-import * as Ternak from './ternak/kata.js';
+import * as Ternak from './ternak/kata.js'; import { PETUNJUK as JELAJAH } from './jelajah/kata.js';
 export const PETUNJUK = {
   petik: 'Padi kuning tinggal dilewati, nanti terpetik sendiri.', tanam: 'Tahan Tanam sambil berjalan di petak kosong.', awan: 'Dekati awannya, lalu ketuk Giring.', siram: 'Tarik awannya ke atas sawah, lalu tahan Hujan.',
   kolam: 'Awannya haus. Bawa ke kolam, dia minum sendiri.', danau: 'Kolamnya sudah surut. Masih ada danau di balik gunung.', lepas: 'Semua padi sudah beres. Ketuk Lepas.', tidur: 'Semua beres. Pulang, lalu tahan Tidur di depan rumah.', tunggu: 'Semua beres. Sebentar lagi hujannya reda, tunggu pelanginya.', santai: 'Semua beres. Jalan-jalan dulu, atau hias planetnya.',
@@ -16,7 +16,7 @@ export const PETUNJUK = {
   mancing: 'Sawahnya beres. Coba mancing di dermaga, di danau balik gunung.',
   banjir: 'Sawahnya kebanjiran. Dekati awannya, lalu ketuk Giring.', sedot: 'Lewatkan awannya di atas petak yang tergenang.', buang: 'Awannya kenyang. Tahan Hujan di luar sawah.',
   layang: 'Ada layangan putus. Kejar sebelum hilang.', pelangi: 'Ada pelangi! Ikuti panahnya ke ujungnya.', bola: 'Dorong bola saljunya sambil berjalan, biar membesar.', temukan: 'Dorong bola yang satu sampai kena bola satunya.',
-  ...Ternak.PETUNJUK,
+  ...Ternak.PETUNJUK, ...JELAJAH,
 };
 /** Dipakai waktu HP-nya dipegang tegak, karena alat dan tasnya jadi satu tombol. */
 export const PETUNJUK_JEMPOL = { ambilCangkul: 'Bikin lahan baru, yuk. Ketuk tasmu, lalu pilih Cangkul.', ambilKapak: 'Kakek punya kapak. Ketuk tasmu, lalu pilih Kapak.', ambilBeliung: 'Batu di lembah bisa dipecah. Ketuk tasmu, lalu pilih Beliung.', hias: 'Kakek menitipkan bibit dan hiasan. Ketuk tasmu dua kali, lalu pilih Hias planet.', foto: 'Kakek minta satu foto planetnya. Ketuk tasmu dua kali, lalu pilih Foto.' };

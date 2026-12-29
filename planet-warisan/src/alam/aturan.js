@@ -9,8 +9,8 @@ export function rapikan(h) {
   h.benih = max(1, min(2147483646, floor(h.benih))); h.pohon = Object.fromEntries(Object.entries(h.pohon).filter(([id, hari]) => ID.has(id) && angka(hari) && hari >= 0).map(([id, hari]) => [id, floor(hari)]));
   h.batu = h.batu.filter((b) => b && Array.isArray(b.n) && b.n.length === 3 && b.n.every(angka) && panjang(b.n) > 0.5 && angka(b.r) && b.r > 0.05 && b.r < 1).slice(0, ALAM.batas).map((b) => ({ n: abs(panjang(b.n) - 1) < 1e-3 ? b.n : satukan(b.n), r: b.r })); return h;
 }
-/** Planet dari sebelum ada hutan: pohon dan batu yang menimpa buatan pemain disingkirkan. kena(n, r): tempat itu sudah dipakai. */
-export function singkirkan(s, kena) { const h = s.alam; for (const p of POHON) if (p.h === 'hutan' && kena(p.n, p.r)) h.pohon[p.id] = 0; h.batu = h.batu.filter((b) => !kena(b.n, b.r)); h.ubah++; }
+/** Planet dari sebelum ada hutan atau alam liarnya: pohon dan batu yang menimpa buatan pemain disingkirkan. kena(n, r): tempat itu sudah dipakai. daftar: halaman pohonnya. */
+export function singkirkan(s, kena, daftar = ['hutan']) { const h = s.alam; for (const p of POHON) if (daftar.includes(p.h) && kena(p.n, p.r)) h.pohon[p.id] = 0; h.batu = h.batu.filter((b) => !kena(b.n, b.r)); h.ubah++; }
 const acak = (h) => { h.benih = (h.benih * 16807) % 2147483647; return (h.benih - 1) / 2147483646; };
 
 /* Membaca keadaan */

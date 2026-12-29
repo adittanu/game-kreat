@@ -36,8 +36,8 @@ export function sasaran(s) {
 export const aksi = (s) => { if (!s.giring && (s.alat.sesi === 'bangun' && s.alat.t > 0 || Ternak.bangunanDekat(s))) return 'bangun'; const k = KERJA[s.alat.pegang]; return k && !s.giring && (s.alat.t > 0 || sasaran(s)) ? k : null; };
 /** Alat yang kelihatan di tangannya: yang dipilih dari tas, atau palu yang keluar sendiri waktu membangun. */
 export const ditangan = (s) => (s.alat.pinjam > 0 || (s.alat.sesi === 'bangun' && s.alat.t > 0) ? 'palu' : s.alat.pegang);
-/** Berdiri di tepi danau sambil memegang joran. */
-export const diTepi = (s) => s.alat.pegang === 'joran' && !s.giring && (jarak(s.orang.n, AIR.danau.n) < AIR.danau.r + ALAT.tepi || !!diDermaga(s.orang.n));
+/** Berdiri di tepi danau, sendang air terjun, telaga, atau laguna sambil memegang joran. */
+const BERIKAN = [AIR.danau, AIR.sendang, AIR.telaga, AIR.laguna]; export const diTepi = (s) => s.alat.pegang === 'joran' && !s.giring && (BERIKAN.some((a) => jarak(s.orang.n, a.n) < a.r + ALAT.tepi) || !!diDermaga(s.orang.n));
 
 /* Waktu mengayun, orangnya berputar ke arah sasarannya. Yang diinjak tidak perlu dilihat. */
 function menoleh(s, dt) { const q = s.alat.sesi === 'bangun' ? Ternak.bangunanDekat(s) : semua(s).find((x) => x.kunci === s.alat.kunci), o = s.orang; if (!q || q.jenis === 'petak' || jarak(o.n, q.n) < 0.05) return; o.hadap = U.satukan(U.rebahkan(U.putar(o.hadap, o.n, U.sudut(o.hadap, menuju(o.n, q.n), o.n) * (1 - Math.exp(-16 * dt))), o.n)); }

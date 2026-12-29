@@ -34,7 +34,7 @@ export function rapikan(s) {
 }
 
 const acak = (s) => { s.benih = (s.benih * 16807) % 2147483647; return (s.benih - 1) / 2147483646; }, antara = (s, [a, b]) => a + (b - a) * acak(s), ke = (n, a) => { const r = rangka(n); return tambah(kali(r.kanan, cos(a)), r.bawah, sin(a)); };
-const TEBAR = ['rumah', 'sawah', 'kolam', 'warung', 'ronda', 'padang', 'kebun', 'kandang', 'danau', 'bukit', 'pantai'];
+const TEBAR = ['rumah', 'sawah', 'kolam', 'warung', 'ronda', 'padang', 'kebun', 'kandang', 'danau', 'bukit', 'pantai', 'teh', 'telaga', 'savana', 'curug'];
 /** Tempat kosong yang bisa didatangi, dicari acak di sekitar n. Mengembalikan null kalau tidak ketemu. */
 function tempat(s, n, [dekat, jauh], barang = 'melati', boleh = () => true) { for (let i = 0; i < 24; i++) { const q = geser(n, ke(n, acak(s) * 2 * PI), antara(s, [dekat, jauh])); if (!Hias.halangan(s, barang, q) && boleh(q)) return q; } return null; }
 /** Isi musim untuk hari ini: kembang liar, bola salju, dan membersihkan yang sudah lewat musimnya. Dipanggil tiap pergantian hari. */

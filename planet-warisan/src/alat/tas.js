@@ -1,11 +1,12 @@
 // Deretan alat di sebelah tombol Alat, dan lembar Tas. Isinya hanya membaca keadaan planet; yang mengubahnya aturan.js.
-import * as Kata from './kata.js'; import * as KataHias from '../hias/kata.js'; import { NAMA as NAMA_KEBUN } from '../kebun/kata.js'; import { NAMA as NAMA_IKAN } from '../mancing/kata.js'; import { NAMA as NAMA_GORENG } from '../goreng/kata.js'; import { DAGING, TANAMAN } from '../angka.js'; import { GUNA as GUNA_TERNAK } from '../ternak/kata.js'; import * as Kebun from '../kebun/aturan.js'; import { JENIS } from './aturan.js'; import { sudutKipas, tunjukKipas } from '../jempol.js';
+import * as Kata from './kata.js'; import * as KataHias from '../hias/kata.js'; import { NAMA as NAMA_KEBUN } from '../kebun/kata.js'; import { NAMA as NAMA_IKAN } from '../mancing/kata.js'; import { NAMA as NAMA_GORENG } from '../goreng/kata.js'; import { CAMPUR, DAGING, TANAMAN } from '../angka.js'; import * as Alam from '../jelajah/kata.js'; const { PETA } = Alam; import { GUNA as GUNA_TERNAK } from '../ternak/kata.js'; import * as Kebun from '../kebun/aturan.js'; import { JENIS } from './aturan.js'; import { sudutKipas, tunjukKipas } from '../jempol.js';
 const $ = (id) => document.getElementById(id);
 /** Isi tas untuk ditampilkan: [{ k: kuncinya, j, nama, n, ket, gambar: dari mana ikonnya, hias: bisa langsung dipasang }]. */
 export function isiTas(s) {
   const h = [], T = Kata.TAS, ada = (j) => s.tas[j] > 0, masuk = (j, nama, n, ket, gambar, lebih) => h.push({ k: `${gambar}-${j}`, j, nama, n, ket, gambar, ...lebih });
   for (const j of ['kayu', 'batu', 'akik']) if (ada(j)) masuk(j, Kata.BAHAN[j], s.tas[j], j === 'akik' ? T.akik(Kebun.harga(j, s.hari)) : T[j], 'bahan');
-  for (const j of Object.keys(TANAMAN)) if (ada(j)) masuk(j, NAMA_KEBUN[j], s.tas[j], j === 'padi' ? T.padi : T.sayur(Kebun.harga(j, s.hari), !!TANAMAN[j].masak), 'kebun');
+  for (const j of Object.keys(TANAMAN)) if (ada(j)) masuk(j, NAMA_KEBUN[j], s.tas[j], j === 'padi' ? T.padi : T.sayur(Kebun.harga(j, s.hari), !!CAMPUR[j]), 'kebun');
+  for (const j in Alam.HASIL) if (ada(j)) masuk(j, Alam.HASIL[j], s.tas[j], Alam.GUNA(j, Kebun.harga(j, s.hari)), 'kebun');
   for (const j of ['pakan', 'telur', 'susu', ...DAGING]) if (ada(j)) { const g = GUNA_TERNAK[j] || GUNA_TERNAK.daging; masuk(j, NAMA_KEBUN[j], s.tas[j], typeof g === 'string' ? g : g(Kebun.harga(j, s.hari)), 'kebun'); }
   for (const j in NAMA_IKAN) if (ada(j)) masuk(j, NAMA_IKAN[j], s.tas[j], j === 'sandal' ? T.sandal : T.ikan, 'ikan');
   for (const [r, nama] of [['nasgor', 'Nasi goreng'], ['ikanBakar', 'Ikan bakar']]) { const n = s.masakan.filter((p) => p.resep === r).length; if (n) masuk(r, nama, n, T.masakan, 'masakan'); }
@@ -15,8 +16,8 @@ export function isiTas(s) {
   return h;
 }
 /** satuJempol(): HP-nya sedang dipegang tegak. bukaTas(): membuka lembarnya beserta suaranya. disarankan(): alat yang sedang disebut petunjuknya. geserAlat(pernah): alatnya dipilih dengan menggeser, atau masih dengan mengetuk.
-    s(): keadaan planet. ikon(barang) dan ikonAlat(j): alamat gambarnya. pilihAlat(j), bukaHias(j), dan bukaFoto(): yang dilakukan main.js. lembar: { buat, tombol, buka, tutup, uang }. */
-export function buatTas({ s, ikon, ikonAlat, pilihAlat, bukaHias, bukaFoto, lembar, bunyi, boleh, satuJempol, bukaTas: tasnya, disarankan, geserAlat }) {
+    s(): keadaan planet. ikon(barang) dan ikonAlat(j): alamat gambarnya. pilihAlat(j), bukaHias(j), bukaFoto(), dan bukaPeta(): yang dilakukan main.js. lembar: { buat, tombol, buka, tutup, uang }. */
+export function buatTas({ s, ikon, ikonAlat, pilihAlat, bukaHias, bukaFoto, bukaPeta, lembar, bunyi, boleh, satuJempol, bukaTas: tasnya, disarankan, geserAlat }) {
   const { buat, tombol } = lembar, sabuk = $('sabuk'); let buka = false;
   const petak = (src, nama, kelas, data, fn) => { const b = buat('button', [buat('img', undefined, { src, alt: '' }), buat('span', nama)], { className: kelas }); Object.assign(b.dataset, data); b.setAttribute('aria-pressed', false); b.addEventListener('click', () => fn(b)); return b; };
   /* Deretan alat. Permainannya tetap berjalan, dan sekali ketuk di luarnya menutupnya. Di HP yang dipegang tegak, bentuknya kipas di sekeliling tombol Tas. */
@@ -38,8 +39,8 @@ export function buatTas({ s, ikon, ikonAlat, pilihAlat, bukaHias, bukaFoto, lemb
     const semua = [], pilih = (b, nama, isinya, teks, fn) => { bunyi('letak'); for (const o of semua) o.setAttribute('aria-pressed', o === b); ket.replaceChildren(buat('strong', `${nama}.`), ` ${isinya}`); kerja.textContent = teks; kerja.hidden = !fn; lakukan = () => { lembar.tutup(); fn(); }; };
     const alat = JENIS.map((j) => { const dipakai = s().alat.pegang === j, b = petak(ikonAlat(j), Kata.NAMA[j], `petakTas${dipakai ? ' dipakai' : ''}`, { alat: j }, (b) => pilih(b, Kata.NAMA[j], Kata.GUNA[j], dipakai ? T.simpan : T.pakai(j), () => pilihAlat(dipakai ? '' : j))); if (dipakai) b.append(buat('small', T.dipegang)); return b; });
     const barang = isi.map((x) => { const b = petak(ikon(x), x.nama, 'petakTas', { k: x.k }, (b) => pilih(b, x.nama, x.ket, T.pasang, x.hias && (() => bukaHias(x.j)))); b.append(buat('b', String(x.n))); return b; }); semua.push(...alat, ...barang);
-    const hias = tombol(T.hias, () => { lembar.tutup(); bukaHias(); }, sorot === 'hias' ? 'kedua panggil' : 'kedua'), foto = tombol(T.foto, () => { lembar.tutup(); bukaFoto(); }, sorot === 'foto' ? 'kedua panggil' : 'kedua'); hias.dataset.ke = 'hias'; foto.dataset.ke = 'foto';
-    lembar.buka([buat('div', [buat('h2', T.judul), lembar.uang()], { className: 'kepalaTas' }), buat('div', alat, { className: 'kisi alatnya' }), isi.length ? buat('div', barang, { className: 'kisi barangnya gulir' }) : buat('p', T.kosong, { className: 'kosongnya' }), buat('div', [ket, kerja], { className: 'ketTas' }), buat('div', [hias, foto], { className: 'berdua' }), tombol(T.tutup, lembar.tutup, 'kedua')], lembar.tutup, 'tas');
+    const hias = tombol(T.hias, () => { lembar.tutup(); bukaHias(); }, sorot === 'hias' ? 'kedua panggil' : 'kedua'), foto = tombol(T.foto, () => { lembar.tutup(); bukaFoto(); }, sorot === 'foto' ? 'kedua panggil' : 'kedua'); const peta = tombol(PETA.tombol, () => { lembar.tutup(); bukaPeta(); }, 'kedua'); hias.dataset.ke = 'hias'; foto.dataset.ke = 'foto'; peta.dataset.ke = 'peta';
+    lembar.buka([buat('div', [buat('h2', T.judul), lembar.uang()], { className: 'kepalaTas' }), buat('div', alat, { className: 'kisi alatnya' }), isi.length ? buat('div', barang, { className: 'kisi barangnya gulir' }) : buat('p', T.kosong, { className: 'kosongnya' }), buat('div', [ket, kerja], { className: 'ketTas' }), buat('div', [hias, foto, peta], { className: 'berdua bertiga' }), tombol(T.tutup, lembar.tutup, 'kedua')], lembar.tutup, 'tas');
   }
   return { bukaSabuk, tutupSabuk, bukaTas, get buka() { return buka; } };
 }

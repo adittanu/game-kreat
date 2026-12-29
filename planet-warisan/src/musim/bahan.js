@@ -20,6 +20,10 @@ const warnai = (s) => {
 /** Membuat bahan apa pun yang memakai warna titik ikut musim. */
 export const ikutMusim = (bahan) => { bahan.onBeforeCompile = warnai; return bahan; };
 export const BAHAN_MUSIM = ikutMusim(BAHAN.clone());
+/** Untuk benda besar yang bisa menutupi pemain, misalnya tebing dan beringin. Bagian yang menghalangi kamera dilubangi di sekitar orangnya. INTIP: letak orangnya dilihat dari kamera, lalu jari-jari lubangnya. Nol berarti utuh. */
+export const INTIP = { value: new THREE.Vector4(0, 0, 0, 0) }, BAHAN_BESAR = BAHAN.clone();
+BAHAN_BESAR.onBeforeCompile = (s) => { warnai(s); s.uniforms.intip = INTIP; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 intip;').replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+  { vec3 f = -vViewPosition; if (intip.w > 0. && f.z > intip.z + .55) { float d = length((f.xy * (intip.z / f.z) - intip.xy) * vec2(1., .84)); if (d < intip.w && (d < intip.w * .74 || mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.) > .5)) discard; } }`); }; BAHAN_BESAR.customProgramCacheKey = () => 'besar';
 
 /** Giliran tiap muka dihitung dari letaknya, jadi selalu sama. */
 const giliran = (p, j) => { const x = sin((p[j] + p[j + 3]) * 12.9 + p[j + 1] * 78.2 + (p[j + 2] + p[j + 8]) * 37.7) * 43758.5; return x - floor(x); };
