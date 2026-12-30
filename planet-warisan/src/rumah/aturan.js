@@ -77,7 +77,7 @@ export function bukaKardus(s) { if (!s.rumah.kardus || !bersih(s)) return false;
 export function nilai(s) { const r = s.rumah, macam = new Set(r.isi.map((t) => t.j)); let n = GAYA[r.gaya.dinding].betah + GAYA[r.gaya.lantai].betah + r.luas * 3; for (const j of macam) n += PERABOT[j].betah; return n; }
 /** { nilai, tingkat 1 sampai 5, sampai: 0 sampai 1 ke tingkat berikutnya }. */
 export function betah(s) { const n = nilai(s); let k = 1; while (k < BETAH.length && n >= BETAH[k]) k++; return { nilai: n, tingkat: k, sampai: k === BETAH.length ? 1 : (n - BETAH[k - 1]) / (BETAH[k] - BETAH[k - 1]) }; }
-export function kemajuan(s, j) { const h = PERABOT[j].hadiah; if (h.hati) return [tingkatHati(s, h.hati[0]), h.hati[1]]; if (h.ikan) return [Object.keys(s.ikan).filter((i) => i !== 'sandal').length, h.ikan]; return [s.rumah.tingkat, h.betah]; }
+export function kemajuan(s, j) { const h = PERABOT[j].hadiah; if (h.hati) return [tingkatHati(s, h.hati[0]), h.hati[1]]; if (h.ikan) return [Object.keys(s.ikan).filter((i) => i !== 'sandal').length, h.ikan]; if (h.kucing) return [s.bulan.temu, h.kucing]; return [s.rumah.tingkat, h.betah]; }
 const sudahDapat = (s, j) => s.rumah.gudang[j] !== undefined || terpasang(s, j) > 0;
 /** Hadiah yang syaratnya baru terpenuhi masuk gudang. Mengembalikan daftarnya. */
 export function terimaHadiah(s) { const h = JENIS.filter((j) => { if (!PERABOT[j].hadiah || sudahDapat(s, j)) return false; const [kini, perlu] = kemajuan(s, j); return kini >= perlu; }); for (const j of h) { s.rumah.gudang[j] = 1; s.rumah.baru.push(j); } return h; }

@@ -38,7 +38,7 @@ export function acak(s, r = Math.random) { const pilih = (d) => d[floor(r() * d.
 /* Hadiah */
 /** Sudah sejauh mana satu hadiah: [sekarang, yang dibutuhkan]. */
 export function kemajuan(s, j) {
-  const h = PAKAIAN[j].hadiah; if (h.hati) return [tingkatHati(s, h.hati[0]), h.hati[1]]; if (h.ikan) return [Object.keys(s.ikan).filter((i) => i !== 'sandal').length, h.ikan]; if (h.sandal) return [s.ikan.sandal?.kali || 0, h.sandal]; if (h.masak) return [s.resep[h.masak]?.terbaik || 0, 3]; return [s.musim.hitung[h.musim[0]], h.musim[1]];
+  const h = PAKAIAN[j].hadiah; if (h.hati) return [tingkatHati(s, h.hati[0]), h.hati[1]]; if (h.ikan) return [Object.keys(s.ikan).filter((i) => i !== 'sandal').length, h.ikan]; if (h.sandal) return [s.ikan.sandal?.kali || 0, h.sandal]; if (h.masak) return [s.resep[h.masak]?.terbaik || 0, 3]; if (h.bulan) return [s.bulan.kali, h.bulan]; return [s.musim.hitung[h.musim[0]], h.musim[1]];
 }
 /** Hadiah yang syaratnya baru terpenuhi langsung masuk lemari. Mengembalikan daftarnya. */
 export function terimaHadiah(s) { const h = JENIS.filter((j) => { if (!PAKAIAN[j].hadiah || s.baju.punya[j]) return false; const [kini, perlu] = kemajuan(s, j); return kini >= perlu; }); for (const j of h) { s.baju.punya[j] = true; s.baju.baru.push(j); } return h; }

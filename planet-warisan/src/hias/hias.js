@@ -14,13 +14,13 @@ export function buatHias({ A, ikon, ikonBahan, s, bunyi, rasa, tahu, simpan, sel
 
   /* Laci */
   // Yang dipakai duluan isi tas, lalu kayu dan batu, baru uang.
-  const bayarnya = (j) => { const cara = H.pakai(s(), j); return cara === 'bahan' ? resep(BARANG[j].bahan) : rupiah(BARANG[j].harga); }, harga = (j) => { const n = H.punya(s(), j); return n ? Kata.punya(n) : bayarnya(j); };
+  const bayarnya = (j) => { const cara = H.pakai(s(), j); return cara === 'bahan' || !BARANG[j].harga ? resep(BARANG[j].bahan) : rupiah(BARANG[j].harga); }, harga = (j) => { const n = H.punya(s(), j); return n ? Kata.punya(n) : bayarnya(j); };
   function laci() {
     $('laciTab').replaceChildren(...H.KELOMPOK.map((k) => { const b = document.createElement('button'); b.textContent = Kata.KELOMPOK[k]; b.dataset.kel = k; b.setAttribute('aria-pressed', k === kel); b.addEventListener('click', () => { if (kel === k) return; kel = k; bunyi('ketuk'); laci(); $('laciIsi').scrollTo(0, 0); $('laciTab').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); }); return b; }));
     $('laciIsi').replaceChildren(...diLaci().map((j) => { const b = document.createElement('button'), g = new Image(), n = document.createElement('span'), h = document.createElement('b'); g.src = ikon(j); g.alt = ''; g.draggable = false; n.textContent = Kata.NAMA[j]; b.append(g, n, h); b.dataset.j = j; b.className = 'barang'; b.addEventListener('click', () => { if (b.lewat) { b.lewat = false; return; } ambil(j); }); return b; })); perbarui();
   }
   // Kenang-kenangan tetangga tidak dijual, jadi baru ada di laci kalau sedang ada di tas.
-  const diLaci = () => H.isiKelompok(kel).filter((j) => !BARANG[j].hadiah || H.punya(s(), j) > 0);
+  const diLaci = () => H.isiKelompok(kel).filter((j) => H.punya(s(), j) > 0 || H.dijual(s(), j));
   function perbarui() { if (diLaci().join() !== [...$('laciIsi').children].map((b) => b.dataset.j).join()) { laci(); return; } uang(); for (const b of $('laciIsi').children) { const j = b.dataset.j, n = H.punya(s(), j); const bahan = !n && H.pakai(s(), j) === 'bahan'; b.lastChild.replaceChildren(...(bahan ? Object.entries(BARANG[j].bahan).flatMap(([m, k]) => [Object.assign(new Image(), { src: ikonBahan(m), alt: m }), String(k)]) : [harga(j)])); b.classList.toggle('ada', n > 0); b.classList.toggle('bahan', bahan); b.classList.toggle('kurang', !H.bisaBayar(s(), j)); } }
   // Barang bisa ditarik langsung dari laci ke planet. Geseran yang searah lacinya tetap menggulung laci.
   let tarik = null; $('laciIsi').addEventListener('pointerdown', (e) => { const b = e.target.closest('.barang'); tarik = b && { id: e.pointerId, x: e.clientX, y: e.clientY, b }; });
@@ -29,7 +29,7 @@ export function buatHias({ A, ikon, ikonBahan, s, bunyi, rasa, tahu, simpan, sel
 
   /** Mengambil barang dari laci. Barang deret tidak dipegang, tapi digoreskan. */
   function ambil(j, di = null) {
-    const p = s(); if (H.penuh(p)) { bunyi('salah'); kata(Kata.penuh, 4); return false; } if (!H.bisaBayar(p, j)) { bunyi('salah'); kata(Kata.kurang(rupiah(BARANG[j].harga - p.uang), BARANG[j].bahan && resep(BARANG[j].bahan)), 5); return false; } bunyi('angkat'); rasa('angkat'); luncur = null;
+    const p = s(); if (H.penuh(p)) { bunyi('salah'); kata(Kata.penuh, 4); return false; } if (!H.bisaBayar(p, j)) { bunyi('salah'); kata(!BARANG[j].harga ? Kata.kurangBahan(resep(BARANG[j].bahan)) : Kata.kurang(rupiah(BARANG[j].harga - p.uang), BARANG[j].bahan && resep(BARANG[j].bahan)), 5); return false; } bunyi('angkat'); rasa('angkat'); luncur = null;
     if (BARANG[j].jeda) { gores = { j, coretan: [], titik: null }; aksi(); kata(Kata.gores(Kata.NAMA[j])); return true; }
     const a0 = (n) => H.hadapkan(n, U.kali(K.kam, -1)), n = di || H.cariTempat(p, j, K.n, a0(K.n)); pegangan = { j, n, a: a0(n), t: null }; sebab = null; aksi(); nilai(); if (!sebab) kata(Kata.pegang(Kata.NAMA[j])); if (!di) terbang = true; return true;
   }

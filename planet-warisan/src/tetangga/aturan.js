@@ -112,7 +112,7 @@ export function mungkin(s) {
   const L = [], sisa = Musim.sisa(s), musim = Musim.kini(s), batas = musim === 'hujan' ? min(sisa, TITIPAN.batas) : TITIPAN.batas, b = (barang, banyak) => L.push({ barang, banyak });
   if (s.catatan.kebun > 0) for (const [j, t] of Object.entries(TANAMAN)) if (j !== 'padi' && ((t.musim === musim && t.hari < batas) || (s.tas[j] || 0) >= 2)) b(j, j === 'semangka' || j === 'kol' ? 1 : 2);
   for (const j in HASIL) if (s.jelajah.banyak[j] && BAHAN[j].jual && !(musim === 'salju' && HASIL[j].tanaman) && TITIK.some((t) => t.j === j)) b(j, j === 'madu' ? 1 : 2);
-  for (const j in s.ikan) if (HARGA[j] && s.ikan[j].kali > 0) b(j, 1); if (s.ternak.hewan.some((h) => h.j === 'ayam' && Ternak.dewasa(h) && h.k === 'b')) b('telur', 3); if (s.catatan.tebang > 0) b('kayu', 6); if (s.resep.sambal) b('sambal', 1);
+  for (const j in s.ikan) if (HARGA[j] && s.ikan[j].kali > 0) b(j, 1); if (s.ternak.hewan.some((h) => h.j === 'ayam' && Ternak.dewasa(h) && h.k === 'b')) b('telur', 3); if (s.catatan.tebang > 0) b('kayu', 6); if (s.resep.sambal) b('sambal', 1); if (s.bulan.kali > 0) b('tembaga', 2);
   for (const resep in MASAKAN) if (s.resep[resep] && (resep !== 'jagungBakar' || musim === 'kemarau' || s.tas.jagung > 0)) L.push({ resep }); return L;
 }
 const upahnya = (t) => (t.resep ? ribu(hargaPiring(t.resep === 'ikanBakar' ? { resep: 'ikanBakar', bintang: 2, ikan: 'mujair' } : MASAKAN[t.resep].barang ? contoh(`${t.resep}Ayam`) : { resep: t.resep, bintang: 2 }) * 1.2) : t.ke !== undefined ? TITIPAN.antar : ribu(nilaiBarang(t.barang) * t.banyak * TITIPAN.kali + TITIPAN.tambah));

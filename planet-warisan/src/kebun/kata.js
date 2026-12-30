@@ -1,6 +1,6 @@
 // Semua kalimat soal lahan, bibit, dan pasar.
 import { LAHAN, TANAMAN, rupiah } from '../angka.js'; import { HASIL } from '../ternak/kata.js'; import { HASIL as ALAM } from '../jelajah/kata.js';
-export const NAMA = { padi: 'Padi', kangkung: 'Kangkung', bawang: 'Bawang merah', tomat: 'Tomat', jagung: 'Jagung', cabai: 'Cabai', semangka: 'Semangka', singkong: 'Singkong', kacang: 'Kacang tanah', terong: 'Terong', wortel: 'Wortel', kol: 'Kol', stroberi: 'Stroberi', akik: 'Batu akik', ...HASIL, ...ALAM };
+export const NAMA = { padi: 'Padi', kangkung: 'Kangkung', bawang: 'Bawang merah', tomat: 'Tomat', jagung: 'Jagung', cabai: 'Cabai', semangka: 'Semangka', singkong: 'Singkong', kacang: 'Kacang tanah', terong: 'Terong', wortel: 'Wortel', kol: 'Kol', stroberi: 'Stroberi', akik: 'Batu akik', tembaga: 'Tembaga', perak: 'Perak', kristal: 'Kristal', ...HASIL, ...ALAM };
 export const TUTUP = 'Kembali', UANG = 'Uangmu';
 /** Lembar bibit. laku: kira-kira hasil penjualan satu petak sampai habis dipanen. */
 export const BIBIT = {

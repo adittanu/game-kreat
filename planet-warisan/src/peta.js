@@ -36,6 +36,8 @@ export const SEMAK_TEH = [-1.65, -0.55, 0.55, 1.65].flatMap((z, i) => [-2.5, -1.
 // [jenis, halaman, x, z, { putar, skala, r: jari-jari yang tidak bisa dilewati, isi: pilihan bentuk }]
 export const BENDA = [
   ['joglo', 'rumah', 0, 0, { putar: 0.45, skala: 1.02, r: 1.22 }], ['sumur', 'rumah', 1.85, 0.2, { putar: 0.3, skala: 0.86, r: 0.42 }], ['pawon', 'rumah', -1.62, 1.72, { putar: 0.5, skala: 0.92, r: 0.62 }], ['lemari', 'rumah', -0.2, 3.4, { putar: -0.25, r: 0.4 }],
+  // Bajaj Kakek, mogok sejak mendarat. Dipasang sendiri oleh adegan.js, karena bentuknya berubah sesudah dibetulkan dan kadang sedang terbang.
+  ['bajajKakek', 'rumah', -4.1, -1.35, { putar: 0.7, lingkar: [[-0.24, -0.2, 0.34], [0.14, 0.2, 0.34]] }],
   ['gunung', 'gunung', 0, 0, { r: 2.45 }], ['semak', 'gunung', 2.2, 1.9, { r: 0 }],
   ['warung', 'warung', 0, 0, { putar: -0.25, r: 0.95 }], ['semak', 'warung', 1.3, 0.75, { isi: ['#5fb848', '#ffd23e'], r: 0 }],
   ['semak', 'kandang', -2.05, -1.05, { r: 0 }],
@@ -97,6 +99,8 @@ export const LADANG = letak(HALAMAN.kebun, 1.42, 0.24), RAK = letak(HALAMAN.kebu
 export const KANDANG_KAKEK = { n: letak(HALAMAN.kandang, -0.56, 0.04), a: 0.12 };
 /** Letak di atas dermaga [x, z], atau null kalau di luarnya. */
 export const diDermaga = (n) => { if (jarak(n, HALAMAN.danau) > 3.2) return null; const [x, z] = lokal(HALAMAN.danau, n); return Math.abs(x - DERMAGA.x) <= DERMAGA.lebar + 0.02 && z > DERMAGA.dari - 0.05 && z < DERMAGA.ke ? [x, z] : null; };
+/** Tempat parkir bajaj Kakek, dan tempat berdiri di sebelahnya. */
+export const BAJAJ = { n: letak(HALAMAN.rumah, -4.1, -1.35), putar: 0.7, raih: letak(HALAMAN.rumah, -3.62, -0.42), lingkar: [[-4.34, -1.55, 0.34], [-3.96, -1.15, 0.34], [-3.62, -0.42, 0.3]].map(([x, z, r]) => ({ n: letak(HALAMAN.rumah, x, z), r })) };
 /** Rumah tiap tetangga: tiga pemilik jemuran, lalu penjaga pos ronda. Sejak 30 Desember 2026 mereka bepergian, jadi letaknya sekarang ditanyakan ke di() pada tetangga/letak.js. */
 export const TETANGGA = [...JEMURAN3.map((j) => j.orang), HALAMAN.ronda];
 /** Tempat tetangga bepergian. di: tempat berdiri tiap tetangga, urut seperti TETANGGA, dan kosong untuk yang tidak pernah ke sana. lihat: yang dipandang waktu berdiri. gaya: yang dikerjakan di sana. TURUN: tempat Pak Ujang turun dari posnya. */

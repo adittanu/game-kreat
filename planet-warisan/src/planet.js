@@ -73,7 +73,7 @@ export function buatPlanet() {
   // Jalan setapak yang menghubungkan semua halaman, termasuk ke danau di balik gunung.
   catat(J.jalan, () => m.rupa(RUPA.jalan, () => { for (const { titik, lebar, tinggi } of JALUR) pita(m, titik, lebar, JALAN, tinggi); }));
   // Semua bangunan di peta. Pohon dan batunya digambar alam/gambar.js, karena bisa ditebang dan dipecah. Warungnya dipasang di adegan.js, karena berubah waktu dibenahi.
-  const besar = []; for (const [jenis, h, x, z, o] of BENDA) if (jenis !== 'warung') { const dari = m.p.length; di(h, x, z, () => (BENTUK[jenis] || B[jenis])(m, ...(o.isi || [])), o, TUMBUH[jenis]); if (BESAR.includes(jenis)) besar.push([dari, m.p.length]); }
+  const besar = []; for (const [jenis, h, x, z, o] of BENDA) if (jenis !== 'warung' && jenis !== 'bajajKakek') { const dari = m.p.length; di(h, x, z, () => (BENTUK[jenis] || B[jenis])(m, ...(o.isi || [])), o, TUMBUH[jenis]); if (BESAR.includes(jenis)) besar.push([dari, m.p.length]); }
   // Danau penuh, dan dasar kolam yang berlumpur. Air kolamnya terpisah karena bisa surut.
   m.pada(taruh(AIR.danau.n), () => { const dari = m.p.length / 9; genangan(m, AIR.danau.r, 22, ['#2f86b8', '#3f9fc8', '#5dbcd8']); for (let i = dari; i < m.p.length / 9; i++) tutup.push(i); /* airnya tidak ikut memutih */ batuTepi(m, AIR.danau.r, 24, 0.19, (x, z) => z > 0 && Math.abs(x - DERMAGA.x) < 0.62); m.di([0.7, 0, -0.6], () => teratai(m)); m.di([-0.95, -0.06, 0.5], () => teratai(m)); });
   // Dermaga tempat mancing. Papannya dipasang satu-satu supaya mengikuti lengkung planet.

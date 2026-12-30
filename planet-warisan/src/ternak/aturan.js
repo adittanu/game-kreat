@@ -64,8 +64,8 @@ export const diPintu = (s) => D.siap(s).find((t) => jarak(s.orang.n, D.depan(t))
 /* Membangun. Tombolnya ditahan di dekat bangunan yang belum jadi, dan palunya keluar sendiri. Ayunannya diurus alat/aturan.js. */
 /** Yang belum jadi di dekat pemain: { t, n: bagian yang dipukul, d }, atau null. */
 export function bangunanDekat(s) { let b = null; for (const t of D.semua(s)) { if (D.jadi(t) || titik(t.n, s.orang.n) < 0.97) continue; const q = D.bangunan(t, s.orang.n), d = q.d - JALAN.badan; if (d < TERNAK.bangun && (!b || d < b.d)) b = { t, n: q.n, d }; } return b; }
-/** Satu ketukan palu. Mengembalikan { ke, dari, naik: tahap gambarnya bertambah, jadi }. */
-export function ketok(s, t) { const dari = BARANG[t.j].pukul, dulu = D.tahap(t); t.bangun++; const ke = t.bangun; if (ke >= dari) { delete t.bangun; t.hari = s.hari; s.catatan.kandang++; rapikanKandang(s); } return { ke, dari, naik: D.tahap(t) > dulu, jadi: D.jadi(t) }; }
+/** Satu ketukan palu. kuat: dihitung berapa, menurut tingkat palunya. Mengembalikan { ke, dari, naik: tahap gambarnya bertambah, jadi }. */
+export function ketok(s, t, kuat = 1) { const dari = BARANG[t.j].pukul, dulu = D.tahap(t); t.bangun = Math.min(dari, t.bangun + kuat); const ke = t.bangun; if (ke >= dari) { delete t.bangun; t.hari = s.hari; s.catatan.kandang++; rapikanKandang(s); } return { ke, dari, naik: D.tahap(t) > dulu, jadi: D.jadi(t) }; }
 /** Kandang siap pakai di tempat kosong terdekat, untuk simpanan lama dan percobaan. */
 export function dirikan(s, j, dekat = KANDANG_KAKEK.n) {
   // Dicari juga di kiri dan kanannya, supaya kandangnya berjajar. Yang berdiri tepat di depan kandang lain menutupi pemain yang sedang memberi makan di situ.

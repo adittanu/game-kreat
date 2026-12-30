@@ -31,9 +31,9 @@ const acak = (k) => { k.benih = (k.benih * 16807) % 2147483647; return (k.benih 
 const kabar = (k, jenis, isi = {}) => { k.kabar.push({ jenis, ...isi }); };
 const ke = (k, langkah) => { k.langkah = langkah; k.lama = 0; k.beres = 0; kabar(k, 'langkah', { langkah }); };
 
-/** bekal: { terang: 0 sampai 1, baru: belum pernah dapat ikan, rekor: { jenis: cm terpanjang } }. Yang baru pertama kali kebagian ikan kecil di dekat dermaga dan waktu menyentak yang lebih panjang. */
-export function mulai(benih = 7, { terang = 1, baru = false, rekor = {} } = {}) {
-  const k = { benih: (benih * 7919) % 2147483646 + 1, langkah: 'umpan', lama: 0, beres: 0, t: 0, selesai: false, kabar: [], baru, rekor, umpan: -1,
+/** bekal: { terang: 0 sampai 1, baru: belum pernah dapat ikan, rekor: { jenis: cm terpanjang }, senar dan panjang: dari tingkat jorannya, lihat TINGKAT di angka.js }. Yang baru pertama kali kebagian ikan kecil di dekat dermaga dan waktu menyentak yang lebih panjang. */
+export function mulai(benih = 7, { terang = 1, baru = false, rekor = {}, senar = 1, panjang = 1 } = {}) {
+  const k = { benih: (benih * 7919) % 2147483646 + 1, langkah: 'umpan', lama: 0, beres: 0, t: 0, selesai: false, kabar: [], baru, rekor, senar, umpan: -1,
     ikan: [], teratai: [], bidik: null, apung: { x: 0, z: -1.6 }, terbang: -1, tuju: null,
     calon: -1, cium: 0, jeda: 0, sambar: -1, sepi: 0, cek: 0, goyang: 0,
     kail: -1, d: 0, x: 0, arah: 1, fase: 'tenang', sisa: 0, tenaga: 1, tegang: 0, aus: 0, longgar: 0, putar: 0, gulungan: 0, joran: 0,
@@ -43,7 +43,7 @@ export function mulai(benih = 7, { terang = 1, baru = false, rekor = {} } = {}) 
   const nama = Object.keys(JENIS), bobot = nama.map((n) => JENIS[n].malam + (JENIS[n].siang - JENIS[n].malam) * terang), semua = bobot.reduce((a, b) => a + b, 0), sandal = !baru && acak(k) < PELUANG.sandal;
   for (let i = 0; i < PELUANG.banyak; i++) {
     let r = acak(k) * semua, j = 0; while (r > bobot[j] && j < nama.length - 1) r -= bobot[j++]; const n = baru && i < 3 ? 'mujair' : sandal && i === 2 ? 'sandal' : nama[j], [a, b] = JENIS[n].cm, u = (acak(k) + acak(k)) / 2;
-    k.ikan.push({ j: n, cm: Math.round(a + (b - a) * u), x: antara(k, -1.4, 1.4), z: baru && i < 2 ? antara(k, -1.6, -2.4) : rumah(Math.round(a + (b - a) * u)) + antara(k, -0.7, 0.7), arah: antara(k, 0, 2 * PI), laju: 0, tx: 0, tz: -2, ganti: 0, takut: 0, ayun: antara(k, 0, 6) });
+    k.ikan.push({ j: n, cm: Math.round((a + (b - a) * u) * (n === 'sandal' ? 1 : panjang)), x: antara(k, -1.4, 1.4), z: baru && i < 2 ? antara(k, -1.6, -2.4) : rumah(Math.round(a + (b - a) * u)) + antara(k, -0.7, 0.7), arah: antara(k, 0, 2 * PI), laju: 0, tx: 0, tz: -2, ganti: 0, takut: 0, ayun: antara(k, 0, 6) });
   }
   return k;
 }
@@ -135,8 +135,8 @@ function lawan(k, m, dt) {
     else { k.fase = 'ancang'; k.sisa = TARIK.ancang; k.arah = k.x > 0.8 ? -1 : k.x < -0.8 ? 1 : acak(k) < 0.5 ? -1 : 1; kabar(k, 'ancang', { arah: k.arah }); }
   }
   const mau = lari ? 0.5 + 0.21 * K + 0.45 * G + 0.15 * searah : 0.16 + 0.42 * G + 0.1 * K; k.tegang += (mau - k.tegang) * min(1, dt * TARIK.ikut);
-  const [kendur, kencang] = TARIK.pas, dulu = k.aus; if (k.tegang > kencang) k.aus += (k.tegang - kencang) * TARIK.aus * dt; else k.aus = max(0, k.aus - 0.11 * dt); c.ausPuncak = max(c.ausPuncak, k.aus); if (dulu < 0.5 && k.aus >= 0.5) kabar(k, 'hampirPutus');
-  if (k.tegang < kendur && k.lama > 1.2) k.longgar += TARIK.longgar * dt; else k.longgar = max(0, k.longgar - 0.5 * dt);
+  const [kendur, kencang] = TARIK.pas, dulu = k.aus; if (k.tegang > kencang) k.aus += (k.tegang - kencang) * TARIK.aus * k.senar * dt; else k.aus = max(0, k.aus - 0.11 * dt); c.ausPuncak = max(c.ausPuncak, k.aus); if (dulu < 0.5 && k.aus >= 0.5) kabar(k, 'hampirPutus');
+  if (k.tegang < kendur && k.lama > 1.2) k.longgar += TARIK.longgar * k.senar * dt; else k.longgar = max(0, k.longgar - 0.5 * dt);
   if (lari) { k.d += (0.4 + 0.32 * K) * (menahan ? 0.35 : 1) * (0.5 + 0.5 * k.tenaga) * dt; k.x += k.arah * 0.95 * (menahan ? 0.4 : 1) * dt; k.tenaga -= ((menahan ? 0.36 : 0.13) / K) * dt; if (menahan) c.lawan += dt; } else { k.d -= G * TARIK.gulung * (1 - 0.32 * k.tenaga) * dt; k.x += (0 - k.x) * min(1, dt * 0.6 * G); k.tenaga -= (0.035 * G * dt) / K; }
   k.tenaga = max(0, k.tenaga); k.x = jepit(k.x, -1.6, 1.6); k.d = min(4.5, k.d); q.x = k.x; q.z = -k.d; const a = lari ? atan2(k.arah * 0.9, -0.5) : atan2(-k.x * 0.3, 1); let e = a - q.arah; e = atan2(sin(e), cos(e)); q.arah += e * min(1, dt * 7); q.ayun += dt * (lari ? 20 : 9); q.laju = lari ? 1 : 0.4;
   if (k.aus >= 1) return gagal(k, 'putus'); if (k.longgar >= 1) return gagal(k, 'lepas');

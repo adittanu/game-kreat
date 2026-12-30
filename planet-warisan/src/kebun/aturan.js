@@ -1,7 +1,7 @@
 // Aturan lahan dan tanaman, terpisah dari tampilan. Lahannya dicangkul di rumput mana pun, lalu ditanami bibit apa saja: padi, sayur, atau buah. Yang memanggilnya aturan.js planet.
 // s.petak = [{ n, a: letak dan putarannya (lihat petak.js), j: tanaman atau '', umur: hari, basah: 0-1, layu, banjir: 0-1, gulma, ulat: banyaknya, kali: sudah berapa kali dipanen, rawat: belum pernah telantar, gembur: 0-1 }].
 // s.kebun = { benih, pilih: bibit yang sedang dipegang, gratis: sisa bibit dari Kakek, hasil: { tanaman: banyaknya yang pernah dipanen }, hari: hari terakhir kebunnya ditinggalkan, peti: { tanaman: banyaknya yang menunggu kurir }, tanam, kirim: berapa kali, hariKirim: hari terakhir mengirim, total: rupiah }. s.kurir = { tahap: '', 'datang', 'muat', atau 'pulang', t: sisa detiknya, nilai: rupiah }.
-import { BAHAN, CAMPUR, HASIL, KEBUN, KURIR, LAHAN, PADI, TANAMAN } from '../angka.js'; import { diHari } from '../musim/aturan.js'; import * as Hias from '../hias/aturan.js'; import { BASAH, HALAMAN, PETI } from '../peta.js'; import { geser, jarak, kali, panjang, rangka, satukan, tambah } from '../ruang.js'; import * as Petak from '../petak.js'; import * as Alam from '../alam/aturan.js'; import { semangat } from '../masakan/aturan.js'; import { dijanjikan } from '../tetangga/letak.js';
+import { BAHAN, CAMPUR, HASIL, KEBUN, KURIR, LAHAN, PADI, TANAMAN, TINGKAT } from '../angka.js'; import { diHari } from '../musim/aturan.js'; import * as Hias from '../hias/aturan.js'; import { BASAH, HALAMAN, PETI } from '../peta.js'; import { geser, jarak, kali, panjang, rangka, satukan, tambah } from '../ruang.js'; import * as Petak from '../petak.js'; import * as Alam from '../alam/aturan.js'; import { semangat } from '../masakan/aturan.js'; import { dijanjikan } from '../tetangga/letak.js'; import { tingkat } from '../alat/tingkat.js';
 const { min, max, floor, round } = Math, { SISI, SAWAH_KAKEK, KEBUN_KAKEK, terdekat } = Petak, angka = Number.isFinite, bulat = (x, a, b) => max(a, min(b, floor(angka(x) ? x : 0)));
 /** Letak empat tanaman di satu petak, dan rumput liar di sela-selanya. Dihitung dari tengah petaknya. */
 export const LUBANG = [[-0.22, -0.21], [0.22, -0.21], [-0.22, 0.23], [0.22, 0.23]], LETAK_GULMA = [[0.01, 0.02], [-0.33, 0.03], [0.34, 0.05], [-0.01, -0.33], [0.03, 0.36]];
@@ -103,7 +103,12 @@ export function tanam(s, p, j) { if (p.j || p.gembur < 1 || !bisaBibit(s, j)) re
 /** Menyiram. Mengembalikan true waktu petaknya baru saja basah seluruhnya. */
 export function siram(p, banyak) { if (p.basah >= 1 || banyak <= 0) return false; p.basah = min(1, p.basah + banyak); if (p.basah < 0.999) return false; p.basah = 1; if (p.j) p.layu = false; return true; }
 /** Mencangkul sedikit. o: petak lama yang mengeras, atau lahan baru yang sedang dibuat. Mengembalikan ayunan ke berapa yang baru saja kena tanah, atau 0. */
-export function cangkul(o, banyak) { const lama = floor(o.gembur * KEBUN.ayun + 1e-6); o.gembur = min(1, o.gembur + banyak); if (o.gembur > 0.999) o.gembur = 1; const n = floor(o.gembur * KEBUN.ayun + 1e-6); if (n === lama) return 0; if (o.gulma) o.gulma = o.gembur >= 1 ? 0 : max(0, o.gulma - 1); return n; }
+export function cangkul(o, banyak, ayun = KEBUN.ayun) { const lama = floor(o.gembur * ayun + 1e-6); o.gembur = min(1, o.gembur + banyak); if (o.gembur > 0.999) o.gembur = 1; const n = floor(o.gembur * ayun + 1e-6); if (n === lama) return 0; if (o.gulma) o.gulma = o.gembur >= 1 ? 0 : max(0, o.gulma - 1); return n; }
+
+/** Ayunan cangkul sampai satu petak gembur, menurut tingkat cangkulnya. */
+export const ayunan = (s) => TINGKAT.ayun[tingkat(s, 'cangkul')];
+/** Petak haus di sekeliling p yang ikut tersiram gembor yang sudah ditingkatkan. */
+const sekitarnya = (s, p) => { const n = TINGKAT.petak[tingkat(s, 'gembor')] - 1; return n ? s.petak.filter((q) => q !== p && !padi(q) && haus(s, q) && jarak(q.n, p.n) < SISI * TINGKAT.jauh).sort((a, b) => jarak(a.n, p.n) - jarak(b.n, p.n)).slice(0, n) : []; };
 
 /** Satu langkah di lahan: memanen dengan melewatinya, dan selebihnya dengan menahan tombol sambil berjalan. A: isi tombol besar sebelum orangnya bergeser. Satu tahanan membereskan satu macam pekerjaan di semua petak yang dilewati, lalu berganti ke pekerjaan berikutnya. Menanam dan membuka lahan baru selalu butuh tekanan baru. */
 export function maju(s, m, A, dt, kabar) {
@@ -115,10 +120,10 @@ export function maju(s, m, A, dt, kabar) {
   if (g === 'cangkul') {
     // Lahan baru dikunci sampai selesai, walau kakinya sudah sedikit melewatinya.
     if (s.garapan && jarak(s.garapan.n, o.n) > LAHAN.lepas) s.garapan = null; if (!s.garapan && !p && !penuh(s)) { const q = calon(s); if (q) s.garapan = { ...q, gembur: 0 }; } const q = s.garapan || (cocok ? p : null);
-    if (q) { s.sedang = g; const ke = cangkul(q, dt / kerja); if (ke) kabar('cangkul', { letak: q.n, a: q.a, ke, baru: !!s.garapan }); if (s.garapan?.gembur >= 1) { const baru = { n: q.n, a: q.a, ...kosong() }; s.garapan = null; s.petak.push(baru); s.catatan.lahan++; if (!s.catatan.bibit) s.kebun.pilih = ''; kabar('lahanJadi', { i: s.petak.length - 1, letak: q.n }); } }
+    if (q) { s.sedang = g; const ayun = ayunan(s), ke = cangkul(q, (dt / kerja) * (KEBUN.ayun / ayun), ayun); if (ke) kabar('cangkul', { letak: q.n, a: q.a, ke, dari: ayun, baru: !!s.garapan }); if (s.garapan?.gembur >= 1) { const baru = { n: q.n, a: q.a, ...kosong() }; s.garapan = null; s.petak.push(baru); s.catatan.lahan++; if (!s.catatan.bibit) s.kebun.pilih = ''; kabar('lahanJadi', { i: s.petak.length - 1, letak: q.n }); } }
   }
   if (g === 'tanam' && cocok && !s.jedaTanam) { const h = tanam(s, p, bibitKini(s)); if (h) { s.jedaTanam = KEBUN.jedaTanam; s.catatan.tanam++; if (h.j !== 'padi') { s.catatan.kebun++; s.urus = 1; } kabar('tanam', { i, letak: p.n, ...h }); } }
-  if (g === 'gembor' && cocok) { s.sedang = g; if (siram(p, dt / kerja)) { s.catatan.siram++; kabar('subur', { i, letak: p.n, segar: true }); } }
+  if (g === 'gembor' && cocok) { s.sedang = g; if (siram(p, dt / kerja)) { s.catatan.siram++; kabar('subur', { i, letak: p.n, segar: true }); for (const q of sekitarnya(s, p)) if (siram(q, 1)) { s.catatan.siram++; kabar('subur', { i: s.petak.indexOf(q), letak: q.n, segar: true, ikut: true }); } } }
   if ((g === 'cabut' || g === 'usir') && cocok) { s.sedang = g; const apa = g === 'cabut' ? 'gulma' : 'ulat'; if ((s.lamaGarap += dt) >= kerja) { s.lamaGarap = 0; p[apa]--; kabar(g, { i, letak: p.n, sisa: p[apa] }); } } else s.lamaGarap = 0;
   // Selesai kalau tidak ada lagi yang sama di sekitarnya, atau kalau cangkulnya sudah tidak mengenai apa-apa.
   s.nganggur = s.sedang || g === 'tanam' && cocok ? 0 : s.nganggur + dt; if (g === 'cangkul' ? s.nganggur > KEBUN.usai : (g === 'tanam' && !bibitKini(s)) || (s.nganggur > 0.05 && terdekat(s.petak, o.n, (q) => perlu(s, q) === g)[1] > KEBUN.sekitar)) s.garap = 'usai';
