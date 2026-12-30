@@ -11,9 +11,9 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `tongkrongan-gaib/` | game kartu bareng hantu | versi lawan bot dan main bareng teman tayang, tiga meja dari lima |
 | `sultan-kaki-lima/` | rebutan lapak pasar malam, ala monopoli | versi lawan bot tayang, mode online sudah jadi tapi belum dipasang |
 | `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
-| `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
+| `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot dan main sebagai hantu tayang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
-| `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, membuat lahan dan bertani, menebang pohon dan memecah batu, menjelajahi alam liarnya, menghias planetnya, mengisi rumah, ganti baju, menambang di bulan, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, tas, alat, kendali satu jempol, ternak, alam liar, dan empat resep baru selesai pada 29 Desember 2026, tetangga serta tambang di bulan pada 30 Desember 2026, siap dipasang tapi belum tayang |
+| `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, membuat lahan dan bertani, menebang pohon dan memecah batu, menjelajahi alam liarnya, menghias planetnya, mengisi rumah, ganti baju, menambang di bulan, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, tas, alat, kendali satu jempol, ternak, alam liar, dan empat resep baru selesai pada 29 Desember 2026, tetangga serta tambang di bulan pada 30 Desember 2026, tayang sejak hari itu |
 | `trailer/` | trailer tegak tiap game untuk YouTube Shorts dan Reels | tujuh trailer dan satu gabungan, belum diunggah ke mana pun |
 
 ## Perintah
@@ -50,8 +50,8 @@ Yang belum pernah dicoba: HP sungguhan dan Safari di iPhone.
 
 Pada 27 Desember 2026 pemilik meminta satu trailer untuk tiap game, format YouTube Shorts dan Reels, dan dibuat dengan HyperFrames. Hasilnya di `trailer/hasil/<game>.mp4`: 1080x1920, 30 gambar sedetik, sekitar 23 sampai 30 detik.
 
-- Gambar, efek suara, dan musiknya direkam dari kode gamenya sendiri, bukan dari HP sungguhan. Tongkrongan Gaib dan Sultan Kaki Lima memakai kode di folder ini, jadi sedikit berbeda dari yang tayang.
-- Monster Kolong dan Planet Warisan belum tayang, jadi di akhir trailernya tertulis "Segera" tanpa alamat. Monster Kolong direkam di kamar buatan, bukan lewat kamera. Planet Warisan direkam dari isi folder ini pada 29 Desember 2026.
+- Gambar, efek suara, dan musiknya direkam dari kode gamenya sendiri, bukan dari HP sungguhan. Sultan Kaki Lima memakai kode di folder ini, jadi sedikit berbeda dari yang tayang.
+- Di akhir trailer Monster Kolong dan Planet Warisan tertulis "Segera" tanpa alamat, karena keduanya belum tayang waktu trailernya dibuat. Planet Warisan sudah tayang sejak 30 Desember 2026, jadi penutup trailernya perlu diperbarui. Monster Kolong direkam di kamar buatan, bukan lewat kamera. Planet Warisan direkam dari isi folder ini pada 29 Desember 2026.
 - Trailer gabungan diminta pemilik pada 29 Desember 2026, sekitar 52 detik, di `trailer/hasil/gabungan.mp4`. Versi pertamanya bercerita sambung-menyambung dan tidak disukai pemilik. Sekarang isinya memperkenalkan game satu per satu: logo, tiga keterangan, dan tiga rekaman. Penutupnya, atas permintaan pemilik, menyebut gamenya masih versi beta tapi sudah bisa langsung dimainkan.
 - Klip dan musik trailer gabungan disalin dari trailer tiap game, sedangkan penutupnya diambil dari `situs/daftar-game.mjs`. Kalau ada game baru yang tayang, bagian dan letak lajurnya di `trailer/gabungan/naskah.mjs` perlu ditambah.
 - Rekam klip: `AKAR=<salinan game> node trailer/rekam/<game>.mjs <bagian>`. Awali dengan `FOTO=<folder>` untuk memotret saja, jauh lebih cepat. Musiknya lewat `rekam/musik.mjs`, bunyi perpindahannya lewat `rekam/bunyi.mjs`.
@@ -94,7 +94,7 @@ Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, dan enak tidaknya suar
 
 Versi lawan bot dan main bareng teman tayang di https://game.kreat.id/tongkrongan-gaib/ sejak 27 Desember 2026 dengan tiga meja pertama. Yang tersisa adalah dua meja terakhir. Gaya gambarnya sudah disetujui, contohnya `tongkrongan-gaib/gambar/contoh-meja.png` dan `contoh-nempel.png`. Tampilan yang tayang ada di `main-tiga-layar.jpg` dan `online-tiga-layar.jpg`, folder yang sama.
 
-Pada 27 Desember 2026 rasa main, tampilan tombol, gerak benda, dan tempo mejanya diperbaiki dengan empat skill game. Hasilnya baru ada di folder ini, belum dipasang. Contohnya `rasa-sebelum-sesudah.jpg` dan `rasa-tiga-layar.jpg`.
+Pada 27 Desember 2026 rasa main, tampilan tombol, gerak benda, dan tempo mejanya diperbaiki dengan empat skill game. Hasilnya tayang sejak 30 Desember 2026 atas izin pemilik. Contohnya `rasa-sebelum-sesudah.jpg` dan `rasa-tiga-layar.jpg`.
 
 Yang belum pernah dicoba: HP sungguhan, Safari di iPhone, main bareng lewat sinyal seluler, dan enak tidaknya suara. Ketawa Mbak Kunti masih suara buatan komputer.
 
@@ -360,7 +360,7 @@ Yang diminta pemilik proyek: cara mainnya terinspirasi Dead by Daylight, tapi ce
 
 Versi lawan bot yang lengkap ada di https://game.kreat.id/numpang-lewat/ sejak 27 Desember 2026. Panelnya di halaman depan diizinkan pemilik dan tayang pada hari yang sama. Tampilannya ada di `numpang-lewat/gambar/versi-lengkap.jpg`.
 
-Main sebagai hantu selesai dibuat dan dites pada 27 Desember 2026, tapi baru ada di folder ini. Pemasangannya menunggu izin pemilik. Tampilannya ada di `numpang-lewat/gambar/main-hantu.jpg`.
+Main sebagai hantu selesai dibuat dan dites pada 27 Desember 2026, dan tayang sejak 30 Desember 2026 atas izin pemilik. Tampilannya ada di `numpang-lewat/gambar/main-hantu.jpg`.
 
 Keputusan pemilik setelah melihat prototipenya, 27 Desember 2026: suasananya sudah cukup tapi lebih mencekam lebih bagus. Tingkat sulitnya medium dulu, karena nanti lawannya orang lewat mode online. Suara dikerjakan paling akhir, termasuk tawa kuntilanak yang mungkin dibuat lewat ElevenLabs.
 
@@ -372,7 +372,7 @@ Ceritanya, mobil travel mogok di kampung yang tidak ada di peta. Penumpangnya ha
 
 1. Prototipe kejar-kejaran: satu peta, satu pemain, dan kuntilanak yang digerakkan bot. Selesai.
 2. Versi lawan bot yang lengkap, dengan tiga hantu dan empat tokoh. Selesai.
-3. Main sebagai hantu. Selesai, belum dipasang.
+3. Main sebagai hantu. Selesai.
 4. Online lewat tautan.
 
 ### Aturan
@@ -532,7 +532,7 @@ Yang diminta pemilik proyek:
 - ada cerita di awal, lalu pemain membentuk planetnya sesuka hati: membangun rumah, mengisi dalamnya, ganti baju, dan beternak
 - bisa terbang ke planet orang lain, memamerkan planet ke media sosial, dan bermain bersama: mancing, mengobrol, dan menambang di bulan
 
-Gaya gambarnya komik penuh, dipilih pemilik pada 29 Desember 2026. Tampilannya ada di `komik-planet.jpg`, `komik-orang.jpg`, dan `komik-dekat.jpg` di `planet-warisan/gambar/`, dan penjelasannya di bagian Gaya gambar. Gambar yang lebih lama masih low poly, tapi isinya tetap berlaku: `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `musim.jpg`, `menghias.jpg`, `ganti-baju.jpg`, `isi-rumah.jpg`, `foto-pamer.jpg`, `kebun.jpg`, `alat.jpg`, `ternak.jpg`, `goreng.jpg`, `alam-liar.jpg`, `satu-jempol.jpg`, `resep-baru.jpg`, `pilih-masakan.jpg`, `tetangga.jpg`, `bulan.jpg`, dan `bengkel.jpg`, folder yang sama. Tombol di planetnya yang terbaru hanya ada di `bulan.jpg`, `bengkel.jpg`, `tetangga.jpg`, `satu-jempol.jpg`, `ternak.jpg`, `alam-liar.jpg`, dan `pilih-masakan.jpg`, sedangkan gambar lain masih memuat susunan lama. Pada 30 Desember 2026 pemilik meminta gamenya masuk halaman depan. Panelnya sudah jadi, tapi belum dipasang ke game.kreat.id.
+Gaya gambarnya komik penuh, dipilih pemilik pada 29 Desember 2026. Tampilannya ada di `komik-planet.jpg`, `komik-orang.jpg`, dan `komik-dekat.jpg` di `planet-warisan/gambar/`, dan penjelasannya di bagian Gaya gambar. Gambar yang lebih lama masih low poly, tapi isinya tetap berlaku: `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `musim.jpg`, `menghias.jpg`, `ganti-baju.jpg`, `isi-rumah.jpg`, `foto-pamer.jpg`, `kebun.jpg`, `alat.jpg`, `ternak.jpg`, `goreng.jpg`, `alam-liar.jpg`, `satu-jempol.jpg`, `resep-baru.jpg`, `pilih-masakan.jpg`, `tetangga.jpg`, `bulan.jpg`, dan `bengkel.jpg`, folder yang sama. Tombol di planetnya yang terbaru hanya ada di `bulan.jpg`, `bengkel.jpg`, `tetangga.jpg`, `satu-jempol.jpg`, `ternak.jpg`, `alam-liar.jpg`, dan `pilih-masakan.jpg`, sedangkan gambar lain masih memuat susunan lama. Pada 30 Desember 2026 pemilik meminta gamenya masuk halaman depan. Panelnya dan gamenya tayang di https://game.kreat.id/planet-warisan/ pada hari yang sama, atas izin pemilik.
 
 Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?goreng`, `?sambal`, `?kopi`, `?sate`, `?jagung`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, `?rumah`, `?foto`, `?kebun`, `?alat`, `?ternak`, `?jelajah`, `?tetangga`, `?bulan`, `?musim=salju`, atau `?pembuka` untuk langsung membuka bagiannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
 
