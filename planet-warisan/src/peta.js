@@ -97,8 +97,20 @@ export const LADANG = letak(HALAMAN.kebun, 1.42, 0.24), RAK = letak(HALAMAN.kebu
 export const KANDANG_KAKEK = { n: letak(HALAMAN.kandang, -0.56, 0.04), a: 0.12 };
 /** Letak di atas dermaga [x, z], atau null kalau di luarnya. */
 export const diDermaga = (n) => { if (jarak(n, HALAMAN.danau) > 3.2) return null; const [x, z] = lokal(HALAMAN.danau, n); return Math.abs(x - DERMAGA.x) <= DERMAGA.lebar + 0.02 && z > DERMAGA.dari - 0.05 && z < DERMAGA.ke ? [x, z] : null; };
-/** Yang bisa dikasih masakan: tiga pemilik jemuran, lalu penjaga pos ronda. */
+/** Rumah tiap tetangga: tiga pemilik jemuran, lalu penjaga pos ronda. Sejak 30 Desember 2026 mereka bepergian, jadi letaknya sekarang ditanyakan ke di() pada tetangga/letak.js. */
 export const TETANGGA = [...JEMURAN3.map((j) => j.orang), HALAMAN.ronda];
+/** Tempat tetangga bepergian. di: tempat berdiri tiap tetangga, urut seperti TETANGGA, dan kosong untuk yang tidak pernah ke sana. lihat: yang dipandang waktu berdiri. gaya: yang dikerjakan di sana. TURUN: tempat Pak Ujang turun dari posnya. */
+export const TURUN = t('ronda', 0, 1.35), SINGGAH = {
+  warung: { di: [t('warung', 1.0, 1.95), t('warung', 1.6, 2.05), t('warung', 2.15, 1.75), t('warung', 0.45, 2.4)], lihat: HALAMAN.warung, gaya: 'ngobrol' },
+  ronda: { di: [t('ronda', 0.55, 2.0), t('ronda', -0.62, 2.05), t('ronda', 1.25, 2.1), HALAMAN.ronda], lihat: HALAMAN.ronda, gaya: 'ngobrol' },
+  danau: { di: [t('danau', 1.62, 2.15), t('danau', 2.62, 0.55), t('danau', 2.22, 1.45), t('danau', -2.32, 0.72)], lihat: HALAMAN.danau, gaya: 'pandang' },
+  kebun: { di: [t('kebun', 0.5, 2.6), t('kebun', -0.45, 3.2), t('kebun', 0.02, 2.95), t('kebun', 1.12, 2.2)], lihat: HALAMAN.kebun, gaya: 'pandang' },
+  padang: { di: [null, t('padang', 0.6, -0.55), null, null], lihat: t('padang', 1.6, 0.2), gaya: 'petik' }, teh: { di: [null, t('teh', 0.42, -2.75), null, null], lihat: t('teh', 0.85, -1.6), gaya: 'petik' }, telaga: { di: [null, null, t('telaga', -0.95, -3.0), null], lihat: HALAMAN.telaga, gaya: 'pandang' },
+  // Bertamu ke rumah tetangga lain. Yang punya rumah tetap di tempatnya sendiri.
+  tuti: { di: [JEMURAN3[0].orang, t('sawah', 0.02, -3.4), t('sawah', 0.05, -2.72), t('sawah', 1.35, -2.55)], lihat: t('sawah', 0.7, -2.6), gaya: 'ngobrol' }, nining: { di: [t('bukit', 2.5, 0.42), JEMURAN3[1].orang, t('bukit', 2.38, 1.12), t('bukit', 1.2, 0.98)], lihat: t('bukit', 1.85, 1.0), gaya: 'ngobrol' }, ratmi: { di: [t('pantai', -2.35, 0.95), t('pantai', -1.0, 1.25), JEMURAN3[2].orang, t('pantai', -2.25, 1.55)], lihat: t('pantai', -1.65, 1.35), gaya: 'ngobrol' },
+};
+/** Tempat tumpeng waktu tiap tetangga berulang tahun, di tengah tempat tamunya berdiri. */
+export const MEJA = [SINGGAH.tuti.lihat, SINGGAH.nining.lihat, SINGGAH.ratmi.lihat, t('ronda', 0.35, 1.45)];
 /** Hasil alam yang bisa dipungut dengan melewatinya, dan tumbuh lagi beberapa hari kemudian: { id, j: jenis, n, putar, skala, r: batang yang tidak bisa dilewati }. */
 export const TITIK = [
   ...[['hutan', -2.2, -2.0], ['hutan', 1.95, 1.4], ['hutan', -1.7, 2.9], ['beringin', 1.15, -0.25], ['beringin', 0.45, 1.0], ['beringin', -0.55, -1.15], ['pinus', 1.5, 0.45], ['pinus', -2.3, -2.4]].map((q) => ['jamur', ...q]), ...[['matahari', -1.9, 0.6], ['matahari', 0.1, 0.65], ['matahari', 2.0, 0.7]].map((q) => ['madu', ...q, 0.12]),
@@ -111,10 +123,10 @@ export const TITIK = [
 export const LINGKAR = BENDA.flatMap(([, h, x, z, { r, lingkar }]) => (lingkar ? lingkar.map(([a, b, c]) => ({ n: letak(HALAMAN[h], x + a, z + b), r: c, h })) : r ? [{ n: letak(HALAMAN[h], x, z), r, h }] : []));
 /** Halaman yang ditambahkan belakangan di sisi bawah planet. Simpanan dari sebelum itu bisa saja punya bangunan di tempatnya. */
 export const LIAR = ['teh', 'telaga', 'curug', 'kopi', 'candi', 'panas', 'matahari', 'beringin', 'savana', 'pinus', 'kawah', 'bambu', 'laguna'];
-/** Lingkaran yang tidak bisa dilewati: { n, r }. Tiang jemuran dan pemiliknya ikut. Pohon dan batu tidak ada di sini, karena bisa hilang. Mintalah ke alam/aturan.js. */
+/** Lingkaran yang tidak bisa dilewati: { n, r }. Tiang jemuran ikut. Pohon dan batu tidak ada di sini, karena bisa hilang. Mintalah ke alam/aturan.js. Tetangga juga tidak ada, karena mereka bepergian. Mintalah ke tetangga/aturan.js. */
 export const HALANGAN = [
   ...LINGKAR, ...TITIK.filter((q) => q.r), ...Object.values(AIR).map(({ n, r }) => ({ n, r, air: true })), ...ALIRAN,
-  ...JEMURAN3.flatMap((j) => [-0.95, 0.95].map((s) => ({ n: letak(HALAMAN[j.h], j.x + s * Math.cos(j.putar), j.z - s * Math.sin(j.putar)), r: 0.1 }))), ...JEMURAN3.map((j) => ({ n: j.orang, r: 0.26 })),
+  ...JEMURAN3.flatMap((j) => [-0.95, 0.95].map((s) => ({ n: letak(HALAMAN[j.h], j.x + s * Math.cos(j.putar), j.z - s * Math.sin(j.putar)), r: 0.1 }))),
 ];
 /** Pohon di planet: { id: tetap sama walau urutannya berubah, j: jenis, n, r, putar, skala, h: halamannya }. Kelapa yang condong ke kiri cukup diputar, dan tingginya lewat skala. */
 export const POHON = POHONNYA.map(([j, h, x, z, { putar = 0, skala = 1, r, isi: [tinggi, condong] = [2.3, 1] }]) => ({ id: `${h}:${x}:${z}`, j, h, n: letak(HALAMAN[h], x, z), r, putar: putar + (condong < 0 ? Math.PI : 0), skala: j === 'kelapa' ? (skala * tinggi) / 2.3 : skala }));

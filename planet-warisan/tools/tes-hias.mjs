@@ -3,7 +3,7 @@ import * as A from '../src/aturan.js'; import * as H from '../src/hias/aturan.js
 let n = 0, gagal = 0; const cek = (nama, ya, isi = '') => { n++; if (!ya) { gagal++; console.log(`GAGAL ${nama}`, isi); } }, baru = (uang = 0) => { const s = A.mulai(7); s.hias.taruh = []; s.ternak.hewan = []; s.ternak.eram = []; s.uang = uang; s.kabar = []; return s; }, salin = (x) => JSON.parse(JSON.stringify(x)), sepi = U.arah(98, -33);
 
 /* Daftar barang */
-for (const j of H.JENIS) { const B = BARANG[j]; cek(`${j}: harganya kelipatan seribu`, B.harga > 0 && B.harga % 1000 === 0); cek(`${j}: punya tempat`, H.lebar(j) > 0.1 && H.lebar(j) < (B.ternak ? 2.6 : 1.4), H.lebar(j)); cek(`${j}: bisa ditaruh di tanah kosong`, H.halangan(baru(), j, sepi) === null); if (B.jeda) cek(`${j}: potongannya lebih pendek dari jedanya`, H.lebar(j) * 2 < B.jeda * 1.35, H.lebar(j)); }
+for (const j of H.JENIS) { const B = BARANG[j]; cek(`${j}: harganya kelipatan seribu, atau tidak dijual`, B.hadiah ? !B.harga && !B.bahan : B.harga > 0 && B.harga % 1000 === 0); cek(`${j}: punya tempat`, H.lebar(j) > 0.1 && H.lebar(j) < (B.ternak ? 2.6 : 1.4), H.lebar(j)); cek(`${j}: bisa ditaruh di tanah kosong`, H.halangan(baru(), j, sepi) === null); if (B.jeda) cek(`${j}: potongannya lebih pendek dari jedanya`, H.lebar(j) * 2 < B.jeda * 1.35, H.lebar(j)); }
 cek('tiap kelompok ada isinya', H.KELOMPOK.every((k) => H.isiKelompok(k).length >= 3)); cek('isi gudang Kakek dikenal', Object.keys(HIAS.gudang).every((j) => BARANG[j]));
 
 /* Letak */

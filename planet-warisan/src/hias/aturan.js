@@ -1,6 +1,6 @@
 // Aturan menghias planet, terpisah dari tampilan: letak yang boleh dipakai, membeli, memindahkan, dan menyimpan barang, serta tanaman yang tumbuh tiap pagi.
 // s.hias = { taruh: [{ j: jenis, n: letak, a: putaran, hari: hari dipasang atau terakhir ditebang, tebang: pernah ditebang, bangun dan telur: hanya untuk kandang, lihat ternak/kandang.js }], gudang: { jenis: banyaknya yang ada di tas }, puji: jenis yang sudah dipuji tiap tetangga, hariPuji }.
-import * as U from '../ruang.js'; import { ALAM, BARANG, HIAS, JALAN, TERNAK } from '../angka.js'; import { AIR, BAKARAN, BASAH, BENDA, CERMIN, DAPUR, DERMAGA, HALAMAN, JAGA, JEMBATAN, JEMURAN3, KANDANG_KAKEK, KERBAU, LADANG, LIAR, LINGKAR, OYEN, PETI, PINTU, RAK, TETANGGA, TITIK } from '../peta.js'; import { kena as kenaPetak } from '../petak.js'; import * as Alam from '../alam/aturan.js'; import * as Denah from '../ternak/kandang.js';
+import * as U from '../ruang.js'; import { ALAM, BARANG, HIAS, JALAN, TERNAK } from '../angka.js'; import { AIR, BAKARAN, BASAH, BENDA, CERMIN, DAPUR, DERMAGA, HALAMAN, JAGA, JEMBATAN, JEMURAN3, KANDANG_KAKEK, KERBAU, LADANG, LIAR, LINGKAR, OYEN, PETI, PINTU, RAK, TETANGGA, TITIK } from '../peta.js'; import { kena as kenaPetak } from '../petak.js'; import * as Alam from '../alam/aturan.js'; import * as Denah from '../ternak/kandang.js'; import { di as letakWarga } from '../tetangga/letak.js';
 const { jarak, letak, menuju, geser, rangka, sudut, satukan, panjang } = U, { min, max, sin, cos, PI, round } = Math;
 export const JENIS = Object.keys(BARANG), KELOMPOK = ['kandang', 'tanaman', 'hiasan', 'jalan'], isiKelompok = (kel) => JENIS.filter((j) => BARANG[j].kel === kel);
 const rapi = (n) => satukan(n).map((x) => round(x * 1e5) / 1e5);
@@ -79,7 +79,7 @@ export function dekatnya(s, n) { const h = []; for (const t of s.hias.taruh) if 
 /** Halaman kandang di sekitar n, sebagai daftar { n, r }. Pagarnya bisa dilompati orang, tapi tidak bisa dilewati bola salju atau motor. */
 export const berpagar = (s, n) => Denah.semua(s).filter((t) => jarak(t.n, n) < 7).flatMap((t) => lingkaran(t.j, t.n, t.a));
 /** Tetangga yang sedang didekati memuji barang baru di dekat tempatnya, paling banyak sekali sehari. Mengembalikan { i, j } atau null. */
-export function pujian(s) { const h = s.hias; for (let i = 0; i < TETANGGA.length; i++) { if (h.hariPuji[i] === s.hari || jarak(s.orang.n, TETANGGA[i]) > 2.4) continue; const t = h.taruh.find((x) => !h.puji[i].includes(x.j) && jarak(x.n, TETANGGA[i]) < HIAS.lihat); if (t) return { i, j: t.j }; } return null; }
+export function pujian(s) { const h = s.hias; for (let i = 0; i < TETANGGA.length; i++) { if (h.hariPuji[i] === s.hari || jarak(s.orang.n, letakWarga(s, i)) > 2.4) continue; const t = h.taruh.find((x) => !h.puji[i].includes(x.j) && jarak(x.n, letakWarga(s, i)) < HIAS.lihat); if (t) return { i, j: t.j }; } return null; }
 /** Mencatat pujiannya. Mengembalikan true kalau hatinya ikut bertambah. */
 export function terimaPuji(s, { i, j }) { const h = s.hias; h.puji[i].push(j); h.hariPuji[i] = s.hari; if (h.puji[i].length > HIAS.puji) return false; s.suka[i]++; return true; }
 /** Masih ada barang di tas yang belum pernah dipasang. */

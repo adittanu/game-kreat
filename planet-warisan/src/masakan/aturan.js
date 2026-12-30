@@ -1,6 +1,6 @@
 // Semua masakan: bahannya, harganya, namanya di rak warung, dan yang bisa dibuat dari isi tas. Dapur, panggangan, warung, tas, foto, dan simpanan membacanya dari sini, jadi menambah masakan cukup satu isian di MASAKAN. Tidak mengubah keadaan planet.
 // Satu piring = { resep, bintang, ikan atau daging: bahan utamanya, isi: sayur atau tambahannya, kacang: satenya berbumbu kacang, rasa: bumbu jagungnya, sambal: ditemani sambal }.
-import { BAHAN, CAMPUR, DAGING, HARGA, MASAK, SAJIAN } from '../angka.js';
+import { BAHAN, CAMPUR, DAGING, HARGA, MASAK, SAJIAN, SELERA } from '../angka.js';
 const { max, min } = Math, satuan = (L = []) => Object.fromEntries(L.map((j) => [j, 1])), nilaiIsi = (p, H) => (p.isi || []).reduce((n, j) => n + (H[j] || 0), 0), daging = (p) => (BAHAN[p.daging] || BAHAN.dagingAyam).jual, huruf = (p) => (p.daging || 'dagingAyam').replace('daging', '');
 /** di: tempat memasaknya. bahan(p): yang diambil dari tas. harga(p): di warung, belum termasuk sambal. isi: tambahan yang boleh beserta harganya, dan paling: sebanyak apa. pedas: bisa ditemani sambal. barang(p): namanya di rak, kalau berbeda menurut dagingnya. */
 export const MASAKAN = {
@@ -15,8 +15,8 @@ export const MASAKAN = {
 export const RAK = ['nasgor', 'ikanBakar', ...DAGING.map((d) => d.replace('daging', 'goreng')), ...DAGING.map((d) => d.replace('daging', 'sate')), 'jagungBakar', 'kopi'];
 export const barangnya = (p) => MASAKAN[p.resep].barang?.(p) || p.resep, contoh = (b) => { const [, resep, jenis] = /^(goreng|sate)(Ayam|Kambing|Sapi)$/.exec(b) || []; return resep ? { resep, bintang: 3, daging: `daging${jenis}` } : { resep: b, bintang: 3 }; };
 export const hargaPiring = (p) => MASAKAN[p.resep].harga(p) + (p.sambal ? SAJIAN.pedas : 0), bahannya = (p) => MASAKAN[p.resep].bahan(p);
-/** Hati tetangga dari satu piring. i: tetangga ke berapa. Nasi goreng yang isinya ramai, yang ditemani sambal, dan kopi untuk Pak Ujang masing-masing menambah satu. */
-export const hatinya = (p, i) => p.bintang + ((p.isi || []).length >= 2 ? 1 : 0) + (p.sambal ? 1 : 0) + (p.resep === 'kopi' && i === SAJIAN.ngopi ? 1 : 0);
+/** Hati tetangga dari satu piring. i: tetangga ke berapa. Nasi goreng yang isinya ramai, yang ditemani sambal, dan masakan kesukaannya masing-masing menambah satu. */
+export const hatinya = (p, i) => p.bintang + ((p.isi || []).length >= 2 ? 1 : 0) + (p.sambal ? 1 : 0) + (p.resep === SELERA[i]?.masakan ? 1 : 0);
 /** Piring dari simpanan, atau null kalau tidak dikenal. */
 export function rapikan(p) {
   const M = p && Object.hasOwn(MASAKAN, p.resep) && Number.isFinite(p.bintang) ? MASAKAN[p.resep] : null; if (!M) return null; const h = { ...p, bintang: max(1, min(3, Math.round(p.bintang))) };

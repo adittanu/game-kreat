@@ -18,8 +18,8 @@ export const TIDUR = { raih: 1.75, depan: 1.0, tahan: 0.7, mulai: 30 };   // tep
 export const MASAK = { padi: 3, raih: 1.05, bawa: 3, tambah: 3 };   // padi untuk satu piring, paling banyak piring yang dibawa, dan paling banyak macam sayur di satu piring
 export const MANCING = { raih: 0.75, mulai: 2 };              // jarak dari ujung dermaga. Mulai hari kedua pemain diberi tahu ada dermaga
 export const BAKAR = { raih: 0.8 };                           // jarak dari depan panggangan di tepi danau
-/* Sambal, kopi, sate, dan jagung bakar. mulai: hari pertama dicontohkan. cabai: untuk satu cobek. sambal dan kopi: tambahan yang boleh dan yang ditambahkannya ke harga, untuk sambal menambah isinya. kacang dan pedas: tambahan harga bumbu kacang dan sambal. ngopi: tetangga yang paling suka kopi. semangat: kali kecepatan bekerja sesudah minum kopi, menurut bintangnya. */
-export const SAJIAN = { mulai: 3, cabai: 2, tambah: 3, sambal: { tomat: 1, bawang: 1, limau: 1, kacang: 1 }, kopi: { madu: 5000, susu: 4000, jahe: 2000, kelapa: 2000 }, kacang: 3000, pedas: 3000, ngopi: 3, semangat: [1, 1.15, 1.25, 1.35] };
+/* Sambal, kopi, sate, dan jagung bakar. mulai: hari pertama dicontohkan. cabai: untuk satu cobek. sambal dan kopi: tambahan yang boleh dan yang ditambahkannya ke harga, untuk sambal menambah isinya. kacang dan pedas: tambahan harga bumbu kacang dan sambal. semangat: kali kecepatan bekerja sesudah minum kopi, menurut bintangnya. */
+export const SAJIAN = { mulai: 3, cabai: 2, tambah: 3, sambal: { tomat: 1, bawang: 1, limau: 1, kacang: 1 }, kopi: { madu: 5000, susu: 4000, jahe: 2000, kelapa: 2000 }, kacang: 3000, pedas: 3000, semangat: [1, 1.15, 1.25, 1.35] };
 export const KASIH = { raih: 1.15, ronda: 1.75 };             // pos ronda lebih lebar, jadi jaraknya lebih jauh
 /* Musim. hari: lamanya satu musim. pindah: bagian hari pertama yang dipakai untuk berganti suasana. */
 export const MUSIM = {
@@ -110,6 +110,7 @@ export const BARANG = {
   kincir: { kel: 'hiasan', harga: 18000, bahan: { kayu: 8 }, luas: 0.34, r: 0.12 }, sangkar: { kel: 'hiasan', harga: 22000, bahan: { kayu: 9 }, luas: 0.24, r: 0.07 }, ayunan: { kel: 'hiasan', harga: 30000, bahan: { kayu: 12 }, jejak: [[-0.55, 0, 0.26], [0, 0, 0.3], [0.55, 0, 0.26]], halang: [[-0.6, 0, 0.16], [0, 0, 0.2], [0.6, 0, 0.16]] }, becak: { kel: 'hiasan', harga: 45000, jejak: [[0, -0.34, 0.34], [0, 0.32, 0.42]], halang: [[0, -0.34, 0.24], [0, 0.32, 0.36]] },
   palung: { kel: 'kandang', harga: 15000, bahan: { kayu: 6 }, jejak: [[-0.2, 0, 0.2], [0.2, 0, 0.2]], halang: [[-0.2, 0, 0.14], [0.2, 0, 0.14]] },
   saung: { kel: 'hiasan', harga: 60000, bahan: { kayu: 24, batu: 6 }, luas: 0.98, r: 0.78, nyala: [1.02, '#ffb14a', 8, 2.0] }, gapura: { kel: 'hiasan', harga: 80000, bahan: { batu: 24, kayu: 8 }, jejak: [[-0.95, 0, 0.3], [0.95, 0, 0.3]], halang: [[-0.95, 0, 0.2], [0.95, 0, 0.2]], nyala: [1.62, '#ffb14a', 8, 2.2] },
+  jemuranKecil: { kel: 'hiasan', hadiah: true, jejak: [[-0.3, 0, 0.2], [0.3, 0, 0.2]], halang: [[-0.36, 0, 0.09], [0.36, 0, 0.09]] }, teropong: { kel: 'hiasan', hadiah: true, luas: 0.24, r: 0.16 }, perahu: { kel: 'hiasan', hadiah: true, jejak: [[-0.42, 0, 0.26], [0, 0, 0.28], [0.42, 0, 0.26]], halang: [[-0.4, 0, 0.18], [0, 0, 0.24], [0.4, 0, 0.18]] }, kentongan: { kel: 'hiasan', hadiah: true, luas: 0.24, r: 0.12, nyala: [0.86, '#ffb14a', 7, 1.7] },
   batu: { kel: 'jalan', harga: 1000, bahan: { batu: 1 }, luas: 0.17, jeda: 0.44, datar: true }, pagar: { kel: 'jalan', harga: 1000, bahan: { kayu: 1 }, jeda: 0.5, jejak: [[-0.14, 0, 0.1], [0.14, 0, 0.1]], halang: [[-0.16, 0, 0.11], [0.16, 0, 0.11]] }, tehtehan: { kel: 'jalan', harga: 2000, jeda: 0.42, luas: 0.19, r: 0.17, tumbuh: 2 },
 };
 
@@ -202,3 +203,23 @@ export const GAYA = {
 };
 /** Foto: mulai hari ke berapa diajak memotret sekali, hati yang dibutuhkan supaya tetangga mau diajak, upah titipan acak dari Kakek, banyaknya rumpun padi yang harus kelihatan, dan sekecil apa bendanya boleh terlihat dibanding tinggi foto. album, surat, dan stiker: paling banyak berapa yang disimpan. */
 export const FOTO = { mulai: 7, hati: 1, upah: 10000, padi: 4, kecil: 0.05, album: 40, surat: 48, stiker: 12 };
+
+/* Tetangga, urut seperti TETANGGA di peta.js: Bu Tuti, Bu Nining, Bu Ratmi, Pak Ujang. mulai: hari pertama ada ulang tahun, titipan, dan ajakan menyapa. laju dan lari: kecepatan jalannya. bagian: detik mulainya siang, sore, dan malam, dan susul: detik antara keberangkatan dua tetangga. raih: jarak yang membuat mereka berhenti dan menengok, dan tunggu: paling lama berhenti sebelum meneruskan jalan.
+   nilai: hati dari hadiah yang kurang disukai, biasa, disukai, dan yang paling disukai. ultah: [musim, hari ke berapa] ulang tahun, dan pesta: tambahan hatinya kalau hari itu diberi sesuatu. angpau: balasan ulang tahun sesudah kenang-kenangannya pernah diberikan. */
+export const WARGA = { mulai: { ultah: 5, titip: 4, sapa: 10 }, laju: 1.5, lari: 2.7, bagian: [38, 78, 114], susul: 2.6, raih: 1.45, tunggu: 6, badan: 0.26, meja: 0.34, nilai: [0, 1, 2, 3], ultah: [['kemarau', 2], ['kembang', 4], ['salju', 2], ['hujan', 3]], pesta: 5, angpau: 10000 };
+/* Selera tiap tetangga. cinta: yang paling disukai, dan ketiganya dicatat di lembarnya. suka dan kurang: sesuai namanya. masakan: piring kesukaannya, yang menambah satu hati waktu dikasih. Selebihnya biasa saja. */
+export const SELERA = [
+  { cinta: ['terong', 'madu', 'kelapa'], suka: ['tomat', 'kangkung', 'kacang', 'telur', 'wortel', 'dagingAyam', 'kol'], kurang: ['jamur', 'lele'], masakan: 'sate' },
+  { cinta: ['stroberi', 'teh', 'teratai'], suka: ['jagung', 'semangka', 'limau', 'susu', 'tomat', 'mujair'], kurang: ['kerang', 'gabus'], masakan: 'jagungBakar' },
+  { cinta: ['cabai', 'kerang', 'gurame'], suka: ['sambal', 'limau', 'jahe', 'bawang', 'nila', 'mas', 'rebung'], kurang: ['madu', 'semangka'], masakan: 'ikanBakar' },
+  { cinta: ['singkong', 'akik', 'jahe'], suka: ['kacang', 'jagung', 'telur', 'gabus', 'lele', 'kelapa', 'kopi', 'dagingKambing'], kurang: ['susu', 'wortel'], masakan: 'kopi' },
+];
+/* Jadwal tetangga. Empat isian untuk hari pertama sampai keempat tiap musim, masing-masing [pagi, siang, sore]. Malamnya selalu di rumah. Tempatnya di SINGGAH pada peta.js. */
+export const JADWAL = [
+  [['rumah', 'warung', 'ronda'], ['rumah', 'kebun', 'rumah'], ['rumah', 'warung', 'nining'], ['rumah', 'danau', 'ronda']],
+  [['rumah', 'padang', 'ronda'], ['rumah', 'ronda', 'tuti'], ['rumah', 'teh', 'rumah'], ['rumah', 'warung', 'ratmi']],
+  [['danau', 'rumah', 'danau'], ['rumah', 'warung', 'danau'], ['danau', 'telaga', 'rumah'], ['rumah', 'danau', 'rumah']],
+  [['rumah', 'warung', 'rumah'], ['rumah', 'kebun', 'danau'], ['rumah', 'warung', 'danau'], ['rumah', 'danau', 'rumah']],
+];
+/* Titipan. aktif: paling banyak yang berjalan bersamaan. jeda: hari antara dua tawaran, dan batas: hari sebelum yang dititipkan dicari sendiri. kali dan tambah: upahnya dari harga pasar. antar: upah mengantar bungkusan. hati: tambahan hati waktu selesai. */
+export const TITIPAN = { aktif: 2, jeda: 1, batas: 6, kali: 1.6, tambah: 3000, antar: 6000, hati: 2 };

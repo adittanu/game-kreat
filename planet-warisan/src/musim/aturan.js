@@ -1,6 +1,6 @@
 // Aturan musim, terpisah dari tampilan. Musimnya dihitung dari harinya, jadi tidak perlu disimpan. Yang disimpan hanya isinya:
 // s.musim = { siap: hari terakhir isinya disiapkan, kembang: [{ n, w }], kasih: hari terakhir tiap tetangga dikasih kembang, hitung: berapa kali tiap hal pernah didapat, layang, pelangi, bola: [{ n, r }], boneka: [{ n, r, hari }] }.
-import * as U from '../ruang.js'; import { AWAN, HARI, JALAN, JEMURAN, KOLAM, MUSIM, TANAMAN } from '../angka.js'; import { HALAMAN, HALANGAN, TETANGGA } from '../peta.js'; import * as Hias from '../hias/aturan.js'; import * as Alam from '../alam/aturan.js';
+import * as U from '../ruang.js'; import { AWAN, HARI, JALAN, JEMURAN, KOLAM, MUSIM, TANAMAN, WARGA } from '../angka.js'; import { semua as semuaWarga } from '../tetangga/letak.js'; import { HALAMAN, HALANGAN, TETANGGA } from '../peta.js'; import * as Hias from '../hias/aturan.js'; import * as Alam from '../alam/aturan.js';
 const { jarak, geser, menuju, kali, tambah, rangka, jepit } = U, { min, max, floor, sin, cos, PI, abs } = Math;
 export const URUT = ['kembang', 'kemarau', 'hujan', 'salju'];
 /** Musim di satu hari, dan musim yang sedang berjalan. */
@@ -80,7 +80,7 @@ export const tinggiLayang = (l) => { const L = MUSIM.layang; return l.t > L.jatu
 
 /* Bola salju. Yang tersentuh orang ikut terdorong dan membesar, dan pelan-pelan bergeser ke depan langkahnya supaya gampang diarahkan. Bola yang menyentuh bola lain ikut mendorongnya, jadi tidak pernah saling mengunci. Yang tersangkut di antara dua bangunan terkikis sampai muat lewat, dan yang sudah sekecil-kecilnya tapi masih tersangkut menggelinding ke tempat kosong terdekat. */
 /** Benda yang keras untuk satu bola: bangunan, air, hiasan, dan boneka salju. Lahan boleh dilewati, dan tanamannya tidak apa-apa. */
-const keras = (s, b) => [...HALANGAN, ...Alam.dekatnya(s, b.n), ...Hias.dekatnya(s, b.n), ...Hias.berpagar(s, b.n), ...padat(s)], terjepit = (s, b) => keras(s, b).filter((h) => jarak(b.n, h.n) < h.r + b.r * 0.9 + 0.02).length > 1;
+const keras = (s, b) => [...HALANGAN, ...Alam.dekatnya(s, b.n), ...Hias.dekatnya(s, b.n), ...Hias.berpagar(s, b.n), ...padat(s), ...semuaWarga(s).map((n) => ({ n, r: WARGA.badan }))], terjepit = (s, b) => keras(s, b).filter((h) => jarak(b.n, h.n) < h.r + b.r * 0.9 + 0.02).length > 1;
 function lurus(s, b) { for (let ulang = 0; ulang < 2; ulang++) { for (const h of keras(s, b)) { const d = jarak(b.n, h.n), r = h.r + b.r * 0.9; if (d < r && d > 1e-6) b.n = geser(h.n, menuju(h.n, b.n), r); }} }
 function dorong(s, m, dt, kabar) {
   const B = MUSIM.bola, o = s.orang; if (!m.bola.length) return; if (s.hujan) for (const b of m.bola) if (jarak(b.n, s.awan.n) < AWAN.jejak) b.r = min(B.paling, b.r + B.hujan * dt);
@@ -103,5 +103,7 @@ export const mauKembang = (s, i) => i >= 0 && (s.tas.kembang || 0) > 0 && s.musi
 export function kasihKembang(s, i) { if (!mauKembang(s, i)) return false; s.tas.kembang--; s.musim.kasih[i] = s.hari; s.suka[i]++; return true; }
 /** Yang sayang dilewatkan sekarang, sampai pemain sudah hafal. */
 export function ajakan(s) { const m = s.musim; if (m.layang.t > 0 && m.hitung.layang < MUSIM.layang.ajar) return { apa: 'layang', n: m.layang.n }; if (m.pelangi.t > 0 && m.hitung.pelangi < MUSIM.pelangi.ajar) return { apa: 'pelangi', n: m.pelangi.n }; return null; }
+/** Pemainnya sedang asyik membesarkan bola pertamanya, jadi ajakan lain menunggu dulu. */
+export const sedangDorong = (s) => !!ajakBola(s) && s.musim.bola.some((b) => b.r > MUSIM.bola.awal + 0.01 && jarak(b.n, s.orang.n) < 1.6);
 /** Bola salju pertama: dorong yang masih kecil dulu, lalu pertemukan keduanya. */
 export function ajakBola(s) { const m = s.musim, B = MUSIM.bola; if (!beku(s) || m.hitung.boneka || m.bola.length < 2) return null; const kecil = m.bola.filter((b) => b.r < B.jadi).sort((a, b) => b.r - a.r)[0]; return kecil ? { apa: 'bola', n: kecil.n } : { apa: 'temukan', n: m.bola[jarak(m.bola[0].n, s.orang.n) < jarak(m.bola[1].n, s.orang.n) ? 1 : 0].n }; }

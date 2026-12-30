@@ -1,6 +1,6 @@
 // Aturan ganti baju, terpisah dari tampilan: yang dimiliki, yang dipakai, membeli, hadiah, dan komentar tetangga.
 // s.baju = { pakai: { tempat: pakaian, '' kalau kosong }, warna: { pakaian: pilihan warnanya, juga kulit dan rambut }, punya: yang dibeli atau dihadiahkan, baru: hadiah yang belum dilihat, puji: pakaian yang sudah dikomentari tiap tetangga, hariPuji }.
-import { BAJU, KULIT, PAKAIAN, WARNA_RAMBUT } from '../angka.js'; import { TETANGGA } from '../peta.js'; import { jarak } from '../ruang.js'; import { tingkatHati } from '../obrolan/aturan.js';
+import { BAJU, KULIT, PAKAIAN, WARNA_RAMBUT } from '../angka.js'; import { TETANGGA } from '../peta.js'; import { jarak } from '../ruang.js'; import { di } from '../tetangga/letak.js'; import { tingkatHati } from '../obrolan/aturan.js';
 const { min, max, floor } = Math, angka = Number.isFinite;
 export const JENIS = Object.keys(PAKAIAN), TEMPAT = ['rambut', 'kepala', 'atas', 'bawah', 'kaki', 'muka', 'badan', 'bawa'];
 /** Pembagian lacinya. Kulit ikut di laci badan, dan yang ditempelkan ke badan jadi satu di laci tambahan. */
@@ -47,7 +47,7 @@ export function sudahDilihat(s, j) { const i = s.baju.baru.indexOf(j); if (i < 0
 /* Komentar tetangga. Yang dikomentari pakaian yang belum pernah dia lihat, dan hadiah darinya sendiri didahulukan. */
 const MENCOLOK = ['atas', 'kepala', 'bawa', 'bawah', 'muka', 'badan', 'kaki'];
 export function pujian(s) {
-  const b = s.baju; for (let i = 0; i < TETANGGA.length; i++) { if (b.hariPuji[i] === s.hari || jarak(s.orang.n, TETANGGA[i]) > BAJU.lihat) continue; const baru = MENCOLOK.map((t) => b.pakai[t]).filter((j) => j && !Object.values(AWAL).includes(j) && !b.puji[i].includes(j)), j = baru.find((x) => PAKAIAN[x].hadiah?.hati?.[0] === i) || baru[0]; if (j) return { i, j }; } return null;
+  const b = s.baju; for (let i = 0; i < TETANGGA.length; i++) { if (b.hariPuji[i] === s.hari || jarak(s.orang.n, di(s, i)) > BAJU.lihat) continue; const baru = MENCOLOK.map((t) => b.pakai[t]).filter((j) => j && !Object.values(AWAL).includes(j) && !b.puji[i].includes(j)), j = baru.find((x) => PAKAIAN[x].hadiah?.hati?.[0] === i) || baru[0]; if (j) return { i, j }; } return null;
 }
 /** Mencatat komentarnya. Mengembalikan true kalau hatinya ikut bertambah. */
 export function terimaPuji(s, { i, j }) { const b = s.baju; b.puji[i].push(j); b.hariPuji[i] = s.hari; if (b.puji[i].length > BAJU.puji) return false; s.suka[i]++; return true; }
