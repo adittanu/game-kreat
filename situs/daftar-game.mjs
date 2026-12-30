@@ -7,7 +7,7 @@
 //   tampil  false kalau belum diizinkan muncul di halaman depan. Gamenya tetap dipasang dan bisa dibuka lewat alamatnya, tapi tidak dicatat mesin pencari
 //   lapis   gambar tokohnya, dari yang paling belakang
 //   em      lebar baris judul terpanjang dibagi ukuran hurufnya. Ukur dengan tools/tes-depan.mjs
-//   kaki    letak telapak kaki di kotak adegan, 0 di atas dan 1 di bawah
+//   kaki    letak telapak kaki di kotak adegan, 0 di atas dan 1 di bawah. Kalau tanah di bawahnya perlu ikut kelihatan, isi --angkat di gaya: sekian bagian tinggi panel
 //   gaya    warna dan huruf khasnya. --lh: tinggi judulnya dibagi ukuran hurufnya, --km: pembesar huruf di tombol, --teduh: warna di belakang kalimat supaya terbaca. Pemilih "&" berarti panel game ini
 const kerikil = (() => { // Kerikil jalan mengecil menuju titik hilang di cakrawala. Susunannya berulang tiap dua kali jarak, jadi putarannya tidak kelihatan bersambung.
   const x0 = 77.8, y0 = 67.9, pola = [[-1.5, 1, 0.1], [-0.55, 1.35, 0.13], [0.25, 1.1, 0.07], [-2.4, 1.5, 0.14], [0.9, 1.45, 0.09], [-1, 1.8, 0.11], [-3.1, 1.2, 0.1], [-1.9, 1.75, 0.06], [0.45, 1.7, 0.06], [-4.4, 1.35, 0.11], [-5.6, 1.7, 0.13]]; let d = ''; const b = (v) => +v.toFixed(1);
@@ -27,6 +27,18 @@ export const GAME = [
 .larinya{left:5.35%;top:18.37%;width:40.47%;height:66.98%}.larinya img{animation-duration:.544s}
 .tani{left:26.05%;top:10.23%;width:58.84%;height:65.58%}.tani img{animation-duration:.601s}
 @keyframes lari{to{transform:translateX(-100%)}}@keyframes jalan{from{transform:scale(2)}to{transform:scale(1)}}`,
+  },
+  {
+    id: 'planet', alamat: 'planet-warisan/', nama: 'Planet Warisan', judul: ['Planet', 'Warisan'], isi: 'Rawat planet kecil warisan Kakek.', tampil: true, em: 3.85, kaki: 0.8, lapis: ['awan', 'ayam', 'orang'],
+    gaya: `&{--langit:#2f9fe6;--tanah:#6cc23c;--tinta:#1f1a4d;--tintaAtas:#1f1a4d;--tombol:#ffd048;--teksTombol:#2a2458;--sisi:#c98a1c;--teduh:214,243,247;--huruf:Grand,"Arial Black",sans-serif}
+&{--lh:1.95;--angkat:.15}
+@media (min-width:600px) and (min-aspect-ratio:1/1){&{--angkat:0}}
+& .latar::after{background:linear-gradient(90deg,rgba(var(--teduh),.55) 8%,rgba(var(--teduh),0) 50%)}
+& .logo span,& .logo b,& .main{font-weight:900}
+& .main{padding-top:.2em}
+& .logo{line-height:.93;letter-spacing:-.01em;color:#fff6dc;-webkit-text-stroke:.17em #2a2458;paint-order:stroke fill;stroke-linejoin:round;text-shadow:0 .07em 0 #2a2458}& .logo b{color:#ffd048}
+& .planet-orang{transform-origin:55% 80%;animation:ayun 1.7s ease-in-out infinite alternate}& .planet-ayam{transform-origin:82% 85%;animation:patuk 3.4s ease-in-out infinite}& .planet-awan{animation:hanyut 4.6s ease-in-out infinite alternate}
+@keyframes ayun{from{transform:rotate(-1.1deg) scale(1.004,.996)}to{transform:rotate(1.1deg) scale(.998,1.008)}}@keyframes patuk{0%,60%,100%{transform:none}68%,80%{transform:rotate(-7deg)}74%{transform:rotate(-2deg)}}@keyframes hanyut{from{transform:translate(-.6%,.5%)}to{transform:translate(1.4%,-1.1%)}}`,
   },
   {
     id: 'tangga', alamat: 'tertimpa-tangga/', nama: 'Tertimpa Tangga', isi: 'Ular tangga yang ularnya ikut mengejar.', bareng: true, tampil: true, em: 1, kaki: 0.875, lapis: ['ular', 'warga'],

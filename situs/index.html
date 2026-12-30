@@ -15,8 +15,9 @@
 @font-face{font-family:Shrikhand;src:url(huruf/shrikhand.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Freckle;src:url(huruf/freckle.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Bahiana;src:url(huruf/bahiana.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grand;src:url(huruf/grandstander.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
-/* --mh dan --mv: kemiringan sela mendatar dan tegak. --ph: tinggi panel yang terlihat. --s: sisi kotak adegan tempat tokohnya berdiri. --dasar: jarak telapak kaki dari bawah panel. --tw dan --th: tempat untuk judul. */
+/* --mh dan --mv: kemiringan sela mendatar dan tegak. --ph: tinggi panel yang terlihat. --s: sisi kotak adegan tempat tokohnya berdiri. --dasar: jarak telapak kaki dari bawah panel, dan --angkat menambahnya sekian bagian tinggi panel. --tw dan --th: tempat untuk judul. */
 :root{color-scheme:only light;--svh:1svh;--krim:#fffbe8;--celah:6px;--mv:0px;--mh:clamp(18px,6vw,30px);--tepi:max(16px,env(safe-area-inset-left))}
 *{box-sizing:border-box;margin:0}
 html{background:var(--krim);-webkit-text-size-adjust:100%}
@@ -28,16 +29,16 @@ h1{font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;word-sp
 header p{font-weight:700}
 
 .baris{display:contents;pointer-events:none}
-.panel{--a:0;--b:1;--naik:1;--turun:1;--ki:0;--ke:0;--pw:100vw;--ph:clamp(max(168px,232px - 14vw),var(--svh)*23,300px);--s:min(var(--ph)*1.3,var(--pw)*.565);--kn:calc(var(--s)*-.012);--lh:1.96;--km:1;--dasar:calc(var(--mh)*.72*var(--turun) - var(--ph)*.035);--tw:calc(var(--pw) - var(--s) - var(--tepi) + var(--pw)*.035);--th:calc(var(--ph)*.45);
+.panel{--a:0;--b:1;--naik:1;--turun:1;--ki:0;--ke:0;--pw:100vw;--ph:clamp(max(168px,232px - 14vw),var(--svh)*23,300px);--s:min(var(--ph)*1.3,var(--pw)*.565);--kn:calc(var(--s)*-.012);--lh:1.96;--km:1;--dasar:calc(var(--mh)*.72*var(--turun) - var(--ph)*.035);--angkat:0;--injak:calc(var(--dasar) + var(--ph)*var(--angkat));--tw:calc(var(--pw) - var(--s) - var(--tepi) + var(--pw)*.035);--th:calc(var(--ph)*.45);
   --kiAtas:calc((var(--mv) + var(--celah)/2)*var(--ki));--kiBawah:calc(var(--celah)/2*var(--ki));--keAtas:calc(100% - var(--celah)/2*var(--ke));--keBawah:calc(100% - (var(--mv) + var(--celah)/2)*var(--ke));
   --bwKiri:calc(100% - (var(--mh)*var(--a) + var(--celah))*var(--turun));--bwKanan:calc(100% - (var(--mh)*var(--b) + var(--celah))*var(--turun));
   --batas:polygon(var(--kiAtas) calc(var(--mh)*var(--naik)*(1 - var(--a))),var(--keAtas) calc(var(--mh)*var(--naik)*(1 - var(--b))),var(--keBawah) var(--bwKanan),var(--kiBawah) var(--bwKiri));
   position:relative;isolation:isolate;height:calc(var(--ph) + var(--mh));margin-top:calc(-1*var(--mh));color:var(--tinta);pointer-events:none}
 .latar{position:absolute;inset:0;clip-path:var(--batas);background:linear-gradient(var(--langit) 50%,var(--tanah) 50%)}
 .latar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--teduh),.82) 12%,rgba(var(--teduh),0) 66%)}
-.kotak{--d:var(--s);position:absolute;width:var(--d);height:var(--d);right:calc(var(--kn) + (var(--s) - var(--d))/2);bottom:calc(var(--dasar) - (1 - var(--kaki))*var(--d))}
+.kotak{--d:var(--s);position:absolute;width:var(--d);height:var(--d);right:calc(var(--kn) + (var(--s) - var(--d))/2);bottom:calc(var(--injak) - (1 - var(--kaki))*var(--d))}
 /* Latar boleh lebih besar dari adegannya, asal menutup seluruh panel. Titik tumpunya sama, yaitu telapak kaki. */
-.latar .kotak{--d:max(var(--s),var(--pw)*.5,(var(--ph) + var(--mh) - var(--dasar))/(var(--kaki) + .6),var(--dasar)/(1.3 - var(--kaki)))}
+.latar .kotak{--d:max(var(--s),var(--pw)*.5,(var(--ph) + var(--mh) - var(--injak))/(var(--kaki) + .6),var(--injak)/(1.3 - var(--kaki)))}
 .kotak>*{position:absolute}
 .kotak>img:not(.dunia){inset:0;width:100%;height:100%}
 /* Tokohnya boleh keluar sedikit dari atas panel, tapi tidak dari samping dan bawah. */
@@ -89,7 +90,7 @@ header p{font-weight:700}
   .baris:first-of-type>.panel{--naik:0}.baris:last-of-type>.panel{--turun:0}
   .lebar{--s:min(var(--ph)*.96,var(--pw)*.57);--kn:calc(var(--mv)*.5*var(--ke) + var(--pw)*.02);--tw:calc(var(--pw)*.46);--th:calc(var(--ph)*.44)}
   .kotak3{--s:min(var(--ph)*.74,var(--pw)*.64);--kn:calc(var(--mv)*.5*var(--ke) + var(--pw)*.01);--tw:calc(var(--pw)*.68);--th:calc(var(--ph)*.32)}
-  .baris:first-of-type>.lebar{--th:calc(var(--ph)*.35)}.baris:first-of-type>.kotak3{--th:calc(var(--ph)*.29)}
+  .baris:first-of-type>.lebar{--th:calc(var(--ph)*.35)}.baris:first-of-type>.kotak3{--th:calc(var(--ph)*.27)}
   .panel{--dasar:calc(var(--mh)*var(--turun) + var(--ph)*.055)}
   .latar::after{background:linear-gradient(48deg,rgba(var(--teduh),.9) 14%,rgba(var(--teduh),0) 58%)}
   .isi{justify-content:space-between;padding:calc(var(--mh)*var(--naik) + var(--ph)*.07) 0 calc(var(--mh)*var(--b)*var(--turun) + max(18px,var(--ph)*.06)) calc(var(--tepi) + var(--mv)*.2*var(--ki))}

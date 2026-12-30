@@ -1,10 +1,10 @@
 # Game di game.kreat.id
 
-Lima game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id, dilayani dari server ini.
+Kumpulan game browser yang harus enak dimainkan di HP, ditambah halaman depan untuk memilihnya. Alamatnya https://game.kreat.id.
 
 Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkrongan Gaib bentuknya halus dan gayanya sudah disetujui lebih dulu, jadi jangan diubah kecuali pemilik memintanya. Pemilik sudah melihat percobaan low poly-nya dan memilih tetap memakai versi yang halus. Percobaan itu ada di `tongkrongan-gaib/coba-low-poly/` dan tidak dipakai. Planet Warisan memakai gaya komik, dipilih pemilik pada 29 Desember 2026.
 
-| Folder | Isi | Keadaan per 27 Desember 2026 |
+| Folder | Isi | Keadaan per 30 Desember 2026 |
 |---|---|---|
 | `situs/` | halaman depan, penyusun situs, dan pemasang ke server | tayang |
 | `kancil-lari/` | game lari, kabur dari Pak Tani sampai garis finis | tayang |
@@ -13,7 +13,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `tertimpa-tangga/` | ular tangga di kampung lereng | versi lawan bot dan main bareng teman tayang |
 | `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
-| `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, membuat lahan dan bertani, menebang pohon dan memecah batu, menjelajahi alam liarnya, menghias planetnya, mengisi rumah, ganti baju, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, tas, alat, kendali satu jempol, ternak, alam liar, dan empat resep baru selesai pada 29 Desember 2026, belum dipasang |
+| `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, membuat lahan dan bertani, menebang pohon dan memecah batu, menjelajahi alam liarnya, menghias planetnya, mengisi rumah, ganti baju, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, tas, alat, kendali satu jempol, ternak, alam liar, dan empat resep baru selesai pada 29 Desember 2026, siap dipasang tapi belum tayang |
 
 ## Perintah
 
@@ -22,7 +22,8 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 - Tes Kancil Lari: `cd kancil-lari && npm test`, sekitar 80 detik.
 - Susun situs tanpa memasangnya: `node situs/tools/bangun.mjs <folder kosong>`.
 - Pasang versi terbaru: `bash situs/server/pasang.sh`. Skrip ini juga menampilkan cara kembali ke rilis sebelumnya.
-- Skrip itu memasang isi folder kerja apa adanya, termasuk game lain yang belum selesai dan belum di-commit. Kalau hanya satu game yang siap, salin rilis yang tayang, ganti folder game itu dengan hasil `bangun.mjs`, lalu jadikan rilis baru.
+- Skrip itu memasang isi folder kerja apa adanya, termasuk game lain yang belum selesai dan belum di-commit.
+- Kalau hanya sebagian yang siap: `node situs/tools/bangun.mjs <folder kosong>`, lalu `bash situs/server/pasang-pilihan.sh <folder itu> planet-warisan`. Yang diganti hanya halaman depan dan game yang disebut. Tanpa nama game, hanya halaman depannya.
 
 ## Halaman depan
 
@@ -30,9 +31,8 @@ Pada 27 Desember 2026 pemilik meminta halaman depannya dibuat ulang karena gamen
 
 - Susunannya seperti halaman komik. Di HP tiap game satu lajur miring, dan yang pertama paling besar. Di layar lebar dua atau tiga game sebaris, dan pembagian barisnya dihitung sendiri menurut banyaknya game.
 - Seluruh panel bisa diketuk, bukan hanya tombolnya.
-- Urutannya dari siang ke malam: Kancil Lari, Tertimpa Tangga, Sultan Kaki Lima, Tongkrongan Gaib, lalu Numpang Lewat. Urutan ini pilihan Claude dan belum dikonfirmasi.
-- Pemilik mengizinkan Tertimpa Tangga dan Numpang Lewat ikut tampil pada 27 Desember 2026. Game baru yang belum diizinkan diberi `tampil: false`, supaya tidak muncul dan tidak dicatat mesin pencari.
-- Memasang halaman depan saja: salin rilis yang tayang, lalu ganti `index.html` beserta `.gz`-nya dan folder `gambar/` dengan hasil `bangun.mjs`.
+- Urutannya dari siang ke malam: Kancil Lari, Planet Warisan, Tertimpa Tangga, Sultan Kaki Lima, Tongkrongan Gaib, lalu Numpang Lewat. Urutan ini pilihan Claude dan belum dikonfirmasi.
+- Pemilik mengizinkan Tertimpa Tangga dan Numpang Lewat ikut tampil pada 27 Desember 2026, dan Planet Warisan pada 30 Desember 2026. Game baru yang belum diizinkan diberi `tampil: false`, supaya tidak muncul dan tidak dicatat mesin pencari.
 
 Menambah game:
 
@@ -48,10 +48,12 @@ Yang belum pernah dicoba: HP sungguhan dan Safari di iPhone.
 ## Server
 
 - Yang tayang adalah salinan di `/var/www/game/sekarang`. Perubahan di folder ini baru terlihat setelah dipasang.
+- Semua perintah pemasangan dijalankan di server itu. Kalau `/var/www/game` tidak ada, berarti sedang bekerja di mesin lain.
 - Pengaturan nginx ada di `/etc/nginx/sites-available/game`, dan sumbernya `situs/server/nginx-game.conf`. Sertifikat https diperpanjang otomatis.
 - Situs hanya mengizinkan berkas dari alamatnya sendiri, jadi huruf dan pustaka harus ikut disimpan di `situs/`.
 - Mode online Tongkrongan Gaib dilayani `gaib-online.service` di port 4331, terpasang sejak 27 Desember 2026. Di nginx yang tayang baru bagian Gaib dan Tertimpa Tangga yang dipasang, sedangkan `nginx-game.conf` juga memuat bagian Sultan Kaki Lima yang belum diizinkan.
 - Mode online Sultan Kaki Lima butuh layanan tambahan, `sultan-online.service` di port 4330. Situs tetap jalan tanpa layanan itu, hanya tombol "Bareng teman" yang tidak muncul.
+- Pengunjungnya hanya tercatat di catatan akses nginx, `/var/log/nginx/access.log`, yang disimpan sekitar dua minggu dan bercampur dengan saku serta nutra. Isinya kebanyakan bot. Pencatat yang lebih rinci sempat dibuat pada 30 Desember 2026, lalu pemilik memilih tidak memakainya.
 - Mode online Tertimpa Tangga juga punya layanan sendiri, `tangga-online.service` di port 4332, terpasang sejak 27 Desember 2026. Tanpa layanan itu, "Main bareng" hanya menawarkan satu HP bergantian.
 - Di server yang sama ada saku.kreat.id dan nutra.kreat.id. Setiap kali pengaturan nginx diubah, pastikan keduanya tetap bisa dibuka.
 - Mesinnya 2 vCPU tanpa GPU, jadi gambar 3D di browser tes lambat. Jalankan paling banyak dua browser sekaligus.
@@ -513,7 +515,7 @@ Yang diminta pemilik proyek:
 - ada cerita di awal, lalu pemain membentuk planetnya sesuka hati: membangun rumah, mengisi dalamnya, ganti baju, dan beternak
 - bisa terbang ke planet orang lain, memamerkan planet ke media sosial, dan bermain bersama: mancing, mengobrol, dan menambang di bulan
 
-Gaya gambarnya komik penuh, dipilih pemilik pada 29 Desember 2026. Tampilannya ada di `komik-planet.jpg`, `komik-orang.jpg`, dan `komik-dekat.jpg` di `planet-warisan/gambar/`, dan penjelasannya di bagian Gaya gambar. Gambar yang lebih lama masih low poly, tapi isinya tetap berlaku: `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `musim.jpg`, `menghias.jpg`, `ganti-baju.jpg`, `isi-rumah.jpg`, `foto-pamer.jpg`, `kebun.jpg`, `alat.jpg`, `ternak.jpg`, `goreng.jpg`, `alam-liar.jpg`, `satu-jempol.jpg`, `resep-baru.jpg`, dan `pilih-masakan.jpg`, folder yang sama. Tombol di planetnya yang terbaru hanya ada di `satu-jempol.jpg`, `ternak.jpg`, `alam-liar.jpg`, dan `pilih-masakan.jpg`, sedangkan gambar lain masih memuat susunan lama. Belum ada izin untuk memasangnya di game.kreat.id.
+Gaya gambarnya komik penuh, dipilih pemilik pada 29 Desember 2026. Tampilannya ada di `komik-planet.jpg`, `komik-orang.jpg`, dan `komik-dekat.jpg` di `planet-warisan/gambar/`, dan penjelasannya di bagian Gaya gambar. Gambar yang lebih lama masih low poly, tapi isinya tetap berlaku: `prototipe.jpg`, `memasak.jpg`, `mancing.jpg`, `bakar.jpg`, `warung.jpg`, `obrolan.jpg`, `pembuka.jpg`, `musim.jpg`, `menghias.jpg`, `ganti-baju.jpg`, `isi-rumah.jpg`, `foto-pamer.jpg`, `kebun.jpg`, `alat.jpg`, `ternak.jpg`, `goreng.jpg`, `alam-liar.jpg`, `satu-jempol.jpg`, `resep-baru.jpg`, dan `pilih-masakan.jpg`, folder yang sama. Tombol di planetnya yang terbaru hanya ada di `satu-jempol.jpg`, `ternak.jpg`, `alam-liar.jpg`, dan `pilih-masakan.jpg`, sedangkan gambar lain masih memuat susunan lama. Pada 30 Desember 2026 pemilik meminta gamenya masuk halaman depan. Panelnya sudah jadi, tapi belum dipasang ke game.kreat.id.
 
 Pemilik mencobanya lewat tautan sementara sejak 28 Desember 2026. Alamatnya tidak ditulis di sini karena repo ini terbuka untuk umum. Tambahkan `?masak`, `?goreng`, `?sambal`, `?kopi`, `?sate`, `?jagung`, `?mancing`, `?bakar`, `?warung`, `?hias`, `?baju`, `?rumah`, `?foto`, `?kebun`, `?alat`, `?ternak`, `?jelajah`, `?musim=salju`, atau `?pembuka` untuk langsung membuka bagiannya di planet percobaan, yang tidak disimpan. Isinya salinan, jadi baru berubah kalau diperbarui.
 
@@ -814,7 +816,7 @@ Keempatnya dilihat dari dekat dan dikerjakan dengan jari. Berhenti di tengah jal
 - Cahayanya bisa dipilih: sekarang, pagi, siang, senja, atau malam. Ukurannya empat: Feed 4:5, Story 9:16, Kotak 1:1, dan Lebar 16:9.
 - Fotonya keluar seperti polaroid dan timbul sendiri dalam dua detik lebih. Dikibaskan dengan jari supaya lebih cepat.
 - Sesudah itu fotonya dihias: 11 bingkai, tulisan yang mengikuti isi fotonya atau ditulis sendiri sampai 40 huruf, dan paling banyak 12 stiker. Stiker digeser, ditarik gagangnya untuk membesarkan dan memutar, dan ditarik keluar untuk dibuang.
-- Bagikan membuka menu berbagi di HP, jadi bisa langsung ke WhatsApp atau Instagram. Kalau HP-nya tidak bisa, yang ada hanya Unduh. Alamat gamenya tidak ditulis di foto, karena belum tayang.
+- Bagikan membuka menu berbagi di HP, jadi bisa langsung ke WhatsApp atau Instagram. Kalau HP-nya tidak bisa, yang ada hanya Unduh. Alamat gamenya belum ditulis di foto.
 - Tiap foto masuk album di browser pemain, paling banyak 40. Kalau penuh, yang paling lama terhapus, kecuali yang sedang dipajang di rumah.
 - Kakek menitip satu foto sekali waktu, misalnya bareng Bu Tuti atau pos ronda malam hari. Tulisannya menyala hijau kalau yang kelihatan sudah pas.
 - Foto yang pas bisa dikirim ke Kakek. Paginya datang kartu pos dari tempat dia singgah, berisi cerita, hadiah bingkai atau stiker, dan titipan berikutnya. Kartunya diketuk untuk dibalik.
@@ -910,7 +912,7 @@ HP sungguhan, Safari di iPhone, enak tidaknya suara, lancar tidaknya gaya komik 
 ### Batasan
 
 - Jangan memakai nama atau tokoh Harvest Moon.
-- `situs/tools/bangun.mjs` sengaja belum memuat game ini, supaya `pasang.sh` tidak ikut memasangnya. Waktu ditambahkan nanti, ikutkan juga folder di dalam `src/`.
+- Yang diminta di awal hanya modul yang dipakai planetnya. Kegiatan dari dekat, isi rumah, dan foto baru diunduh waktu dibuka, dan `situs/tools/bangun.mjs` menghitung sendiri mana yang mana.
 
 ### Kode di planet
 

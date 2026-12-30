@@ -46,15 +46,29 @@ const ADEGAN = {
     k.pudar(1); k.bahan.emissiveIntensity = 0.1; k.akar.traverse((o) => { if (o.material) o.material.transparent = false; if (o.position.y === 0.66) o.rotation.set(0.16, -0.1, 0.24); }); b.akar.position.set(-0.52, 0, 0.75); b.akar.rotation.y = -0.35; a.akar.position.set(0.14, 0, 1.05); a.akar.rotation.y = -0.2; k.akar.position.set(0.5, 0.22, -0.25); k.akar.rotation.y = -0.12; k.akar.scale.setScalar(1.18); S.add(a.akar, b.akar, k.akar);
     return { lapis: { hantu: [k.akar], penumpang: [b.akar, a.akar] }, kam: kamera(24, [0, 1.3, 6.4], [0, 1.16, 0]), langit: langit([[0, '#05080b'], [0.35, '#0a1a24'], [0.6, '#17323d']]) };
   },
+  async planet(S) {
+    // Gaya komik Planet Warisan memasang garis tintanya sendiri ke semua yang kelihatan, jadi lapisannya dipisah dengan visible (lihat komik di potret()).
+    const D = '/planet-warisan/src/', [{ buatPlanet, genangan, taruh }, U, B, T, { orangBaju }, Baju, { mulai }, { buatAlam }, { hewan }, { Model, BAHAN }, { AIR, BENDA, HALAMAN }, { pasangGaya, sisa }, { denganRinci }, { POSE }] = await Promise.all(['planet', 'ruang', 'benda', 'tokoh', 'baju/isi', 'baju/aturan', 'aturan', 'alam/gambar', 'ternak/isi', 'bentuk', 'peta', 'gaya/komik', 'gaya/rakit', 'foto/gaya'].map((n) => import(`${D}${n}.js`)));
+    const Q = new URLSearchParams(location.search), a = (n, b) => (Q.has(n) ? +Q.get(n) : b); pasangGaya(r); BENDA.splice(BENDA.findIndex((b) => b[0] === 'orangSawah'), 1); /* menumpuk dengan ayamnya */ const planet = buatPlanet(); S.add(planet); buatAlam(planet).gambar(0, mulai(7));
+    const n = U.letak(HALAMAN[Q.get('di') || 'rumah'], a('x', 3.9), a('z', 2.2)), { kanan, bawah } = U.rangka(n), v = (x, y, z) => new THREE.Vector3(...U.tambah(U.tambah(U.kali(n, y), kanan, x), bawah, z)); // x ke kanan, y ke atas, z ke arah kamera, dihitung dari pusat planet
+    const surya = new THREE.DirectionalLight('#fff0cf', 3.5); surya.position.copy(v(-16, 34, 24)); surya.castShadow = true; surya.shadow.mapSize.set(4096, 4096); Object.assign(surya.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 80 }); surya.shadow.bias = -0.0004; surya.shadow.normalBias = 0.03; S.add(surya, surya.target, new THREE.AmbientLight('#dfe6ff', 1.45)); S.userData.gaya = { planet: true, latar: true, surya };
+    const air = new Model(4); air.pada(taruh(AIR.kolam.n, 0, 0, { tinggi: 0.03 }), () => genangan(air, AIR.kolam.r * 0.97, 14, ['#2f8fc4', '#46a9d6', '#7fd0ea'])); S.add(air.jadi());
+    const taruhkan = (o, x, z, skala, putar, naik = 0) => { o.applyMatrix4(taruh(n, x, z, { putar, skala, tinggi: naik })); S.add(o); return o; }, jadi = (fn) => { const m = new Model(5); denganRinci(1, () => fn(m)); return m.jadi(); };
+    const orang = T.rakitOrang((m, o) => orangBaju(m, { P: Baju.tampilanAwal(), ...o }), { tangan: POSE.lambai.tangan }, 9), ayam = jadi((m) => hewan(m, { j: 'ayam', v: Q.get('ayam') || 'kampung', k: 'betina' })), awan = new THREE.Group(); awan.add(jadi(B.awanBadan), jadi((m) => B.awanMuka(m, 'senang')));
+    orang.bagian.kepala.rotation.z = -0.08; const k = a('besar', 2.65); taruhkan(orang, a('ox', 0.3), 0, k, a('oputar', 0.12), 0.05); taruhkan(ayam, a('ax', 3), a('az', 0.9), a('as', 1.9), a('aputar', -0.7), 0.05); taruhkan(awan, a('wx', -2.6), a('wz', -0.4), a('ws', 1.05), a('wputar', 0.15), a('wy', 5.5));
+    const kam = kamera(a('fov', 24), v(0, 13 + a('ky', 5), a('kz', 24)).toArray(), v(0, 13 + a('ty', 2.75), 0).toArray()); kam.up.set(...n); kam.lookAt(v(0, 13 + a('ty', 2.75), 0)); kam.far = 160; kam.updateProjectionMatrix();
+    r.setSize(200, 200, false); for (let i = 0; i < 400; i++) { r.render(S, kam); if (!sisa() && i > 3) break; await new Promise((ok) => setTimeout(ok, 40)); }
+    return { komik: true, lapis: { awan: [awan], ayam: [ayam], orang: [orang] }, kam, langit: langit([[0, '#2f9fe6'], [0.4, '#7fd0f4'], [0.75, '#d6f3f7']]) };
+  },
 };
 const nama = new URLSearchParams(location.search).get('game'), S = new THREE.Scene(), A = await ADEGAN[nama](S);
 window.potret = (mutuLatar = 0.8, mutuTokoh = 0.86) => {
   const h = {}, [x, y, w, t] = BINGKAI, c = A.kam, bagian = []; S.traverse((o) => { if (o.isMesh || o.isPoints || o.isLine) bagian.push(o); });
   // Latarnya tetap menerima bayangan tokohnya, jadi tokohnya tidak tampak melayang waktu ditumpuk.
-  const asli = new Map(), buta = (b) => { const n = b.clone(); n.colorWrite = n.depthWrite = false; return n; }; for (const o of Object.values(A.lapis).flat()) o.traverse((m) => { if (m.material) { asli.set(m, m.material); m.material = Array.isArray(m.material) ? m.material.map(buta) : buta(m.material); } });
+  const asli = new Map(), buta = (b) => { const n = A.komik ? new THREE.MeshBasicMaterial() : b.clone(); n.colorWrite = n.depthWrite = false; return n; }; for (const o of Object.values(A.lapis).flat()) o.traverse((m) => { if (m.material) { asli.set(m, m.material); if (A.komik) m.userData.polos = true; m.material = Array.isArray(m.material) ? m.material.map(buta) : buta(m.material); } });
   S.background = A.langit || null; c.setViewOffset(KOTAK, KOTAK, x * KOTAK, y * KOTAK, w * KOTAK, t * KOTAK); r.setClearColor(0, 0); r.setSize(w * KOTAK, t * KOTAK, false); r.render(S, c); h.latar = r.domElement.toDataURL('image/webp', mutuLatar);
-  for (const [m, b] of asli) m.material = b; S.background = null; c.clearViewOffset(); r.setSize(TOKOH, TOKOH, false); const jejak = bagian.map((o) => o.layers.mask);
-  for (const [n, isi] of Object.entries(A.lapis)) { const ikut = new Set(); for (const o of isi) o.traverse((m) => ikut.add(m)); for (const o of bagian) o.layers.set(ikut.has(o) ? 0 : 5); r.render(S, c); h[n] = r.domElement.toDataURL('image/webp', mutuTokoh); }
-  bagian.forEach((o, i) => { o.layers.mask = jejak[i]; }); return h;
+  for (const [m, b] of asli) { m.material = b; if (A.komik) delete m.userData.polos; } S.background = null; c.clearViewOffset(); r.setSize(TOKOH, TOKOH, false); const jejak = bagian.map((o) => o.layers.mask);
+  for (const [n, isi] of Object.entries(A.lapis)) { const ikut = new Set(); for (const o of isi) o.traverse((m) => ikut.add(m)); for (const o of bagian) if (A.komik) o.visible = ikut.has(o); else o.layers.set(ikut.has(o) ? 0 : 5); r.render(S, c); h[n] = r.domElement.toDataURL('image/webp', mutuTokoh); }
+  bagian.forEach((o, i) => { o.layers.mask = jejak[i]; if (A.komik) o.visible = true; }); return h;
 }; window.siap = true;
 </script></html>
