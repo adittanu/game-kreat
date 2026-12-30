@@ -14,6 +14,7 @@ Arah gaya koleksinya low poly, kata pemilik proyek pada 27 Desember 2026. Tongkr
 | `numpang-lewat/` | game horor kejar-kejaran, empat orang kabur dari satu hantu | versi lawan bot tayang, main sebagai hantu sudah jadi tapi belum dipasang |
 | `monster-kolong/` | berburu monster pencuri barang lewat kamera HP | prototipe tiga monster sudah jadi, belum dipasang |
 | `planet-warisan/` | merawat planet kecil tanpa akhir yang berganti musim: giring awan, membuat lahan dan bertani, menebang pohon dan memecah batu, menjelajahi alam liarnya, menghias planetnya, mengisi rumah, ganti baju, menambang di bulan, serta masak, mancing, bakar ikan, jaga warung, dan memotret dari dekat | konsepnya diperluas pada 28 Desember 2026, tas, alat, kendali satu jempol, ternak, alam liar, dan empat resep baru selesai pada 29 Desember 2026, tetangga serta tambang di bulan pada 30 Desember 2026, siap dipasang tapi belum tayang |
+| `trailer/` | trailer tegak tiap game untuk YouTube Shorts dan Reels | tujuh trailer dan satu gabungan, belum diunggah ke mana pun |
 
 ## Perintah
 
@@ -44,6 +45,22 @@ Menambah game:
 `situs/index.html` hanya cetakan, dan isinya disusun `situs/depan.mjs`. Untuk melihat hasilnya: `node situs/tools/foto-depan.mjs <folder hasil> 390x844 1440x900`. Tambahkan `?semua` di belakang ukurannya untuk ikut menampilkan game yang belum diizinkan, atau `?banyak=12` untuk mencoba dua belas game.
 
 Yang belum pernah dicoba: HP sungguhan dan Safari di iPhone.
+
+## Trailer
+
+Pada 27 Desember 2026 pemilik meminta satu trailer untuk tiap game, format YouTube Shorts dan Reels, dan dibuat dengan HyperFrames. Hasilnya di `trailer/hasil/<game>.mp4`: 1080x1920, 30 gambar sedetik, sekitar 23 sampai 30 detik.
+
+- Gambar, efek suara, dan musiknya direkam dari kode gamenya sendiri, bukan dari HP sungguhan. Tongkrongan Gaib dan Sultan Kaki Lima memakai kode di folder ini, jadi sedikit berbeda dari yang tayang.
+- Monster Kolong dan Planet Warisan belum tayang, jadi di akhir trailernya tertulis "Segera" tanpa alamat. Monster Kolong direkam di kamar buatan, bukan lewat kamera. Planet Warisan direkam dari isi folder ini pada 29 Desember 2026.
+- Trailer gabungan diminta pemilik pada 29 Desember 2026, sekitar 52 detik, di `trailer/hasil/gabungan.mp4`. Versi pertamanya bercerita sambung-menyambung dan tidak disukai pemilik. Sekarang isinya memperkenalkan game satu per satu: logo, tiga keterangan, dan tiga rekaman. Penutupnya, atas permintaan pemilik, menyebut gamenya masih versi beta tapi sudah bisa langsung dimainkan.
+- Klip dan musik trailer gabungan disalin dari trailer tiap game, sedangkan penutupnya diambil dari `situs/daftar-game.mjs`. Kalau ada game baru yang tayang, bagian dan letak lajurnya di `trailer/gabungan/naskah.mjs` perlu ditambah.
+- Rekam klip: `AKAR=<salinan game> node trailer/rekam/<game>.mjs <bagian>`. Awali dengan `FOTO=<folder>` untuk memotret saja, jauh lebih cepat. Musiknya lewat `rekam/musik.mjs`, bunyi perpindahannya lewat `rekam/bunyi.mjs`.
+- Isi trailernya ada di `trailer/<game>/naskah.mjs`: urutan klip, tulisan, dan perpindahannya. `index.html` disusun ulang oleh `susun.mjs`, jadi jangan diubah langsung.
+- Jadikan video: `HYPERFRAMES=<letak hyperframes> GSAP=<letak gsap.min.js> bash trailer/jadi.sh <game>`, dua sampai lima menit. Kerasnya diratakan ke -15 LUFS.
+- Rekaman dan hasil rendernya tidak ikut disimpan di git, karena besarnya ratusan MB.
+- Pemilik meminta pekerjaan berat hanya memakai sepertiga CPU. Awali perintahnya dengan `taskset -c <lima inti>`.
+
+Yang belum pernah dicoba: enak tidaknya suara di HP, dan tampilannya di aplikasi YouTube dan Instagram.
 
 ## Server
 
